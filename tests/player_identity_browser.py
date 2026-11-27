@@ -165,17 +165,17 @@ def edit(page, slot, report, output):
     page.click('[data-preset="0"]')
     page.fill('#characterName', 'Descartar')
     next_cut = 1 - slot['look']['outfit']
-    page.get_by_label('Corte', exact=True).select_option(str(next_cut))
+    page.get_by_role('combobox', name='Corte', exact=True).select_option(str(next_cut))
     assert page.evaluate('DC_APP.creator.preview.appearance.outfit') == next_cut
     page.click('#compareAppearance')
     frame(page, slot['name'], slot['look'], True, report)
     page.click('#closeCreator')
     assert page.evaluate('DC_APP.getStore().active()') == original
     page.click('#editAppearance')
-    assert page.get_by_label('Corte', exact=True).input_value() == str(slot['look']['outfit'])
+    assert page.get_by_role('combobox', name='Corte', exact=True).input_value() == str(slot['look']['outfit'])
     look = {**slot['look'], 'outfit':next_cut, 'coat':4, 'skin':7, 'hairStyle':6, 'hairVolume':.9, 'browMatch':False}
     name = slot['name'] + ' Río'
-    page.get_by_label('Corte', exact=True).select_option(str(next_cut))
+    page.get_by_role('combobox', name='Corte', exact=True).select_option(str(next_cut))
     for key in ('coat', 'skin'):
         select_color(page, key, look[key])
     page.select_option('#characterHairStyle', '6')
