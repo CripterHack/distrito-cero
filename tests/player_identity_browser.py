@@ -120,6 +120,11 @@ def create(page, profile, report):
             assert page.locator('#previewPreset').text_content() == 'A medida', page.locator('#previewPreset').text_content()
             assert page.locator('.preset-choice[aria-pressed="true"]').count() == 0
         look[key] = value
+    cut = page.get_by_role('combobox', name='Corte', exact=True)
+    assert cut.locator('option').all_text_contents() == ['Urbano', 'Entallado']
+    assert cut.input_value() == str(look['outfit']) == '0'
+    look['outfit'] = (0, 1, 0, 0)[preset]
+    cut.select_option(str(look['outfit']))
     style = values[-1]
     page.select_option('#characterHairStyle', str(style))
     look['hairStyle'] = style
@@ -148,13 +153,18 @@ def edit(page, slot, report, output):
     page.click('#editAppearance')
     page.click('[data-preset="0"]')
     page.fill('#characterName', 'Descartar')
+    next_cut = 1 - slot['look']['outfit']
+    page.get_by_label('Corte', exact=True).select_option(str(next_cut))
+    assert page.evaluate('DC_APP.creator.preview.appearance.outfit') == next_cut
     page.click('#compareAppearance')
     frame(page, slot['name'], slot['look'], True, report)
     page.click('#closeCreator')
     assert page.evaluate('DC_APP.getStore().active()') == original
     page.click('#editAppearance')
-    look = {**slot['look'], 'coat':4, 'skin':7, 'hairStyle':6, 'hairVolume':.9, 'browMatch':False}
+    assert page.get_by_label('Corte', exact=True).input_value() == str(slot['look']['outfit'])
+    look = {**slot['look'], 'outfit':next_cut, 'coat':4, 'skin':7, 'hairStyle':6, 'hairVolume':.9, 'browMatch':False}
     name = slot['name'] + ' Río'
+    page.get_by_label('Corte', exact=True).select_option(str(next_cut))
     for key in ('coat', 'skin'):
         select_color(page, key, look[key])
     page.select_option('#characterHairStyle', '6')
@@ -171,6 +181,13 @@ def edit(page, slot, report, output):
     changed_progress = {k for k in live if k != 'identity' and live[k] != changed['data'][k]}
     assert not changed_progress, changed_progress
     slot.update(name=name, look=look)
+
+
+def import_file(page, file, count):
+    with page.expect_file_chooser() as chooser:
+        page.click('#libraryImport')
+    chooser.value.set_files(file)
+    page.wait_for_function('n => DC_APP.getStore().list().length === n', arg=count)
 
 
 def main():
@@ -208,10 +225,7 @@ def main():
         ctx.close()
         ctx, page = fresh()
         page.click('#landingSaves')
-        with page.expect_file_chooser() as chooser:
-            page.click('#libraryImport')
-        chooser.value.set_files(exported)
-        page.wait_for_function('DC_APP.getStore().list().length === 4')
+        import_file(page, exported, len(slots))
         imported = page.evaluate('DC_APP.getStore().list()')
         assert not ({s['id'] for s in slots} & {s['id'] for s in imported})
         for slot in slots:
@@ -222,6 +236,15 @@ def main():
                 page.screenshot(path=args.out/'partida-importada.png')
             pause(page)
             page.click('#pauseSaves')
+        legacy = next(s['data'] for s in bundle['slots'] if s['data']['identity']['look']['outfit'] == 1)
+        legacy['identity']['name'] = 'Histórica'
+        del legacy['identity']['look']['outfit']
+        old = args.out/'partida-anterior.json'
+        old.write_text(json.dumps({'format':'distrito-cero-slot','version':1,'name':'Partida anterior','data':legacy},ensure_ascii=False))
+        import_file(page, old, len(slots) + 1)
+        card = page.locator('.save-card').filter(has=page.get_by_text('Histórica', exact=True))
+        card.locator('.slot-load').click()
+        frame(page, 'Histórica', {**legacy['identity']['look'], 'outfit':0}, False, samples)
         ctx.close()
         browser.close()
     assert not errors and not external, (errors, external)
