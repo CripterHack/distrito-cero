@@ -52,7 +52,11 @@ def bake_maps(path):
             normal[:, :, 1] *= -1   # The VAO uses native V = 1 - glTF V.
             image = Image.fromarray(np.uint8(np.rint(np.clip(normal * .5 + .5, 0, 1) * 255)))
         else:
-            image = image.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+            resized = np.asarray(image.resize((SIZE, SIZE), Image.Resampling.LANCZOS), dtype=np.float32)
+            # Seven bits per physical channel bound the error to one 8-bit level.
+            # Store as lossless RGB to avoid chroma subsampling the roughness/metal channels.
+            quantized = np.rint(np.rint(resized * (127 / 255)) * (255 / 127)).astype(np.uint8)
+            image = Image.fromarray(quantized)
         encoded = io.BytesIO()
         image.save(encoded, 'WEBP', lossless=name != 'color', quality=94, method=6)
         result[name] = 'data:image/webp;base64,' + base64.b64encode(encoded.getvalue()).decode('ascii')
