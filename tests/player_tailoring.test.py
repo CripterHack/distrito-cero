@@ -86,7 +86,13 @@ def measure_geometry(reference, target):
             else:
                 zone = ((y>.109) & (y<.25)) | ((y>.34) & (y<.61))
             delta = np.linalg.norm(after[part+"_world"]-before[part+"_world"],axis=1)*1000
-            result[part] = {"maxFoldMm":float(delta[zone].max()),
+            def face_normals(positions):
+                faces = positions.reshape(-1,3,3).astype(np.float64)
+                return np.cross(faces[:,1]-faces[:,0],faces[:,2]-faces[:,0])
+            old_normals = face_normals(before[part+"_world"])
+            new_normals = face_normals(after[part+"_world"])
+            oppositions = np.count_nonzero(np.sum(old_normals*new_normals, axis=1) < 0.)
+            result[part] = {"reversedRelativeToReference":int(oppositions), "maxFoldMm":float(delta[zone].max()),
                             "movedCorners":int(np.count_nonzero(delta>.1)),
                             "maxOutsideZoneMm":float(delta[~zone].max())}
     return result
@@ -135,6 +141,7 @@ def main():
         metrics["geometry"] = measure_geometry(args.reference, output / "geometry.npz")
         for part, value in metrics["geometry"].items():
             checks[part+"FoldInMetres"] = 4 <= value["maxFoldMm"] <= 18
+            checks[part+"WindingPreserved"] = value["reversedRelativeToReference"] == 0
             checks[part+"SurroundingsUnchanged"] = value["maxOutsideZoneMm"] < .005
     report = {"htmlSha256": hashlib.sha256(raw).hexdigest(), "environment": environment,
               "frames": frames, "measurements": metrics, "checks": checks, "errors": errors, "requests": requests}

@@ -75,7 +75,7 @@
    frequency=93.;fullness=.205;
   }else if(material==32&&y>.109&&y<.250){
    low=.109;high=.250;centreSlope=0.;centre=side*.108;
-   frequency=107.;fullness=.29;
+   frequency=88.;fullness=.245;
   }else if(material==32&&y>.34&&y<.61){
    low=.34;high=.61;centreSlope=0.;centre=side*.108;
    frequency=64.;fullness=.165;
