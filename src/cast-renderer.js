@@ -16,7 +16,8 @@
    for(const part of this.heroParts){
     if(part.name==='scalp')continue;
     const source=D.HeroAsset.parts.find(p=>p.name===part.name);
-    let src=D.Realism.decode(source),clusterUV;
+    // Reduced crowd meshes keep the original ocular vertices and clustering.
+    let src=D.Realism.decode(source,false),clusterUV;
     if(part.name==='face'&&source.lodClusterUV!==undefined){
      if(typeof source.lodClusterUV!=='string')throw new Error('Invalid face LOD cluster metadata');
      const raw=atob(source.lodClusterUV);

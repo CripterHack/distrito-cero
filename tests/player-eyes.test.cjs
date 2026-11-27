@@ -1,0 +1,74 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { runInNewContext } = require('node:vm');
+const test = require('node:test');
+
+const DC = { Renderer: class {}, SkinRig: { validate() {} } };
+for (const file of ['hero-asset.js', 'realism-renderer.js']) {
+  runInNewContext(readFileSync('src/' + file, 'utf8'), { DC, atob });
+}
+function points(name) {
+  const part = DC.HeroAsset.parts.find(p => p.name === name);
+  const decoded = DC.Realism.decode(part), result = [];
+  for (let i = 0; i < decoded.length; i += 16) {
+    result.push(Array.from(decoded.subarray(i, i + 6)));
+  }
+  return result;
+}
+const face = points('face'), eyes = points('eye'), iris = points('iris'), pupils = points('pupil');
+
+// Frontmost skin in the socket, sampled from the actual head triangles in bind space.
+function socketAperture(side) {
+  const coords = new Map();
+  for (let i = 0; i < face.length; i += 3) {
+    const tri = face.slice(i, i + 3);
+    const [[ax, ay, az], [bx, by, bz], [cx, cy, cz]] = tri;
+    const det = (by-cy)*(ax-cx) + (cx-bx)*(ay-cy);
+    if (Math.abs(det) < 1e-10) continue;
+    const xs = tri.map(p => p[0]*side), ys = tri.map(p => p[1]);
+    for (let ix = Math.max(19, Math.ceil(Math.min(...xs)*1000)); ix <= Math.min(49, Math.max(...xs)*1000); ix++) {
+      for (let iy = Math.max(1660, Math.ceil(Math.min(...ys)*1000)); iy <= Math.min(1678, Math.max(...ys)*1000); iy++) {
+        const x = side*ix/1000, y = iy/1000;
+        const u = ((by-cy)*(x-cx)+(cx-bx)*(y-cy))/det;
+        const v = ((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/det;
+        if (u < 0 || v < 0 || u+v > 1) continue;
+        const key = ix+','+iy, z = u*az+v*bz+(1-u-v)*cz;
+        coords.set(key, Math.max(coords.get(key) ?? -1, z));
+      }
+    }
+  }
+  const open = [...coords].filter(([,z]) => z < .086).map(([k]) => k.split(',').map(Number));
+  assert.ok(open.length > 100 && open.length < 190, 'Missing anatomical eyelid aperture');
+  return [0,1].map((d) => open.reduce((sum,p) => sum+p[d],0)/open.length/1000);
+}
+
+test('both corneas centre the pupil on the measured eyelid aperture', () => {
+  for (const side of [-1,1]) {
+    const target = socketAperture(side), cornea = iris.filter(p => p[0]*side>0);
+    const mid = [0,1].map(d => (Math.min(...cornea.map(p=>p[d]))+Math.max(...cornea.map(p=>p[d])))/2);
+    const error = Math.hypot(Math.abs(mid[0])-target[0],mid[1]-target[1]);
+    assert.ok(error < .0009, 'Pupil misses its anatomical aperture by '+(error*1000).toFixed(2)+' mm');
+    const depth = region => Math.max(...region.map(p => p[2]));
+    const sclera = eyes.filter(p => p[0]*side>0);
+    const lens = pupils.filter(p => p[0]*side>0);
+    const edge = cornea.filter(p => Math.hypot(p[0]-mid[0],p[1]-mid[1]) > .0050);
+    const sagitta = depth(cornea)-depth(edge);
+    assert.ok(sagitta > .0014 && sagitta < .0035, 'Cornea reads as a flat disc: '+sagitta);
+    assert.ok(depth(lens) > depth(cornea) && depth(cornea) > depth(sclera), 'Ocular layers cross at the pole');
+    assert.ok(edge.some(p => p[3]*side>.3) && edge.some(p => p[3]*side<-.3), 'Missing curvature across iris');
+  }
+});
+
+
+test('reduced crowd levels keep the packed ocular bind positions', () => {
+  for (const name of ['eye','iris','pupil']) {
+    const part = DC.HeroAsset.parts.find(p => p.name === name);
+    const original = Buffer.from(part.data,'base64'), crowd = DC.Realism.decode(part,false);
+    for (let i=0;i<part.vertices;i++) {
+      for (let axis=0;axis<3;axis++) {
+        assert.equal(crowd[16*i+axis], Math.fround(original.readInt16LE(24*i+2*axis)/10000));
+      }
+    }
+  }
+});

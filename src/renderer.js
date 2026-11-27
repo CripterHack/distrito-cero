@@ -95,6 +95,12 @@
   normal=normalize(cross(colY,colZ)*normal.x+cross(colZ,colX)*normal.y+cross(colX,colY)*normal.z);
   p.xz+=radial*k;
  }
+ float lidClosure(float time,float seed){
+  float phase=mod(time+seed*7.31,3.7+seed*.8);
+  float t=max(0.,1.-abs(phase-.085)/.085);
+  return t*t*(3.-2.*t);
+ }
+ float lowerLidSeam(float x){return 1.6669+.055*(abs(x)-.03365);}
  void main(){
   float c=cos(iPosition.w),s=sin(iPosition.w),cx=cos(iExtra.x),sx=sin(iExtra.x),cz=cos(iExtra.y),sz=sin(iExtra.y);
   mat3 ry=mat3(c,0.,-s,0.,1.,0.,s,0.,c);mat3 rx=mat3(1.,0.,0.,0.,cx,sx,0.,-sx,cx);mat3 rz=mat3(cz,sz,0.,-sz,cz,0.,0.,0.,1.);
@@ -119,13 +125,24 @@
    vLook=texelFetch(uCharacterLooks,ivec2(0,lookRow),0);
    if(uSkinned==2)vTraits=texelFetch(uCharacterLooks,ivec2(1,lookRow),0);
 
-   // Bind-space eyelids close over spherical eyes; shadow and color share lid geometry.
-   float phase=mod(uTime+iExtra.z*7.31,3.7+iExtra.z*.8),blink=0.;
-   if(phase<.17){float f=1.-abs(phase-.085)/.085;blink=f*f*(3.-2.*f);}
    int humanMaterial=int(iScale.w);
    if(int(aJoints.x)==4&&humanMaterial==40&&position.z>.079){
-    float mask=(1.-smoothstep(.012,.019,abs(abs(position.x)-.0307781)))*(1.-smoothstep(.008,.018,abs(position.y-1.6708135)));
-    float squeeze=1.-blink*.93*mask;position.y=1.6708135+(position.y-1.6708135)*squeeze;normal=normalize(vec3(normal.x,normal.y/max(squeeze,.08),normal.z));
+    float x=abs(position.x)-.03365,seal=lowerLidSeam(position.x),y=position.y-seal;
+    float band=(1.-smoothstep(.013,.020,abs(x)))*(1.-smoothstep(.0075,.016,abs(y)));
+    float closure=lidClosure(uTime,iExtra.z)*band;
+    float outline=sqrt(max(0.,1.-x*x/(.0127*.0127))),mid=1.66835+.055*x;
+    float shift=clamp(y,mid-.0044*outline-.00065-seal,mid+.0046*outline+.00065-seal);
+    float nextY=position.y-shift*closure;
+    // Slide over the wet globe. A straight vertical squeeze would bury the
+    // upper lid in the corneal apex as it travels towards the lower margin.
+    float globe=.0138*.0138-x*x;
+    float fromY=position.y-1.66845,toY=nextY-1.66845;
+    float before=sqrt(max(0.,globe-fromY*fromY));
+    float after=sqrt(max(0.,globe-toY*toY));
+    position.z+=max(0.,after-before);
+    position.y=nextY;
+    vec3 lidNormal=normalize(vec3(sign(position.x)*x,toY,max(.005,after)));
+    normal=normalize(mix(normal,lidNormal,closure*.82));
    }
    // Bound visual volume only. Segment lengths and hand/sole contacts remain unchanged.
    if(uSkinned==2&&iExtra.w==200.&&(humanMaterial==31||humanMaterial==32))
@@ -139,8 +156,15 @@
     normal=normalize(vec3(normal.x/sc,normal.y/(1.+dy),normal.z/sc));
     position.x*=sc;position.z=-.012+(position.z+.012)*sc;position.y+=vol*.009*smoothstep(1.68,1.77,position.y);
    }
-   // Low-amplitude gaze on the iris/pupil only; sclera and lid geometry stay anchored.
-   if(int(aJoints.x)==4&&(humanMaterial==41||(humanMaterial==34&&dot(iColor.rgb,vec3(1.))<.12))){float gt=(uTime+iExtra.z*7.)/2.4,cell=floor(gt),fade=smoothstep(0.,.075,fract(gt));vec2 from=vec2(sin((cell-1.)*12.71+iExtra.z*4.3),cos((cell-1.)*7.91+iExtra.z*5.6)),to=vec2(sin(cell*12.71+iExtra.z*4.3),cos(cell*7.91+iExtra.z*5.6));position.xy+=mix(from,to,fade)*vec2(.001,.00045);}
+   if(int(aJoints.x)==4&&(humanMaterial==41||humanMaterial==34)){
+    float gt=(uTime+iExtra.z*7.)/2.4,cell=floor(gt),fade=smoothstep(0.,.075,fract(gt));
+    vec2 from=vec2(sin((cell-1.)*12.71+iExtra.z*4.3),cos((cell-1.)*7.91+iExtra.z*5.6));
+    vec2 to=vec2(sin(cell*12.71+iExtra.z*4.3),cos(cell*7.91+iExtra.z*5.6));
+    vec2 angle=mix(from,to,fade)*vec2(.047,.019),co=cos(angle),si=sin(angle);
+    mat3 gaze=mat3(co.x,0.,-si.x,0.,1.,0.,si.x,0.,co.x)*mat3(1.,0.,0.,0.,co.y,si.y,0.,-si.y,co.y);
+    vec3 centre=vec3(sign(position.x)*.03365,1.66845,.0892);
+    position=centre+gaze*(position-centre);normal=gaze*normal;
+   }
    if(uSkinned==2){
     float drop=.045-clamp(vTraits.x,-1.,1.)*.012;
     bool hairPart=humanMaterial==46||humanMaterial==47;
@@ -334,8 +358,6 @@
    if(alpha<.008)discard;vec3 smoke=vColor.rgb*(.70+turbulent*.38);
    frag=vec4(smoke,alpha);return;
   }
-  // Clip the ocular opening while lids close; the eyeball stays spherical.
-  if((detailMaterial(34)||detailMaterial(41))&&vSurface.y>1.65){float ph=mod(uTime+vSeed*7.31,3.7+vSeed*.8);float blink=0.;if(ph<.17){float t=1.-abs(ph-.085)/.085;blink=t*t*(3.-2.*t);}float dy=abs(vSurface.y-1.6708135);if(blink>.15&&dy>.0125*(1.-blink))discard;}
   vec3 n=normalize(vNormal),view=normalize(uEye-vWorld),base=vColor.rgb,emission=vMaterial==${shopDisplay.material}?vec3(0.):base*max(vColor.a,0.);float rough=.66,metal=0.;
   if((detailMaterial(50)||detailMaterial(51))&&uMercadoLoaded==1){
    // Each of the six 640px tiles includes an eight-texel extruded border.
@@ -465,9 +487,31 @@
    float jawGuard=smoothstep(.035,.092,vSurface.z)*smoothstep(1.530,1.549,vSurface.y);
    float faceBlend=max(smoothstep(1.537,1.605,vSurface.y),jawGuard);
    // The atlas contains the cervical pigment blend in canonical rest space.
-   base=pow(texture(uSkinAlbedo,vUV).rgb,vec3(2.2))*vColor.rgb;
+   vec3 pigment=texture(uSkinAlbedo,vUV).rgb;
+   // Define local pigment and roughness on the moving skin in metres. Keep
+   // the diffuse map's fine feature boundaries and every appearance tint.
+   vec2 p=vec2(abs(vSurface.x),vSurface.y);
+   float front=smoothstep(.053,.088,vSurface.z);
+   vec2 cheekUV=(p-vec2(.047,1.639))/vec2(.025,.024);
+   float cheek=front*exp(-dot(cheekUV,cheekUV));
+   vec2 noseUV=(p-vec2(.011,1.627))/vec2(.016,.013);
+   float nose=front*exp(-dot(noseUV,noseUV));
+   vec2 chinUV=(p-vec2(.007,1.569))/vec2(.023,.012);
+   float chin=front*exp(-dot(chinUV,chinUV));
+   vec2 lipUV=(p-vec2(0.,1.595))/vec2(.025,.008);
+   float lip=front*(1.-smoothstep(.56,1.16,dot(lipUV,lipUV)))*smoothstep(.18,.28,pigment.r-pigment.g);
+   // Reprojection leaves isolated dark flecks on the chin and nose wings.
+   // Use a local mip there while keeping the pores in the separate normal map.
+   vec3 localPigment=texture(uSkinAlbedo,vUV,1.7).rgb;
+   float fleck=smoothstep(.008,.055,dot(localPigment-pigment,vec3(.30,.58,.12)));
+   pigment=mix(pigment,localPigment,min(1.,chin+.48*nose)*fleck*.67);
+   float perfusion=cheek*.047+nose*.026;
+   pigment*=vec3(1.+perfusion*.60,1.-perfusion*.40,1.+perfusion*.10);
+   pigment*=mix(vec3(1.),vec3(.97,.95,1.035),lip);
+   base=pow(pigment,vec3(2.2))*vColor.rgb;
    float neckRough=.64+.018*noise(vSurface.xy*170.);
    rough=mix(neckRough,clamp(texture(uSkinRoughness,vUV).r,.42,.80),faceBlend);
+   rough=clamp(rough-.075*nose-.125*lip,.32,.80);
    // Source normal strength .30 was baked once into this atlas.
    vec3 map=texture(uSkinNormal,vUV).xyz*2.-1.;map.xy*=detailFade;map.z=max(.35,map.z);
    vec3 faceNormal=mappedNormal(n,normalize(map));
@@ -476,10 +520,21 @@
    n=normalize(mix(neckNormal,faceNormal,faceBlend));
   }
   if(detailMaterial(41)){
-   rough=.19;vec2 q=vec2((abs(vSurface.x)-.0307781)/.00525,(vSurface.y-1.6708135)/.00525);float angle=atan(q.y,q.x),r=length(q);
-   float fibers=noise(vec2(angle*38.,r*11.));base*=.55+fibers*.8;base*=1.-smoothstep(.72,1.,r)*.65;
+   vec2 q=vec2(abs(vSurface.x)-.03365,vSurface.y-1.66845)/.00525;
+   float radius=length(q),angle=atan(q.y,q.x);
+   float fibers=noise(q*5.+normalize(q+vec2(.0001))*10.)*.55+.45*noise(vec2(sin(angle)*29.,cos(angle)*29.)+radius*2.);
+   float collarette=exp(-pow((radius-.54)/.16,2.));
+   // The diffuse stroma scatters light below the clear corneal surface.
+   base=mix(base,sqrt(base),.48)*(mix(.78,1.26,fibers)+.16*collarette);
+   base*=1.-.47*smoothstep(.76,1.,radius);rough=.20;
   }
-  if(detailMaterial(34)){rough=.12;float rim=clamp(abs(vSurface.x)-.031,-.01,.01);base*=vec3(1.015,.985,.975);}
+  if(detailMaterial(34)){
+   rough=.17;
+   if(dot(vColor.rgb,vec3(1.))>.12){
+    float rim=smoothstep(.005,.011,abs(abs(vSurface.x)-.03365));
+    base*=mix(vec3(.96,.98,1.),vec3(.96,.83,.78),rim);
+   }
+  }
   if(detailMaterial(35)){rough=.96;float bark=noise(vec2(vLocal.x*93.+vLocal.z*47.,vLocal.y*5.));base*=.72+bark*.42;}
   if(detailMaterial(36)){
    if(!gl_FrontFacing)n=-n;rough=.89;
@@ -493,6 +548,12 @@
   vec3 re=reflect(-view,n),env=mix(vec3(.048,.065,.075),vec3(.27,.36,.45),smoothstep(-.2,.8,re.y));
   float horizon=exp(-abs(re.y)*10.);env+=vec3(.20,.24,.25)*horizon;
   light+=env*fresnel*(1.-rough*.72)*1.4;
+  if(detailMaterial(34)||detailMaterial(41)){
+   vec3 skyOpening=normalize(uSun+vec3(0.,.42,0.));
+   float alignment=dot(re,skyOpening),aa=max(.0015,fwidth(alignment));
+   float glint=smoothstep(.988-aa,.996+aa,alignment);
+   light+=vec3(.73,.82,.92)*glint*(.18+.55*uDaylight);
+  }
   light+=brdf(n,view,uSun,base,rough,metal)*mix(vec3(1.4,1.65,1.9),vec3(3.8,3.65,3.25),uDaylight)*shadow(n)*mix(1.,.55,uStudio);
   for(int i=0;i<12;i++){
    if(i>=uLightCount)break;vec3 dl=uLights[i].xyz-vWorld;float ds=dot(dl,dl),dist=sqrt(ds);vec3 ld=dl/max(dist,.01);
