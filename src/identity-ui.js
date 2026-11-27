@@ -19,10 +19,10 @@
    $('librarySaveCopy').onclick=()=>this.saveCopy();$('librarySaveCurrent').onclick=()=>{this.save(true);this.paintLibrary();};
    $('exportRawCatalogue').onclick=()=>{try{this.download(new Blob([this.getStore().raw()||''],{type:'application/json'}),'distrito-cero-catalogo-recuperacion.json');}catch(e){this.libraryMessage(e.message,true);}};
    $('characterName').oninput=()=>this.previewChanged();$('newSaveName').oninput=()=>this.creatorMessage('Tu apariencia y progreso se guardarán juntos.');
-   for(const [id,key]of[['characterBuild','build'],['characterFace','face'],['characterNeck','neck'],['characterNeckLength','neckLength'],['characterHairVolume','hairVolume']])$(id).oninput=e=>{if(!this.creator)return;this.creator.look[key]=Number(e.target.value)/100;this.creator.preset=-1;this.previewChanged();};
+   for(const [id,key]of[['characterBuild','build'],['characterFace','face'],['characterNeck','neck'],['characterNeckLength','neckLength'],['characterHairVolume','hairVolume']])$(id).oninput=e=>this.setLookValue(key,Number(e.target.value)/100);
    for(const [i,name] of A.hairstyles.entries()){const o=document.createElement('option');o.value=i;o.textContent=name;$('characterHairStyle').append(o);}
-   $('characterHairStyle').onchange=e=>{this.creator.look.hairStyle=Number(e.target.value);this.creator.preset=-1;this.previewChanged();};
-   $('characterBrowMatch').onchange=e=>{if(this.creator){this.creator.look.browMatch=e.target.checked;this.previewChanged();}};
+   $('characterHairStyle').onchange=e=>this.setLookValue('hairStyle',Number(e.target.value));
+   $('characterBrowMatch').onchange=e=>this.setLookValue('browMatch',e.target.checked);
    $('characterPose').onchange=()=>this.previewChanged();
    $('characterTempo').onchange=()=>{};
    $('characterFocus').onchange=e=>this.focusCreator(e.target.value);
@@ -126,7 +126,7 @@
   }
   buildCreatorChoices(){
    for(const [i,p]of A.presets.entries()){const b=document.createElement('button');b.type='button';b.className='preset-choice';b.dataset.preset=i;b.setAttribute('aria-pressed','false');const strong=document.createElement('strong');strong.textContent=p.name;const small=document.createElement('small');small.textContent=p.tag;const dot=document.createElement('i');dot.style.background=A.coats[p.look.coat].hex;b.append(strong,small,dot);b.onclick=()=>this.choosePreset(i);$('presetChoices').append(b);}
-   for(const [key,p]of[['skin',A.skin],['hair',A.hair],['coat',A.coats],['pants',A.pants],['eyes',A.eyes]])for(const[i,c]of p.entries()){const b=document.createElement('button');b.type='button';b.className='swatch';b.dataset.key=key;b.dataset.value=i;b.title=c.name;b.setAttribute('aria-label',c.name);b.setAttribute('aria-pressed','false');const fill=document.createElement('i');fill.style.background=c.hex;b.append(fill);b.onclick=()=>{this.creator.look[key]=i;this.previewChanged();};$(key+'Choices').append(b);}
+   for(const [key,p]of[['skin',A.skin],['hair',A.hair],['coat',A.coats],['pants',A.pants],['eyes',A.eyes]])for(const[i,c]of p.entries()){const b=document.createElement('button');b.type='button';b.className='swatch';b.dataset.key=key;b.dataset.value=i;b.title=c.name;b.setAttribute('aria-label',c.name);b.setAttribute('aria-pressed','false');const fill=document.createElement('i');fill.style.background=c.hex;b.append(fill);b.onclick=()=>this.setLookValue(key,i);$(key+'Choices').append(b);}
   }
   bindCreatorInput(){
    const view=$('creatorViewport');view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;this.creator.pointer={id:e.pointerId,x:e.clientX};view.setPointerCapture(e.pointerId);});view.addEventListener('pointermove',e=>{const p=this.creator?.pointer;if(!p||e.pointerId!==p.id)return;this.creator.yaw-=(e.clientX-p.x)*.009;p.x=e.clientX;});const end=()=>{if(this.creator)this.creator.pointer=null;};view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);view.addEventListener('lostpointercapture',end);
@@ -141,6 +141,11 @@
    r.world=preview.world;r.previewStudio=true;r.rain=0;r.bloom=0;r.daylight=.64;r.lightTime=-1;r.lightVP=null;
    $('characterName').value=edit?this.sim.characterName:'Alex';$('newSaveName').value='Mi primera noche';$('saveNameLabel').hidden=edit;$('newSaveName').required=!edit;$('characterPose').value='idle';$('characterTempo').value='1';$('previewFrame').textContent='Ver rostro';$('commitCreator').textContent=edit?'Aplicar cambios ↗':free?'Comenzar exploración ↗':'Comenzar historia ↗';$('creatorMode').textContent=edit?'EDITANDO ESTA SESIÓN':(free?'EXPLORACIÓN LIBRE':'HISTORIA · CAPÍTULO 01')+' · SEMILLA '+seed;$('playVolatile').hidden=true;
    this.creator.initialLook=A.copy(this.creator.look);this.creator.initialName=$('characterName').value;$('characterFocus').value='full';$('characterLight').value='neutral';this.setMode('creator');this.syncCreator();this.lightCreator('neutral');this.creatorMessage(edit?'Cancelar conserva tu apariencia anterior. Aplicar actualiza sólo esta partida.':'Crea otra historia sin borrar las anteriores.');this.fitCreator();$('closeCreator').focus();
+  }
+  setLookValue(key,value){
+   const c=this.creator;if(!c)return;
+   if(c.look[key]!==value){c.look[key]=value;c.preset=-1;}
+   this.previewChanged();
   }
   choosePreset(i){this.creator.preset=i;this.creator.look=A.copy(A.presets[i].look);this.syncCreator();}
   syncCreator(){const c=this.creator;$('characterBuild').value=Math.round(c.look.build*100);$('characterFace').value=Math.round(c.look.face*100);$('characterHairStyle').value=c.look.hairStyle;$('characterNeck').value=Math.round((c.look.neck||0)*100);$('characterNeckLength').value=Math.round((c.look.neckLength||0)*100);$('characterHairVolume').value=Math.round((c.look.hairVolume||0)*100);$('characterBrowMatch').checked=c.look.browMatch;this.syncPreviewMotion();this.previewChanged();}
