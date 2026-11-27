@@ -65,6 +65,36 @@
   n=normalize(cross(colY,colZ)*n.x+cross(colZ,colX)*n.y+cross(colX,colY)*n.z);
   p.x*=scale;p.z=-.010+(p.z+.010)*scale;
  }
+ // Add ease to the player sleeve and to denim where it bunches at the
+ // knee and the ankle. The interval endpoints have zero offset and slope.
+ void shapePlayerGarment(inout vec3 p,inout vec3 normal,int material){
+  float y=p.y,side=sign(p.x),low,high,centre,centreSlope,frequency,fullness;
+  if(material==31&&abs(p.x)>.19&&y>.965&&y<1.235){
+   low=.965;high=1.235;centreSlope=-.072*side;
+   centre=side*.256+(y-1.10)*centreSlope;
+   frequency=93.;fullness=.205;
+  }else if(material==32&&y>.109&&y<.250){
+   low=.109;high=.250;centreSlope=0.;centre=side*.108;
+   frequency=107.;fullness=.29;
+  }else if(material==32&&y>.34&&y<.61){
+   low=.34;high=.61;centreSlope=0.;centre=side*.108;
+   frequency=64.;fullness=.165;
+  }else return;
+  float t=(y-low)/(high-low),bell=4.*t*(1.-t);
+  float envelope=bell*bell,envelopeSlope=8.*bell*(1.-2.*t)/(high-low);
+  float phase=(y-low)*frequency+p.z*30.+side*.53;
+  float fold=.69+.31*cos(phase);
+  float k=fullness*envelope*fold,phaseSlope=-fullness*envelope*.31*sin(phase);
+  float dy=fullness*envelopeSlope*fold+phaseSlope*frequency,dz=phaseSlope*30.;
+  vec2 radial=p.xz-vec2(centre,0.);
+  // Cofactors of the rest-space deformation Jacobian transform the lit
+  // surface normal by the inverse transpose; lighting follows the new folds.
+  vec3 colX=vec3(1.+k,0.,0.);
+  vec3 colY=vec3(radial.x*dy-centreSlope*k,1.,radial.y*dy);
+  vec3 colZ=vec3(radial.x*dz,0.,1.+k+radial.y*dz);
+  normal=normalize(cross(colY,colZ)*normal.x+cross(colZ,colX)*normal.y+cross(colX,colY)*normal.z);
+  p.xz+=radial*k;
+ }
  void main(){
   float c=cos(iPosition.w),s=sin(iPosition.w),cx=cos(iExtra.x),sx=sin(iExtra.x),cz=cos(iExtra.y),sz=sin(iExtra.y);
   mat3 ry=mat3(c,0.,-s,0.,1.,0.,s,0.,c);mat3 rx=mat3(1.,0.,0.,0.,cx,sx,0.,-sx,cx);mat3 rz=mat3(cz,sz,0.,-sz,cz,0.,0.,0.,1.);
@@ -98,6 +128,8 @@
     float squeeze=1.-blink*.93*mask;position.y=1.6708135+(position.y-1.6708135)*squeeze;normal=normalize(vec3(normal.x,normal.y/max(squeeze,.08),normal.z));
    }
    // Bound visual volume only. Segment lengths and hand/sole contacts remain unchanged.
+   if(uSkinned==2&&iExtra.w==200.&&(humanMaterial==31||humanMaterial==32))
+    shapePlayerGarment(position,normal,humanMaterial);
    int fitMaterial=(humanMaterial==54||humanMaterial==55)?31:humanMaterial==56?32:humanMaterial;
    if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
@@ -177,6 +209,81 @@
   vec3 dx=dFdx(vWorld),dy=dFdy(vWorld),r1=cross(dy,normal),r2=cross(normal,dx);
   float det=dot(dx,r1);if(abs(det)<1e-12)return normal;
   return normalize(normal-sign(det)*(dFdx(height)*r1+dFdy(height)*r2)/max(abs(det),1e-12));
+ }
+ // The player's jacket and jeans are patterned in metres on the bind surface.
+ // Seams remain attached when the creator changes the build or the limbs bend.
+ float fabricBand(float distanceM,float halfWidth,float footprint){
+  return (1.-smoothstep(halfWidth,halfWidth+footprint,abs(distanceM)))*
+         min(1.,(2.*halfWidth)/footprint);
+ }
+ float fabricFalloff(float u){return exp(-u*u);}
+ void playerJacket(vec3 p,float footprint,inout vec3 dye,inout float height,inout float rough){
+  float x=abs(p.x),y=p.y;
+  float torso=1.-smoothstep(.174,.225,x);
+  float front=smoothstep(.015,.063,p.z),back=1.-smoothstep(-.065,-.014,p.z);
+  // A two-piece back with a curved shoulder yoke; raglan panels turn
+  // towards the underarm on the front instead of crossing the chest.
+  float yoke=y-(1.344+.029*smoothstep(.0,.208,x)+.002*sin(p.x*29.));
+  float raglan=x-(.076+.135*smoothstep(1.255,1.465,2.72-y));
+  float shoulder=fabricBand(yoke,.0018,footprint)*back*(1.-smoothstep(.19,.23,x));
+  float armhole=fabricBand(raglan,.0018,footprint)*front*smoothstep(1.238,1.267,y);
+  float yokeEdge=fabricBand(yoke-.0045,.0014,footprint)*back*(1.-smoothstep(.19,.23,x));
+  float panel=smoothstep(-.003,.003,yoke)*back*(1.-smoothstep(.19,.23,x));
+  // Align the tape, welt and stitching with the existing closure hardware.
+  float closure=front*(1.-smoothstep(1.437,1.455,y));
+  float facing=(1.-smoothstep(.008,.011+footprint,x))*closure;
+  float pocketLine=y-(1.110-.38*(x-.071));
+  float pocketSpan=smoothstep(.066,.074,x)*(1.-smoothstep(.139,.148,x))*front;
+  float welt=fabricBand(pocketLine,.006,footprint)*pocketSpan;
+  float stitch=max(fabricBand(x-.012,.0008,footprint)*closure,
+                   fabricBand(pocketLine+.008,.0008,footprint)*pocketSpan);
+  float stitchFade=1.-smoothstep(.0015,.004,footprint);
+  float hem=(1.-smoothstep(.983,.994,y))*torso;
+  float rib=hem*(.5+.5*cos(p.x*1200.+p.z*720.))*(1.-smoothstep(.001,.004,footprint));
+  // Pressed lower front and sleeve folds grow away from their anchor and
+  // dissolve at the centre zipper; they have both a crown and a trough.
+  float folds=sin((y-.991)*91.+x*39.+sin(x*29.)*1.2+p.z*18.)*
+              fabricFalloff((y-1.045)/.080)*smoothstep(.025,.143,x)*torso;
+  float elbowPhase=(y-1.117)*109.+p.z*74.+sin(y*29.+p.x*23.)*.8;
+  float elbow=(.70*sin(elbowPhase)+.30*sin(2.12*elbowPhase+.9))*
+              fabricFalloff((y-1.117)/.075)*smoothstep(.197,.245,x);
+  // A shallow diagonal buckles from each side toward the free waist. The
+  // centre placket and the sewn upper yoke hold their shape.
+  float tensionLine=y-(1.16+.60*(x-.12)+.010*sin(p.x*16.));
+  float tension=(fabricFalloff(tensionLine/.014)-.67*fabricFalloff((tensionLine+.018)/.012))*
+                fabricFalloff((x-.150)/.055)*front;
+  float drapeLine=x-(.118+.020*sin(y*15.+p.x*9.));
+  float drape=(fabricFalloff(drapeLine/.019)-.68*fabricFalloff((drapeLine+.022)/.016))*
+              fabricFalloff((y-1.145)/.138)*back;
+  dye*=1.+panel*.06-shoulder*.17-armhole*.17+yokeEdge*.065-facing*.26
+       -welt*.16+stitch*.15*stitchFade-hem*.14+rib*.045+folds*.055+elbow*.065+tension*.06+drape*.04;
+  height+=panel*.00085-shoulder*.00031-armhole*.00036+welt*.00085-facing*.00052
+         +yokeEdge*.00035+stitch*.00027*stitchFade+folds*.0024+elbow*.00095+tension*.0033+drape*.0042;
+  rough=clamp(rough-panel*.065+hem*.035-facing*.10,.56,.95);
+ }
+ void playerDenim(vec3 p,float footprint,inout vec3 dye,inout float height,inout float rough){
+  float x=abs(p.x),y=p.y;
+  // Pants material also owns the jacket's zipper tape, pocket piping and
+  // cuffs; only the leg and seat lie inside this region of the bind mesh.
+  float body=1.-smoothstep(.183,.204,x);
+  if(y>1.03||body==0.)return;
+  float back=1.-smoothstep(-.077,-.025,p.z);
+  // Five-pocket construction: a dipped rear pocket and its double-needle hem.
+  float pocketX=x-.093;
+  float lower=.797+.52*abs(pocketX)+pocketX*.12,upper=.904+pocketX*.09;
+  float pocketDistance=max(abs(pocketX)-(.049+.006*smoothstep(.80,.90,y)),max(lower-y,y-upper));
+  float pocket=(1.-smoothstep(-.001,.001+footprint,pocketDistance))*back;
+  float piping=fabricBand(pocketDistance,.0016,footprint)*back;
+  float needle=fabricBand(pocketDistance+.0044,.0009,footprint)*back;
+  float side=smoothstep(.11,.146,x)*fabricBand(p.z+.009,.0016,footprint);
+  float denimFold=(sin(y*88.+x*46.+p.z*33.)+.42*sin(y*151.-x*33.))*
+                  (fabricFalloff((y-.469)/.067)+.68*fabricFalloff((y-.164)/.048));
+  float wash=fabricFalloff((x-.108)/.050)*
+             (fabricFalloff((y-.58)/.18)+.47*fabricFalloff((y-.86)/.12));
+  float stitchFade=1.-smoothstep(.0015,.004,footprint);
+  dye*=1.+body*(wash*.16+pocket*.085-piping*.22+needle*.26*stitchFade-side*.25+denimFold*.12);
+  height+=body*(pocket*.0011-piping*.00045+needle*.00032*stitchFade-side*.0007+denimFold*.0012);
+  rough=clamp(rough-body*(wash*.05+pocket*.025),.69,.95);
  }
  vec3 mappedNormal(vec3 normal,vec3 sampleNormal){
   vec3 p1=dFdx(vWorld),p2=dFdy(vWorld);vec2 t1=dFdx(vUV),t2=dFdy(vUV);
@@ -311,7 +418,14 @@
    float weave=sin(cloth.x*2450.)*sin(cloth.y*2600.),twill=sin((cloth.x+cloth.y*.6)*1600.);
    float wear=noise(cloth*72.);base*=.98+(wear-.5)*.045+weave*.016*aa;
    rough=clamp((detailMaterial(31)?.83:.9)+(wear-.5)*.045,.7,.94);
-   n=surfaceBump(n,(weave*.000010+twill*.000006)*aa*detailFade);
+   float clothHeight=(weave*.000010+twill*.000006)*aa;
+   // Slot zero in the native actor palette belongs to the customizable player.
+   if(vDetail==200.){
+    float footprint=clamp(max(length(dFdx(vSurface)),length(dFdy(vSurface))),.00065,.01);
+    if(detailMaterial(31))playerJacket(vSurface,footprint,base,clothHeight,rough);
+    else playerDenim(vSurface,footprint,base,clothHeight,rough);
+   }
+   n=surfaceBump(n,clothHeight*detailFade);
   }
   if(detailMaterial(33)||detailMaterial(42)){
    rough=.67;float strand=noise(vec2(vSurface.x*940.+vSurface.z*230.,vSurface.y*60.));base*=.76+.36*strand;
