@@ -25,6 +25,8 @@ from playwright.sync_api import sync_playwright
 CAMERA = {'targetY': 1.58, 'distance': .85, 'eyeOffsetY': .015, 'fov': .62}
 VIEWPORT = {'width': 720, 'height': 720}
 CAPTURE = r'''c=>{
+ // These captures explicitly request a LOD of the fitted canonical body and collar.
+ c={...c,look:{...c.look,outfit:1}};
  const base=DCCharacterBenchmark.applyCase(c),r=DC_APP.renderer,s=r.currentSim;
  if(!s||s===DC_APP.sim)throw new Error('Expected isolated canonical fixture simulation');
  const a=s.player,k=c.closeup,center=[a.x,k.targetY,a.z];

@@ -59,7 +59,8 @@
    try{
     r=new D.Renderer(previous.canvas,s.world,s.view.quality);this.recoveryCandidate=r;
     Object.assign(r,s.view);r.camera={...s.camera,eye:s.camera.eye?.slice(),target:s.camera.target?.slice()};r.resize();
-    const [,mercadoReady,marketPedReady]=await Promise.all([r.humanReady,r.mercadoReady,r.marketPedReady]);
+    const [,mercadoReady,marketPedReady,outfitReady]=await Promise.all([r.humanReady,r.mercadoReady,r.marketPedReady,r.playerOutfitReady]);
+    if(!outfitReady)throw new Error('No se pudieron recuperar las texturas de la ropa urbana.');
     if(!marketPedReady)throw new Error('No se pudo recuperar el atlas del peatón del Mercado.');
     if(!mercadoReady)throw new Error('No se pudo recuperar el atlas del Mercado.');
     if(r.disposed||gl.isContextLost())throw new Error('Se interrumpió la reconstrucción gráfica.');

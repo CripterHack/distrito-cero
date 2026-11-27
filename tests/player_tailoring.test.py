@@ -30,7 +30,7 @@ VIEWS = [
 def capture(page, output, matrix):
     frames = []
     for label, view, pose, height, distance, build, coat, pants in VIEWS:
-        look = {**matrix["profiles"]["neutral"], "build": build, "coat": coat, "pants": pants}
+        look = {**matrix["profiles"]["neutral"], "outfit": 1, "build": build, "coat": coat, "pants": pants}
         case = {"id": label, "profile": "neutral", "pose": pose, "light": "neutral", "camera": view,
                 "look": look, "sample": matrix["poses"][pose], "yaw": matrix["cameras"][view],
                 "daylight": .5, "seed": matrix["seed"], "time": matrix["time"], "bodyGeometryLOD": 0,
