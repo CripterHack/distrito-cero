@@ -378,8 +378,11 @@
     // Recover the source's fold and weave contrast while replacing its pigment.
     // Overcast midtones sampled on the source back panel and front thigh in linear RGB.
     float grey=dot(base,vec3(.2126,.7152,.0722)),reference=detailMaterial(54)?.027:.040;
-    float dye=1.-smoothstep(.25,.8,metal);
-    base=mix(base,vColor.rgb*(grey/reference),dye);
+    float relative=grey/reference;
+    // Compress hot albedo highlights. Preserve the pale edge/silver hardware rather than dyeing it cyan.
+    float reflectance=relative/(.64+.36*relative);
+    float dye=(1.-smoothstep(.25,.8,metal))*(1.-smoothstep(.11,.32,grey));
+    base=mix(base,vColor.rgb*(.82*reflectance),dye);
    }
   }
   float grain=noise(vWorld.xz*85.)*.08;
