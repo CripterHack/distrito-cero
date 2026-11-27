@@ -17,11 +17,11 @@ from qa_support import launch_options
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = [
-    # Preset, name, skin, hair, coat, trousers, eyes, hairstyle.
-    (0, 'Noa', 4, 0, 5, 1, 0, 3),
-    (1, 'Ariel', 3, 4, 3, 3, 2, 1),
-    (2, 'Luz', 5, 5, 6, 2, 3, 10),
-    (3, 'Sol', 6, 2, 0, 0, 1, 8),
+    # Preset, name, skin, hair, coat, trousers, eyes, hairstyle, garment cut.
+    (0, 'Noa', 4, 0, 5, 1, 0, 3, 0),
+    (1, 'Ariel', 3, 4, 3, 3, 2, 1, 1),
+    (2, 'Luz', 5, 5, 6, 2, 3, 10, 0),
+    (3, 'Sol', 6, 2, 0, 0, 1, 8, 0),
 ]
 SWATCHES = ('skin', 'hair', 'coat', 'pants', 'eyes')
 MORPHS = {'build': 'Build', 'face': 'Face', 'neck': 'Neck',
@@ -34,28 +34,39 @@ FRAME = '''() => {
   a.loop(performance.now());
   const sim = a.creator?.preview || a.sim, look = sim.appearance, A = DC.Appearance;
   const skin = A.skin[look.skin].rgb, hair = A.hair[look.hair].rgb;
-  const expected = {face: DC.HumanMaterials.tint(skin), skin, jacket: A.coats[look.coat].rgb,
-    pants: A.pants[look.pants].rgb, iris: A.eyes[look.eyes].rgb, hair: A.hair[look.browMatch ? look.hair : 1].rgb};
-  const parts = [...r.lodParts[0], ...[...r.hairParts.values()].flat()];
-  const checked = [], grooms = [], bad = [];
+  const coats = A.coats[look.coat].rgb, pants = A.pants[look.pants].rgb;
+  const expected = {face: DC.HumanMaterials.tint(skin), skin, iris: A.eyes[look.eyes].rgb,
+    hair: A.hair[look.browMatch ? look.hair : 1].rgb};
+  if (look.outfit === 1) Object.assign(expected, {jacket:coats, pants});
+  else Object.assign(expected, {playerOutfit_jacket:coats, playerOutfit_jeans:pants});
+  const urban = {playerOutfit_jacket:54, playerOutfit_shirt:55, playerOutfit_jeans:56, playerOutfit_shoes:57};
+  const fitted = ['jacket','pants','rubber','sole','metal'];
+  const parts = [...r.lodParts[0], ...[...r.hairParts.values()].flat(), ...(r.playerOutfitParts || [])];
+  const checked = [], grooms = [], garments = [], bad = [];
   for (const part of parts) {
     const groom = part.key.startsWith('groom_'), mesh = r.meshes[part.key];
-    if ((!groom && !(part.name in expected)) || !mesh.dynamicCount) continue;
+    const id = part.key in urban ? part.key : part.name;
+    const garment = id in urban || fitted.includes(id);
+    if ((!groom && !garment && !(id in expected)) || !mesh.dynamicCount) continue;
     const data = new Float32Array(mesh.dynamicCount * 16);
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.dynamicBuffer);
     gl.getBufferSubData(gl.ARRAY_BUFFER, 0, data);
     for (let i = 0; i < data.length; i += 16) {
       if (data[i + 15] !== 200) continue;
-      const color = groom ? hair : expected[part.name];
-      if (!color.every((c, j) => Math.abs(c - data[i+8+j]) < 0.00001)) bad.push(part.key);
-      if (groom) grooms.push(part.key); else checked.push(part.name);
+      const color = groom ? hair : expected[id];
+      if (color && !color.every((c, j) => Math.abs(c - data[i+8+j]) < 0.00001)) bad.push(part.key);
+      if (id in urban && data[i+7] !== urban[id]) bad.push(part.key);
+      if (groom) grooms.push(part.key);
+      else if (color) checked.push(id);
+      if (garment) garments.push(id);
     }
   }
   const controls = [look.build, look.face, look.hairStyle, look.neck, look.neckLength,
-    look.hairVolume, Number(look.browMatch), 0];
+    look.hairVolume, Number(look.browMatch)];
   return {name: sim.characterName, look, studio: !!r.previewStudio,
     current: r.currentSim === sim, checked: checked.sort(), expected: Object.keys(expected).sort(),
-    grooms: grooms.sort(), bad, morphs: controls.every((v, i) => Math.abs(r.appearancePixels[i]-v)<1e-6),
+    garments: garments.sort(), expectedGarments: (look.outfit === 0 ? Object.keys(urban) : fitted).sort(),
+    outfitLoaded: !!r.playerOutfitLoaded, grooms: grooms.sort(), bad, morphs: controls.every((v, i) => Math.abs(r.appearancePixels[i]-v)<1e-6),
     maps: r.humanTextureStatus.loaded, gl: gl.getError(), mode: a.mode};
 }'''
 
@@ -70,7 +81,7 @@ def boot(context, origin, size, sha, errors, external):
     response, actual_sha = navigate_and_hash(page, origin, size)
     assert response.ok and actual_sha == sha
     page.wait_for_function('!!window.DC_APP', timeout=120000)
-    page.evaluate('DC_APP.stopFrame(); DC_APP.scheduleFrame = () => {}; DC_APP.renderer.humanReady')
+    page.evaluate('DC_APP.stopFrame(); DC_APP.scheduleFrame = () => {}; Promise.all([DC_APP.renderer.humanReady, DC_APP.renderer.playerOutfitReady])')
     assert page.evaluate('DC_APP.getStore().list().length === 0 && Object.getPrototypeOf(localStorage)===Storage.prototype')
     return page
 
@@ -80,6 +91,7 @@ def frame(page, name, look, studio, report):
     assert sample['current'] and sample['name'] == name and sample['look'] == look, sample
     assert sample['mode'] == ('creator' if studio else 'play') and sample['studio'] == studio, sample
     assert sample['checked'] == sample['expected'] and not sample['bad'], sample
+    assert sample['outfitLoaded'] and sample['garments'] == sample['expectedGarments'], sample
     assert sample['maps'] == 3 and sample['gl'] == 0 and sample['morphs'], sample
     if look['hairStyle'] == 3:
         assert not sample['grooms'], sample
@@ -105,7 +117,7 @@ def pause(page):
 
 
 def create(page, profile, report):
-    preset, name, *values = profile
+    preset, name, *colors, style, outfit = profile
     page.click(f'[data-preset="{preset}"]')
     look = page.evaluate('i => ({...DC.Appearance.presets[i].look})', preset)
     select_color(page, 'skin', look['skin'])
@@ -114,7 +126,7 @@ def create(page, profile, report):
         page.locator('#characterBrowMatch').uncheck()
         assert page.locator('#previewPreset').text_content() == 'A medida', page.locator('#previewPreset').text_content()
         page.click(f'[data-preset="{preset}"]')
-    for key, value in zip(SWATCHES, values):
+    for key, value in zip(SWATCHES, colors, strict=True):
         select_color(page, key, value)
         if key == 'skin' and look[key] != value:
             assert page.locator('#previewPreset').text_content() == 'A medida', page.locator('#previewPreset').text_content()
@@ -123,9 +135,8 @@ def create(page, profile, report):
     cut = page.get_by_role('combobox', name='Corte', exact=True)
     assert cut.locator('option').all_text_contents() == ['Urbano', 'Entallado']
     assert cut.input_value() == str(look['outfit']) == '0'
-    look['outfit'] = (0, 1, 0, 0)[preset]
-    cut.select_option(str(look['outfit']))
-    style = values[-1]
+    look['outfit'] = outfit
+    cut.select_option(str(outfit))
     page.select_option('#characterHairStyle', str(style))
     look['hairStyle'] = style
     assert page.locator('#characterHairVolume').is_disabled() == (style in (1, 3))
