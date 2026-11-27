@@ -98,8 +98,9 @@
     float squeeze=1.-blink*.93*mask;position.y=1.6708135+(position.y-1.6708135)*squeeze;normal=normalize(vec3(normal.x,normal.y/max(squeeze,.08),normal.z));
    }
    // Bound visual volume only. Segment lengths and hand/sole contacts remain unchanged.
-   if(humanMaterial==31||humanMaterial==32||humanMaterial==3)morphConstitution(position,normal,vLook.x);
-   if(humanMaterial==40||humanMaterial==31)morphCervical(position,normal,humanMaterial,vLook.w*.09+vLook.x*.055);
+   int fitMaterial=(humanMaterial==54||humanMaterial==55)?31:humanMaterial==56?32:humanMaterial;
+   if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
+   if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
    if(humanMaterial==40){float jaw=exp(-pow((position.y-1.60)/.043,2.));float xs=1.+vLook.y*.075*jaw;position.x*=xs;normal.x/=xs;position.z+=exp(-pow(position.x/.019,2.)-pow((position.y-1.645)/.029,2.))*vLook.y*.002;}
    if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.){
     float vol=vTraits.y,sc=1.+vol*.018,dy=vol*.009*shapeSlope(1.68,1.77,position.y);
@@ -134,6 +135,7 @@
  precision highp float;
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
  flat in int vMaterial;flat in float vSeed;flat in float vDetail;
+ uniform sampler2D uPlayerCoatColor;uniform sampler2D uPlayerCoatNormal;uniform sampler2D uPlayerCoatOrm;
  uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
  uniform sampler2D uSkinAlbedo;uniform sampler2D uSkinNormal;uniform sampler2D uSkinRoughness;
  uniform float uStudio;uniform float uDaylight;uniform vec3 uEye;uniform vec3 uSun;uniform vec4 uLights[12];uniform vec3 uHeadPos;uniform vec3 uHeadDir;
@@ -225,6 +227,19 @@
   if(detailMaterial(52)){
    vec2 tile=(vec2(4.5)+clamp(vUV,0.,1.)*503.)/512.;
    sampleStreetPBR(uMarketPedAtlas,tile/vec2(1.,3.),base,n,rough,metal);
+  }
+  if(detailMaterial(54)||detailMaterial(55)||detailMaterial(56)||detailMaterial(57)){
+   base=pow(texture(uPlayerCoatColor,vUV).rgb,vec3(2.2));
+   vec3 orm=texture(uPlayerCoatOrm,vUV).rgb;
+   rough=clamp(orm.g,.06,1.);metal=orm.b;
+   n=mappedNormal(n,texture(uPlayerCoatNormal,vUV).rgb*2.-1.);
+   if(detailMaterial(54)||detailMaterial(56)){
+    // Recover the source's fold and weave contrast while replacing its pigment.
+    // Overcast midtones sampled on the source back panel and front thigh in linear RGB.
+    float grey=dot(base,vec3(.2126,.7152,.0722)),reference=detailMaterial(54)?.027:.040;
+    float dye=1.-smoothstep(.25,.8,metal);
+    base=mix(base,vColor.rgb*(grey/reference),dye);
+   }
   }
   float grain=noise(vWorld.xz*85.)*.08;
   if(vDetail>=100.&&vDetail<=103.&&vSeed>.05){vec3 gn=normalize(cross(dFdx(vWorld),dFdy(vWorld)));if(dot(gn,n)<0.)gn=-gn;n=normalize(mix(n,gn,clamp(vSeed*.62,0.,.62)));}

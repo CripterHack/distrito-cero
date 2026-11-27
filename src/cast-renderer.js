@@ -80,15 +80,16 @@
    this.posePixels.set(pose.matrices,slot*D.SkinRig.paletteStride);D.DualQuaternion.pack(pose.matrices,this.dualPixels,slot*D.SkinRig.bones.length*8);if(isPlayer)this.heroPalette.set(pose.matrices);
    this.castStats.actors++;this.castStats.lod[lod]++;if(n.seated&&!isPlayer)this.castStats.drivers++;if(n.evicted)this.castStats.evicted++;
    const variation=n.variant||0,proportion=1;
-   for(const part of [...this.lodParts[lod],...this.getHairParts(look.hairStyle,lod)]){
+   const bodyParts=isPlayer&&look.outfit===0&&this.playerOutfitLoaded?this.playerUrbanParts:this.lodParts[lod];
+   for(const part of [...bodyParts,...this.getHairParts(look.hairStyle,lod)]){
     let color=part.color;
     const skin=isPlayer?A.skin[look.skin].rgb:(n.skin||A.skin[look.skin].rgb);
     if(part.name==='face')color=D.HumanMaterials.tint(skin);
     if(part.name==='skin')color=skin;
     if(part.name==='nails')color=skin.map((v,i)=>v*.95+[.030,.026,.022][i]);
     if(part.name==='lip')color=skin.map((v,i)=>v*[.80,.53,.52][i]);
-    if(part.material===31)color=isPlayer?A.coats[look.coat].rgb:n.coat||A.coats[look.coat].rgb;
-    if(part.material===32)color=!isPlayer&&n.police?[.025,.038,.068]:A.pants[look.pants].rgb;
+    if(part.material===31||part.material===54)color=isPlayer?A.coats[look.coat].rgb:n.coat||A.coats[look.coat].rgb;
+    if(part.material===32||part.material===56)color=!isPlayer&&n.police?[.025,.038,.068]:A.pants[look.pants].rgb;
     if(part.material===33)color=A.hair[look.browMatch?look.hair:1].rgb;
     if(part.material===46||part.material===47)color=A.hair[look.hair].rgb;
     if(part.material===41)color=A.eyes[look.eyes].rgb;
