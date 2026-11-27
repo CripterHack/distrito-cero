@@ -163,6 +163,11 @@
   vMaterial=int(iScale.w+.1);vSeed=iExtra.z;vDetail=iExtra.w;vShadow=uLightVP*vec4(vWorld,1.);vReflection=uReflectVP*vec4(vWorld,1.);
   gl_Position=uVP*vec4(vWorld,1.);
  }`;
+ const BROW_EDGE=`bool browGap(vec2 uv){
+  float lay=uv.x*(28.+uv.x*6.)+uv.y*(.18+.5*uv.x);
+  float edge=.76+.15*sin(lay*6.28318)+.06*sin(lay*11.);
+  return abs(2.*uv.y-1.)>edge || uv.x<.024+.022*sin(uv.y*21.);
+ }`;
  const FS=`#version 300 es
  precision highp float;
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
@@ -173,6 +178,7 @@
  uniform float uStudio;uniform float uDaylight;uniform vec3 uEye;uniform vec3 uSun;uniform vec4 uLights[12];uniform vec3 uHeadPos;uniform vec3 uHeadDir;
  uniform sampler2D uShadow;uniform sampler2D uReflection;uniform sampler2D uSigns;uniform float uTime;uniform float uRain;uniform float uShadowTexel;uniform int uPass;uniform int uShadows;uniform int uLightCount;
  out vec4 frag;
+ ${BROW_EDGE}
  // Static batches prove that none of the detailed material paths is reachable.
  // The general program retains the original comparisons and every surface formula.
  bool detailMaterial(int material){
@@ -192,6 +198,7 @@
   for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float depth=texture(uShadow,p.xy+vec2(x,y)*uShadowTexel).r;sum+=p.z-bias<=depth?1.:.2;}
   return sum/9.;
  }
+ vec3 groomTangent;
  vec3 brdf(vec3 n,vec3 v,vec3 l,vec3 albedo,float rough,float metal){
   float nl=max(dot(n,l),0.),nv=max(dot(n,v),.025);vec3 h=normalize(v+l);
   float nh=max(dot(n,h),0.),vh=max(dot(v,h),0.),a=max(.045,rough*rough),a2=a*a;
@@ -199,6 +206,11 @@
   float k=pow(rough+1.,2.)*.125;float g=(nv/(nv*(1.-k)+k))*(nl/(nl*(1.-k)+k));
   vec3 f0=mix(vec3(detailMaterial(30)||detailMaterial(40)?.028:.04),albedo,metal),f=f0+(1.-f0)*pow(1.-vh,5.);
   vec3 spec=d*g*f/max(4.*nv*nl,.001);vec3 diffuse=(1.-f)*(1.-metal)*albedo/3.141593;
+  if((detailMaterial(46)||detailMaterial(47))&&dot(groomTangent,groomTangent)>.5){
+   float ht=dot(h,groomTangent);
+   float sheen=pow(max(0.,1.-ht*ht),mix(30.,9.,rough))*nh;
+   spec=spec*.58+(vec3(.007)+sqrt(albedo)*.018)*sheen;
+  }
   // Clearcoat is a separate restrained lobe, not increased base-color saturation.
   if(vMaterial==5){float ca=.08*.08;float cd=ca/(3.141593*pow(nh*nh*(ca-1.)+1.,2.));spec+=vec3(.04+.96*pow(1.-vh,5.))*min(cd,30.)*.13;}
   return (diffuse+min(spec,vec3(9.)))*nl;
@@ -427,16 +439,27 @@
    }
    n=surfaceBump(n,clothHeight*detailFade);
   }
-  if(detailMaterial(33)||detailMaterial(42)){
-   rough=.67;float strand=noise(vec2(vSurface.x*940.+vSurface.z*230.,vSurface.y*60.));base*=.76+.36*strand;
-   // Directional highlights for short groom, an approximation rather than strand transport.
-   vec3 h=normalize(view+uSun);float ribbon=pow(max(0.,1.-abs(dot(n,h))),7.);emission+=base*ribbon*.12;
+  if(detailMaterial(33)){
+   if(browGap(vUV))discard;
+   // Short fibres angle upwards at the nose and turn towards the tapering tail.
+   float u=vUV.x,across=vUV.y-u*(5.-3.*u);
+   float strand=noise(vec2(across*18.,u*3.));
+   float aa=1.-smoothstep(.15,.85,fwidth(across)*18.);
+   base*=.97+(.5+(strand-.5)*aa)*.43;rough=.78;
   }
   if(detailMaterial(46)||detailMaterial(47)){
    if(!gl_FrontFacing)n=-n;
-   float fibers=detailMaterial(46)?noise(vec2(vUV.x*70.,vUV.y*7.)):noise(vec2(vUV.x*640.,vUV.y*18.));
-   base*=.83+fibers*.30;rough=detailMaterial(47)?.84:.67;metal=0.;
-   if(detailMaterial(46)){vec3 tangent=normalize(dFdy(vWorld)+vec3(.00001)),h=normalize(view+uSun);float anis=pow(max(0.,1.-abs(dot(tangent,h))),24.);emission+=sqrt(max(base,vec3(0.)))*anis*.010;}
+   bool locks=detailMaterial(46),buzz=vLook.z==1.;
+   vec2 uv=locks?vec2(vUV.x*13.+sin(vUV.y*4.)*.4,vUV.y*2.):vUV*vec2(185.,15.);
+   float aa=1.-smoothstep(.28,1.2,fwidth(uv.x));
+   float fibers=(noise(uv)-.5)*aa;
+   base*=.96+fibers*(buzz?.18:.32);
+   rough=(locks?.58:buzz?.88:.74)+fibers*.14;
+   // UV-v follows root to tip. Recover its direction after skeletal and volume deformation.
+   vec3 alongV=dFdx(vUV.x)*dFdy(vWorld)-dFdy(vUV.x)*dFdx(vWorld);
+   alongV-=n*dot(n,alongV);
+   float l2=dot(alongV,alongV);
+   groomTangent=l2>1e-23?alongV*inversesqrt(l2):vec3(0.);
   }
   if(detailMaterial(40)){
    float jawGuard=smoothstep(.035,.092,vSurface.z)*smoothstep(1.530,1.549,vSurface.y);
@@ -516,7 +539,7 @@
   frag=vec4(light/(1.+light),vMaterial==6?clamp(.18+.42*pow(1.-nv,4.),.18,.62):1.);
  }`;
  const BASIC_FS=FS.replace('#version 300 es','#version 300 es\n#define DC_BASIC_MATERIALS');
- const SHADOW_FS=`#version 300 es\nprecision highp float;flat in vec4 vLook;in vec3 vSurface;in vec4 vColor;flat in int vMaterial;in vec2 vUV;void main(){if(vMaterial==47&&vUV.y>.963){float cov=1.-smoothstep(.963,1.,vUV.y);vec2 q=floor(vSurface.xz*4100.)+floor(vSurface.y*3600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>cov)discard;}bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==46){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
+ const SHADOW_FS=`#version 300 es\nprecision highp float;flat in vec4 vLook;in vec3 vSurface;in vec4 vColor;flat in int vMaterial;in vec2 vUV;${BROW_EDGE}void main(){if(vMaterial==33&&browGap(vUV))discard;if(vMaterial==47&&vUV.y>.963){float cov=1.-smoothstep(.963,1.,vUV.y);vec2 q=floor(vSurface.xz*4100.)+floor(vSurface.y*3600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>cov)discard;}bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==46){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
  const SCREEN_VS=`#version 300 es
  precision highp float;out vec2 uv;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));uv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
  const SKY_FS=`#version 300 es

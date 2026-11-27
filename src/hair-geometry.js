@@ -18,6 +18,13 @@
   const f=Math.max(0,Math.cos(phi)),b=Math.max(0,-Math.cos(phi));
   return 1.62-.50*f+.28*b+.016*Math.sin(phi*5)+.009*Math.sin(phi*11);
  }
+ // Longitude of the growth channel. The small turn at the crown leads into the lay of each cut.
+ function sweep(phi,style){
+  if(style===7||style===8)return -.55+.12*Math.sin(phi);
+  if(style===2||style===9)return -.52*Math.sin(2*phi);
+  return .15+.16*Math.cos(phi);
+ }
+ function channel(phi,theta,style){return phi-sweep(phi,style)*theta*(.5+.5*Math.cos(phi));}
  function surface(phi,theta,style){
   const top=Math.max(0,Math.cos(theta)),front=Math.max(0,Math.cos(phi)),side=Math.abs(Math.sin(phi));
   let lift=.004+top*.012;
@@ -30,6 +37,11 @@
   if(style===8)lift=.0015+smooth(-.16,.24,-Math.sin(phi))*smooth(.05,.62,top)*.029;
   if(style===9)lift=.005+top*.012;
   if(style===10)lift=.008+top*.016+side*.006;
+  if(style!==1){
+   const u=channel(phi,theta,style);
+   const ridges=Math.cos(12*u+.5*Math.sin(3*u))*.65+Math.cos(19*u)*.35;
+   lift+=(style===4?.0031:.0018)*ridges*Math.sin(theta)*smooth(.02,.35,top);
+  }
   return scalp(phi,theta,lift);
  }
  function makeWriter(){
@@ -43,18 +55,20 @@
   if(!Number.isInteger(style)||style<0||style>10||!Number.isInteger(lod)||lod<0||lod>2)throw Error('Invalid hair style or level of detail');
   const key=style+':'+lod;if(cache.has(key))return cache.get(key);if(style===3){cache.set(key,[]);return[];}
   const base=makeWriter(),locks=makeWriter(),S=[72,48,24][lod],T=[23,16,10][lod],rows=[];
-  for(let j=0;j<=T;j++){const row=[];for(let i=0;i<=S;i++){const ph=i/S*TAU,th=.008+(edge(ph,style)-.008)*j/T;
-   const p=surface(ph,th,style),eps=.001,dp=surface(ph+eps,th,style).map((v,k)=>v-surface(ph-eps,th,style)[k]),dt=surface(ph,th+eps,style).map((v,k)=>v-surface(ph,th-eps,style)[k]);
-   let n=norm(cross(dt,dp));if(n.reduce((s,v,k)=>s+v*(p[k]-C[k]),0)<0)n=n.map(v=>-v);row.push({p,n,uv:[i/S,j/T]});}rows.push(row);}
+  for(let j=0;j<=T;j++){const row=[];for(let i=0;i<=S;i++){const ph=i/S*TAU-(style===1?0:Math.PI),th=.008+(edge(ph,style)-.008)*j/T;
+   const p=surface(ph,th,style),eps=.001;
+   const left=surface(ph-eps,th,style),up=surface(ph,th-eps,style);
+   const dp=surface(ph+eps,th,style).map((v,k)=>v-left[k]),dt=surface(ph,th+eps,style).map((v,k)=>v-up[k]);
+   let n=norm(cross(dt,dp));if(n.reduce((s,v,k)=>s+v*(p[k]-C[k]),0)<0)n=n.map(v=>-v);row.push({p,n,uv:[style===1?i/S:(channel(ph,th,style)+Math.PI)/TAU,j/T]});}rows.push(row);}
   for(let j=0;j<T;j++)for(let i=0;i<S;i++){const v=[rows[j][i],rows[j][i+1],rows[j+1][i+1],rows[j+1][i]];base.quad(v.map(v=>v.p),v.map(v=>v.n),v.map(v=>v.uv));}
-  let seed=(style+1)*3791;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  const styleSeed=(style+1)*3791;let seed=styleSeed;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
   // Curved 3-wide locks give a rounded cross section and a finer broken silhouette.
-  function ribbon(path,width,N=[9,6,4][lod],roll=0){
+  function ribbon(path,width,N=[9,6,4][lod]){
    const row=[];for(let j=0;j<=N;j++){
     const t=j/N,p=path(t),pa=path(Math.max(0,t-.005)),pb=path(Math.min(1,t+.005)),tangent=norm(pb.map((v,i)=>v-pa[i]));
     let outward=norm([p[0],Math.max(.015,p[1]-C[1]),p[2]-C[2]]);if(p[1]<C[1])outward=norm([p[0],.12,p[2]-C[2]]);
     let across=norm(cross(tangent,outward));if(Math.hypot(...across)<.3)across=[1,0,0];outward=norm(cross(across,tangent));
-    const taper=Math.max(.075,Math.pow(1-t,.38)),w=width*taper;
+    const taper=(.66+.34*smooth(0,.24,t))*(1-.95*Math.pow(t,1.45)),w=width*taper;
     row.push([-1,0,1].map((k,ii)=>({p:p.map((v,i)=>v+across[i]*w*k+outward[i]*w*.18*(1-k*k)),n:norm(outward.map((v,i)=>v+across[i]*k*.25)),uv:[ii/2,t]})));
    }
    for(let j=0;j<N;j++)for(let k=0;k<2;k++){const v=[row[j][k],row[j][k+1],row[j+1][k+1],row[j+1][k]];locks.quad(v.map(v=>v.p),v.map(v=>v.n),v.map(v=>v.uv));}
@@ -64,37 +78,62 @@
    for(let i=0;i<count;i++){
     let phi=rand()*TAU,th=.10+rand()*(edge(phi,style)-.20),length=.20+rand()*.33;
     if(style===5||style===8)th=.12+rand()*1.05;
-    const width=.0015+rand()*.0028,offset=(rand()-.5)*.2,baseLift=.001+rand()*.0015;
+    const width=.0015+rand()*.0028,offset=(rand()-.5)*.11,arch=.0014+rand()*.0018;
     ribbon(t=>{
-     let ph=phi+(.05+.16*(style===7||style===8?1:0))*Math.sin(Math.PI*t)+offset*t;
-     let theta=Math.min(edge(ph,style)+.01,th+length*t);
+     let ph=phi+(sweep(phi,style)*length+offset)*t;
+     let theta=th+Math.min(edge(ph,style)+.012-th,length)*t;
      if(style===2||style===9){ph=phi+Math.sin(phi)*.19*t;theta=Math.max(.06,th+length*t*(-Math.cos(phi)));}
-     const p=surface(ph,theta,style),normal=norm(p.map((v,j)=>v-C[j]));const h=baseLift+Math.sin(Math.PI*t)*(.002+(style===4?.009:0));
+     const p=surface(ph,theta,style),normal=norm(p.map((v,j)=>v-C[j]));const h=.00018+.00032*t+Math.sin(Math.PI*t)*(arch+(style===4?.004:0));
      return p.map((v,j)=>v+normal[j]*h);
     },width);
    }
   }
+  // A nested angular sequence and separate random streams keep the same guide endpoints at all three LODs.
+  const turn=i=>((i+.5)*.6180339887498949)%1;
+  seed=styleSeed+817;
   // Distinct forelocks. They start on the crown and fall on ONE side, not through the face.
   if([6,7,8].includes(style)){
    const count=[70,32,10][lod];
    for(let i=0;i<count;i++){
-    const u=(i+.3)/count,jitter=(rand()-.5)*.004,root=surface(-.5+u*.8,.50+rand()*.30,style),long=style===8?.085:style===6?.040:.058;
+    const u=turn(i),jitter=(rand()-.5)*.004,root=surface(-.5+u*.8,.50+rand()*.30,style),long=style===8?.085:style===6?.040:.058;
     const tip=[-.068-u*.029,1.704-long*(.45+.55*u)+jitter,.103-.033*u];
     const arch=[-.020,1.785+(.006*rand()),.094],control=[-.057-u*.024,1.717,.129];
     ribbon(t=>{const v=1-t;return root.map((x,j)=>v*v*v*x+3*v*v*t*arch[j]+3*v*t*t*control[j]+t*t*t*tip[j]);},.0012+rand()*.0018);
    }
   }
+  seed=styleSeed+1801;
   // Layered sides/back. The front stays clear; long hair is guided outside the collar.
   if([6,9,10].includes(style)){
-   if(style!==9){const count=[110,52,14][lod];for(let i=0;i<count;i++){
-    const phi=.68+(TAU-1.36)*i/count,theta=.85+rand()*.40,root=surface(phi,theta,style),drop=style===10?.18:.105;
+   if(style!==9){
+    // A fitted underlayer joins the side and nape masses. Sparse tip cards alone leave windows onto the neck.
+    const sections=[48,24,12][lod],layers=[];
+    for(let i=0;i<=sections;i++){
+     const phi=.68+(TAU-1.36)*i/sections,start=surface(phi,1.18,style);
+     const ridge=.002*Math.sin(9*phi)+.001*Math.sin(15*phi);
+     const hem=(style===10?1.504:1.577)+.007*Math.cos(5*phi)+.004*Math.sin(11*phi);
+     const row=[];
+     for(let j=0;j<=4;j++){
+      const t=j/4,s=1-t;
+      const mid=[Math.sin(phi)*.130,1.686,-.012+Math.cos(phi)*.145];
+      const end=[Math.sin(phi)*(.126+ridge),hem,-.012+Math.cos(phi)*(.141+ridge)];
+      const p=start.map((v,k)=>s*s*v+2*s*t*mid[k]+t*t*end[k]);
+      row.push({p,n:norm([Math.sin(phi),.14*s,Math.cos(phi)]),uv:[i/sections,.58+.42*t]});
+     }
+     layers.push(row);
+    }
+    for(let i=0;i<sections;i++)for(let j=0;j<4;j++){
+     const v=[layers[i][j],layers[i+1][j],layers[i+1][j+1],layers[i][j+1]];
+     base.quad(v.map(q=>q.p),v.map(q=>q.n),v.map(q=>q.uv));
+    }
+    const count=[99,44,8][lod];for(let i=0;i<count;i++){
+    const phi=.68+(TAU-1.36)*turn(i),theta=.85+rand()*.40,root=surface(phi,theta,style),drop=style===10?.18:.105;
     const tip=[Math.sin(phi)*(.128+rand()*.012),1.66-drop+rand()*.030,-.015+Math.cos(phi)*.153];
     const mid=[Math.sin(phi)*.136,1.716,-.012+Math.cos(phi)*.150];
     ribbon(t=>{const v=1-t;return root.map((x,j)=>v*v*x+2*v*t*mid[j]+t*t*tip[j]);},.0034+rand()*.004);
    }}else{
     // Bun + tied tail on the occiput, avoiding the neck even after the cervical fit.
     const count=[96,42,15][lod];for(let i=0;i<count;i++){
-     const a=TAU*i/count,root=surface(Math.PI+(rand()-.5)*1.4,1.05+rand()*.55,style);
+     const a=TAU*turn(i),root=surface(Math.PI+(rand()-.5)*1.4,1.05+rand()*.55,style);
      ribbon(t=>{if(t<.48)return mix(root,[.004,1.70,-.139],smooth(0,.48,t));const f=(t-.48)/.52;return [.004+Math.sin(a+f*3)*.024*Math.sin(Math.PI*f),1.70+Math.cos(a+f*3)*.024*Math.sin(Math.PI*f)-f*.045,-.139-.058*Math.sin(Math.PI*f*.72)];},.0035);
     }
    }
@@ -102,6 +141,35 @@
   const parts=[{name:'root',material:47,data:new Float32Array(base.out)}];if(locks.out.length)parts.push({name:'locks',material:46,data:new Float32Array(locks.out)});
   cache.set(key,parts);return parts;
  }
- function brows(data){const out=[];for(let i=0;i<data.length;i+=48){let y=0,z=0;for(let j=0;j<3;j++){y+=data[i+j*16+1]/3;z+=data[i+j*16+2]/3;}if(y<1.706&&z>.04)for(let k=0;k<48;k++)out.push(data[i+k]);}return new Float32Array(out);}
+ // Depth at the lower/upper edge of each arch, ray-sampled from the canonical face in 0.1 mm units.
+ // The paired samples preserve the slight left/right asymmetry without decoding the head again at startup.
+ const browDepth=[
+  [1150,1158,1150,1156,1150,1154,1148,1153,1148,1150,1147,1147,1145,1144,1143,1141,1140,1137,1135,1132,1130,1127,1126,1122,1121,1117,1115,1111,1104,1100,1093,1089,1082,1078,1072,1068,1057,1053,1041,1037,1025,1022,1009,1006,979,978,950,951,922,924],
+  [1152,1157,1151,1153,1150,1153,1149,1153,1148,1150,1147,1147,1145,1144,1143,1141,1140,1138,1136,1132,1131,1127,1127,1122,1122,1118,1115,1111,1104,1100,1094,1089,1083,1079,1072,1068,1057,1053,1041,1038,1025,1022,1009,1007,982,982,952,954,920,922]
+ ];
+ function brows(){
+  const mesh=makeWriter();
+  for(const [sideIndex,depth] of browDepth.entries()){
+   const side=sideIndex*2-1,rows=[];
+   for(let j=0;j<=24;j++){
+    const t=j/24,x=side*(.011+.047*t),y=1.6875+.006*Math.sin(Math.PI*t)-.0045*t;
+    const h=.0028*(.64+.36*Math.sin(Math.min(t/.1,1)*Math.PI/2))*(1-.9*t**1.8);
+    rows.push([0,1].map(k=>{
+     const z=depth[2*j+k]*.0001+.0008;
+     return {p:[x,y+(k*2-1)*h,z],uv:[t,k]};
+    }));
+   }
+   for(let j=0;j<=24;j++)for(let k=0;k<2;k++){
+    const ahead=rows[Math.min(j+1,24)][k].p,behind=rows[Math.max(j-1,0)][k].p;
+    const along=ahead.map((v,i)=>(v-behind[i])*side),across=rows[j][1].p.map((v,i)=>v-rows[j][0].p[i]);
+    rows[j][k].n=norm(cross(along,across));
+   }
+   for(let j=0;j<24;j++){
+    const v=[rows[j][0],rows[j+1][0],rows[j+1][1],rows[j][1]];
+    mesh.quad(v.map(q=>q.p),v.map(q=>q.n),v.map(q=>q.uv));
+   }
+  }
+  return new Float32Array(mesh.out);
+ }
  D.HairGeometry=Object.freeze({build,brows,scalp,surface,edge,cacheSize:()=>cache.size,styles:11});
 })(DC);

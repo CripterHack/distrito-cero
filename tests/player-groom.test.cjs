@@ -1,0 +1,67 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+for(const name of ['core','hero-asset','hair-geometry'])
+ vm.runInThisContext(fs.readFileSync('src/'+name+'.js','utf8'));
+
+function vertices(name){
+ const raw=Buffer.from(DC.HeroAsset.parts.find(p=>p.name===name).data,'base64'),vertices=[];
+ for(let i=0;i<raw.length;i+=24)vertices.push([0,2,4].map(k=>raw.readInt16LE(i+k)/1e4));
+ return vertices;
+}
+
+function faceDepth(faces,x,y){
+ let front=-Infinity;
+ for(const [a,b,c] of faces){
+  const ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-a[0],vy=c[1]-a[1],det=ux*vy-uy*vx;
+  if(Math.abs(det)<1e-12)continue;
+  const u=((x-a[0])*vy-(y-a[1])*vx)/det,v=(ux*(y-a[1])-uy*(x-a[0]))/det;
+  if(u>=-1e-6&&v>=-1e-6&&u+v<=1.000001)front=Math.max(front,a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]));
+ }
+ return front;
+}
+
+test('both brow arches sit within two millimetres of the actual forehead along their entire span',()=>{
+ const all=vertices('face'),faces=[];
+ for(let i=0;i<all.length;i+=3){const tri=all.slice(i,i+3);if(tri.some(p=>p[2]>.065)&&tri.some(p=>p[1]>1.676)&&tri.some(p=>p[1]<1.702))faces.push(tri);}
+ const old=Float32Array.from(vertices('hair').flatMap(p=>[...p,0,0,1,0,0,4,0,0,0,1,0,0,0]));
+ const data=DC.HairGeometry.brows(old),occupied=new Set();
+ assert.ok(data.length&&data.length/48<=110);
+ for(let i=0;i<data.length;i+=48){
+  const [a,b,c]=[0,16,32].map(k=>data.slice(i+k,i+k+3));
+  for(const [w0,w1] of [[1,0],[0,1],[0,0],[1/3,1/3],[.5,.5],[.5,0],[0,.5]]){
+   const p=a.map((x,j)=>x*w0+b[j]*w1+c[j]*(1-w0-w1));
+   const clearance=p[2]-faceDepth(faces,p[0],p[1]);
+   assert.ok(clearance>.00008&&clearance<.002,'brow clearance in metres '+clearance);
+   occupied.add(Math.sign(p[0])*Math.floor(Math.abs(p[0])*1000/3));
+  }
+ }
+ for(const side of [-1,1])for(let bin=4;bin<19;bin++)assert.ok(occupied.has(side*bin));
+});
+
+function lockEndpoints(style,lod){
+ const data=DC.HairGeometry.build(style,lod).find(p=>p.name==='locks').data,points=new Set();
+ for(let i=0;i<data.length;i+=16)if(data[i+6]===.5&&(data[i+7]===0||data[i+7]===1))
+  points.add(data[i+7]+'/'+Array.from(data.slice(i,i+3),v=>v.toFixed(6)).join(','));
+ return points;
+}
+
+test('the visible tips and roots of layered, swept and tied styles survive each LOD transition',()=>{
+ for(const style of [0,2,4,5,6,7,8,9,10]){
+  let higher=lockEndpoints(style,0);
+  for(const lod of [1,2]){const lower=lockEndpoints(style,lod);
+   for(const point of lower)assert.ok(higher.has(point),'changed strand endpoint '+[style,lod,point].join(' '));
+   assert.ok(lower.size<higher.size);higher=lower;
+  }
+ }
+});
+
+test('both loose lengths cover the back and sides continuously inside the outer locks',()=>{
+ for(const [style,hem] of [[6,1.595],[10,1.524]])for(let lod=0;lod<3;lod++){
+  const root=DC.HairGeometry.build(style,lod)[0].data,sections=new Set();
+  for(let i=0;i<root.length;i+=16)if(root[i+1]<hem){
+   const angle=Math.atan2(root[i],root[i+2]+.012);
+   sections.add(Math.floor((angle+Math.PI)*4/Math.PI));
+  }
+  for(const bin of [0,1,2,5,6,7])assert.ok(sections.has(bin),[style,lod,bin]);
+ }
+});
