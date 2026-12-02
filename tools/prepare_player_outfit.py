@@ -244,33 +244,17 @@ def pack(row):
 def trim_inner(row, section):
     inner = row.copy()
     p = row[3:6]
-    if section == "neck":
-        direction = unit(np.array([p[0], p[2] + 0.016]))
-        depth = direction[1]
-        inner[3:6] = [
-            direction[0] * 0.043,
-            1.479 - 0.010 * max(0, depth) + 0.010 * max(0, -depth),
-            direction[1] * 0.037 - 0.017,
-        ]
-        inner[6:9] = unit(np.array([-0.32 * direction[0], 0.86, -0.32 * depth]))
-        inner[11:] = 0
-        inner[11 + 2], inner[11 + 3] = 0.65, 0.35
-    else:
-        sign = 1 if section == "right" else -1
-        direction = unit(np.array([p[0] - sign * 0.2637, p[2]]))
-        inner[3:6] = [sign * 0.2637 + direction[0] * 0.011, 0.883, -0.001 + direction[1] * 0.017]
-        inner[6:9] = unit(np.array([direction[0] * 0.25, -1.0, direction[1] * 0.25]))
-        inner[11:] = 0
-        inner[11 + (7 if sign < 0 else 13)] = 1.0
+    sign = 1 if section == "right" else -1
+    direction = unit(np.array([p[0] - sign * 0.2637, p[2]]))
+    inner[3:6] = [sign * 0.2637 + direction[0] * 0.011, 0.883, -0.001 + direction[1] * 0.017]
+    inner[6:9] = unit(np.array([direction[0] * 0.25, -1.0, direction[1] * 0.25]))
+    inner[11:] = 0
+    inner[11 + (7 if sign < 0 else 13)] = 1.0
     return inner, np.arctan2(direction[1], direction[0]) / (2 * np.pi)
 
 
 def trim_strip(add, a, b, section, swatch):
-    """Bind the cut to a smooth, fabric-lined ring beneath the editable skin.
-
-    Give the entire segment its own contiguous UV quad in actual source fabric.
-    Interpolating between unrelated UV islands can display the donor's skin.
-    """
+    """Sew the donor sleeve to the native wrist with a lined fabric strip."""
     a, b = a.copy(), b.copy()
     ia, ta = trim_inner(a, section)
     ib, tb = trim_inner(b, section)
@@ -278,19 +262,113 @@ def trim_strip(add, a, b, section, swatch):
     step = np.copysign(max(abs(step), 0.008), step)
     start = (ta + 0.5) % 1
     end = start + step
-    name = "shirt" if section == "neck" else "jacket"
     a[6:9] = unit(a[6:9] * 0.2 + ia[6:9] * 0.8)
     b[6:9] = unit(b[6:9] * 0.2 + ib[6:9] * 0.8)
     for r, u, v in [(a, start, 0), (b, end, 0), (ia, start, 1), (ib, end, 1)]:
         r[9:11] = swatch + [0.022 * (u - 0.5), 0.007 * (v - 0.5)]
     ma, mb = (a + ia) / 2, (b + ib) / 2
-    if section == "neck":
-        ma[4] += 0.0025
-        mb[4] += 0.0025
-    add(name, b, a, ma)
-    add(name, b, ma, mb)
-    add(name, mb, ma, ia)
-    add(name, mb, ia, ib)
+    add("jacket", b, a, ma)
+    add("jacket", b, ma, mb)
+    add("jacket", mb, ma, ia)
+    add("jacket", mb, ia, ib)
+
+
+def neck_insert(add, segments, swatch):
+    """Sew one UV chart around the collar, preserving every donor boundary edge."""
+    def key(r):
+        return tuple(np.rint(r[3:6] * 1e6).astype(int))
+
+    successor = {key(a): (a, b) for a, b in segments}
+    start = min(successor)
+    at = start
+    vertices = []
+    while at in successor:
+        a, b = successor.pop(at)
+        vertices.append(a.copy())
+        at = key(b)
+    if at != start or successor or len(vertices) != len(segments):
+        raise ValueError("Open or non-manifold source neckline")
+
+    # In top view the two raised lips of the jacket turn back on themselves.
+    # Fill each overhang at its own boundary before connecting the visible rim.
+    projected = np.asarray(vertices)[:, [3, 5]] - [0, -.016]
+    def cross(a, b):
+        return a[0] * b[1] - a[1] * b[0]
+    faces = []
+    contour = list(range(len(vertices)))
+    while True:
+        folds = [i for i,a in enumerate(contour) if cross(projected[a], projected[contour[(i+1)%len(contour)]]) <= 0]
+        if not folds:
+            break
+        clipped = False
+        for i in folds:
+            for j in (i, (i+1)%len(contour)):
+                a,b,c = contour[j-1],contour[j],contour[(j+1)%len(contour)]
+                u,v,w = projected[[a,b,c]]
+                if cross(v-u, w-v) <= 0:
+                    continue
+                if any(min(cross(v-u,p-u), cross(w-v,p-v), cross(u-w,p-w)) >= 0
+                       for k in contour if k not in (a,b,c) for p in [projected[k]]):
+                    continue
+                faces.append((c,b,a))
+                contour.pop(j)
+                clipped = True
+                break
+            if clipped:
+                break
+        if not clipped:
+            raise ValueError("Could not line the overhanging donor collar")
+
+    # March the two loops in angular order. A uniform inner ring avoids pulling
+    # tiny outer slivers or the broad centre-front panel all the way to the skin.
+    tau = 2*np.pi
+    angles = np.unwrap(np.arctan2(projected[contour,1], projected[contour,0]))
+    theta = angles[0] + np.arange(96) * tau/96
+    edge = np.array([vertices[i] for i in contour+[contour[0]]])
+    stops = np.r_[angles, angles[0]+tau]
+    donor = np.stack([np.interp(theta,stops,col) for col in edge.T],axis=1)
+    inner = donor.copy()
+    inner[:,3] = .043*np.cos(theta)
+    inner[:,4] = 1.479 - .010*np.sin(theta)
+    inner[:,5] = -.017 + .037*np.sin(theta)
+    inner[:,11:] = 0
+    inner[:,13:15] = [.65,.35]
+    previous = contour
+    previous_angles = angles
+    # The last two millimetres turn under the editable neck. The softly
+    # raised binding has its own supporting loops instead of radial flat quads.
+    for t, rise in ((.35,.001),(.70,.001),(.80,.0023),(.91,.0026),(1.,0.)):
+        ring = (1-t)*donor + t*inner
+        ring[:,4] += rise
+        current = list(range(len(vertices),len(vertices)+len(ring)))
+        vertices.extend(ring)
+        i = j = 0
+        outer_angles = np.r_[previous_angles, theta[0]+tau]
+        inner_angles = np.r_[theta, theta[0]+tau]
+        while i < len(previous) or j < len(current):
+            a = previous[i%len(previous)]
+            b = current[j%len(current)]
+            if i < len(previous) and (j == len(current) or outer_angles[i+1] <= inner_angles[j+1]):
+                faces.append((previous[(i+1)%len(previous)],a,b))
+                i += 1
+            else:
+                faces.append((a,b,current[(j+1)%len(current)]))
+                j += 1
+        previous, previous_angles = current, theta
+
+    garment = np.array(vertices)
+    # One planar chart and one area-weighted geometric normal per point,
+    # including the closure. Both the normal map and roughness read actual jersey.
+    garment[:,9:11] = swatch + (garment[:,[3,5]] - [0,.01]) * [.095,.029]
+    triangles = np.array(faces)
+    p = garment[triangles,3:6]
+    face_normals = np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+    normals = np.zeros((len(garment),3))
+    for corner in triangles.T:
+        np.add.at(normals,corner,face_normals)
+    garment[:,6:9] = unit(normals)
+    for a,b,c in garment[triangles]:
+        add("shirt",a,b,c)
 
 
 def cloth_swatch(rows, tris, texture, mask, target):
@@ -325,6 +403,7 @@ def prepare():
         "neck": cloth_swatch(rows, tris, texture, shirt_mask, [68, 69, 68]),
         "cuff": cloth_swatch(rows, tris, texture, jacket_mask, [35, 35, 32]),
     }
+    neck_segments = []
     points = {}
     groups = defaultdict(list)
 
@@ -367,7 +446,11 @@ def prepare():
                 for j, v in enumerate(poly)
             ):
                 a, b = b, a
-            trim_strip(add, a, b, section, swatches["neck" if section == "neck" else "cuff"])
+            if section == "neck":
+                neck_segments.append((a,b))
+            else:
+                trim_strip(add, a, b, section, swatches["cuff"])
+    neck_insert(add, neck_segments, swatches["neck"])
     b64 = lambda arr: base64.b64encode(arr).decode("ascii")
     parts = [
         dict(name=k, triangles=len(groups[k]) // 3, indices=b64(np.array(groups[k], dtype="<u2").tobytes()))

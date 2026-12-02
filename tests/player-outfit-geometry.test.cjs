@@ -17,6 +17,7 @@ const rows = Array.from({length:packed.length / rowBytes}, (_,i) => {
   const offset = i * rowBytes;
   return {
     p:[0,1,2].map(axis => packed.readInt16LE(offset+2*axis) / 10000),
+    uv:[12,14].map(k => packed.readUInt16LE(offset+k) / 65535),
     joints:Array.from(packed.subarray(offset+16,offset+20)),
     weights:Array.from(packed.subarray(offset+20,offset+24), value => value / 255),
   };
@@ -101,4 +102,24 @@ test('garment edges deform continuously with native walk, run, crouch, reach and
       assert.ok(shoe.indices.some(i=>distance(rows[i].p,deformed[i])>.11),name+' shoes stayed in bind pose');
     }
   }
+});
+
+
+test('the gray shirt lining opens upward without overlapping backwards-facing radial folds', () => {
+  const shirt = parts.find(p => p.part.name === 'shirt');
+  // Centre of the reviewed gray jersey patch in the original glTF atlas.
+  const patch = [0.43203, 0.93013];
+  const triangles = [];
+  for (let i=0; i<shirt.indices.length; i+=3) {
+    const tri = shirt.indices.slice(i,i+3).map(id => rows[id]);
+    if (tri.every(({p,uv}) => p[1] > 1.44 && Math.abs(uv[0]-patch[0]) < .014 && Math.abs(uv[1]-patch[1]) < .005))
+      triangles.push(tri);
+  }
+  assert.ok(triangles.length > 220, 'must inspect the lined neckline, including its inner binding');
+  let reversed = 0;
+  for (const [{p:a},{p:b},{p:c}] of triangles) {
+    const up = (b[2]-a[2])*(c[0]-a[0]) - (b[0]-a[0])*(c[2]-a[2]);
+    if (up < -1e-7) reversed++;
+  }
+  assert.equal(reversed,0,'a folded sector overlaps the upper shirt lining');
 });
