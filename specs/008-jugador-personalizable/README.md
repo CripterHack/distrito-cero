@@ -37,3 +37,8 @@ python3 tests/player_identity_browser.py --out artifacts/player-check/identity
 ```
 
 La regresión geométrica comprueba escote, puños y uniones en seis poses. En el extremo de la cadera trasera una arista de 13,6 cm llega a 23,3 cm al sentarse. El escote urbano también merece revisión a muy corta distancia. La paridad artística y el coste por fotograma se evalúan en la escena de calle y sobre una GPU física. [Secuencia de párpados y mediciones](../../qa/player-eye-fit/README.md).
+
+
+## Comparación en el juego
+
+La galería reúne las vistas del rostro y el vestuario, una cámara compartida en la acera y una marcha de 25 fotogramas de cada versión. Los dos recorridos duran 1,60 s y conservan el mismo encuadre y fase. El jugador avanza 2,158 m y el residente 2,160 m. [Galería de calle y secuencia animada](../../qa/player-fidelity/README.md) · [Modelos editables y materiales de Blender](../../assets/mercado-20261126/jugador-portatil.md).
