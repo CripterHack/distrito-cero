@@ -12,6 +12,13 @@ El jugador aparece junto al residente en la misma calle. En la v0.20.31 la chaqu
 
 La referencia es el [civil de Higgsfield/Tripo](../../assets/higgsfield-20261125/manifest.json) ya integrado. La unidad prolonga el merge `137c913` del PR #75. Para volver a la v0.20.31, se puede reconstruir ese commit en otra rama. El sistema de partidas sigue usando apariencias de versión 1.
 
+## Visita jugable al Mercado
+
+Abre el HTML y entra en **Mis partidas → Importar JSON**. Selecciona una de las dos partidas de demostración y pulsa **Jugar** en su tarjeta. Aparecerás a pie a 3,77 m del residente. En **Pausa → Editar personaje** puedes cambiar el corte o uno de los tintes y volver a la misma calle para ver el resultado.
+
+- [Nómada · Urbano](partidas/nomada-urbano.json) lleva chaqueta petróleo, vaqueros índigo y pelo corto.
+- [Aurora · Entallado](partidas/aurora-entallado.json) lleva chaqueta salvia, pantalón tierra y pelo cobrizo peinado hacia atrás.
+
 ## Coste de la versión jugable
 
 El HTML pasa de 11.606.306 a 13.232.946 bytes (+1.626.640, un 14,0 %). El corte urbano representa 7.526 triángulos en cuatro lotes. Sustituye a los cinco lotes de ropa del corte entallado en la instancia del jugador. Cabeza, manos y peinado siguen la selección del creador. Las tres texturas de 1024 × 1024 se comparten entre todos los tintes. Sus niveles mip completos en RGBA8 ocupan 16 MiB en total antes de cualquier sobrecoste del controlador.
