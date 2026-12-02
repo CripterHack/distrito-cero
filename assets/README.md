@@ -10,6 +10,8 @@ El [civil del Mercado](higgsfield-20261125/character-walk.glb) tiene un rig de 4
 
 El corte urbano del jugador deriva de las prendas del mismo civil. El juego usa cuatro mallas ajustadas al esqueleto nativo y tres mapas de 1024 × 1024 para color, normales y propiedades del material. El rostro, las manos y el cabello vienen del creador. [Receta de los mapas](../tools/prepare_player_outfit_maps.py) · [Identidad y vestuario](../specs/008-jugador-personalizable/README.md).
 
+Los modelos editables de Nómada (Urbano) y Aurora (Entallado) incorporan las mallas del perfil, materiales PBR, 49 huesos y once acciones. La receta parte del HTML jugable y genera un GLB por apariencia. [Exportación de los perfiles del jugador](mercado-20261126/jugador-portatil.md).
+
 El [sedán distante con ejes articulados](dc-native-sedan-far.glb) corresponde a la malla que se activa a 66 m en el juego. [Mediciones y receta](../qa/sedan-axles-v02031/README.md).
 
 El índice rector está en [docs/project/ASSETS.md](../docs/project/ASSETS.md). La geometría humana del runtime está embebida en `src/hero-asset.js`, junto a materiales y generación de peinados en sus módulos. `dc019-equipment.glb` es el kit de equipamiento de esta base. Los GLB humanos anteriores son referencias/exportaciones históricas, no un exportador de todas las funciones del creador actual.
