@@ -1,0 +1,42 @@
+{
+  "previousHtmlSHA256": "ce41a601aa5750bb91f10adc3b175bf57a4af74a6ffcf7b25629958a0e91796b",
+  "htmlSHA256": "a7bb0a34aaac6556e9c5264a758a9d1fe0da1265e1da723972a5839abf34be35",
+  "models": {
+    "perfiles/nomada-urbano.glb": {
+      "sha256Before": "f2ef2305aae64eccfedff728de0e469e5d816e76d72cfd66de2ae5e1ad058294",
+      "sha256": "357e93e6a15cb55514b98f92b6cdefc0f24308a139c5429be56b51b195878497",
+      "identicalBinarySHA256": "3ba59beaa84b1ed60cae0736fa167174b181cef9f9158bd78b2893bbbaf84ed8",
+      "bytes": 10538288,
+      "images": 14,
+      "accessors": 1214,
+      "animations": 11
+    },
+    "perfiles/aurora-entallado.glb": {
+      "sha256Before": "9ea7aa5173acec9025f3465b69ea2bf663638cd422a4a7c83c87c7c04454f3c6",
+      "sha256": "c6fb0aa87e1cbd6489aa0195cd6c3e3a9f344ae1cc9fb6a768f75274b67b222c",
+      "identicalBinarySHA256": "cfa723ce624f1f8f4249f4e3f144453ca4ae60cb503a3be953e0cc2451e445c3",
+      "bytes": 10173452,
+      "images": 15,
+      "accessors": 1206,
+      "animations": 11
+    },
+    "residente/lod0/residente-mercado-lod0.glb": {
+      "sha256Before": "2041e7628dcdf77820f456d601b6c05b34f67c72d9f2157a40b7c5b500baafc1",
+      "sha256": "2041e7628dcdf77820f456d601b6c05b34f67c72d9f2157a40b7c5b500baafc1",
+      "identicalBinarySHA256": "bea2cfa99074d543a32e0ee2808b040b16bc3a26fe97babc80c7c2ce94ca9ffa",
+      "bytes": 3838448,
+      "images": 4,
+      "accessors": 144,
+      "animations": 6
+    },
+    "residente/lod1/residente-mercado-lod1.glb": {
+      "sha256Before": "50ac9cea5bb09bd0cf30244c8cad02ce9948c01d05eaa71a00d681027f6d652d",
+      "sha256": "50ac9cea5bb09bd0cf30244c8cad02ce9948c01d05eaa71a00d681027f6d652d",
+      "identicalBinarySHA256": "fae7c9857905e9f0296fc78638de0e1eb280120354e88431b0b3c77eeb149fbe",
+      "bytes": 3460224,
+      "images": 4,
+      "accessors": 144,
+      "animations": 6
+    }
+  }
+}
