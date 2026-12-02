@@ -17,6 +17,7 @@ REGIONS = {
     "player": (313, 233, 460, 272),
     "resident": (300, 231, 463, 279),
     "neck": (266, 204, 508, 309),
+    "shirtCenter": (307, 301, 443, 503),
 }
 
 
@@ -85,11 +86,16 @@ def measures(folders):
                 "changedOver8": int((difference & union).sum()),
                 "meanDisplayLuma": [round(float(luma(image[common]).mean()), 5) for image in present],
             }
-        for view, (x0, y0, x1, y1) in REGIONS.items():
+        for region, (x0, y0, x1, y1) in REGIONS.items():
+            view = "neck" if region == "shirtCenter" else region
             crop = [pixels(folder / f"{mode}-{view}.png")[y0:y1, x0:x1] for folder in folders]
-            row["closeups"][view] = {
+            row["closeups"][region] = {
+                "view": view,
                 "bounds": [x0, y0, x1, y1],
                 "changedOver8": int(changed(*crop, 8).sum()),
+                "maxChannelDelta": int(
+                    np.abs(crop[0].astype(np.int16) - crop[1].astype(np.int16)).max()
+                ),
                 "meanDisplayLuma": [round(float(luma(image).mean()), 5) for image in crop],
             }
         result[mode] = row
