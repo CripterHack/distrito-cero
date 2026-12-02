@@ -8,7 +8,7 @@
  layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;
  uniform int uSkinned;uniform mat4 uBones[${D.SkinRig.bones.length}];uniform sampler2D uCrowdBones;uniform sampler2D uCharacterLooks;uniform sampler2D uCrowdDuals;uniform float uTime;
  uniform mat4 uVP; uniform mat4 uLightVP; uniform mat4 uReflectVP; uniform vec3 uChunkOffset;
- flat out vec4 vTraits;flat out vec4 vLook;out vec3 vSurface;out vec3 vWorld; out vec3 vNormal; out vec3 vLocal; out vec3 vFace; out vec2 vUV; out vec4 vColor;
+ flat out vec4 vTraits;flat out vec4 vLook;out vec3 vSurface;out vec3 vEyeSocket;out vec3 vWorld; out vec3 vNormal; out vec3 vLocal; out vec3 vFace; out vec2 vUV; out vec4 vColor;
  out vec4 vShadow; out vec4 vReflection; flat out int vMaterial; flat out float vSeed; flat out float vDetail;
  mat4 crowdBone(int joint){int row=clamp(int(iExtra.w+.5)-200,0,127),x=joint*4;return mat4(texelFetch(uCrowdBones,ivec2(x,row),0),texelFetch(uCrowdBones,ivec2(x+1,row),0),texelFetch(uCrowdBones,ivec2(x+2,row),0),texelFetch(uCrowdBones,ivec2(x+3,row),0));}
  vec3 rotateQuaternion(vec4 r,vec3 p){return p+2.*cross(r.xyz,cross(r.xyz,p)+r.w*p);}
@@ -105,7 +105,7 @@
   float c=cos(iPosition.w),s=sin(iPosition.w),cx=cos(iExtra.x),sx=sin(iExtra.x),cz=cos(iExtra.y),sz=sin(iExtra.y);
   mat3 ry=mat3(c,0.,-s,0.,1.,0.,s,0.,c);mat3 rx=mat3(1.,0.,0.,0.,cx,sx,0.,-sx,cx);mat3 rz=mat3(cz,sz,0.,-sz,cz,0.,0.,0.,1.);
   mat3 rot=ry*rz*rx;vec3 position=aPosition,normal=aNormal;
-  vSurface=position;vLook=vec4(0.);vTraits=vec4(0.);
+  vSurface=position;vEyeSocket=vec3(0.);vLook=vec4(0.);vTraits=vec4(0.);
   if(uSkinned==3){
    // These glTF joints have their own inverse bind matrices and use linear skinning.
    mat4 skin=crowdBone(int(aJoints.x))*aWeights.x+crowdBone(int(aJoints.y))*aWeights.y+
@@ -165,6 +165,10 @@
     vec3 centre=vec3(sign(position.x)*.03365,1.66845,.0892);
     position=centre+gaze*(position-centre);normal=gaze*normal;
    }
+   // Keep socket position in head space after gaze/lid travel, before neck fitting and skinning.
+   // Iris pigment remains attached to the eyeball through vSurface.
+   if(uSkinned==2&&iExtra.w==200.&&(humanMaterial==34||humanMaterial==41||humanMaterial==40))
+    vEyeSocket=vec3(position.xy,lidClosure(uTime,iExtra.z));
    if(uSkinned==2){
     float drop=.045-clamp(vTraits.x,-1.,1.)*.012;
     bool hairPart=humanMaterial==46||humanMaterial==47;
@@ -194,7 +198,7 @@
  }`;
  const FS=`#version 300 es
  precision highp float;
- flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
+ flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vEyeSocket;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
  flat in int vMaterial;flat in float vSeed;flat in float vDetail;
  uniform sampler2D uPlayerCoatColor;uniform sampler2D uPlayerCoatNormal;uniform sampler2D uPlayerCoatOrm;
  uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
@@ -342,6 +346,32 @@
   vec3 orm=texture(atlas,uv+vec2(0.,1./3.)).rgb;
   rough=clamp(orm.g,.06,1.);metal=orm.b;
   n=mappedNormal(n,texture(atlas,uv+vec2(0.,2./3.)).rgb*2.-1.);
+ }
+ // Quartic fit in metres to the upper opening of the HM08 head. The lateral
+ // canthus sits higher than the medial one, mirrored separately for both eyes.
+ float upperLidMargin(float x){
+  float t=(abs(x)-.03365)/.012;
+  float t2=t*t;
+  return 1.67240+.00027*t-.00227*t2-.00151*t2*t2;
+ }
+ float coveredSocket(float x,float y,float closure,bool skin){
+  float lateral=abs(x)-.03365;
+  float margin=mix(upperLidMargin(x),1.6669+.055*lateral,closure);
+  float gap=margin-y;
+  if(skin){
+   // The supratarsal fold sits just above the lid instead of tinting the brow or cheek.
+   float span=1.-smoothstep(.009,.015,abs(lateral));
+   return .36*span*smoothstep(-.007,-.0037,gap)*(1.-smoothstep(-.0020,.0002,gap))*(1.-.72*closure);
+  }
+  // Angular visibility of the hemisphere beyond a projecting lid. The nasal
+  // and temporal recesses have a longer overhang than the corneal pole.
+  float overhang=mix(.0024,.0041,smoothstep(.004,.011,abs(lateral)));
+  float clear=max(0.,gap);
+  float opening=clear*inversesqrt(clear*clear+overhang*overhang);
+  return .66*(1.-smoothstep(.04,.94,opening));
+ }
+ float socketVisibility(float coverage,float lightHeight){
+  return 1.-coverage*clamp(.53+.95*lightHeight,.14,.96);
  }
  void main(){
   if(uPass==1&&vWorld.y<.025)discard;
@@ -544,6 +574,12 @@
    base*=.76+noise(vLocal.xz*8.+vLocal.y)*.48;
   }
   if(detailMaterial(46)){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}if(detailMaterial(42)){float coverage=1.-smoothstep(.88,.995,vUV.y);if(hash(floor(vSurface.xz*3800.)+floor(vSurface.y*2600.))>coverage)discard;}
+  float socketCover=0.;
+  if(vDetail==200.){
+   if(detailMaterial(34)||detailMaterial(41))socketCover=coveredSocket(vEyeSocket.x,vEyeSocket.y,vEyeSocket.z,false);
+   else if(detailMaterial(40)&&vSurface.z>.074&&vSurface.y>1.663&&vSurface.y<1.682)
+    socketCover=coveredSocket(vEyeSocket.x,vEyeSocket.y,vEyeSocket.z,true);
+  }
   float nv=max(dot(n,view),.025);vec3 sky=mix(vec3(.10,.12,.13),vec3(.26,.34,.40),n.y*.5+.5);
   vec3 f0=mix(vec3(.04),base,metal),fresnel=f0+(1.-f0)*pow(1.-nv,5.);
   sky=mix(sky,vec3(.34,.42,.49)*(n.y*.25+.75),uDaylight);vec3 light=base*sky*(1.-metal*.72);
@@ -551,13 +587,14 @@
   vec3 re=reflect(-view,n),env=mix(vec3(.048,.065,.075),vec3(.27,.36,.45),smoothstep(-.2,.8,re.y));
   float horizon=exp(-abs(re.y)*10.);env+=vec3(.20,.24,.25)*horizon;
   light+=env*fresnel*(1.-rough*.72)*1.4;
+  light*=1.-.85*socketCover;
   if(detailMaterial(34)||detailMaterial(41)){
    vec3 skyOpening=normalize(uSun+vec3(0.,.42,0.));
    float alignment=dot(re,skyOpening),aa=max(.0015,fwidth(alignment));
    float glint=smoothstep(.988-aa,.996+aa,alignment);
-   light+=vec3(.73,.82,.92)*glint*(.18+.55*uDaylight);
+   light+=vec3(.73,.82,.92)*glint*(.18+.55*uDaylight)*socketVisibility(socketCover,skyOpening.y);
   }
-  light+=brdf(n,view,uSun,base,rough,metal)*mix(vec3(1.4,1.65,1.9),vec3(3.8,3.65,3.25),uDaylight)*shadow(n)*mix(1.,.55,uStudio);
+  light+=brdf(n,view,uSun,base,rough,metal)*mix(vec3(1.4,1.65,1.9),vec3(3.8,3.65,3.25),uDaylight)*shadow(n)*mix(1.,.55,uStudio)*socketVisibility(socketCover,uSun.y);
   for(int i=0;i<12;i++){
    if(i>=uLightCount)break;vec3 dl=uLights[i].xyz-vWorld;float ds=dot(dl,dl),dist=sqrt(ds);vec3 ld=dl/max(dist,.01);
    float kind=uLights[i].w,att;vec3 lc;
@@ -570,7 +607,7 @@
     att=(1.-smoothstep(10.,27.,dist))/(1.+ds*.035);
     lc=mix(vec3(.42,.74,1.),vec3(1.,.73,.42),kind)*10.8*mix(1.,.22,uStudio);
    }
-   light+=brdf(n,view,ld,base,rough,metal)*lc*att;
+   light+=brdf(n,view,ld,base,rough,metal)*lc*att*socketVisibility(socketCover,ld.y);
    if(detailMaterial(30)||detailMaterial(40)||detailMaterial(36)){float transmission=pow(max(dot(-n,ld),0.),2.)*(detailMaterial(36)?.12:.035);light+=base*lc*att*transmission;}
   }
   if(vMaterial==${shopDisplay.material} && uDaylight<.64){
@@ -588,7 +625,7 @@
    }
   }
   vec3 hl=uHeadPos-vWorld;float hd=length(hl);vec3 hdir=hl/max(hd,.01);float cone=smoothstep(.89,.99,dot(-hdir,uHeadDir));
-  float hatt=cone/(1.+hd*hd*.017);light+=brdf(n,view,hdir,base,rough,metal)*vec3(1.,.93,.77)*hatt*12.;
+  float hatt=cone/(1.+hd*hd*.017);light+=brdf(n,view,hdir,base,rough,metal)*vec3(1.,.93,.77)*hatt*12.*socketVisibility(socketCover,hdir.y);
   if(vMaterial==2&&uPass==0&&uRain>0.){
    vec2 uv=vReflection.xy/vReflection.w*.5+.5;
    vec2 distortion=vec2(noise(vWorld.xz*3.+uTime*.2),noise(vWorld.zx*1.9-uTime*.13))-.5;
