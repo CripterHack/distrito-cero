@@ -28,3 +28,5 @@ blender -b --python-exit-code 1 -P tools/qa/assemble_cast_studio.py -- \
   artifacts/perfiles-jugador/aurora-entallado.glb \
   artifacts/reparto.blend --render artifacts/reparto.png
 ```
+
+La piel del residente en el juego tiene una respuesta adicional a la luz lateral y filtra los brillos al alejar la cámara. El GLB entrega el pigmento y los mapas de material en su espacio de color de autoría. La dispersión de la piel y la sombra dinámica del párpado del jugador dependen del renderizador que ilumina la escena.
