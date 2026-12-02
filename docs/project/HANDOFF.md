@@ -2,6 +2,8 @@
 
 Comparar al jugador con el residente en la marquesina del Mercado. En el creador, alternar el corte, un tinte claro y otro oscuro. Revisar el escote y las muñecas en movimiento, especialmente con cuello ancho y en primer plano. Quedan la aprobación visual de la pareja y el perfilado en una GPU física, incluido el coste de los tres mapas de ropa de 1024 × 1024. [Escenarios de revisión](../../specs/008-jugador-personalizable/README.md).
 
+En el frontal del perfil Ébano se ven dos franjas claras de esclerótica a los lados de cada iris. Bajo la ceja del residente se aprecia una sombra más profunda. La siguiente intervención de rostro debe comparar el párpado superior y el blanco del ojo bajo la misma luz de calle, con la mirada al frente y durante el parpadeo.
+
 ## Registro anterior
 
 # Continuación · v0.20.31 · refs #5
