@@ -11,7 +11,6 @@ import hashlib
 import json
 import lzma
 import struct
-from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -45,7 +44,8 @@ def read_body(source):
             corners = [[int(n) - 1 for n in token.split('/')[:2]] for token in fields[1:]]
             if len(corners) != 4:
                 raise ValueError('Unexpected body topology')
-            faces.append([v for v, _ in corners]); face_uv.append([t for _, t in corners])
+            faces.append([v for v, _ in corners])
+            face_uv.append([t for _, t in corners])
     return np.asarray(vertices), np.asarray(texcoords), np.asarray(faces), np.asarray(face_uv)
 
 
@@ -60,7 +60,8 @@ def recover(root, obj, target):
     half = np.cumsum(np.frombuffer(data, '<i2', count=count*3, offset=8).reshape(-1, 3), dtype=np.int64, axis=0) * .0001
     quads = np.cumsum(np.frombuffer(data, '<i2', offset=8+count*6), dtype=np.int64).reshape(quad_count, 4)
     body_ids = np.unique(faces)
-    tree = cKDTree(body[body_ids]); mirror = half * [-1., 1., 1.]
+    tree = cKDTree(body[body_ids])
+    mirror = half * [-1., 1., 1.]
     face_ids = {tuple(sorted(face)): number for number, face in enumerate(faces)}
     uv_quads, reconstructed, max_errors = [], [], []
     for points, indices in ((half, quads), (mirror, quads[:, ::-1])):

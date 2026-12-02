@@ -16,7 +16,6 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinat
 from prepare_native_face_atlas import embed_maps, packed_json, sha, webp
 from recover_player_skin_uv import checked_file, recover
 
-ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = '3c2897596b1ac21d1190c035f6b0418585a35e57c7928c4b22ac46f37b3d133a'
 SOURCE = {
     'albedo': ('Aksel_Skin_diffuse.png', '268ee6d1ea9665f8050d040c7b47971884428628021418ae52f68912859f5e60'),
@@ -39,7 +38,9 @@ def healthy_chin(source):
     # low-frequency pigment and borrow local skin detail farther down the chin.
     out = source.copy()
     patch = source[950:1170, 1845:1998].astype(np.float32)
-    y, x = np.indices(patch.shape[:2]); x += 1845; y += 950
+    y, x = np.indices(patch.shape[:2])
+    x += 1845
+    y += 950
     radius = np.hypot((x - 1915) / 25, (y - 1059) / 53)
     outside = (radius > 1.04).astype(np.float32)
     base = gaussian_filter(patch * outside[..., None], (17, 17, 0))
@@ -58,7 +59,8 @@ def raster(chart, size, offset):
     weights = np.zeros((size, size, 3), np.float32)
     for i, triangle in enumerate(pixels):
         a, b, c = triangle
-        dx, dy = b - a; ex, ey = c - a
+        dx, dy = b - a
+        ex, ey = c - a
         det = dx * ey - dy * ex
         if abs(det) < 1e-10:
             raise ValueError('Collapsed native UV triangle')
@@ -115,7 +117,10 @@ def pixel_values(source, chart, frame, kind, indices, weights, normal, dst_frame
 
 def bake(kind, old, original, mapped):
     source = healthy_chin(original).astype(np.float32)
-    size = len(old); coords = mapped['native_uv']; pos = mapped['position']; count = len(pos)
+    size = len(old)
+    coords = mapped['native_uv']
+    pos = mapped['position']
+    count = len(pos)
     charts = (mapped['source_uv'], mapped['opposite_uv'])
     frames = [derivatives(chart, pos) for chart in (*charts, coords[:count])]
     delta = np.zeros(old.shape, np.float64)
@@ -124,7 +129,8 @@ def bake(kind, old, original, mapped):
         faces, bary = raster(coords, size, offset)
         hits += faces >= 0
         valid = (faces >= 0) & (faces < count)
-        indices = faces[valid]; w = bary[valid, :, None]
+        indices = faces[valid]
+        w = bary[valid, :, None]
         x, y, z = (pos[indices] * w).sum(1).T
         normal = unit((mapped['native_normal'][indices] * w).sum(1))
         dst = tangent_frame(frames[-1], indices, normal)
@@ -158,7 +164,8 @@ def generate(reference, inputs, output):
     material = checked_file(reference/'src/human-materials.js', REFERENCE)
     mapped = recover(reference, inputs/'base.obj', inputs/'adult.target')
     payload = {name: checked_file(base / entry['file'], entry['sha256']) for name, entry in manifest['maps'].items()}
-    target = output / 'assets/native-face-atlas'; target.mkdir(parents=True)
+    target = output / 'assets/native-face-atlas'
+    target.mkdir(parents=True)
     for name, (file, digest) in SOURCE.items():
         pixels = image(checked_file(inputs/file, digest))
         if pixels.shape != (2048, 2048, 3):
@@ -173,7 +180,8 @@ def generate(reference, inputs, output):
         'maps': {file:digest for file,digest in SOURCE.values()}, 'sourceTriangles': len(mapped['source_uv']),
         'sampling': '2x2 native texel, original OBJ corner UV, OpenGL tangent-space normals'}
     (target/'source.json').write_bytes(packed_json(manifest))
-    (output/'src').mkdir(); (output/'src/human-materials.js').write_bytes(embedded)
+    (output/'src').mkdir()
+    (output/'src/human-materials.js').write_bytes(embedded)
 
 
 if __name__ == '__main__':
@@ -181,4 +189,5 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, required=True)
     parser.add_argument('--inputs', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    args = parser.parse_args(); generate(args.reference, args.inputs, args.output)
+    args = parser.parse_args()
+    generate(args.reference, args.inputs, args.output)
