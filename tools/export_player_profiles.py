@@ -22,7 +22,7 @@ from character_benchmark import FIX
 from qa_support import launch_options
 
 
-def decode_bake(encoded):
+def decode_bake(encoded, *, keep_coverage=False):
     size = encoded["size"]
     pixels = (
         np.frombuffer(base64.b64decode(encoded["rgba"]), np.uint8).reshape(size, size, 4)[::-1].copy()
@@ -34,6 +34,9 @@ def decode_bake(encoded):
         # Continue edge colours beyond the UV islands for bilinear filtering and mipmaps.
         nearest = distance_transform_edt(~valid, return_distances=False, return_indices=True)
         pixels = pixels[tuple(nearest)]
+    if keep_coverage:
+        # RGB and roughness bleed across cut edges for filtering; the fifth channel keeps the actual silhouette.
+        pixels = np.dstack((pixels, valid.astype(np.uint8) * 255))
     return pixels
 
 
@@ -142,6 +145,19 @@ class PlayerDocument(SkinnedDocument):
                 "alphaMode": "BLEND",
                 "doubleSided": True,
             }
+        elif mat in (46, 47):
+            rgba = baked[:, :, [0, 1, 2, 4]]
+            orm = np.zeros_like(baked[:, :, :3])
+            orm[:, :, 0] = 255
+            orm[:, :, 1] = baked[:, :, 3]
+            m = {
+                'pbrMetallicRoughness': {
+                    'baseColorTexture': self.texture(name + ' · fibras y cobertura', png(rgba)),
+                    'metallicRoughnessTexture': self.texture(name + ' · rugosidad', png(orm)),
+                    'roughnessFactor': 1, 'metallicFactor': 0,
+                },
+                'alphaMode': 'MASK', 'alphaCutoff': .5, 'doubleSided': True,
+            }
         elif mat == 41:
             m = {
                 "pbrMetallicRoughness": {
@@ -184,19 +200,15 @@ class PlayerDocument(SkinnedDocument):
                     "metallicFactor": 0.32 if mat == 3 else 0,
                 }
             }
-            if mat in (33, 46, 47):
+            if mat == 33:
                 m["doubleSided"] = True
-            if mat in (33, 46):
-                # Same stable edge cutouts as the native colour and shadow passes, baked to a portable mask.
+                # Older HTML carries the original procedural silhouette.
                 y, x = np.mgrid[0:128, 0:512]
                 u, v = (x + 0.5) / 512, 1 - (y + 0.5) / 128
-                if mat == 33:
-                    lay = u * (28 + u * 6) + v * (0.18 + 0.5 * u)
-                    coverage = (
-                        abs(2 * v - 1) <= 0.76 + 0.15 * np.sin(lay * 6.28318) + 0.06 * np.sin(lay * 11)
-                    ) & (u >= 0.024 + 0.022 * np.sin(v * 21))
-                else:
-                    coverage = abs(2 * (u - 0.5)) <= 0.965 - 0.035 * np.sin(v * 27)
+                lay = u * (28 + u * 6) + v * (0.18 + 0.5 * u)
+                coverage = (
+                    abs(2 * v - 1) <= 0.76 + 0.15 * np.sin(lay * 6.28318) + 0.06 * np.sin(lay * 11)
+                ) & (u >= 0.024 + 0.022 * np.sin(v * 21))
                 rgba = np.full((128, 512, 4), 255, np.uint8)
                 rgba[:, :, 3] = coverage * 255
                 m.update(alphaMode="MASK", alphaCutoff=0.5)
@@ -317,8 +329,9 @@ def export(project, html, output, mikk, neutral_file=None):
                         page.evaluate("args=>setFittedChart(...args)", [part["key"], fitted_chart(part, base64.b64decode(source_blob))])
                     data = base64.b64decode(page.evaluate("k=>readProfilePart(k)", part["key"]))
                     baked = None
-                    if fitted or part["material"] in (40, 41, 54, 55, 56, 57):
-                        baked = decode_bake(page.evaluate("k=>readProfileColor(k)", part["key"]))
+                    groom = part["material"] in (46, 47)
+                    if fitted or groom or part["material"] in (40, 41, 54, 55, 56, 57):
+                        baked = decode_bake(page.evaluate("k=>readProfileColor(k)", part["key"]), keep_coverage=groom)
                     if part["material"] == 33:
                         brow = page.evaluate("readProfileBrow()")
                         if brow is not None:

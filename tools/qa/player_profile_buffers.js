@@ -112,7 +112,10 @@ async ({preset, outfit})=>{
  };
  window.readProfileColor=(key,normal=false)=>{
   const part=drawn.find(p=>p.key===key),mesh=r.meshes[key],mat=part.material;
-  const size=mat===41?256:1024,square=mat>=54;
+  const groom=mat===46||mat===47;
+  // Every lock uses the same UV pigment and edge mask; one UV triangle avoids overdraw from stacked cards.
+  // The scalp cutout also reads the underlying position, so render its real mesh.
+  const size=mat===41?256:groom?512:1024,square=mat>=54||mat===46;
   g.useProgram(bake);g.bindVertexArray(vao);
   const u=name=>g.getUniformLocation(bake,name);
   const bind=(name,slot,tex)=>{g.activeTexture(g.TEXTURE0+slot);g.bindTexture(g.TEXTURE_2D,tex);g.uniform1i(u(name),slot);};
@@ -123,7 +126,7 @@ async ({preset, outfit})=>{
   const fitted=fittedCharts.get(key);
   g.uniform1i(u('uBakeMode'),fitted?3:square?1:mat===41?2:0);
   g.uniform1i(u('uBakeNormal'),normal?1:0);
-  g.uniform1i(u('uSkinned'),fitted?2:0);g.uniform1i(u('uCrowdDuals'),8);g.uniform1i(u('uCharacterLooks'),9);
+  g.uniform1i(u('uSkinned'),fitted||groom?2:0);g.uniform1i(u('uCrowdDuals'),8);g.uniform1i(u('uCharacterLooks'),9);
   if(fitted){g.bindBuffer(g.ARRAY_BUFFER,fitted.chart);g.enableVertexAttribArray(9);g.vertexAttribPointer(9,2,g.UNSIGNED_SHORT,true,0,0);}
   else g.disableVertexAttribArray(9);
   if(mat===41)g.uniform4fv(u('uDisc'),irisBounds[key]);

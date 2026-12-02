@@ -36,6 +36,13 @@ async function validateDirectory(directory, dependency, sourceHtml) {
   assert.deepEqual([...groups.keys()].sort(), [...common,...clothes].sort());
   const sourceCount = meta.drawn.reduce((n,p)=>n+p.vertices/3,0);
   assert.equal(meta.sourceTriangles,sourceCount);
+  for(const name of ['root','locks']){
+   const material=doc.materials.find(m=>m.name===name);
+   const pbr=material.pbrMetallicRoughness;
+   assert.ok(Number.isInteger(pbr.baseColorTexture?.index),name+' needs native hair pigment and coverage');
+   assert.ok(Number.isInteger(pbr.metallicRoughnessTexture?.index),name+' needs native fiber roughness');
+   assert.equal(material.alphaMode,'MASK');assert.equal(material.alphaCutoff,.5);assert.equal(material.doubleSided,true);
+  }
   if (outfit === 1) {
    const textures = new Set();
    for (const name of ['jacket','pants']) {

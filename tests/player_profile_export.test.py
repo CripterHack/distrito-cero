@@ -28,6 +28,9 @@ class PlayerProfileExport(unittest.TestCase):
         atlas = decode_bake({"size": 3, "rgba": base64.b64encode(data.tobytes()).decode()})
         np.testing.assert_array_equal(atlas[0], [[246, 198, 52, 230]] * 3)
         np.testing.assert_array_equal(atlas[2], [[10, 20, 30, 97]] * 3)
+        cutout = decode_bake({'size': 3, 'rgba': base64.b64encode(data.tobytes()).decode()}, keep_coverage=True)
+        np.testing.assert_array_equal(cutout[:, :, :4], atlas)
+        np.testing.assert_array_equal(cutout[:, :, 4], [[0, 255, 0], [0, 0, 0], [0, 255, 0]])
         with self.assertRaisesRegex(ValueError, "no covered pixels"):
             decode_bake({"size": 1, "rgba": base64.b64encode(bytes(4)).decode()})
 
