@@ -6,6 +6,8 @@ La receta abre el HTML autónomo en Chromium/WebGL2, identifica las mallas dibuj
 
 El rig tiene 49 articulaciones y conserva las once acciones procedurales del exportador humano. Para probarlo en Blender, importar cada GLB en una escena nueva, seleccionar su armadura y elegir una acción en el *Action Editor*. El juego usa cuaterniones duales y Blender importa deformación lineal de glTF. El parpadeo animado, la mirada, los reflejos direccionales del pelo y la iluminación se resuelven en el juego. El GLB conserva una pose ocular abierta y aproximaciones PBR editables de sus materiales.
 
+En la piel clara de Aurora el pigmento de la frente y las mejillas puede superar el máximo representable en la textura editable. En ese caso el exportador comprime las altas luces preservando la proporción entre rojo, verde y azul. [Comparación con el pigmento nativo y reproducción](../../qa/player-face-gamut-v02033/README.md).
+
 La ropa urbana deriva del residente generado con Higgsfield/Tripo. Las dos exportaciones usan la base craneal HM08 de MakeHuman y la piel Aksel de Mindfront, ambas CC0. El peinado, los ojos y las acciones proceden del jugador de Distrito Cero. [Origen del residente](../higgsfield-20261125/body-motion.md) · [Créditos de anatomía y piel](../ATTRIBUTION-v09.md)
 
 ## Reproducción
