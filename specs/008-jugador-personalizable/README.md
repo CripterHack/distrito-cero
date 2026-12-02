@@ -11,3 +11,22 @@ El jugador aparece junto al residente en la misma calle. En la v0.20.31 la chaqu
 | Se restaura WebGL | Las prendas recuperan los buffers y mapas en el nuevo contexto. El juego portátil funciona sin solicitudes externas. |
 
 La referencia es el [civil de Higgsfield/Tripo](../../assets/higgsfield-20261125/manifest.json) ya integrado. La unidad prolonga el merge `137c913` del PR #75. Para volver a la v0.20.31, se puede reconstruir ese commit en otra rama. El sistema de partidas sigue usando apariencias de versión 1.
+
+## Coste de la versión jugable
+
+El HTML pasa de 11.606.306 a 13.232.946 bytes (+1.626.640, un 14,0 %). El corte urbano representa 7.526 triángulos en cuatro lotes. Sustituye a los cinco lotes de ropa del corte entallado en la instancia del jugador. Cabeza, manos y peinado siguen la selección del creador. Las tres texturas de 1024 × 1024 se comparten entre todos los tintes. Sus niveles mip completos en RGBA8 ocupan 16 MiB en total antes de cualquier sobrecoste del controlador.
+
+## Reproducción
+
+Desde la raíz del repositorio, los siguientes comandos regeneran la geometría del vestuario en un archivo temporal, comprueban sus mapas y recorren el creador y el catálogo con Chromium. Para las tareas de autoría se requieren Node y las dependencias de desarrollo del proyecto. La ejecución del juego usa los recursos integrados en el HTML.
+
+```sh
+python3 build.py --check
+mkdir -p artifacts/player-check
+python3 tools/prepare_player_outfit.py artifacts/player-check/outfit.js
+cmp artifacts/player-check/outfit.js src/player-outfit-data.js
+python3 tools/prepare_player_outfit_maps.py --check
+python3 tests/player_identity_browser.py --out artifacts/player-check/identity
+```
+
+La regresión geométrica comprueba escote, puños y uniones en seis poses. En el extremo de la cadera trasera una arista de 13,6 cm llega a 23,3 cm al sentarse. El escote urbano también merece revisión a muy corta distancia. La paridad artística y el coste por fotograma se evalúan en la escena de calle y sobre una GPU física. [Secuencia de párpados y mediciones](../../qa/player-eye-fit/README.md).
