@@ -32,6 +32,55 @@ def import_actor(path, x, label, idle, expected_actions):
     return rig.name
 
 
+def add_portrait(scene, rig_name, label, eye_height):
+    """Link the original actor into a metric headshot with the same camera and lights for all three."""
+    rig = bpy.data.objects[rig_name]
+    root = rig
+    while root.parent:
+        root = root.parent
+    portrait = bpy.data.scenes.new('Retrato · ' + label)
+    portrait.unit_settings.system = 'METRIC'
+    for obj in (root, *root.children_recursive):
+        portrait.collection.objects.link(obj)
+    portrait.frame_set(scene.frame_current)
+    # The two rigs put the head bone's origin at different heights below the eyes.
+    # Register the eye line in the baseline idle pose and keep this framing for later versions.
+    centre = rig.matrix_world @ rig.pose.bones['head'].head + Vector((0, -.070, eye_height - .019))
+    camera = bpy.data.objects.new('85 mm · ' + label, bpy.data.cameras.new(label))
+    portrait.collection.objects.link(camera)
+    camera.location = centre + Vector((.045, -1.05, .025))
+    camera.data.lens = 85
+    camera.data.sensor_fit = 'VERTICAL'
+    camera.data.sensor_height = 32
+    aim(camera, centre)
+    portrait.camera = camera
+
+    portrait.world = bpy.data.worlds.new('Gris neutro · ' + label)
+    portrait.world.use_nodes = True
+    ambient = portrait.world.node_tree.nodes.get('Background')
+    ambient.inputs['Color'].default_value = (.36, .36, .36, 1)
+    ambient.inputs['Strength'].default_value = .22
+    for name, offset, watts, width in (
+        ('Ventana', (-.85, -1.05, .65), 40, .80),
+        ('Rebote', (.96, -.8, .12), 12, .96),
+        ('Recorte', (.60, .59, .68), 19, .62),
+    ):
+        light = bpy.data.lights.new(name, 'AREA')
+        light.energy, light.shape, light.size = watts, 'DISK', width
+        lamp = bpy.data.objects.new(name + ' · ' + label, light)
+        portrait.collection.objects.link(lamp)
+        lamp.location = centre + Vector(offset)
+        aim(lamp, centre)
+    portrait.render.engine = 'CYCLES'
+    portrait.cycles.device = 'CPU'
+    portrait.cycles.samples = 48
+    portrait.cycles.use_denoising = False
+    portrait.render.resolution_x, portrait.render.resolution_y = 500, 620
+    portrait.render.resolution_percentage = 100
+    portrait.render.image_settings.file_format = 'PNG'
+    return portrait.name
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('nomada', type=Path)
@@ -39,9 +88,10 @@ def main():
     parser.add_argument('aurora', type=Path)
     parser.add_argument('blend', type=Path)
     parser.add_argument('--render', type=Path)
+    parser.add_argument('--portraits', type=Path, help='Create three editable portrait scenes and render their PNGs to a new directory')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     blend = args.blend.resolve()
-    if blend.exists() or (args.render and args.render.exists()):
+    if blend.exists() or (args.render and args.render.exists()) or (args.portraits and args.portraits.exists()):
         raise FileExistsError("Use a new studio output")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -82,6 +132,10 @@ def main():
     scene.cycles.device, scene.cycles.samples, scene.cycles.use_denoising = 'CPU', 24, False
     scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = 1152,760,100
     scene.render.image_settings.file_format = 'PNG'
+    portraits = []
+    if args.portraits:
+        for name, label, eye_height in zip(rigs, ('Nómada', 'Residente', 'Aurora'), (.039, .088, .039)):
+            portraits.append(add_portrait(scene, name, label, eye_height))
     for area in bpy.context.screen.areas:
         if area.type == 'VIEW_3D':
             area.spaces.active.region_3d.view_perspective = 'CAMERA'
@@ -97,6 +151,12 @@ def main():
     if args.render:
         bpy.context.scene.render.filepath = str(args.render.resolve())
         bpy.ops.render.render(write_still=True)
+    if args.portraits:
+        args.portraits.mkdir(parents=True)
+        for name, filename in zip(portraits, ('nomada', 'residente', 'aurora')):
+            portrait = bpy.data.scenes[name]
+            portrait.render.filepath = str((args.portraits / (filename + '.png')).resolve())
+            bpy.ops.render.render(write_still=True, scene=name)
 
 
 if __name__ == '__main__':
