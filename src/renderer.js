@@ -201,7 +201,7 @@
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vEyeSocket;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
  flat in int vMaterial;flat in float vSeed;flat in float vDetail;
  uniform sampler2D uPlayerCoatColor;uniform sampler2D uPlayerCoatNormal;uniform sampler2D uPlayerCoatOrm;
- uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
+ uniform vec2 uMarketPedBodyUV;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
  uniform sampler2D uSkinAlbedo;uniform sampler2D uSkinNormal;uniform sampler2D uSkinRoughness;
  uniform float uStudio;uniform float uDaylight;uniform vec3 uEye;uniform vec3 uSun;uniform vec4 uLights[12];uniform vec3 uHeadPos;uniform vec3 uHeadDir;
  uniform sampler2D uShadow;uniform sampler2D uReflection;uniform sampler2D uSigns;uniform float uTime;uniform float uRain;uniform float uShadowTexel;uniform int uPass;uniform int uShadows;uniform int uLightCount;
@@ -226,13 +226,15 @@
   for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float depth=texture(uShadow,p.xy+vec2(x,y)*uShadowTexel).r;sum+=p.z-bias<=depth?1.:.2;}
   return sum/9.;
  }
- vec3 groomTangent;
+ vec3 groomTangent;float residentSkin;
  vec3 brdf(vec3 n,vec3 v,vec3 l,vec3 albedo,float rough,float metal){
   float nl=max(dot(n,l),0.),nv=max(dot(n,v),.025);vec3 h=normalize(v+l);
   float nh=max(dot(n,h),0.),vh=max(dot(v,h),0.),a=max(.045,rough*rough),a2=a*a;
   float den=nh*nh*(a2-1.)+1.;float d=a2/max(3.141593*den*den,.00001);
   float k=pow(rough+1.,2.)*.125;float g=(nv/(nv*(1.-k)+k))*(nl/(nl*(1.-k)+k));
-  vec3 f0=mix(vec3(detailMaterial(30)||detailMaterial(40)?.028:.04),albedo,metal),f=f0+(1.-f0)*pow(1.-vh,5.);
+  float dielectric=detailMaterial(30)||detailMaterial(40)?.028:.04;
+  if(detailMaterial(52))dielectric=mix(.04,.028,residentSkin);
+  vec3 f0=mix(vec3(dielectric),albedo,metal),f=f0+(1.-f0)*pow(1.-vh,5.);
   vec3 spec=d*g*f/max(4.*nv*nl,.001);vec3 diffuse=(1.-f)*(1.-metal)*albedo/3.141593;
   if((detailMaterial(46)||detailMaterial(47))&&dot(groomTangent,groomTangent)>.5){
    float ht=dot(h,groomTangent);
@@ -241,6 +243,12 @@
   }
   // Clearcoat is a separate restrained lobe, not increased base-color saturation.
   if(vMaterial==5){float ca=.08*.08;float cd=ca/(3.141593*pow(nh*nh*(ca-1.)+1.,2.));spec+=vec3(.04+.96*pow(1.-vh,5.))*min(cd,30.)*.13;}
+  if(detailMaterial(52)&&residentSkin>0.){
+   // Energy-normalized wrap for the warm skin diffuse lobe. Specular retains the true incident cosine.
+   vec3 width=vec3(.24,.16,.10);
+   vec3 wrapped=max(vec3(0.),vec3(dot(n,l))+width)/((1.+width)*(1.+width));
+   return diffuse*mix(vec3(nl),wrapped,residentSkin)+min(spec,vec3(9.))*nl;
+  }
   return (diffuse+min(spec,vec3(9.)))*nl;
  }
  // Surface-gradient bump uses rest-surface height with world derivatives. It stays
@@ -395,9 +403,27 @@
    vec2 uv=(tile+vec2(detailMaterial(50)?0.:1.,0.))/vec2(2.,3.);
    sampleStreetPBR(uMercadoAtlas,uv,base,n,rough,metal);
   }
+  residentSkin=0.;
   if(detailMaterial(52)){
-   vec2 tile=(vec2(4.5)+clamp(vUV,0.,1.)*503.)/512.;
-   sampleStreetPBR(uMarketPedAtlas,tile/vec2(1.,3.),base,n,rough,metal);
+   if(uMarketPedBodyUV.x>0. && vUV.y>uMarketPedBodyUV.y){
+    vec2 bodyUV=vec2(vUV.x,1.-(1.-vUV.y)*uMarketPedBodyUV.x);
+    // The resident and the urban cut come from the same 4K donor. These are its full 1K maps.
+    vec3 pigment=texture(uPlayerCoatColor,bodyUV).rgb;
+    base=mix(pigment/12.92,pow((pigment+.055)/1.055,vec3(2.4)),greaterThan(pigment,vec3(.04045)));
+    vec3 orm=texture(uPlayerCoatOrm,bodyUV).rgb;
+    vec3 tangentNormal=texture(uPlayerCoatNormal,bodyUV).rgb*2.-1.;
+    float variance=max(0.,1.-dot(tangentNormal,tangentNormal));
+    rough=clamp(pow(pow(orm.g,4.)+.10*variance,.25),.06,1.);
+    // Locate exposed facial skin on the bind mesh; the eye opening and neutral fabrics keep their source response.
+    vec2 orbit=vec2(abs(vSurface.x)-.034,vSurface.y-1.721)/vec2(.025,.010);
+    residentSkin=smoothstep(1.55,1.62,vSurface.y)*smoothstep(.6,1.4,dot(orbit,orbit))*
+                 smoothstep(.045,.16,pigment.r-pigment.g)*smoothstep(.16,.34,pigment.r);
+    metal=orm.b*(1.-residentSkin);
+    n=mappedNormal(n,tangentNormal);
+   }else{
+    vec2 tile=(vec2(4.5)+clamp(vUV,0.,1.)*503.)/512.;
+    sampleStreetPBR(uMarketPedAtlas,tile/vec2(1.,3.),base,n,rough,metal);
+   }
   }
   if(detailMaterial(54)||detailMaterial(55)||detailMaterial(56)||detailMaterial(57)){
    base=pow(texture(uPlayerCoatColor,vUV).rgb,vec3(2.2));
