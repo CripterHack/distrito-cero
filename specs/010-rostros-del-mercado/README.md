@@ -14,6 +14,11 @@ Se conservan las partidas de visita de v0.20.32 y el HTML se reconstruye desde l
 
 ## Qué observar
 
-- En el detalle del jugador, las fibras del nacimiento de la ceja crecen hacia arriba y las siguientes se inclinan hacia la sien. La malla conserva 96 triángulos sobre la frente. El pasaje de color filtra la cobertura de las fibras sobre la piel. El mapa compartido con glTF tiene 512 × 80 muestras de cobertura y reflectancia. La sombra conserva su propio recorte.
+- En el detalle del jugador, las fibras del nacimiento de la ceja crecen hacia arriba y las siguientes se inclinan hacia la sien. La malla conserva 96 triángulos sobre la frente. La cobertura de las fibras se mezcla con la piel que queda a la vista entre ellas. El mapa compartido con glTF tiene 512 × 80 muestras de cobertura y reflectancia. La sombra conserva su propio recorte.
 - A igual cámara, el par de pupilas del jugador ocupa 108 y 107 píxeles de día, frente a 442 y 442 píxeles por la noche. En la revisión anterior ocupaba 247 y 244 píxeles con ambas luces. [Pupila, limbo y parpadeo](../../qa/player-pupil-v02034/README.md).
 - La raíz y las mechas de Nómada y Aurora usan en glTF el pigmento, la rugosidad y el borde que tienen en el juego. La diferencia se aprecia donde el cabello se junta con la frente. [Comparación aislada de ambos perfiles en Blender](../../qa/portable-groom-v02034/README.md).
+- En la cara del jugador, el error medio por canal de color del ala nasal frente al original baja de 7,65 a 0,64 sobre 255, y en el labio de 2,90 a 0,63. Los perfiles conservan sus tintes. [Piel de Trigo, Ébano y Marfil bajo luz diurna y rasante](../../qa/player-skin-source/README.md).
+
+- En el residente, el brillo triangular junto al lagrimal pasa de 612 píxeles a uno en un rectángulo de 57 × 41. El cociente de luminancia del ojo más oscuro frente a la mejilla pasa de 0,056 a 0,129 de día. [Detalle con umbrales y recortes](../../qa/market-resident-eyes-v02034/README.md).
+
+Las fotos conjuntas fijan el encuadre, la orientación y los parámetros de luz antes de cada comparación. Hay vistas de frente y de tres cuartos y un acercamiento óptico a ambas cuencas. [Galería del juego](../../qa/cast-faces-v02034/README.md) · [Receta para importar los cuatro modelos y preparar las cámaras de Blender](../../assets/mercado-20261126/residente-de-calle.md).

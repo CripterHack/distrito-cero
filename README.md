@@ -19,7 +19,7 @@ No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 so
 
 ## Estado jugable
 
-En v0.20.34 se aprecia el pelo individual en el nacimiento de las cejas, la pupila responde a la luz de la calle y el jugador recupera el pigmento de su fuente anatómica en labios, mejillas y alas nasales. La revisión del civil utiliza el detalle de los ojos del original de Higgsfield. [Rostros del Mercado y criterios de comparación](specs/010-rostros-del-mercado/README.md).
+En v0.20.34 se aprecia el pelo individual en el nacimiento de las cejas, la pupila responde a la luz de la calle y el jugador recupera el pigmento de su fuente anatómica en labios, mejillas y alas nasales. La revisión del civil utiliza el detalle de los ojos del original de Higgsfield. [Retratos antes y después](qa/cast-faces-v02034/README.md) · [Criterios de comparación](specs/010-rostros-del-mercado/README.md).
 
 El jugador y el residente del Mercado se pueden comparar en la misma acera al cambiar la luz de la ciudad. Los párpados dan sombra al ojo del jugador, el civil aprovecha el detalle del mismo juego de mapas que el vestuario urbano y el calzado de los demás peatones sigue las superficies de esa calle. [Rostros, escote y vídeo de marcha](qa/cast-lighting-v02033/README.md) · [Cambios y criterios de v0.20.33](specs/009-coherencia-personajes/README.md).
 

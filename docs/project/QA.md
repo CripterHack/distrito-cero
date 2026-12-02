@@ -1,3 +1,9 @@
+# Rostros de la calle y del estudio · v0.20.34
+
+La galería sitúa al residente y al jugador en la misma acera con la cámara y las luces registradas para cada toma. Una segunda inspección usa los GLB en Blender. Se miden por separado la cobertura de la pupila y la fidelidad de la piel al original. [Fotos y criterios de comparación](../../specs/010-rostros-del-mercado/README.md) · [Pupilas en el renderizador](../../qa/player-pupil-v02034/README.md) · [Piel y normales](../../qa/player-skin-source/README.md).
+
+## Registro anterior
+
 # Consistencia del reparto · v0.20.33
 
 La revisión compara el mismo rostro en dos cámaras y dos luces, separando la contribución de iris y esclerótica mediante un segundo render de control. El residente se compara con sus mapas originales de 4K y el peatón nativo con el plano real de la acera durante quince muestras de marcha. [Párpado y mirada](../../qa/player-eye-contact/README.md) · [Materiales del residente](../../qa/market-resident-material-v02033/README.md) · [Apoyo del reparto](../../qa/native-crowd-ground/README.md).
