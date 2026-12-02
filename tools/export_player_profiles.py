@@ -139,8 +139,7 @@ class PlayerDocument(SkinnedDocument):
                     "metallicFactor": 0,
                     "roughnessFactor": 0.78,
                 },
-                "alphaMode": "MASK",
-                "alphaCutoff": 0.44,
+                "alphaMode": "BLEND",
                 "doubleSided": True,
             }
         elif mat == 41:

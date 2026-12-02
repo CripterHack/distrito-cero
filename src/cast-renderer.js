@@ -9,7 +9,7 @@
  }
  class CastRenderer extends Base{
   constructor(...args){
-   super(...args);const g=this.gl;this.posePixels=new Float32Array(D.SkinRig.paletteStride*128);this.crowdTexture=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.crowdTexture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA32F,D.SkinRig.paletteWidth,128,0,g.RGBA,g.FLOAT,this.posePixels);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+   super(...args);this.createBrowTexture();const g=this.gl;this.posePixels=new Float32Array(D.SkinRig.paletteStride*128);this.crowdTexture=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.crowdTexture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA32F,D.SkinRig.paletteWidth,128,0,g.RGBA,g.FLOAT,this.posePixels);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
    this.dualPixels=new Float32Array(D.SkinRig.bones.length*8*128);this.dualTexture=g.createTexture();g.activeTexture(g.TEXTURE8);g.bindTexture(g.TEXTURE_2D,this.dualTexture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA32F,D.SkinRig.bones.length*2,128,0,g.RGBA,g.FLOAT,this.dualPixels);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
    this.appearancePixels=new Float32Array(128*8);this.appearanceTexture=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.appearanceTexture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA32F,2,128,0,g.RGBA,g.FLOAT,this.appearancePixels);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
    this.hairParts=new Map();this.lodParts=[[],[],[]];this.lodHistory=new Map();this.motionTracker=new D.MotionTracker(144);this.motionScene=null;this.castCursor=1;this.castStats={};
@@ -36,6 +36,10 @@
      if(!data.length)continue;const key='crowd'+lod+'_'+part.name,m=this.createSkinMesh(data);m.crowd=true;this.meshes[key]=m;this.dynamic[key]=[];this.static[key]=[];this.lodParts[lod].push({...part,key,vertices:data.length/16});
     }
    }
+   // Draw the filtered brow coverage over opaque skin and before glass in both colour cameras.
+   for(const parts of this.lodParts)for(const part of parts){
+    if(part.material===33)this.meshes[part.key].browOverlay=true;
+   }
    for(const part of this.assetParts)if(part.name.startsWith('GLASS'))this.meshes[part.key].transparent=true;
    // Window panel has a separate transparent draw, instead of an opaque black block.
    const box=this.createMesh(steeringRing());box.dynamicBuffer=g.createBuffer();box.chunks=[];this.meshes.steeringRing=box;this.static.steeringRing=[];this.dynamic.steeringRing=[];
@@ -55,6 +59,16 @@
    g.activeTexture(g.TEXTURE8);g.bindTexture(g.TEXTURE_2D,this.dualTexture);g.texSubImage2D(g.TEXTURE_2D,0,0,0,D.SkinRig.bones.length*2,rows,g.RGBA,g.FLOAT,this.dualPixels.subarray(0,rows*D.SkinRig.bones.length*8));
    g.activeTexture(g.TEXTURE7);g.bindTexture(g.TEXTURE_2D,this.appearanceTexture);g.texSubImage2D(g.TEXTURE_2D,0,0,0,2,rows,g.RGBA,g.FLOAT,this.appearancePixels.subarray(0,rows*8));
    this.castStats.drawBatches=Object.values(this.meshes).filter(m=>m.crowd&&m.dynamicCount>0).length;this.castStats.hairGeometries=this.hairParts.size;
+  }
+  createBrowTexture(){
+   const gl=this.gl,{width,height,pixels}=D.HairGeometry.browMap();
+   this.browTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.browTexture);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,width,height,0,gl.RG,gl.UNSIGNED_BYTE,pixels);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.generateMipmap(gl.TEXTURE_2D);
   }
   chooseLOD(n,isPlayer,distance){
    if(isPlayer)return 0;const id=n.personId||n.id||'unknown',last=this.lodHistory.get(id)??1,near=this.quality==='eco'?9:16,far=this.quality==='eco'?26:43;

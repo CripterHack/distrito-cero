@@ -538,9 +538,11 @@
    }
    n=surfaceBump(n,clothHeight*detailFade);
   }
+  float browOpacity=1.;
   if(detailMaterial(33)){
-   if(browGap(vUV))discard;
-   base*=texture(uBrowFibres,vUV).r;rough=.78;
+   vec2 fibres=texture(uBrowFibres,vUV).rg;
+   if(fibres.g<.005)discard;
+   base*=fibres.r;rough=.78;browOpacity=fibres.g;
   }
   if(detailMaterial(46)||detailMaterial(47)){
    if(!gl_FrontFacing)n=-n;
@@ -677,7 +679,7 @@
   light+=emission*(1.-uDaylight*.80);
   float dist=length(uEye-vWorld);float fog=1.-exp(-dist*.0045);fog*=.78+.22*exp(-max(vWorld.y,0.)*.02);
   vec3 fogColor=mix(vec3(.115,.175,.205),vec3(.38,.47,.52),uDaylight);light=mix(light,fogColor,clamp(fog,0.,.94));
-  frag=vec4(light/(1.+light),vMaterial==6?clamp(.18+.42*pow(1.-nv,4.),.18,.62):1.);
+  frag=vec4(light/(1.+light),vMaterial==6?clamp(.18+.42*pow(1.-nv,4.),.18,.62):browOpacity);
  }`;
  const BASIC_FS=FS.replace('#version 300 es','#version 300 es\n#define DC_BASIC_MATERIALS');
  const SHADOW_FS=`#version 300 es\nprecision highp float;flat in vec4 vLook;in vec3 vSurface;in vec4 vColor;flat in int vMaterial;in vec2 vUV;${BROW_EDGE}void main(){if(vMaterial==33&&browGap(vUV))discard;if(vMaterial==47&&vUV.y>.963){float cov=1.-smoothstep(.963,1.,vUV.y);vec2 q=floor(vSurface.xz*4100.)+floor(vSurface.y*3600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>cov)discard;}bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==46){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
@@ -750,7 +752,7 @@
    const gl=this.gl;this.sceneProgram=compile(gl,VS,FS);this.basicSceneProgram=compile(gl,VS,BASIC_FS);this.shadowProgram=compile(gl,VS,SHADOW_FS);this.skyProgram=compile(gl,SCREEN_VS,SKY_FS);this.postProgram=compile(gl,SCREEN_VS,POST_FS);this.uniforms=new Map();
    this.meshes={};this.static={};this.dynamic={};this.camera={eye:[-8,4,0],target:[5,1,13],yaw:0,pitch:.22,mode:0,initialized:false};this.frame=0;this.rain=1;this.bloom=1;this.shadowSize=1024;
    for(const[name,data]of Object.entries(geometry())){this.meshes[name]=this.createMesh(data);this.static[name]=[];this.dynamic[name]=[];}
-   this.emptyVAO=gl.createVertexArray();this.createSigns();this.createBrowTexture();this.createWhite();this.makeShadow();this.buildCity();
+   this.emptyVAO=gl.createVertexArray();this.createSigns();this.createWhite();this.makeShadow();this.buildCity();
    for(const name of Object.keys(this.meshes)){this.meshes[name].chunks=this.chunkInstances(this.static[name]);this.meshes[name].dynamicBuffer=gl.createBuffer();}
    this.lights=new Float32Array(48);this.lightTime=-1;this.resize();
   }
@@ -763,16 +765,6 @@
    if(this.playerSurfaceFrame)y=mat===37?this.playerSurfaceFrame.shadow:y+this.playerSurfaceFrame.lift;
    list[mesh].push(x,y,z,yaw,sx,sy,sz,mat,color[0],color[1],color[2],emission,pitch,roll,seed,detail);}
   createWhite(){let gl=this.gl;this.white=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.white);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);}
-  createBrowTexture(){
-   const gl=this.gl,{width,height,pixels}=D.HairGeometry.browMap();
-   this.browTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.browTexture);
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,width,height,0,gl.RG,gl.UNSIGNED_BYTE,pixels);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-   gl.generateMipmap(gl.TEXTURE_2D);
-  }
   createSigns(){
    const c=document.createElement('canvas');c.width=2048;c.height=1024;const ctx=c.getContext('2d');
    const signs=['VÉRTICE','HOTEL  NÁCAR','24 / SIETE','MERCADO','CINE  ROXY','TALLER  84','PUERTO CERO','RADIO 94.6','NOCHE AZUL','CASA LÍA','LA ESQUINA','CAFÉ CENTRAL','DISTRITO CERO','TRANSMISIÓN','PARQUE LIBRE','SALIDA'];
@@ -992,8 +984,15 @@
      gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,count);
     }
    };
-    for(const m of Object.values(this.meshes))if(!m.transparent)draw(m);
-    if(withTransparent){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const m of Object.values(this.meshes))if(m.transparent)draw(m);gl.depthMask(true);gl.disable(gl.BLEND);}
+    const meshes=Object.values(this.meshes),shadow=original===this.shadowProgram;
+    for(const m of meshes)if(!m.transparent&&(shadow||!m.browOverlay))draw(m);
+    if(!shadow&&(withTransparent||this.browTexture)){
+     gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+     try{
+      for(const m of meshes)if(m.browOverlay)draw(m);
+      if(withTransparent)for(const m of meshes)if(m.transparent)draw(m);
+     }finally{gl.depthMask(true);gl.disable(gl.BLEND);}
+    }
    }finally{gl.useProgram(original);}
   }
   sky(eye,target,up,time,aspect,fov){const gl=this.gl,p=this.skyProgram;gl.useProgram(p);gl.bindVertexArray(this.emptyVAO);gl.disable(gl.DEPTH_TEST);let forward=D.normalize(target.map((v,i)=>v-eye[i])),right=D.normalize(D.cross(forward,up)),skyUp=D.cross(right,forward);for(const [n,v]of [['uForward',forward],['uRight',right],['uUp',skyUp]])gl.uniform3fv(this.uniform(p,n),v);gl.uniform1f(this.uniform(p,'uTime'),time);gl.uniform1f(this.uniform(p,'uAspect'),aspect);gl.uniform1f(this.uniform(p,'uFov'),Math.tan(fov/2));gl.uniform1f(this.uniform(p,'uDaylight'),this.daylight||0);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST);}

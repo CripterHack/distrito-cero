@@ -59,6 +59,14 @@ test('draw traversal specializes proven static batches and preserves order, dyna
  const {r,calls,state,scene,basic}=renderer();r.meshes={one:mesh('one',[batch('basic',2,true),batch('mixed',3,false)],4),skin:mesh('skin',[batch('skin',1,true)],0,{skinned:true,crowd:true}),glass:mesh('glass',[batch('glass',1,true)],0,{transparent:true})};
  r.drawMeshes(true);assert.deepEqual(calls.map(c=>[c.buffer,c.count,c.program,c.skinned]),[['basic',2,basic,0],['mixed',3,scene,0],['one-dynamic',4,scene,0],['skin',1,scene,2],['glass',1,basic,0]]);assert.equal(state.program,scene);
 });
+test('brow fibres blend over opaque skin before glass and remain in the shadow pass',()=>{
+ const {r,calls,state,scene,shadow}=renderer();r.browTexture={};
+ r.meshes={brow:mesh('brow',[],1,{crowd:true,browOverlay:true}),glass:mesh('glass',[],1,{transparent:true}),face:mesh('face',[],1,{crowd:true})};
+ for(const [program,glass,expected] of [[scene,true,['face','brow','glass']],[scene,false,['face','brow']],[shadow,false,['brow','face']]]){
+  calls.length=0;state.program=program;r.drawMeshes(glass);
+  assert.deepEqual(calls.map(draw=>draw.vao),expected);
+ }
+});
 test('both scene and shadow traversals draw the native resident with its linear palette',()=>{
  const {r,calls,scene,state}=renderer(),shadow={name:'shadow'};
  r.meshes={marketPed0:mesh('resident',[],1,{skinned:true,crowd:true,linearCrowd:true}),
