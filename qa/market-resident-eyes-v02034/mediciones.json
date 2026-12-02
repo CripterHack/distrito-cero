@@ -1,0 +1,140 @@
+{
+  "htmlSha256": [
+    "ae3886c4f679b57aca5b7aafe5770b2d075b4dd2c1d595073a3bb7e5554ee2b2",
+    "ce41a601aa5750bb91f10adc3b175bf57a4af74a6ffcf7b25629958a0e91796b"
+  ],
+  "eyeBox": [
+    322,
+    348,
+    402,
+    392
+  ],
+  "cheekBox": [
+    318,
+    403,
+    356,
+    440
+  ],
+  "bridgeBox": [
+    440,
+    452,
+    497,
+    493
+  ],
+  "views": {
+    "day-residente": {
+      "shot": {
+        "eye": [
+          155.5,
+          1.866,
+          149.84
+        ],
+        "target": [
+          155.5,
+          1.854,
+          149
+        ],
+        "fov": 0.54
+      },
+      "samples": [
+        {
+          "sha256": "517b4656e6958b36bdb31628e65e5c64e16d189e9d6f10d6fdb10f237506bab1",
+          "eye": 0.004433,
+          "cheek": 0.079667,
+          "ratio": 0.055649
+        },
+        {
+          "sha256": "1f24b3cf328441800bf9d48ffb128700cfc60eddcb06d21afc5a86761829a3e6",
+          "eye": 0.012066,
+          "cheek": 0.093525,
+          "ratio": 0.129009
+        }
+      ]
+    },
+    "raking-residente": {
+      "shot": {
+        "eye": [
+          155.5,
+          1.866,
+          149.84
+        ],
+        "target": [
+          155.5,
+          1.854,
+          149
+        ],
+        "fov": 0.54
+      },
+      "samples": [
+        {
+          "sha256": "6665dd268d44e49a70da6240046f3004610d3828e9bb7a55d148c19a231cec5b",
+          "eye": 0.003193,
+          "cheek": 0.053546,
+          "ratio": 0.05963
+        },
+        {
+          "sha256": "5ec83b155b311cdc7a83a9ae5a12cc58b6eeed211f85cfe1ae7f263f008a6995",
+          "eye": 0.008457,
+          "cheek": 0.063396,
+          "ratio": 0.133397
+        }
+      ]
+    },
+    "night-residente": {
+      "shot": {
+        "eye": [
+          155.5,
+          1.866,
+          149.84
+        ],
+        "target": [
+          155.5,
+          1.854,
+          149
+        ],
+        "fov": 0.54
+      },
+      "samples": [
+        {
+          "sha256": "82ebc7824fb887bdc01c44ddb5d909d3226c57d2ed69824518ab9605100de0c1",
+          "eye": 0.003136,
+          "cheek": 0.055317,
+          "ratio": 0.056682
+        },
+        {
+          "sha256": "5146c7daa02f1cc694696fda3509cee1233e67cc61e4b0f48103a23397f09e01",
+          "eye": 0.008102,
+          "cheek": 0.065464,
+          "ratio": 0.123765
+        }
+      ]
+    },
+    "detalle-residente": {
+      "shot": {
+        "eye": [
+          155.5,
+          1.883,
+          149.84
+        ],
+        "target": [
+          155.5,
+          1.871,
+          149
+        ],
+        "fov": 0.265
+      },
+      "samples": [
+        {
+          "sha256": "26c8ffc8d50d7ffa338ee04a419d1ad07c9cffa99bb26037bae6d38534e114d9",
+          "brightLowChromaPixels": 612,
+          "meanLuma8": 96.644
+        },
+        {
+          "sha256": "f47eade408f3356c0b6164c0cbcd5c5bd6367352d3b0530e0c3f061477496149",
+          "brightLowChromaPixels": 1,
+          "meanLuma8": 64.261
+        }
+      ]
+    }
+  }
+}
