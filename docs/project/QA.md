@@ -2,6 +2,10 @@
 
 La galería sitúa al residente y al jugador en la misma acera con la cámara y las luces registradas para cada toma. Una segunda inspección usa los GLB en Blender. Se miden por separado la cobertura de la pupila y la fidelidad de la piel al original. [Fotos y criterios de comparación](../../specs/010-rostros-del-mercado/README.md) · [Pupilas en el renderizador](../../qa/player-pupil-v02034/README.md) · [Piel y normales](../../qa/player-skin-source/README.md).
 
+El HTML de entrega tiene 13.505.320 bytes y SHA-256 `a7bb0a34aaac6556e9c5264a758a9d1fe0da1265e1da723972a5839abf34be35`. Pasaron 798 pruebas de Node, 222 comprobaciones de referencia de personaje y la importación y exportación de cuatro perfiles en quince fotogramas de WebGL. Se verificaron los cuatro GLB con Khronos. [Pruebas del juego](https://github.com/CripterHack/distrito-cero/actions/runs/46933508373) · [Referencia de personaje y partidas](https://github.com/CripterHack/distrito-cero/actions/runs/46933508687) · [Exportación](https://github.com/CripterHack/distrito-cero/actions/runs/46933508649).
+
+Durante cinco poses de marcha a dos distancias se activó y desactivó el material de las cuencas. A 3,37 m se distinguen entre 202 y 229 píxeles de detalle por toma y a 24,35 m, entre 7 y 12. El cambio máximo fuera del rectángulo de la cabeza fue cero en todos los fotogramas. [Controles de la cabeza durante la marcha](../../qa/market-resident-eyes-v02034/marcha.json).
+
 ## Registro anterior
 
 # Consistencia del reparto · v0.20.33
