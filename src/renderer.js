@@ -441,12 +441,16 @@
     vec2 scale=vec2(1./512.,-1./2048.);
     vec2 dx=dFdx(sourcePixel)*scale,dy=dFdy(sourcePixel)*scale;
     float orbitalCoverage=0.;
-    for(int i=0;i<3;i++){
-     vec2 local=sourcePixel-uMarketEyeOrigins[i];
-     if(all(greaterThanEqual(local,vec2(0.)))&&all(lessThan(local,vec2(256.)))){
-      vec2 tilePixel=local+vec2(i%2,i/2)*256.;
-      vec4 detail=textureGrad(uMarketPedAtlas,vec2(0.,1.)+tilePixel*scale,dx,dy);
-      pigment=pigment*(1.-detail.a)+detail.rgb;orbitalCoverage=detail.a;
+    // A coarse mip can straddle a neighboring body island in the same UV crop.
+    // Gate by the bind-space face so the detail follows the head through both LODs.
+    if(vSurface.y>1.66 && vSurface.y<1.78 && abs(vSurface.x)<.11 && vSurface.z>.015){
+     for(int i=0;i<3;i++){
+      vec2 local=sourcePixel-uMarketEyeOrigins[i];
+      if(all(greaterThanEqual(local,vec2(0.)))&&all(lessThan(local,vec2(256.)))){
+       vec2 tilePixel=local+vec2(i%2,i/2)*256.;
+       vec4 detail=textureGrad(uMarketPedAtlas,vec2(0.,1.)+tilePixel*scale,dx,dy);
+       pigment=pigment*(1.-detail.a)+detail.rgb;orbitalCoverage=detail.a;
+      }
      }
     }
     base=mix(pigment/12.92,pow((pigment+.055)/1.055,vec3(2.4)),greaterThan(pigment,vec3(.04045)));
