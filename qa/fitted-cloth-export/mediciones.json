@@ -1,0 +1,276 @@
+{
+  "htmlSha256": "2e2ed5da2a862438c97a866afe8c97da3b73a308c83aa11b3cda78479682a221",
+  "previousGlbSha256": "d2f97245ee8d4d7361fa629078ab5ce4f5a8b6693da4f0f7db5e59306adf15eb",
+  "candidateGlbSha256": "eb93f022fc682148b1b026677815640dfc073fe8da3ae0745f1849b5e53d4a2c",
+  "previousBytes": 6101824,
+  "candidateBytes": 9804964,
+  "groups": {
+    "jacket": {
+      "triangles": 16026,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ]
+    },
+    "pants": {
+      "triangles": 17939,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ]
+    },
+    "skin": {
+      "triangles": 17770,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "face": {
+      "triangles": 9672,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "hair": {
+      "triangles": 96,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "rubber": {
+      "triangles": 3160,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "sole": {
+      "triangles": 3880,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "metal": {
+      "triangles": 2020,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "eye": {
+      "triangles": 2176,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "iris": {
+      "triangles": 1664,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "nails": {
+      "triangles": 600,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "pupil": {
+      "triangles": 2464,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "root": {
+      "triangles": 3312,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    },
+    "locks": {
+      "triangles": 8640,
+      "equalCornerAttributes": [
+        "POSITION",
+        "NORMAL",
+        "JOINTS_0",
+        "WEIGHTS_0",
+        "TEXCOORD_0"
+      ]
+    }
+  },
+  "materialTextures": {
+    "jacket": {
+      "srgb": {
+        "size": [
+          1024,
+          1024
+        ],
+        "minRGB": [
+          86,
+          97,
+          75
+        ],
+        "maxRGB": [
+          121,
+          136,
+          106
+        ],
+        "pngBytes": 364420
+      },
+      "orm": {
+        "size": [
+          1024,
+          1024
+        ],
+        "minRGB": [
+          255,
+          180,
+          0
+        ],
+        "maxRGB": [
+          255,
+          226,
+          0
+        ],
+        "pngBytes": 182388
+      },
+      "tangentNormal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "minRGB": [
+          46,
+          1,
+          139
+        ],
+        "maxRGB": [
+          194,
+          250,
+          255
+        ],
+        "pngBytes": 284646
+      }
+    },
+    "pants": {
+      "srgb": {
+        "size": [
+          1024,
+          1024
+        ],
+        "minRGB": [
+          76,
+          66,
+          55
+        ],
+        "maxRGB": [
+          113,
+          98,
+          83
+        ],
+        "pngBytes": 263536
+      },
+      "orm": {
+        "size": [
+          1024,
+          1024
+        ],
+        "minRGB": [
+          255,
+          211,
+          0
+        ],
+        "maxRGB": [
+          255,
+          235,
+          0
+        ],
+        "pngBytes": 181683
+      },
+      "tangentNormal": {
+        "size": [
+          1024,
+          1024
+        ],
+        "minRGB": [
+          71,
+          16,
+          132
+        ],
+        "maxRGB": [
+          184,
+          255,
+          255
+        ],
+        "pngBytes": 237223
+      }
+    }
+  },
+  "joints": 49,
+  "animationClips": 11,
+  "identicalRigAndMotionAccessors": 1101,
+  "validator": [
+    {
+      "file": "nomada-urbano.glb",
+      "sha256": "97bad000706aee0822795a8d3d92038e78ef5e35dce2c4485a323c1e65d9fbd6",
+      "triangles": 53912,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "file": "aurora-entallado.glb",
+      "sha256": "eb93f022fc682148b1b026677815640dfc073fe8da3ae0745f1849b5e53d4a2c",
+      "triangles": 89419,
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "previousNomadaIsByteIdentical": true,
+  "chartArchiveSha256": "a6afa1da0b8be9444e1ea50de9e3bc726fbe3c830f6ada5ff336f024e4d79583"
+}
