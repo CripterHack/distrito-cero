@@ -45,7 +45,8 @@ async ({preset, outfit})=>{
  const uniform=name=>g.getUniformLocation(program,name);
  g.uniform1i(uniform('uCrowdBones'),3);g.uniform1i(uniform('uSkinned'),2);
  for(const name of ['uVP','uLightVP','uReflectVP'])g.uniformMatrix4fv(uniform(name),false,D.M4.identity());
- g.uniform1f(uniform('uTime'),1);g.uniform3f(uniform('uChunkOffset'),0,0,0);
+ // Editable profiles use the native pupil at intermediate daylight (4.4 mm diameter).
+ g.uniform1f(uniform('uDaylight'),.5);g.uniform1f(uniform('uTime'),1);g.uniform3f(uniform('uChunkOffset'),0,0,0);
  const feedback=g.createTransformFeedback(),out=g.createBuffer(),vao=g.createVertexArray();
  g.bindVertexArray(vao);g.bindTransformFeedback(g.TRANSFORM_FEEDBACK,feedback);
  g.vertexAttrib4f(3,0,0,0,0);g.vertexAttrib4f(6,0,0,0,200);

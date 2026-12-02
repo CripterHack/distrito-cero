@@ -7,12 +7,16 @@
  function fitEyes(data,part){
   const iris=part==='iris',globe=part==='eye';
   for(let i=0;i<data.length;i+=16){
-   const side=Math.sign(data[i]),x=data[i]-side*.0307781,y=data[i+1]-1.6708135,z=data[i+2];
+   const side=Math.sign(data[i]),z=data[i+2],pupil=!iris&&!globe&&z>.10019;
+   // The iris pigment already darkens toward its edge. Leave a fine physical
+   // limbus outside it instead of a second broad ring of pupil material.
+   const limbus=part==='pupil'&&!pupil,scale=limbus ? .95 : 1;
+   const x=(data[i]-side*.0307781)*scale,y=(data[i+1]-1.6708135)*scale;
    data[i]=side*.03365+x;data[i+1]=1.66845+y;
    if(globe){data[i+2]=z+.0016;continue;}
    // The iris, pupil and limbus share an aspherical tear surface. Their
    // front faces follow its curvature and retain a small separation in depth.
-   const pupil=!iris&&z>.10019,rx=.0126,ry=.0122,capRadius=.0068;
+   const rx=.0126,ry=.0122,capRadius=.0068;
    const sphere=Math.sqrt(Math.max(.01,1-(x/rx)**2-(y/ry)**2));
    const cap=Math.max(0,1-(x*x+y*y)/(capRadius*capRadius)),height=.00135;
    const originalMid=iris?.1000:pupil?.10063:.0995;
