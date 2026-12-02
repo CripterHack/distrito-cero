@@ -30,14 +30,53 @@ def image(uri):
     return rgb_image(base64.b64decode(uri.split(",", 1)[1], validate=True))
 
 
-def material_maps(data, maps, pigment):
+def orbital_sheet(eyes):
+    raw = base64.b64decode(eyes["color"].split(",", 1)[1], validate=True)
+    with Image.open(io.BytesIO(raw)) as sheet:
+        if sheet.size != (eyes["size"], eyes["size"]) or sheet.mode != "RGBA":
+            raise ValueError("Unexpected orbital pigment sheet")
+        return np.array(sheet)
+
+
+def orbital_patches(eyes, sheet):
+    extent = eyes["extent"]
+    across = sheet.shape[1] // extent
+    for i, origin in enumerate(eyes["origins"]):
+        x, y = (i % across) * extent, (i // across) * extent
+        yield np.array(origin), sheet[y:y + extent, x:x + extent]
+
+
+def orbital_response(normal, orm, eyes, sheet):
+    """Average the street shader's coverage onto the normal and roughness texel footprints."""
+    size = normal.shape[0]
+    scale, remainder = divmod(eyes["sourceSize"], size)
+    if remainder or normal.shape != (size, size, 3) or orm.shape != normal.shape:
+        raise ValueError("Orbital donor and PBR maps must have compatible resolutions")
+    total = np.zeros((size, size), dtype=np.uint32)
+    for (left, top), patch in orbital_patches(eyes, sheet):
+        alpha = patch[:, :, 3]
+        y, x = np.nonzero(alpha)
+        np.add.at(total, ((y + top) // scale, (x + left) // scale), alpha[y, x])
+    mask = total > 0
+    weight = total[mask] / (255 * scale ** 2)
+    n = normal[mask] / 127.5 - 1.
+    n[:, :2] *= 1. + (eyes["normalSlope"] - 1.) * weight[:, None]
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    normal[mask] = np.rint(np.clip(n + 1., 0., 2.) * 127.5).astype(np.uint8)
+    rough = orm[:, :, 1][mask]
+    orm[:, :, 1][mask] = np.rint(rough + weight * np.maximum(0., 255 * eyes["roughnessFloor"] - rough))
+
+
+def material_maps(data, maps, pigment, eyes, sheet):
     # The skin between the fingers uses a 504 × 20 swatch at the foot of the colour tile.
     # Retain the adjacent border so filtering at the swatch edge matches the game's texture.
     atlas = image(data["atlas"])
     swatch = atlas[1024 + 484:1024 + 512, :512]
     normal = image(maps["normal"]).copy()
     normal[:, :, 1] = 255 - normal[:, :, 1]  # native V points up; glTF V points down
-    return [png(pigment), png(normal), png(image(maps["orm"])), png(swatch)]
+    orm = image(maps["orm"]).copy()
+    orbital_response(normal, orm, eyes, sheet)
+    return [png(pigment), png(normal), png(orm), png(swatch)]
 
 
 def source_uv(rows):
@@ -80,20 +119,12 @@ class ColorAtlas:
     source_size: int
 
 
-def make_color_atlas(base, eyes, triangle_uv):
+def make_color_atlas(base, eyes, detail, triangle_uv):
     """Put full donor-resolution detail next to the 1K body, with independent colour UVs."""
-    raw = base64.b64decode(eyes["color"].split(",", 1)[1], validate=True)
-    with Image.open(io.BytesIO(raw)) as sheet:
-        if sheet.size != (eyes["size"], eyes["size"]) or sheet.mode != "RGBA":
-            raise ValueError("Unexpected orbital pigment sheet")
-        detail = np.asarray(sheet)
     source_size, extent, origins = eyes["sourceSize"], eyes["extent"], np.array(eyes["origins"])
     gutter = 16  # Protect mip boundaries and keep all high-resolution chart origins texel-aligned.
     patches, coverage = [], []
-    for i, origin in enumerate(origins):
-        cols = detail.shape[1] // extent
-        x, y = (i % cols) * extent, (i // cols) * extent
-        patch = detail[y:y + extent, x:x + extent]
+    for origin, patch in orbital_patches(eyes, detail):
         v, u = np.nonzero(patch[:, :, 3])
         if not len(u):
             raise ValueError("Empty orbital pigment chart")
@@ -193,8 +224,9 @@ def export(output, mikk):
     indices = [np.frombuffer(base64.b64decode(level["indices"], validate=True), "<u2") for level in data["levels"]]
     faces = np.concatenate(indices).reshape(-1, 3)
     body = faces[(rows["uv"][faces, 1] >= .05).all(axis=1)]
-    color_atlas = make_color_atlas(image(maps["color"]), eyes, source_uv(rows)[body])
-    images = material_maps(data, maps, color_atlas.pixels)
+    sheet = orbital_sheet(eyes)
+    color_atlas = make_color_atlas(image(maps["color"]), eyes, sheet, source_uv(rows)[body])
+    images = material_maps(data, maps, color_atlas.pixels, eyes, sheet)
     names = ["Pigmento", "Normales", "Rugosidad y metal", "Piel interdigital"]
     version = json.loads((ROOT / "version.json").read_text())["version"]
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -25,15 +25,50 @@ def accessor(doc, raw, idx):
                       strides=(view.get("byteStride", n * dtype.itemsize), dtype.itemsize))
 
 
-def verify(glb, body, eyes, sheet):
-    doc, raw = read_glb(glb)
-    primitive = doc["meshes"][0]["primitives"][0]
-    color = doc["materials"][primitive["material"]]["pbrMetallicRoughness"]["baseColorTexture"]
-    label = "TEXCOORD_" + str(color.get("texCoord", 0))
-    texture = doc["textures"][color["index"]]
+def embedded_image(doc, raw, texture_info):
+    texture = doc["textures"][texture_info["index"]]
     view = doc["bufferViews"][doc["images"][texture["source"]]["bufferView"]]
     start = view.get("byteOffset", 0)
-    atlas = rgb_image(raw[start:start + view["byteLength"]])
+    return rgb_image(raw[start:start + view["byteLength"]])
+
+
+def verify_response(doc, raw, material, maps, eyes, sheet):
+    normal = image(maps["normal"]).copy()
+    normal[:, :, 1] = 255 - normal[:, :, 1]
+    orm = image(maps["orm"])
+    baked_normal = embedded_image(doc, raw, material["normalTexture"])
+    baked_orm = embedded_image(doc, raw, material["pbrMetallicRoughness"]["metallicRoughnessTexture"])
+    size, extent = eyes["sourceSize"], eyes["extent"]
+    alpha4k = np.zeros((size, size), dtype=np.uint8)
+    across = sheet.shape[1] // extent
+    for i, (x, y) in enumerate(eyes["origins"]):
+        u, v = i % across * extent, i // across * extent
+        alpha4k[y:y + extent, x:x + extent] = sheet[v:v + extent, u:u + extent, 3]
+    h, w = normal.shape[:2]
+    coverage = alpha4k.reshape(h, size // h, w, size // w).mean(axis=(1, 3)) / 255
+    mask = coverage > 0
+    np.testing.assert_array_equal(baked_normal[~mask], normal[~mask])
+    np.testing.assert_array_equal(baked_orm[~mask], orm[~mask])
+    np.testing.assert_array_equal(baked_orm[:, :, [0, 2]], orm[:, :, [0, 2]])
+
+    n = normal[mask] / 127.5 - 1
+    n[:, :2] *= (1 - (1 - eyes["normalSlope"]) * coverage[mask, None])
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    np.testing.assert_allclose(baked_normal[mask] / 127.5 - 1, n, rtol=0, atol=.5 / 127.5 + 1e-8)
+    base_rough = orm[:, :, 1][mask] / 255
+    rough = (1 - coverage[mask]) * base_rough + coverage[mask] * np.maximum(base_rough, eyes["roughnessFloor"])
+    np.testing.assert_allclose(baked_orm[:, :, 1][mask] / 255, rough, rtol=0, atol=.5 / 255 + 1e-8)
+    return int(mask.sum())
+
+
+def verify(glb, body, eyes, sheet, maps):
+    doc, raw = read_glb(glb)
+    primitive = doc["meshes"][0]["primitives"][0]
+    material = doc["materials"][primitive["material"]]
+    response_texels = verify_response(doc, raw, material, maps, eyes, sheet)
+    color = material["pbrMetallicRoughness"]["baseColorTexture"]
+    label = "TEXCOORD_" + str(color.get("texCoord", 0))
+    atlas = embedded_image(doc, raw, color)
     h, w = atlas.shape[:2]
     ids = accessor(doc, raw, primitive["indices"]).reshape(-1, 3)
     uv = accessor(doc, raw, primitive["attributes"]["TEXCOORD_0"])[ids].astype(float)
@@ -85,7 +120,8 @@ def verify(glb, body, eyes, sheet):
         expected = np.rint(base * (1 - alpha) + pixels[:, :3] * alpha)
         np.testing.assert_allclose(atlas[dest[:, 1], dest[:, 0]], expected, rtol=0, atol=1)
         verified += len(pixels)
-    print(f"{glb.name}: {verified} orbital pigment texels verified; original {width}×{height} body unchanged")
+    print(f"{glb.name}: {verified} orbital pigment texels, {response_texels} normal/roughness texels, "
+          f"original {width}×{height} body pigment unchanged")
 
 
 if __name__ == "__main__":
@@ -98,4 +134,4 @@ if __name__ == "__main__":
         sheet = np.asarray(picture.convert("RGBA"))
     body = image(maps["color"])
     for lod in range(2):
-        verify(output / f"lod{lod}/residente-mercado-lod{lod}.glb", body, eyes, sheet)
+        verify(output / f"lod{lod}/residente-mercado-lod{lod}.glb", body, eyes, sheet, maps)
