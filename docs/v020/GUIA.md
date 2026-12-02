@@ -1,3 +1,9 @@
+# v0.20.32 · El vestuario del jugador
+
+En una nueva historia, abre **Vestuario → Corte**. Elige **Urbano** para llevar la chaqueta abierta con camiseta, vaqueros y zapatos del Mercado, o **Entallado** para una silueta más ceñida. Las muestras de **Chaqueta** y **Pantalón** cambian cada tinte por separado. Durante una partida puedes volver al creador desde **Pausa → Editar aspecto**. Las partidas antiguas se abren con el corte urbano y sus colores originales.
+
+Para comparar ambos personajes bajo la misma luz, camina hasta la marquesina al oeste del Taller del Mercado y acompaña al residente hasta la esquina.
+
 # v0.20.31 · El último paso
 
 Ve a la marquesina del Taller del Mercado y acompaña al hombre de chaqueta hasta la esquina de esa acera. Al llegar desacelera, planta un zapato y reúne el otro bajo el cuerpo antes de girar. El mismo movimiento se puede observar de regreso en la marquesina. Desde un coche cercano puedes tocar el claxon con **Q** durante el último paso.

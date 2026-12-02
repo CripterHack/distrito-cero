@@ -1,3 +1,9 @@
+# Candidata v0.20.32 · Jugador personalizable
+
+El creador y la partida comparten dos cortes. Urbano usa las prendas del residente ajustadas al rig nativo de 49 huesos. Entallado sigue la silueta original y añade volumen en mangas y rodillas. El rostro incorpora iris curvos y párpados articulados. El guardado de apariencia sigue en versión 1. La candidata parte de la integración de #75 en `137c913`. [Criterios de aceptación](../../specs/008-jugador-personalizable/README.md) · [Mediciones de ojos y parpadeo](../../qa/player-eye-fit/README.md).
+
+## Registro anterior
+
 # Candidata v0.20.31 · Frenada del residente
 
 El residente de Higgsfield usa una de dos nuevas acciones según el pie que sostiene el cuerpo en su último paso. La frenada recorre los últimos 16,53 cm de la acera en unos 0,49 s. De noche, las baldas y los productos de los comercios de esquina reciben luz de la tira superior del escaparate. El sedán distante conserva los ejes, pivotes y medidas de neumático del coche cercano. [Especificación del paso final](../../specs/007-mercado-braking/README.md).

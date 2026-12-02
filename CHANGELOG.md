@@ -1,3 +1,9 @@
+# v0.20.32 · Barrio del Mercado · 2026-12-02
+
+- Dos cortes en el creador y en la edición durante la partida. Urbano adapta la chaqueta, la camiseta, los vaqueros y los zapatos del residente a la complexión del jugador. Entallado añade costuras, paneles y pliegues a las prendas originales.
+- Los iris siguen la curvatura del ojo, los párpados se encuentran al parpadear y las cejas siguen el relieve de la frente. Los once peinados comparten el tratamiento de raíz y puntas.
+- Cada partida guarda el corte y los dos tintes. Al importar una apariencia anterior se aplica Urbano con los colores, rasgos y peinado guardados.
+
 # v0.20.31 · Barrio del Mercado · 2026-11-26
 
 - El residente desacelera en el último paso y coloca los dos pies para la media vuelta. El GLB y ambas mallas del juego incluyen las frenadas con apoyo izquierdo y derecho.

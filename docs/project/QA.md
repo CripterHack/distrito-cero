@@ -1,3 +1,9 @@
+# Jugador personalizable · v0.20.32
+
+La prueba `tests/player_identity_browser.py` recorre el creador, la edición, la cancelación, el catálogo, la exportación y la reimportación mediante los controles de la versión jugable. La regresión verifica también una apariencia de versión 1 sin el campo de corte. `tests/player_tailoring.test.py` compara la respuesta de los tintes y el relieve de las prendas entalladas desde una cámara fija. El benchmark cervical mantiene el corte entallado para comparar la misma prenda entre versiones.
+
+La geometría de iris, pupilas, párpados y cejas tiene regresiones independientes. Las mediciones del parpadeo separan el material ocular de la piel para determinar en qué fotograma se oculta la córnea. [Galería del parpadeo](../../qa/player-eye-fit/README.md) · [Criterios jugables](../../specs/008-jugador-personalizable/README.md).
+
 # Frenada del residente · v0.20.31
 
 Los apoyos se comparan en el renderer de producción siguiendo por separado un vértice de talón y otro de puntera en las dos mallas de calle. La maniobra comprende los últimos centímetros de marcha, la llegada y la preparación de la media vuelta. [Especificación y evidencia](../../specs/007-mercado-braking/README.md).

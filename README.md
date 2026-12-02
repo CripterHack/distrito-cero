@@ -1,6 +1,6 @@
 # Distrito Cero
 
-Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.31 · Barrio del Mercado (`0.20.31`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
+Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.32 · Barrio del Mercado (`0.20.32`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
 
 El proyecto es un prototipo integrado en desarrollo. La dirección artística busca realismo, pero **no se presenta como un juego AAA terminado ni como fotorrealista**.
 
@@ -18,6 +18,8 @@ Abrir `http://127.0.0.1:8080`. También se puede abrir `index.html` directamente
 No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 son los objetivos del entorno de integración continua. Las dependencias de `requirements-dev.txt` son exclusivamente de autoría y pruebas.
 
 ## Estado jugable
+
+En **Pausa → Editar aspecto → Vestuario → Corte** puedes elegir **Urbano** o **Entallado** y teñir por separado chaqueta y pantalón. El corte urbano viste al jugador con las prendas adaptadas del residente de Higgsfield. El entallado incorpora pliegues en mangas y rodillas. Ambos usan el rostro, la complexión y el peinado del creador. [Comparar al jugador con el residente](specs/008-jugador-personalizable/README.md).
 
 En la parada del Taller del Mercado hay un residente con el personaje 3D de Higgsfield. Camina hasta la esquina, frena sobre un pie, reúne el otro y da media vuelta en cinco pasos sobre la acera. Si tocas el claxon con Q desde un vehículo cercano, acelera el giro y sale corriendo. [Ver el último paso y reproducir el recorrido](specs/007-mercado-braking/README.md).
 

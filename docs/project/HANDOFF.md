@@ -1,3 +1,9 @@
+# Continuación · v0.20.32 · refs #5
+
+Comparar al jugador con el residente en la marquesina del Mercado. En el creador, alternar el corte, un tinte claro y otro oscuro. Revisar el escote y las muñecas en movimiento, especialmente con cuello ancho y en primer plano. Quedan la aprobación visual de la pareja y el perfilado en una GPU física, incluido el coste de los tres mapas de ropa de 1024 × 1024. [Escenarios de revisión](../../specs/008-jugador-personalizable/README.md).
+
+## Registro anterior
+
 # Continuación · v0.20.31 · refs #5
 
 Para ver el último paso, seguir al residente entre la marquesina y la esquina del Mercado. Comprobar talón y puntera en ambos sentidos. Si el personaje se calma a menos de 16,53 cm de la esquina, queda por diseñar una transición específica desde carrera. En la siguiente revisión artística del personaje, inspeccionar las separaciones de los dedos en primer plano. La transición de las mallas de personajes y escaparates sigue pendiente de perfilado en una GPU física. [Frenada y evidencia](../../specs/007-mercado-braking/README.md).
