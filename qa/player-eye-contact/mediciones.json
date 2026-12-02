@@ -1,0 +1,883 @@
+{
+  "frontalRegression": {
+    "trigo-0-dia": {
+      "previousUpperMinusLower": 10.5,
+      "currentUpperMinusLower": -23.73,
+      "lowerRetention": 0.9498,
+      "irisRetention": 0.8099
+    },
+    "ebano-0-dia": {
+      "previousUpperMinusLower": 17.41,
+      "currentUpperMinusLower": -18.34,
+      "lowerRetention": 0.9515,
+      "irisRetention": 0.8027
+    },
+    "marfil-0-dia": {
+      "previousUpperMinusLower": 9.8,
+      "currentUpperMinusLower": -24.99,
+      "lowerRetention": 0.9527,
+      "irisRetention": 0.8174
+    },
+    "trigo-0-tarde": {
+      "previousUpperMinusLower": 11.76,
+      "currentUpperMinusLower": -20.32,
+      "lowerRetention": 0.9444,
+      "irisRetention": 0.7987
+    },
+    "ebano-0-tarde": {
+      "previousUpperMinusLower": 18.34,
+      "currentUpperMinusLower": -15.31,
+      "lowerRetention": 0.9468,
+      "irisRetention": 0.7895
+    },
+    "marfil-0-tarde": {
+      "previousUpperMinusLower": 10.91,
+      "currentUpperMinusLower": -22.2,
+      "lowerRetention": 0.9483,
+      "irisRetention": 0.8049
+    }
+  },
+  "ocularMasksEqual": {
+    "id-0": true,
+    "id-35": true,
+    "id-t0": true,
+    "id-t48": true,
+    "id-t85": true,
+    "id-t120": true,
+    "id-t170": true,
+    "id-g2390": true,
+    "id-g2590": true
+  },
+  "units": "Y' = 0.2126 R' + 0.7152 G' + 0.0722 B', display RGB 0–255",
+  "upperLower": "Upper 35% and lower 35% of each visible aperture column, in image space",
+  "residentImageEqual": {
+    "residente-0-dia": true,
+    "residente-0-tarde": true,
+    "residente-35-dia": true,
+    "residente-35-tarde": true
+  },
+  "before": {
+    "htmlSha256": "2e2ed5da2a862438c97a866afe8c97da3b73a308c83aa11b3cda78479682a221",
+    "camera": {
+      "dimensions": [
+        516,
+        492
+      ],
+      "player": [
+        156.62,
+        149
+      ],
+      "resident": [
+        155.5,
+        149
+      ],
+      "targetGround": 0.135,
+      "angleDegrees": [
+        0,
+        35
+      ],
+      "fov": 0.48,
+      "distance": 0.63,
+      "eyeLift": 0.012,
+      "playerHeight": 1.655,
+      "residentHeight": 1.695,
+      "targetZOffset": 0.018,
+      "sunDirection": [
+        -0.5199565489178251,
+        0.7563004347895638,
+        0.3970577282645209
+      ],
+      "daylight": [
+        0.82,
+        0.18
+      ],
+      "seed": 1337
+    },
+    "chromium": "156.0.8078.79",
+    "frames": {
+      "trigo-0-dia": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 118.7,
+          "medianYPrime": 111.23
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 113.24,
+          "medianYPrime": 98.6
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 108.2,
+          "medianYPrime": 105.33
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 48.44,
+          "medianYPrime": 40.33
+        }
+      },
+      "ebano-0-dia": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 116.05,
+          "medianYPrime": 104.39
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 112.4,
+          "medianYPrime": 95.87
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 98.64,
+          "medianYPrime": 82.59
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 46.27,
+          "medianYPrime": 36.82
+        }
+      },
+      "marfil-0-dia": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 121.5,
+          "medianYPrime": 123.79
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 113.49,
+          "medianYPrime": 101.45
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 111.7,
+          "medianYPrime": 117.45
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 49.4,
+          "medianYPrime": 41.1
+        }
+      },
+      "trigo-0-tarde": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 104.02,
+          "medianYPrime": 95.16
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 97.6,
+          "medianYPrime": 81.45
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 92.26,
+          "medianYPrime": 88.87
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 39.95,
+          "medianYPrime": 32.7
+        }
+      },
+      "ebano-0-tarde": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 101.95,
+          "medianYPrime": 88.59
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 96.67,
+          "medianYPrime": 79.52
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 83.61,
+          "medianYPrime": 67.09
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 38.14,
+          "medianYPrime": 29.44
+        }
+      },
+      "marfil-0-tarde": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 106.61,
+          "medianYPrime": 109.09
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 97.82,
+          "medianYPrime": 84.6
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 95.7,
+          "medianYPrime": 101.17
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 40.8,
+          "medianYPrime": 33.36
+        }
+      },
+      "trigo-35-dia": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 95.65,
+          "medianYPrime": 89.87
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 95.05,
+          "medianYPrime": 82.91
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 93.55,
+          "medianYPrime": 81.67
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 43.04,
+          "medianYPrime": 35.04
+        }
+      },
+      "ebano-35-dia": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 91.69,
+          "medianYPrime": 88.72
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 93.57,
+          "medianYPrime": 82.91
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 82.82,
+          "medianYPrime": 77.87
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 40.99,
+          "medianYPrime": 31.8
+        }
+      },
+      "marfil-35-dia": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 98.92,
+          "medianYPrime": 90.72
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 95.74,
+          "medianYPrime": 83.09
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 99.13,
+          "medianYPrime": 84.45
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 44.25,
+          "medianYPrime": 35.36
+        }
+      },
+      "trigo-35-tarde": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 80.62,
+          "medianYPrime": 73.51
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 79.74,
+          "medianYPrime": 66.87
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 77.85,
+          "medianYPrime": 65.84
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 35.63,
+          "medianYPrime": 26.81
+        }
+      },
+      "ebano-35-tarde": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 77.99,
+          "medianYPrime": 73.09
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 78.41,
+          "medianYPrime": 66.87
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 67.88,
+          "medianYPrime": 61.87
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 33.7,
+          "medianYPrime": 25.2
+        }
+      },
+      "marfil-35-tarde": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 83.85,
+          "medianYPrime": 75.09
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 80.4,
+          "medianYPrime": 67.18
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 83.32,
+          "medianYPrime": 68.01
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 36.59,
+          "medianYPrime": 26.99
+        }
+      }
+    },
+    "blink": [
+      {
+        "ms": 0,
+        "sclera": 393,
+        "iris": 370,
+        "pupilAndLimbus": 154,
+        "total": 917
+      },
+      {
+        "ms": 48,
+        "sclera": 126,
+        "iris": 115,
+        "pupilAndLimbus": 82,
+        "total": 323
+      },
+      {
+        "ms": 85,
+        "sclera": 0,
+        "iris": 0,
+        "pupilAndLimbus": 0,
+        "total": 0
+      },
+      {
+        "ms": 120,
+        "sclera": 109,
+        "iris": 106,
+        "pupilAndLimbus": 82,
+        "total": 297
+      },
+      {
+        "ms": 170,
+        "sclera": 397,
+        "iris": 373,
+        "pupilAndLimbus": 156,
+        "total": 926
+      }
+    ],
+    "gaze": {
+      "2390": {
+        "irisCentresPx": {
+          "imageLeft": [
+            196.565,
+            316.199
+          ],
+          "imageRight": [
+            320.101,
+            315.91
+          ]
+        },
+        "bands": {
+          "upper": {
+            "pixels": 149,
+            "meanYPrime": 116.05,
+            "medianYPrime": 104.39
+          },
+          "middle": {
+            "pixels": 103,
+            "meanYPrime": 112.4,
+            "medianYPrime": 95.87
+          },
+          "lower": {
+            "pixels": 144,
+            "meanYPrime": 98.64,
+            "medianYPrime": 82.59
+          },
+          "iris": {
+            "pixels": 374,
+            "meanYPrime": 46.27,
+            "medianYPrime": 36.82
+          }
+        }
+      },
+      "2590": {
+        "irisCentresPx": {
+          "imageLeft": [
+            196.708,
+            316.265
+          ],
+          "imageRight": [
+            320.21,
+            315.93
+          ]
+        },
+        "bands": {
+          "upper": {
+            "pixels": 145,
+            "meanYPrime": 116.07,
+            "medianYPrime": 103.01
+          },
+          "middle": {
+            "pixels": 104,
+            "meanYPrime": 114.38,
+            "medianYPrime": 98.06
+          },
+          "lower": {
+            "pixels": 145,
+            "meanYPrime": 98.7,
+            "medianYPrime": 82.45
+          },
+          "iris": {
+            "pixels": 371,
+            "meanYPrime": 44.81,
+            "medianYPrime": 34.63
+          }
+        }
+      }
+    }
+  },
+  "after": {
+    "htmlSha256": "8e891ebdbdda09a980d923cec71fecafde725d5fce2815863c58266376e58aed",
+    "camera": {
+      "dimensions": [
+        516,
+        492
+      ],
+      "player": [
+        156.62,
+        149
+      ],
+      "resident": [
+        155.5,
+        149
+      ],
+      "targetGround": 0.135,
+      "angleDegrees": [
+        0,
+        35
+      ],
+      "fov": 0.48,
+      "distance": 0.63,
+      "eyeLift": 0.012,
+      "playerHeight": 1.655,
+      "residentHeight": 1.695,
+      "targetZOffset": 0.018,
+      "sunDirection": [
+        -0.5199565489178251,
+        0.7563004347895638,
+        0.3970577282645209
+      ],
+      "daylight": [
+        0.82,
+        0.18
+      ],
+      "seed": 1337
+    },
+    "chromium": "156.0.8078.79",
+    "frames": {
+      "trigo-0-dia": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 79.04,
+          "medianYPrime": 75.3
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 95.44,
+          "medianYPrime": 88.16
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 102.77,
+          "medianYPrime": 97.77
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 39.23,
+          "medianYPrime": 33.54
+        }
+      },
+      "ebano-0-dia": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 75.52,
+          "medianYPrime": 73.51
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 95.1,
+          "medianYPrime": 85.45
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 93.86,
+          "medianYPrime": 81.24
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 37.14,
+          "medianYPrime": 30.3
+        }
+      },
+      "marfil-0-dia": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 81.43,
+          "medianYPrime": 80.67
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 95.61,
+          "medianYPrime": 88.36
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 106.42,
+          "medianYPrime": 111.11
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 40.38,
+          "medianYPrime": 34.61
+        }
+      },
+      "trigo-0-tarde": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 66.81,
+          "medianYPrime": 61.17
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 80.77,
+          "medianYPrime": 72.45
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 87.13,
+          "medianYPrime": 83.1
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 31.91,
+          "medianYPrime": 26.09
+        }
+      },
+      "ebano-0-tarde": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 63.85,
+          "medianYPrime": 59.87
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 80.53,
+          "medianYPrime": 71.88
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 79.16,
+          "medianYPrime": 64.48
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 30.11,
+          "medianYPrime": 23.63
+        }
+      },
+      "marfil-0-tarde": {
+        "upper": {
+          "pixels": 149,
+          "meanYPrime": 68.55,
+          "medianYPrime": 66.02
+        },
+        "middle": {
+          "pixels": 103,
+          "meanYPrime": 80.92,
+          "medianYPrime": 72.45
+        },
+        "lower": {
+          "pixels": 144,
+          "meanYPrime": 90.75,
+          "medianYPrime": 96.38
+        },
+        "iris": {
+          "pixels": 374,
+          "meanYPrime": 32.84,
+          "medianYPrime": 27.13
+        }
+      },
+      "trigo-35-dia": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 68.5,
+          "medianYPrime": 69.05
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 84.38,
+          "medianYPrime": 77.8
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 90.22,
+          "medianYPrime": 80.83
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 34.64,
+          "medianYPrime": 28.15
+        }
+      },
+      "ebano-35-dia": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 64.15,
+          "medianYPrime": 65.44
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 82.69,
+          "medianYPrime": 77.8
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 79.13,
+          "medianYPrime": 75.72
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 32.66,
+          "medianYPrime": 27.48
+        }
+      },
+      "marfil-35-dia": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 70.42,
+          "medianYPrime": 68.72
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 84.94,
+          "medianYPrime": 77.8
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 95.97,
+          "medianYPrime": 81.59
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 35.95,
+          "medianYPrime": 30.73
+        }
+      },
+      "trigo-35-tarde": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 56.02,
+          "medianYPrime": 54.72
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 69.97,
+          "medianYPrime": 61.98
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 74.82,
+          "medianYPrime": 63.87
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 28.09,
+          "medianYPrime": 22.38
+        }
+      },
+      "ebano-35-tarde": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 52.57,
+          "medianYPrime": 52.79
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 68.37,
+          "medianYPrime": 61.98
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 64.65,
+          "medianYPrime": 60.22
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 26.48,
+          "medianYPrime": 21.56
+        }
+      },
+      "marfil-35-tarde": {
+        "upper": {
+          "pixels": 81,
+          "meanYPrime": 57.54,
+          "medianYPrime": 56.08
+        },
+        "middle": {
+          "pixels": 62,
+          "meanYPrime": 70.53,
+          "medianYPrime": 61.98
+        },
+        "lower": {
+          "pixels": 79,
+          "meanYPrime": 80.38,
+          "medianYPrime": 64.73
+        },
+        "iris": {
+          "pixels": 266,
+          "meanYPrime": 29.15,
+          "medianYPrime": 23.7
+        }
+      }
+    },
+    "blink": [
+      {
+        "ms": 0,
+        "sclera": 393,
+        "iris": 370,
+        "pupilAndLimbus": 154,
+        "total": 917
+      },
+      {
+        "ms": 48,
+        "sclera": 126,
+        "iris": 115,
+        "pupilAndLimbus": 82,
+        "total": 323
+      },
+      {
+        "ms": 85,
+        "sclera": 0,
+        "iris": 0,
+        "pupilAndLimbus": 0,
+        "total": 0
+      },
+      {
+        "ms": 120,
+        "sclera": 109,
+        "iris": 106,
+        "pupilAndLimbus": 82,
+        "total": 297
+      },
+      {
+        "ms": 170,
+        "sclera": 397,
+        "iris": 373,
+        "pupilAndLimbus": 156,
+        "total": 926
+      }
+    ],
+    "gaze": {
+      "2390": {
+        "irisCentresPx": {
+          "imageLeft": [
+            196.565,
+            316.199
+          ],
+          "imageRight": [
+            320.101,
+            315.91
+          ]
+        },
+        "bands": {
+          "upper": {
+            "pixels": 149,
+            "meanYPrime": 75.52,
+            "medianYPrime": 73.51
+          },
+          "middle": {
+            "pixels": 103,
+            "meanYPrime": 95.1,
+            "medianYPrime": 85.45
+          },
+          "lower": {
+            "pixels": 144,
+            "meanYPrime": 93.86,
+            "medianYPrime": 81.24
+          },
+          "iris": {
+            "pixels": 374,
+            "meanYPrime": 37.14,
+            "medianYPrime": 30.3
+          }
+        }
+      },
+      "2590": {
+        "irisCentresPx": {
+          "imageLeft": [
+            196.708,
+            316.265
+          ],
+          "imageRight": [
+            320.21,
+            315.93
+          ]
+        },
+        "bands": {
+          "upper": {
+            "pixels": 145,
+            "meanYPrime": 74.94,
+            "medianYPrime": 71.09
+          },
+          "middle": {
+            "pixels": 104,
+            "meanYPrime": 97.21,
+            "medianYPrime": 88.2
+          },
+          "lower": {
+            "pixels": 145,
+            "meanYPrime": 94.03,
+            "medianYPrime": 81.24
+          },
+          "iris": {
+            "pixels": 371,
+            "meanYPrime": 35.74,
+            "medianYPrime": 28.81
+          }
+        }
+      }
+    }
+  }
+}
