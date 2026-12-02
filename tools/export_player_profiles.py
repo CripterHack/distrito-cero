@@ -4,40 +4,22 @@ import argparse
 import base64
 import copy
 import hashlib
-import io
 import json
 import os
-import struct
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
 from playwright.sync_api import sync_playwright
 from scipy.ndimage import distance_transform_edt
+from skinned_glb import SkinnedDocument, png, read_glb, rgb_image, write_with_tangents
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 from character_benchmark import FIX
 from qa_support import launch_options
-
-
-def read_glb(path):
-    data = path.read_bytes()
-    magic, version, total, size, kind = struct.unpack_from("<4s4I", data)
-    if (magic, version, total, kind) != (b"glTF", 2, len(data), 0x4E4F534A):
-        raise ValueError("Expected an embedded glTF 2.0 document")
-    length, kind = struct.unpack_from("<II", data, 20 + size)
-    if kind != 0x004E4942 or length + 28 + size != total:
-        raise ValueError("Expected one complete binary chunk")
-    return json.loads(data[20 : 20 + size]), data[28 + size :]
-
-
-def rgb_image(data):
-    with Image.open(io.BytesIO(data)) as image:
-        return np.array(image.convert("RGB"))
 
 
 def decode_bake(encoded):
@@ -55,13 +37,7 @@ def decode_bake(encoded):
     return pixels
 
 
-def png(pixels):
-    stream = io.BytesIO()
-    Image.fromarray(pixels).save(stream, format="PNG")
-    return stream.getvalue()
-
-
-class PlayerDocument:
+class PlayerDocument(SkinnedDocument):
     def __init__(self, neutral, profile):
         source, binary = neutral
         self.binary = bytearray()
@@ -99,24 +75,7 @@ class PlayerDocument:
             "appearance": profile["look"],
             "htmlSha256": profile["htmlSha256"],
         }
-        refs = [(skin, "inverseBindMatrices") for skin in self.doc["skins"]]
-        refs += [
-            (sampler, key)
-            for anim in self.doc["animations"]
-            for sampler in anim["samplers"]
-            for key in ("input", "output")
-        ]
-        remap = {}
-        for owner, key in refs:
-            old = owner[key]
-            if old not in remap:
-                accessor = copy.deepcopy(source["accessors"][old])
-                view = source["bufferViews"][accessor["bufferView"]]
-                start = view.get("byteOffset", 0)
-                accessor["bufferView"] = self.view(binary[start : start + view["byteLength"]])
-                remap[old] = len(self.doc["accessors"])
-                self.doc["accessors"].append(accessor)
-            owner[key] = remap[old]
+        self.copy_rig_accessors(source, binary)
         self.face_material = copy.deepcopy(next(m for m in source["materials"] if m["name"] == "face"))
         self.face_images = []
         for ref in source["images"]:
@@ -124,39 +83,6 @@ class PlayerDocument:
             start = view.get("byteOffset", 0)
             self.face_images.append(binary[start : start + view["byteLength"]])
         self.cached_textures = {}
-
-    def view(self, data, target=None):
-        self.binary.extend(b"\0" * (-len(self.binary) % 4))
-        item = {"buffer": 0, "byteOffset": len(self.binary), "byteLength": len(data)}
-        if target:
-            item["target"] = target
-        self.doc["bufferViews"].append(item)
-        self.binary.extend(data)
-        return len(self.doc["bufferViews"]) - 1
-
-    def accessor(self, values, kind, component, target, bounds=False):
-        dtype = {5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[component]
-        data = np.asarray(values, dtype=dtype)
-        entry = {
-            "bufferView": self.view(data.tobytes(), target),
-            "type": kind,
-            "componentType": component,
-            "count": len(data),
-        }
-        if bounds:
-            entry.update(min=data.min(axis=0).tolist(), max=data.max(axis=0).tolist())
-        self.doc["accessors"].append(entry)
-        return len(self.doc["accessors"]) - 1
-
-    def texture(self, name, data):
-        if name not in self.cached_textures:
-            i = len(self.doc["images"])
-            self.doc["images"].append(
-                {"bufferView": self.view(data), "mimeType": "image/png", "name": name}
-            )
-            self.doc["textures"].append({"source": i, "sampler": 0})
-            self.cached_textures[name] = i
-        return {"index": self.cached_textures[name]}
 
     def material(self, part, maps, baked):
         name, mat, tint = part["name"], part["material"], np.array(part["color"])
@@ -285,18 +211,6 @@ class PlayerDocument:
         self.doc["scenes"][0]["nodes"].append(index)
         self.doc["nodes"].append({"name": part["name"], "mesh": mesh, "skin": 0})
 
-    def write(self, path):
-        self.doc["buffers"] = [{"byteLength": len(self.binary)}]
-        data = json.dumps(self.doc, ensure_ascii=False, separators=(",", ":")).encode()
-        data += b" " * (-len(data) % 4)
-        self.binary.extend(b"\0" * (-len(self.binary) % 4))
-        path.write_bytes(
-            struct.pack("<4s4I", b"glTF", 2, 28 + len(data) + len(self.binary), len(data), 0x4E4F534A)
-            + data
-            + struct.pack("<II", len(self.binary), 0x004E4942)
-            + self.binary
-        )
-
 
 def export(project, html, output, mikk, neutral_file=None):
     source = html.read_bytes()
@@ -360,18 +274,7 @@ def export(project, html, output, mikk, neutral_file=None):
                 raw = staged / (file + "-sin-tangentes.glb")
                 doc.write(raw)
                 path = staged / (file + ".glb")
-                subprocess.run(
-                    [
-                        "node",
-                        "-e",
-                        TANGENTS,
-                        str(ROOT / "tools/export_human_tangents.cjs"),
-                        str(mikk),
-                        str(raw),
-                        str(path),
-                    ],
-                    check=True,
-                )
+                write_with_tangents(raw, path, mikk)
                 result = {
                     "sourceTriangles": sum(p["vertices"] // 3 for p in profile["drawn"]),
                     "file": file + ".glb",
@@ -396,11 +299,6 @@ def export(project, html, output, mikk, neutral_file=None):
                 target.unlink()
             raise
 
-
-TANGENTS = """const [helper,moduleDir,input,output]=process.argv.slice(1),fs=require('node:fs');
-const {loadGenerator,addTangents,decodeGlb,encodeGlb}=require(helper),src=decodeGlb(fs.readFileSync(input));
-const result=addTangents(src.document,src.binary,loadGenerator(moduleDir).generateTangents);
-fs.writeFileSync(output,encodeGlb(result.document,result.binary));"""
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

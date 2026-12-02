@@ -2,10 +2,10 @@ name: Current human authoring export
 on:
   pull_request:
     branches: [master]
-    paths: ['tools/export_current_human.py', 'tools/export_player_profiles.py', 'tools/qa/player_profile_buffers.js', 'tools/qa/validate_player_profiles.cjs', 'tests/player_profile_export.test.py', 'tools/prepare_native_face_atlas.py', 'tests/native_face_atlas.test.py', 'assets/native-face-atlas/**', 'assets/native-face-uv-source.json', 'tools/export_traits_glb.py', 'tools/export_human_tangents.cjs', 'tools/qa/validate_glb.cjs', 'tests/current_human_export.test.py', 'tests/glb-validation-contract.test.cjs', 'tests/human-tangents.test.cjs', 'tests/human-tangents-integration.cjs', 'tests/human-tangents-integration.cjs', '.github/workflows/human-export.yml', 'src/**', 'assets/anatomy-source/**', 'version.json', 'requirements-dev.txt']
+    paths: ['tools/export_current_human.py', 'tools/export_player_profiles.py', 'tools/skinned_glb.py', 'tools/export_market_resident.py', 'tests/market_resident_export.cjs', 'tools/qa/player_profile_buffers.js', 'tools/qa/validate_player_profiles.cjs', 'tests/player_profile_export.test.py', 'tools/prepare_native_face_atlas.py', 'tests/native_face_atlas.test.py', 'assets/native-face-atlas/**', 'assets/native-face-uv-source.json', 'tools/export_traits_glb.py', 'tools/export_human_tangents.cjs', 'tools/qa/validate_glb.cjs', 'tests/current_human_export.test.py', 'tests/glb-validation-contract.test.cjs', 'tests/human-tangents.test.cjs', 'tests/human-tangents-integration.cjs', 'tests/human-tangents-integration.cjs', '.github/workflows/human-export.yml', 'src/**', 'assets/anatomy-source/**', 'version.json', 'requirements-dev.txt']
   push:
     branches: [master]
-    paths: ['tools/export_current_human.py', 'tools/export_player_profiles.py', 'tools/qa/player_profile_buffers.js', 'tools/qa/validate_player_profiles.cjs', 'tests/player_profile_export.test.py', 'tools/prepare_native_face_atlas.py', 'tests/native_face_atlas.test.py', 'assets/native-face-atlas/**', 'assets/native-face-uv-source.json', 'tools/export_traits_glb.py', 'tools/export_human_tangents.cjs', 'tools/qa/validate_glb.cjs', 'tests/current_human_export.test.py', 'tests/glb-validation-contract.test.cjs', 'tests/human-tangents.test.cjs', 'tests/human-tangents-integration.cjs', 'tests/human-tangents-integration.cjs', '.github/workflows/human-export.yml', 'src/**', 'assets/anatomy-source/**', 'version.json', 'requirements-dev.txt']
+    paths: ['tools/export_current_human.py', 'tools/export_player_profiles.py', 'tools/skinned_glb.py', 'tools/export_market_resident.py', 'tests/market_resident_export.cjs', 'tools/qa/player_profile_buffers.js', 'tools/qa/validate_player_profiles.cjs', 'tests/player_profile_export.test.py', 'tools/prepare_native_face_atlas.py', 'tests/native_face_atlas.test.py', 'assets/native-face-atlas/**', 'assets/native-face-uv-source.json', 'tools/export_traits_glb.py', 'tools/export_human_tangents.cjs', 'tools/qa/validate_glb.cjs', 'tests/current_human_export.test.py', 'tests/glb-validation-contract.test.cjs', 'tests/human-tangents.test.cjs', 'tests/human-tangents-integration.cjs', 'tests/human-tangents-integration.cjs', '.github/workflows/human-export.yml', 'src/**', 'assets/anatomy-source/**', 'version.json', 'requirements-dev.txt']
   workflow_dispatch:
 permissions:
   contents: read
@@ -60,6 +60,13 @@ jobs:
           neutral=$(python3 -c 'import json; print(json.load(open("artifacts/human-export/source-manifest.json"))["file"])')
           python3 tools/export_player_profiles.py --neutral "artifacts/human-export/$neutral" --output artifacts/playable-profiles
           node tools/qa/validate_player_profiles.cjs artifacts/playable-profiles artifacts/gltf-tools/node_modules/gltf-validator index.html
+      - name: Export and verify the resident's street meshes and animation
+        run: |
+          python3 tools/export_market_resident.py --output artifacts/playable-profiles/resident
+          node tests/market_resident_export.cjs artifacts/playable-profiles/resident
+          for lod in lod0 lod1; do
+            node tools/qa/validate_glb.cjs "artifacts/playable-profiles/resident/$lod" artifacts/gltf-tools/node_modules/gltf-validator
+          done
       - name: Upload the editable player models and validation reports
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
