@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),cryp
 const zlib=require('node:zlib');
 const assert=require('node:assert/strict'),{test}=require('node:test');
 const root=path.resolve(__dirname,'..');
-for(const name of ['core','character-motion','skin-rig','crowd-geometry','hero-asset'])vm.runInThisContext(fs.readFileSync(path.join(root,'src',name+'.js'),'utf8'));
+for(const name of ['core','character-motion','skin-rig','crowd-geometry','hero-asset','hair-geometry'])vm.runInThisContext(fs.readFileSync(path.join(root,'src',name+'.js'),'utf8'));
 DC.Renderer=class {};
 vm.runInThisContext(fs.readFileSync(path.join(root,'src/realism-renderer.js'),'utf8'));
 const castSource=fs.readFileSync(path.join(root,'src/cast-renderer.js'),'utf8');
