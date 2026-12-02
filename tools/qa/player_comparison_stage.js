@@ -81,9 +81,11 @@
     const [distance, height, lift, fov] =
       view === 'street' || view === 'back'
         ? [3.36, 0.99, 0.16, 0.7]
-        : view === 'clothes'
-          ? [1.43, 1.1, 0.035, 0.72]
-          : [0.84, who === 'resident' ? 1.704 : 1.59, 0.012, 0.54]
+        : view === 'neckline'
+          ? [0.93, 1.445, 0.025, 0.54]
+          : view === 'clothes'
+            ? [1.43, 1.1, 0.035, 0.72]
+            : [0.84, who === 'resident' ? 1.704 : 1.59, 0.012, 0.54]
     const x = group ? (p.x + ped.x) / 2 : focus.x,
       z = group ? (p.z + ped.z) / 2 : focus.z
     const target = [x, ground + height, z],
