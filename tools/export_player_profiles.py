@@ -37,6 +37,16 @@ def decode_bake(encoded):
     return pixels
 
 
+def fitted_chart(part, source):
+    name = part["name"]
+    with np.load(ROOT / "tools/data/fitted-cloth-uv.npz", allow_pickle=False) as charts:
+        coordinates = charts[name]
+        if (hashlib.sha256(source).hexdigest() != charts[name + "_source"].item()
+                or coordinates.shape != (part["vertices"], 2) or coordinates.dtype != np.dtype("<u2")):
+            raise ValueError("Regenerate fitted clothing charts for " + name)
+        return base64.b64encode(coordinates.tobytes()).decode("ascii")
+
+
 class PlayerDocument(SkinnedDocument):
     def __init__(self, neutral, profile):
         source, binary = neutral
@@ -96,6 +106,19 @@ class PlayerDocument(SkinnedDocument):
             orm[:, :, 1] = baked[:, :, 3]
             pbr["metallicRoughnessTexture"] = self.texture("Piel · rugosidad", png(orm))
             m["normalTexture"].update(self.texture("Piel · normal", self.face_images[1]))
+        elif mat in (31, 32):
+            orm = np.zeros_like(baked[:, :, :3])
+            orm[:, :, 0] = 255
+            orm[:, :, 1] = baked[:, :, 3]
+            m = {
+                "pbrMetallicRoughness": {
+                    "baseColorTexture": self.texture(name + " · tejido", png(baked[:, :, :3])),
+                    "metallicRoughnessTexture": self.texture(name + " · rugosidad", png(orm)),
+                    "metallicFactor": 0,
+                    "roughnessFactor": 1,
+                },
+                "normalTexture": self.texture(name + " · relieve", png(maps)),
+            }
         elif mat == 41:
             m = {
                 "pbrMetallicRoughness": {
@@ -265,11 +288,19 @@ def export(project, html, output, mikk, neutral_file=None):
                     ]
                     maps[0][:, :, 1] = 255 - maps[0][:, :, 1]
                 for part in profile["drawn"]:
+                    fitted = part["material"] in (31, 32)
+                    if fitted:
+                        source_blob = page.evaluate("n=>DC.HeroAsset.parts.find(p=>p.name===n).data", part["name"])
+                        page.evaluate("args=>setFittedChart(...args)", [part["key"], fitted_chart(part, base64.b64decode(source_blob))])
                     data = base64.b64decode(page.evaluate("k=>readProfilePart(k)", part["key"]))
                     baked = None
-                    if part["material"] in (40, 41, 54, 55, 56, 57):
+                    if fitted or part["material"] in (40, 41, 54, 55, 56, 57):
                         baked = decode_bake(page.evaluate("k=>readProfileColor(k)", part["key"]))
-                    doc.add(part, data, maps, baked)
+                    part_maps = maps
+                    if fitted:
+                        normal = decode_bake(page.evaluate("k=>readProfileColor(k,true)", part["key"]))
+                        part_maps = normal[:, :, :3]
+                    doc.add(part, data, part_maps, baked)
                 page.close()
                 raw = staged / (file + "-sin-tangentes.glb")
                 doc.write(raw)
