@@ -1,3 +1,15 @@
+# Consistencia del reparto · v0.20.33
+
+La revisión compara el mismo rostro en dos cámaras y dos luces, separando la contribución de iris y esclerótica mediante un segundo render de control. El residente se compara con sus mapas originales de 4K y el peatón nativo con el plano real de la acera durante quince muestras de marcha. [Párpado y mirada](../../qa/player-eye-contact/README.md) · [Materiales del residente](../../qa/market-resident-material-v02033/README.md) · [Apoyo del reparto](../../qa/native-crowd-ground/README.md).
+
+# Jugador personalizable · v0.20.32
+
+La prueba `tests/player_identity_browser.py` recorre el creador, la edición, la cancelación, el catálogo, la exportación y la reimportación mediante los controles de la versión jugable. La regresión verifica también una apariencia de versión 1 sin el campo de corte. `tests/player_tailoring.test.py` compara la respuesta de los tintes y el relieve de las prendas entalladas desde una cámara fija. El benchmark cervical mantiene el corte entallado para comparar la misma prenda entre versiones.
+
+La geometría de iris, pupilas, párpados y cejas tiene regresiones independientes. Las mediciones del parpadeo separan el material ocular de la piel para determinar en qué fotograma se oculta la córnea. [Galería del parpadeo](../../qa/player-eye-fit/README.md) · [Criterios jugables](../../specs/008-jugador-personalizable/README.md).
+
+El HTML de v0.20.32 se comparó con v0.20.31 usando 40 vistas comunes dentro de 91 capturas. En el plano frontal compartido permanecieron idénticos los píxeles del residente en su máscara. En primer plano, el escote de la camiseta del jugador todavía muestra facetas radiales. [Cartas de rostro, calle y marcha](../../qa/player-fidelity/README.md).
+
 # Frenada del residente · v0.20.31
 
 Los apoyos se comparan en el renderer de producción siguiendo por separado un vértice de talón y otro de puntera en las dos mallas de calle. La maniobra comprende los últimos centímetros de marcha, la llegada y la preparación de la media vuelta. [Especificación y evidencia](../../specs/007-mercado-braking/README.md).

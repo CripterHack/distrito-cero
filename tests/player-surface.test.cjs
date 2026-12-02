@@ -97,3 +97,25 @@ test('boarding and exiting at a real curb preserve both street endpoints, the do
  for(let i=0;i<18;i++){sim.step(1/60,{});const next=sample();assert.ok(Math.abs(next-last)<.017);last=next;}
  close(last,r.playerSurface(p.x,p.z).lift);
 });
+
+test('standing native pedestrians and their shadows use the street even when the rig falls back',()=>{
+ const r=renderer(),parent=Object.getPrototypeOf(D.CastRenderer.prototype);
+ const original=Object.getOwnPropertyDescriptor(parent,'renderPerson');
+ const batches={shoe:[],smoke:[]},person={x:155.5,z:138.595,y:0};
+ parent.renderPerson=function(n){
+  this.add(batches,'shoe',n.x,.015+n.y,n.z,1,1,1,[1,1,1],0);
+  this.add(batches,'smoke',n.x,-.010,n.z,1,1,1,[0,0,0],37);
+  if(n.fail)throw Error('interrupted draw');
+ };
+ try{
+  r.renderPerson(person);close(batches.shoe[1],.145);close(batches.smoke[1],.148);
+  r.renderPerson({...person,x:162.8});close(batches.shoe[17],-.027);close(batches.smoke[17],-.024);
+  r.renderPerson({...person,seated:true,y:-.29});close(batches.shoe[33],-.275);
+  r.previewStudio=true;r.renderPerson(person);close(batches.shoe[49],.015);r.previewStudio=false;
+  assert.throws(()=>r.renderPerson({...person,fail:true}),/interrupted draw/);
+  assert.ok(!r.playerSurfaceFrame);
+  assert.equal(person.y,0);
+ }finally{
+  if(original)Object.defineProperty(parent,'renderPerson',original);else delete parent.renderPerson;
+ }
+});

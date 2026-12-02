@@ -41,21 +41,51 @@ function fixture(){
  return {renderer,calls,creations,deleted,uploads,draws,textureUploads};
 }
 function part(renderer,lod,name){return renderer.lodParts[lod].find(p=>p.name===name);}
-function snapshot(renderer,lod,excludeJacket=false){
+function unchangedMeshHash(renderer,lod){
  const h=crypto.createHash('sha256');
- for(const p of renderer.lodParts[lod])if(!excludeJacket||p.name!=='jacket'){
+ for(const p of renderer.lodParts[lod])if(!Object.hasOwn(portraitUpdates[lod],p.name)){
   const data=renderer.meshes[p.key].data;h.update(p.name+':'+p.vertices+':');h.update(Buffer.from(data.buffer,data.byteOffset,data.byteLength));
  }
  return h.digest('hex');
 }
 const sourceBefore='df11a1ce85b35ea16c288d4380661af0f69fa318a321c86cbae039382daaec4b';
 const built=fixture();
-// Regression cases
-// Frozen on the pre-policy v0.20.24 constructor, including face seam welding.
-const baseline={lod0:'3c2883002e8cf02cd3768be0000dd687496cef0845f2fd5acaefaee0607db3db',
- otherLod1:'78ecb683cd05bc4d2b0355ee57682ac8b03fae49d9fec4f19abfc1c4bc25926e',
- otherLod2:'31a43771ad8e45c9dd2b2bc818c88eec8f9fbbfd922e26591164d373222f271c',
- legacyJacket:'3d7125a498abde6def16c410be2e4b768cc20a0faa866de94a7c278972c9525f'};
+// Frozen from the 137c913 constructor. Hash every unchanged part, including
+// names, vertex counts and ordering. The reduced eyes still use the original
+// decode, so only LOD0 eye buffers belong to the deliberate portrait update.
+const unchangedMeshes = [
+ '337519b48084243be3afd4f21d06ece61de184e0cf4a9ea2079635ea7b8da05e',
+ 'cc18b9aa5eb71bb8f75ec98d2cbc50f43fd67ee85c7e6740f130acc141ee8fe1',
+ '03d34cd004ebcb63457d6a6bc5c1fc4b74a6a72775c00e6282c4ba6fe839d48b',
+];
+const legacyJacket = '3d7125a498abde6def16c410be2e4b768cc20a0faa866de94a7c278972c9525f';
+// player-eyes.test.cjs checks corneal shape/socket fit; player-groom.test.cjs
+// checks brow clearance. Pin their resulting GPU buffers and budgets as well.
+const portraitUpdates = [
+ {
+  hair: [96, '226a9c0fb1dcc46c2562040505d765455c3f94f66faa3dc99d90df6a2d4e79cd'],
+  eye: [2176, 'b6a1fd6d0bb5d66df4ad32f563ecb148e08a72747c243e7d2c827121043370fd'],
+  iris: [1664, 'ddc7f910a23182761c26cfca79646f81683ef5a3d2a9717e38f74a36288afe69'],
+  pupil: [2464, 'b59368b782b97e723494d357521c8ea7b214c44ec57498f653a355ebeec8b829'],
+ },
+ {
+  hair: [8, '00e8d19de2419b147e0b0e3d0ce30b269dd01e6e06a36c16adb83b5b97fd295b'],
+ },
+ {
+  hair: [4, '304b13476c3f72542e7a1394130dde7d6f9df682b298833cc3b49e55ce022eb4'],
+ },
+];
+const triangleBudgets = [77467, 16808, 9123];
+test('the six updated brow and ocular meshes match their fitted buffers and budgets',()=>{
+ for(const [lod, updates] of portraitUpdates.entries()){
+  for(const [name,[triangles,sha]] of Object.entries(updates)){
+   const p=part(built.renderer,lod,name);
+   assert.ok(p, `Missing ${name} in LOD${lod}`);
+   assert.equal(p.vertices/3,triangles, `${name} LOD${lod} triangle count`);
+   assert.equal(hash(built.renderer.meshes[p.key].data),sha, `${name} LOD${lod} geometry`);
+  }
+ }
+});
 test('preserves the authored lateral occluders and their posterior transition in every reduced jacket', () => {
  const renderer = built.renderer;
  const full = renderer.meshes[part(renderer, 0, 'jacket').key].data;
@@ -100,7 +130,7 @@ test('far jacket reuses the intermediate entry, mesh and detailed 3965-triangle 
  const r=built.renderer,a=part(r,1,'jacket'),b=part(r,2,'jacket');
  assert.equal(b,a);assert.equal(b.key,'crowd1_jacket');assert.equal(b.vertices/3,3965);
  assert.equal(hash(r.meshes[b.key].data),'1b5cdc0cdd8ac52f9c32f469df539cc9c1287ea3734c8e5932e832cbb2837069');
- assert.equal(r.visualStats.lodTriangles[2],9119);
+ assert.equal(r.visualStats.lodTriangles[2],triangleBudgets[2]);
 });
 test('the constructor reduces jacket once and allocates no LOD2 jacket resource or queue',()=>{
  const r=built.renderer,source=DC.Realism.decode(DC.HeroAsset.parts.find(p=>p.name==='jacket')),sourceHash=hash(source);
@@ -110,14 +140,14 @@ test('the constructor reduces jacket once and allocates no LOD2 jacket resource 
  for(const store of [r.meshes,r.static,r.dynamic])assert.equal(Object.hasOwn(store,'crowd2_jacket'),false);
  const keys=Object.keys(r.meshes).filter(k=>r.meshes[k]===r.meshes.crowd1_jacket);assert.deepEqual(keys,['crowd1_jacket']);
 });
-test('every LOD0 part and every other LOD1 part retains its pre-policy bytes',()=>{
+test('every unedited LOD0 and LOD1 part retains its bytes from the previous release',()=>{
  const source = built.renderer.meshes[part(built.renderer,0,'jacket').key].data;
- assert.equal(hash(DC.CrowdGeometry.reduce(source,.027)),baseline.legacyJacket);
- assert.equal(snapshot(built.renderer,0),baseline.lod0);assert.equal(snapshot(built.renderer,1,true),baseline.otherLod1);
- assert.deepEqual(Array.from(built.renderer.visualStats.lodTriangles.slice(0,2)),[77481,16802]);
+ assert.equal(hash(DC.CrowdGeometry.reduce(source,.027)),legacyJacket);
+ assert.equal(unchangedMeshHash(built.renderer,0),unchangedMeshes[0]);assert.equal(unchangedMeshHash(built.renderer,1),unchangedMeshes[1]);
+ assert.deepEqual(Array.from(built.renderer.visualStats.lodTriangles.slice(0,2)),triangleBudgets.slice(0,2));
 });
 test('other LOD2 parts including welded face and canonical source remain unchanged',()=>{
- assert.equal(snapshot(built.renderer,2,true),baseline.otherLod2);
+ assert.equal(unchangedMeshHash(built.renderer,2),unchangedMeshes[2]);
  assert.equal(hash(Buffer.from(fs.readFileSync(path.join(root,'src/hero-asset.js')))),sourceBefore);
  const face=built.calls.filter(c=>c.options.weldUVSeams);assert.equal(face.length,2);
  assert.equal(face[0].options.clusterUV,face[1].options.clusterUV);
@@ -137,7 +167,7 @@ test('native renderPerson, upload and draw share one jacket batch with two indep
  assert.deepEqual([queue[15],queue[31]],[201,202]);assert.deepEqual([packed[15],packed[31]],[201,202]);
  assert.deepEqual([packed[0],packed[2],packed[16],packed[18]],[20,0,60,0]);
  assert.equal(r.castCursor,3);assert.deepEqual(Array.from(r.castStats.lod),[0,1,1]);assert.equal(r.castStats.actors,2);
- assert.equal(r.castStats.triangles,16802+9119);assert.equal(r.castStats.paletteRows,3);
+ assert.equal(r.castStats.triangles,triangleBudgets[1]+triangleBudgets[2]);assert.equal(r.castStats.paletteRows,3);
  const distinctKeys=new Set([...r.lodParts[1],...r.lodParts[2]].map(p=>p.key));
  assert.equal(r.castStats.drawBatches,distinctKeys.size);
  assert.equal(textureUploads.length,3);assert.ok(textureUploads.every(t=>t.height===3&&t.data.every(Number.isFinite)));
@@ -149,7 +179,7 @@ test('native renderPerson, upload and draw share one jacket batch with two indep
  // A second frame clears the shared queue, without a stale far actor/slot.
  sim.time+=.016;sim.peds=[near];r.updateDynamic(sim);
  assert.equal(mesh.dynamicCount,1);assert.equal(r.dynamic[key].length,16);assert.equal(r.dynamic[key][15],201);
- assert.equal(r.castStats.triangles,16802);assert.deepEqual(Array.from(r.castStats.lod),[0,1,0]);
+ assert.equal(r.castStats.triangles,triangleBudgets[1]);assert.deepEqual(Array.from(r.castStats.lod),[0,1,0]);
 });
 test('per-part reuse leaves balanced and eco actor LOD hysteresis unchanged',()=>{
  for(const [quality,distances]of [['balanced',[20,50,40,36,10,18,20]],['eco',[20,30,23,22,7,10,11]]]){

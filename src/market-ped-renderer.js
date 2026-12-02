@@ -2,6 +2,9 @@
 'use strict';
 (function(D){
  const model='mercado-higgsfield',material=52,atlasUnit=11;
+ // market_ped_atlas.py packs body V into the upper 475 intervals of a 503-interval chart.
+ // The separate finger-wall chart ends at 19/503; the body starts at 28/503.
+ const bodyVScale=503/475,chartSplit=23.5/503;
  const wrap=value=>value-Math.floor(value);
  class MarketPedRenderer extends D.Renderer{
   constructor(...args){
@@ -23,6 +26,7 @@
    g.activeTexture(g.TEXTURE0+atlasUnit);
    g.bindTexture(g.TEXTURE_2D,this.marketPedLoaded?this.marketPedTexture:this.white);
    g.uniform1i(this.uniform(program,'uMarketPedAtlas'),atlasUnit);
+   g.uniform2f(this.uniform(program,'uMarketPedBodyUV'),this.playerOutfitLoaded?bodyVScale:0,chartSplit);
   }
   updateDynamic(sim){
    super.updateDynamic(sim);

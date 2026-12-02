@@ -2,7 +2,28 @@
 'use strict';
 (function(D){
  const Base=D.Renderer;
- function decode(part){
+ // The HM08 lid opening is wider at the temporal corner and slightly below
+ // the old globe centre. Fit the ocular surfaces in metres before building LODs.
+ function fitEyes(data,part){
+  const iris=part==='iris',globe=part==='eye';
+  for(let i=0;i<data.length;i+=16){
+   const side=Math.sign(data[i]),x=data[i]-side*.0307781,y=data[i+1]-1.6708135,z=data[i+2];
+   data[i]=side*.03365+x;data[i+1]=1.66845+y;
+   if(globe){data[i+2]=z+.0016;continue;}
+   // The iris, pupil and limbus share an aspherical tear surface. Their
+   // front faces follow its curvature and retain a small separation in depth.
+   const pupil=!iris&&z>.10019,rx=.0126,ry=.0122,capRadius=.0068;
+   const sphere=Math.sqrt(Math.max(.01,1-(x/rx)**2-(y/ry)**2));
+   const cap=Math.max(0,1-(x*x+y*y)/(capRadius*capRadius)),height=.00135;
+   const originalMid=iris?.1000:pupil?.10063:.0995;
+   data[i+2]=.0892+rx*sphere+height*cap*cap+(iris?.00013:pupil?.00027:0)+(z-originalMid)*.07;
+   const slopeX=x/(rx*sphere)+4*height*x*cap/(capRadius*capRadius);
+   const slopeY=rx*y/(ry*ry*sphere)+4*height*y*cap/(capRadius*capRadius);
+   const length=Math.hypot(slopeX,slopeY,1);
+   data[i+3]=slopeX/length;data[i+4]=slopeY/length;data[i+5]=1/length;
+  }
+ }
+ function decode(part,portrait=true){
   const raw=atob(part.data),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
   if(bytes.length!==part.vertices*24)throw new Error('Corrupt hero asset size');
   const view=new DataView(bytes.buffer),out=new Float32Array(part.vertices*16);
@@ -13,6 +34,7 @@
    for(let j=0;j<2;j++)out[o+6+j]=view.getUint16(b+12+j*2,true)/65535;
    for(let j=0;j<4;j++){out[o+8+j]=view.getUint8(b+16+j);out[o+12+j]=view.getUint8(b+20+j)/255;}
   }
+  if(portrait&&(part.name==='eye'||part.name==='iris'||part.name==='pupil'))fitEyes(out,part.name);
   D.SkinRig.validate(out);return out;
  }
  class RealismRenderer extends Base{

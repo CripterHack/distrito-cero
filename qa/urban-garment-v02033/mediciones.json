@@ -1,0 +1,172 @@
+{
+  "chromium": "156.0.8078.79",
+  "htmlSha256": {
+    "v0.20.32": "2e2ed5da2a862438c97a866afe8c97da3b73a308c83aa11b3cda78479682a221",
+    "v0.20.33": "ae3886c4f679b57aca5b7aafe5770b2d075b4dd2c1d595073a3bb7e5554ee2b2"
+  },
+  "pngSha256": {
+    "v0.20.32": {
+      "day-neck": "43cfea5c4e2db30145b6767ef7cca36134b028630c218764a84a4b39c5554704",
+      "raking-neck": "7cb91e90a18fcfc4cce645b677de08795162113887fba80bb2f304b39dfde2cf",
+      "night-neck": "cb1d84c7c4e48a3bbec82c2fb8231821c6808426706b4598ef7f237320ca0258"
+    },
+    "v0.20.33": {
+      "day-neck": "97b15754025695f3d30d6778575259776517adf2cb48fc0b1e576f31e6f8b1db",
+      "raking-neck": "afe442e3163053039ac59962f8dfd326f4ee2a73a13a4d394bb2744ee39348ed",
+      "night-neck": "21f5f0fde1b5426ed823285189a39471e7408c92caec99c475614291bfa2a57f"
+    }
+  },
+  "pngTintesSha256": {
+    "0": "e98b5997431a4a83f9285ea6b856c4be6fe1ad0981f805d49c3ddfb4587ee78c",
+    "5": "97b15754025695f3d30d6778575259776517adf2cb48fc0b1e576f31e6f8b1db",
+    "6": "ce02245812e0055b9c5744b99a07e3873eb831d8d07829339c4f5fe5c1bb78d9"
+  },
+  "tintes": {
+    "solapaIzquierda": {
+      "rectanguloXYXY": [
+        278,
+        244,
+        290,
+        253
+      ],
+      "medianaRGB": {
+        "0": [
+          24.0,
+          43.0,
+          52.0
+        ],
+        "5": [
+          31.0,
+          30.0,
+          41.0
+        ],
+        "6": [
+          34.0,
+          52.0,
+          50.5
+        ]
+      },
+      "medianaMaximaDiferenciaDeCanalFrenteAPetroleo": {
+        "0": 0.0,
+        "5": 13.0,
+        "6": 10.0
+      }
+    },
+    "solapaDerecha": {
+      "rectanguloXYXY": [
+        471,
+        246,
+        483,
+        253
+      ],
+      "medianaRGB": {
+        "0": [
+          25.0,
+          49.0,
+          50.0
+        ],
+        "5": [
+          43.0,
+          22.0,
+          30.0
+        ],
+        "6": [
+          52.0,
+          66.0,
+          47.0
+        ]
+      },
+      "medianaMaximaDiferenciaDeCanalFrenteAPetroleo": {
+        "0": 0.0,
+        "5": 27.0,
+        "6": 25.0
+      }
+    },
+    "camiseta": {
+      "rectanguloXYXY": [
+        360,
+        273,
+        400,
+        279
+      ],
+      "medianaRGB": {
+        "0": [
+          88.0,
+          103.0,
+          108.0
+        ],
+        "5": [
+          88.0,
+          103.0,
+          108.0
+        ],
+        "6": [
+          88.0,
+          103.0,
+          108.0
+        ]
+      },
+      "medianaMaximaDiferenciaDeCanalFrenteAPetroleo": {
+        "0": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      }
+    }
+  },
+  "vaquero": {
+    "v0.20.32": {
+      "fuenteSha256": "7186988993b69d4e6ea0ac1cdf69c8ccde107aa2bf0721327e5bc1e8ab5d6212",
+      "triangulos": {
+        "jacket": 4085,
+        "shirt": 794,
+        "jeans": 1782,
+        "shoes": 865
+      },
+      "aristasVaqueroDesde2mm": 2728,
+      "reposoDeMallaMm": 135.746,
+      "sentado": {
+        "longitudAristaMm": 232.684,
+        "mayorAlargamientoVaqueroMm": 96.939,
+        "percentil99Factor": 1.835
+      },
+      "agachado": {
+        "longitudAristaMm": 203.246,
+        "mayorAlargamientoVaqueroMm": 67.5,
+        "percentil99Factor": 1.649
+      },
+      "carrera": {
+        "longitudAristaMm": 164.107,
+        "mayorAlargamientoVaqueroMm": 53.131,
+        "percentil99Factor": 1.403
+      },
+      "picoMarcha12FasesMm": 194.535
+    },
+    "v0.20.33": {
+      "fuenteSha256": "cb993469e30f8d6056353550f5852b1a5b1373181d4daab6a29180b0d09377e7",
+      "triangulos": {
+        "jacket": 5165,
+        "shirt": 870,
+        "jeans": 1782,
+        "shoes": 865
+      },
+      "aristasVaqueroDesde2mm": 2728,
+      "reposoDeMallaMm": 135.746,
+      "sentado": {
+        "longitudAristaMm": 199.684,
+        "mayorAlargamientoVaqueroMm": 71.814,
+        "percentil99Factor": 1.657
+      },
+      "agachado": {
+        "longitudAristaMm": 178.076,
+        "mayorAlargamientoVaqueroMm": 50.544,
+        "percentil99Factor": 1.639
+      },
+      "carrera": {
+        "longitudAristaMm": 152.859,
+        "mayorAlargamientoVaqueroMm": 53.131,
+        "percentil99Factor": 1.353
+      },
+      "picoMarcha12FasesMm": 172.198
+    }
+  }
+}

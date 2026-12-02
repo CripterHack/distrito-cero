@@ -1,3 +1,15 @@
+# Candidata v0.20.33 · Jugador y residentes en la calle
+
+La revisión compara al jugador con el civil del Mercado y a los peatones del reparto con la superficie de las aceras. Los dos modelos de calle del civil conservan 9.773 y 5.331 triángulos, comparten los mapas de mayor resolución que usa el jugador urbano y se pueden revisar individualmente en glTF. [Criterios y comparación](../../specs/009-coherencia-personajes/README.md).
+
+## Registro anterior
+
+# Candidata v0.20.32 · Jugador personalizable
+
+El creador y la partida comparten dos cortes. Urbano usa las prendas del residente ajustadas al rig nativo de 49 huesos. Entallado sigue la silueta original y añade volumen en mangas y rodillas. El rostro incorpora iris curvos y párpados articulados. El guardado de apariencia sigue en versión 1. La candidata parte de la integración de #75 en `137c913`. [Criterios de aceptación](../../specs/008-jugador-personalizable/README.md) · [Mediciones de ojos y parpadeo](../../qa/player-eye-fit/README.md).
+
+## Registro anterior
+
 # Candidata v0.20.31 · Frenada del residente
 
 El residente de Higgsfield usa una de dos nuevas acciones según el pie que sostiene el cuerpo en su último paso. La frenada recorre los últimos 16,53 cm de la acera en unos 0,49 s. De noche, las baldas y los productos de los comercios de esquina reciben luz de la tira superior del escaparate. El sedán distante conserva los ejes, pivotes y medidas de neumático del coche cercano. [Especificación del paso final](../../specs/007-mercado-braking/README.md).
