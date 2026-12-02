@@ -16,3 +16,15 @@ node tools/qa/validate_glb.cjs artifacts/residente-calle/lod1 artifacts/gltf-too
 ```
 
 La comparación comprueba todas las esquinas contra los búferes nativos del juego, incluyendo los índices y pesos de las articulaciones. Contrasta las matrices de reposo y los fotogramas clave de las seis acciones con el GLB de autoría. Cada modelo tiene un manifiesto de procedencia y su propio informe de validación.
+
+## Comparar los tres personajes en Blender
+
+Tras exportar los [dos perfiles del jugador](jugador-portatil.md), la receta siguiente reúne a Nómada, el residente y Aurora en una escena editable. Cada personaje conserva su tamaño original en metros. La cámara y las tres luces se comparten. El archivo de Blender incorpora sus texturas y al reabrirlo se comprueban las tres armaduras.
+
+```sh
+blender -b --python-exit-code 1 -P tools/qa/assemble_cast_studio.py -- \
+  artifacts/perfiles-jugador/nomada-urbano.glb \
+  artifacts/residente-calle/lod0/residente-mercado-lod0.glb \
+  artifacts/perfiles-jugador/aurora-entallado.glb \
+  artifacts/reparto.blend --render artifacts/reparto.png
+```
