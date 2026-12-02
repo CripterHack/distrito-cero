@@ -10,3 +10,11 @@ En v0.20.32 el perfil Ébano muestra más blanco del ojo bajo el párpado superi
 | Un peatón cambia entre calzada y acera | Comparar el plano de apoyo de los zapatos y la sombra con la superficie de la calle. Conservar los asientos y la posición de simulación. |
 
 El creador, las partidas y la escala en metros se mantienen. La comparación de calle fija la pareja de personajes, sus posiciones, la cámara y las luces de cada toma. El coste en hardware físico y la aprobación artística se evalúan aparte.
+
+## Qué se aprecia en el juego
+
+- Con el tono Ébano, la sombra del párpado superior llega hasta el iris y el blanco inferior conserva el 95 % de su luminancia diurna. Se repite la toma con los tonos Trigo y Marfil, al girar la vista y durante el parpadeo. [Retratos y medidas de la abertura del ojo](../../qa/player-eye-contact/README.md).
+- En el residente se distinguen mejor el borde del párpado, el puente de la nariz y los pliegues de la chaqueta. En la cara, el error angular medio del mapa de normales respecto al original 4K baja de 7,87° a 2,10°. Persiste pigmento oscuro alrededor de los ojos. [Material bajo luz diurna y lateral](../../qa/market-resident-material-v02033/README.md).
+- En las quince muestras de marcha de otro residente, la suela de apoyo queda a la altura de la acera. En la revisión anterior se hundía 13 cm. [Fotos y medidas de la suela y la sombra](../../qa/native-crowd-ground/README.md).
+
+Para inspeccionar la geometría y las acciones del civil en otro motor, se pueden reconstruir sus dos mallas de calle. La escena de Blender reúne a los tres personajes en reposo bajo la misma iluminación y conserva las acciones importadas. [Receta de exportación y escena](../../assets/mercado-20261126/residente-de-calle.md).
