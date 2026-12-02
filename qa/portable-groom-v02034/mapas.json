@@ -1,0 +1,70 @@
+{
+  "aurora-entallado": {
+    "root": {
+      "visibleTexels": 258188,
+      "discardedTexels": 3956,
+      "colorMin": [
+        106,
+        63,
+        40
+      ],
+      "colorMax": [
+        124,
+        74,
+        48
+      ],
+      "roughnessMin": 171,
+      "roughnessMax": 206
+    },
+    "locks": {
+      "visibleTexels": 252524,
+      "discardedTexels": 9620,
+      "colorMin": [
+        107,
+        63,
+        40
+      ],
+      "colorMax": [
+        123,
+        73,
+        47
+      ],
+      "roughnessMin": 131,
+      "roughnessMax": 164
+    }
+  },
+  "nomada-urbano": {
+    "root": {
+      "visibleTexels": 258114,
+      "discardedTexels": 4030,
+      "colorMin": [
+        64,
+        45,
+        31
+      ],
+      "colorMax": [
+        75,
+        54,
+        38
+      ],
+      "roughnessMin": 171,
+      "roughnessMax": 206
+    },
+    "locks": {
+      "visibleTexels": 252524,
+      "discardedTexels": 9620,
+      "colorMin": [
+        64,
+        46,
+        31
+      ],
+      "colorMax": [
+        75,
+        54,
+        37
+      ],
+      "roughnessMin": 131,
+      "roughnessMax": 164
+    }
+  }
+}
