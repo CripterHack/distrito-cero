@@ -219,7 +219,7 @@
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vEyeSocket;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
  flat in int vMaterial;flat in float vSeed;flat in float vDetail;
  uniform sampler2D uPlayerCoatColor;uniform sampler2D uPlayerCoatNormal;uniform sampler2D uPlayerCoatOrm;
- uniform vec2 uMarketPedBodyUV;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
+ uniform vec2 uMarketPedBodyUV;uniform vec2 uMarketEyeOrigins[3];uniform vec2 uMarketEyeSurface;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
  uniform sampler2D uSkinAlbedo;uniform sampler2D uSkinNormal;uniform sampler2D uSkinRoughness;
  uniform float uStudio;uniform float uDaylight;uniform vec3 uEye;uniform vec3 uSun;uniform vec4 uLights[12];uniform vec3 uHeadPos;uniform vec3 uHeadDir;
  uniform sampler2D uShadow;uniform sampler2D uReflection;uniform sampler2D uSigns;uniform float uTime;uniform float uRain;uniform float uShadowTexel;uniform int uPass;uniform int uShadows;uniform int uLightCount;
@@ -367,11 +367,19 @@
   if(abs(orientation)<1e-20)return normal;
   return normalize(mat3(tangent,bitangent*sign(orientation),normal)*sampleNormal);
  }
- void sampleStreetPBR(sampler2D atlas,vec2 uv,inout vec3 base,inout vec3 n,inout float rough,inout float metal){
-  base=pow(texture(atlas,uv).rgb,vec3(2.2));
-  vec3 orm=texture(atlas,uv+vec2(0.,1./3.)).rgb;
+ void sampleStreetPBR(sampler2D atlas,vec2 uv,float stride,inout vec3 base,inout vec3 n,inout float rough,inout float metal){
+  vec2 dx=dFdx(uv),dy=dFdy(uv);
+  if(stride==.25){
+   // The old body/finger swatches have four texels of border (max mip 2).
+   // Only the independent orbital tile uses the longer chain at street distances.
+   vec2 size=vec2(textureSize(atlas,0));
+   float cap=4./max(4.,max(length(dx*size),length(dy*size)));
+   dx*=cap;dy*=cap;
+  }
+  base=pow(textureGrad(atlas,uv,dx,dy).rgb,vec3(2.2));
+  vec3 orm=textureGrad(atlas,uv+vec2(0.,stride),dx,dy).rgb;
   rough=clamp(orm.g,.06,1.);metal=orm.b;
-  n=mappedNormal(n,texture(atlas,uv+vec2(0.,2./3.)).rgb*2.-1.);
+  n=mappedNormal(n,textureGrad(atlas,uv+vec2(0.,2.*stride),dx,dy).rgb*2.-1.);
  }
  // Quartic fit in metres to the upper opening of the HM08 head. The lateral
  // canthus sits higher than the medial one, mirrored separately for both eyes.
@@ -419,7 +427,7 @@
    // Each of the six 640px tiles includes an eight-texel extruded border.
    vec2 tile=(vec2(8.5)+clamp(vUV,0.,1.)*623.)/640.;
    vec2 uv=(tile+vec2(detailMaterial(50)?0.:1.,0.))/vec2(2.,3.);
-   sampleStreetPBR(uMercadoAtlas,uv,base,n,rough,metal);
+   sampleStreetPBR(uMercadoAtlas,uv,1./3.,base,n,rough,metal);
   }
   residentSkin=0.;
   if(detailMaterial(52)){
@@ -427,6 +435,20 @@
     vec2 bodyUV=vec2(vUV.x,1.-(1.-vUV.y)*uMarketPedBodyUV.x);
     // The resident and the urban cut come from the same 4K donor. These are its full 1K maps.
     vec3 pigment=texture(uPlayerCoatColor,bodyUV).rgb;
+    // Three original UV islands meet across the brow and lids. Their 4K donor
+    // crops share the fourth tile above the three fallback maps in unit 11.
+    vec2 sourcePixel=vec2(bodyUV.x,1.-bodyUV.y)*4096.;
+    vec2 scale=vec2(1./512.,-1./2048.);
+    vec2 dx=dFdx(sourcePixel)*scale,dy=dFdy(sourcePixel)*scale;
+    float orbitalCoverage=0.;
+    for(int i=0;i<3;i++){
+     vec2 local=sourcePixel-uMarketEyeOrigins[i];
+     if(all(greaterThanEqual(local,vec2(0.)))&&all(lessThan(local,vec2(256.)))){
+      vec2 tilePixel=local+vec2(i%2,i/2)*256.;
+      vec4 detail=textureGrad(uMarketPedAtlas,vec2(0.,1.)+tilePixel*scale,dx,dy);
+      pigment=pigment*(1.-detail.a)+detail.rgb;orbitalCoverage=detail.a;
+     }
+    }
     base=mix(pigment/12.92,pow((pigment+.055)/1.055,vec3(2.4)),greaterThan(pigment,vec3(.04045)));
     vec3 orm=texture(uPlayerCoatOrm,bodyUV).rgb;
     vec3 tangentNormal=texture(uPlayerCoatNormal,bodyUV).rgb*2.-1.;
@@ -437,10 +459,14 @@
     residentSkin=smoothstep(1.55,1.62,vSurface.y)*smoothstep(.6,1.4,dot(orbit,orbit))*
                  smoothstep(.045,.16,pigment.r-pigment.g)*smoothstep(.16,.34,pigment.r);
     metal=orm.b*(1.-residentSkin);
+    // Shallow eyelid skin has much softer relief than the leather on the same
+    // donor. The full slope creates a hard silver facet at the medial canthus.
+    tangentNormal.xy*=mix(1.,uMarketEyeSurface.x,orbitalCoverage);
+    rough=mix(rough,max(rough,uMarketEyeSurface.y),orbitalCoverage);
     n=mappedNormal(n,tangentNormal);
    }else{
     vec2 tile=(vec2(4.5)+clamp(vUV,0.,1.)*503.)/512.;
-    sampleStreetPBR(uMarketPedAtlas,tile/vec2(1.,3.),base,n,rough,metal);
+    sampleStreetPBR(uMarketPedAtlas,tile/vec2(1.,4.),.25,base,n,rough,metal);
    }
   }
   if(detailMaterial(54)||detailMaterial(55)||detailMaterial(56)||detailMaterial(57)){

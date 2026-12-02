@@ -10,13 +10,14 @@
   constructor(...args){
    super(...args);
    this.marketPedMotion=new WeakMap();
+   this.marketEyeOrigins=new Float32Array(D.MarketPedEyes.origins.flat());
    for(const [lod] of D.MarketPedAsset.levels.entries()){
     const key='marketPed'+lod,mesh=this.createSkinMesh(D.MarketPedAsset.decodeLevel(lod));
     mesh.crowd=true;mesh.linearCrowd=true;
     this.meshes[key]=mesh;this.static[key]=[];this.dynamic[key]=[];
    }
    this.marketPedTexture=this.gl.createTexture();
-   this.marketPedReady=D.loadStreetAtlas(this,this.marketPedTexture,D.MarketPedAsset.atlas,atlasUnit,2)
+   this.marketPedReady=D.loadStreetAtlas(this,this.marketPedTexture,D.MarketPedAsset.atlas,atlasUnit,6,D.MarketPedEyes.color)
     .then(ready=>(this.marketPedLoaded=ready));
   }
   sceneUniforms(...args){
@@ -26,6 +27,8 @@
    g.activeTexture(g.TEXTURE0+atlasUnit);
    g.bindTexture(g.TEXTURE_2D,this.marketPedLoaded?this.marketPedTexture:this.white);
    g.uniform1i(this.uniform(program,'uMarketPedAtlas'),atlasUnit);
+   g.uniform2fv(this.uniform(program,'uMarketEyeOrigins[0]'),this.marketEyeOrigins);
+   g.uniform2f(this.uniform(program,'uMarketEyeSurface'),D.MarketPedEyes.normalSlope,D.MarketPedEyes.roughnessFloor);
    g.uniform2f(this.uniform(program,'uMarketPedBodyUV'),this.playerOutfitLoaded?bodyVScale:0,chartSplit);
   }
   updateDynamic(sim){
