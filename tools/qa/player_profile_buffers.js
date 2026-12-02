@@ -67,12 +67,20 @@ async ({preset, outfit})=>{
      local=normalize(vec3(dot(n,t),dot(n,b),dot(n,normal)));}
    frag=vec4(local*.5+.5,1.);return;
  }`;
- const output=normalOutput+'vec3 srgb=mix(base*12.92,1.055*pow(max(base,vec3(0.)),vec3(1./2.4))-.055,greaterThan(base,vec3(.0031308)));frag=vec4(srgb,max(rough,.01));return;';
+ // glTF base-color textures bound every channel to one. Preserve chromaticity when a
+ // native skin tint exceeds that range; a uniform shoulder leaves the darker pigment intact.
+ const faceOutput=`float peak=max(base.r,max(base.g,base.b));
+   if(uFaceGamut==1){frag=vec4(0.,0.,0.,peak>1.?1.:0.);return;}
+   if(uFaceGamut==2 && peak>.90){
+     float above=peak-.90;
+     base*=(.90+.10*above/(.10+above))/peak;
+   }`;
+ const output=normalOutput+faceOutput+'vec3 srgb=mix(base*12.92,1.055*pow(max(base,vec3(0.)),vec3(1./2.4))-.055,greaterThan(base,vec3(.0031308)));frag=vec4(srgb,max(rough,.01));return;';
  const uvVertex=vertexSource.replace('void main(){','layout(location=9) in vec2 aChart;uniform int uBakeMode;uniform vec4 uDisc;void main(){')
   .replace(position,`if(uBakeMode==1){vUV=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));}
    if(uBakeMode==2)vUV=(vec2(abs(vSurface.x),vSurface.y)-uDisc.xy)*uDisc.zw;
    gl_Position=vec4((uBakeMode==3?aChart:vUV)*2.-1.,0.,1.);`);
- for(const [type,src] of [[g.VERTEX_SHADER,uvVertex],[g.FRAGMENT_SHADER,fragment.replace('void main(){','uniform int uBakeNormal;void main(){').replace(beforeLight,output+beforeLight)]]){
+ for(const [type,src] of [[g.VERTEX_SHADER,uvVertex],[g.FRAGMENT_SHADER,fragment.replace('void main(){','uniform int uBakeNormal;uniform int uFaceGamut;void main(){').replace(beforeLight,output+beforeLight)]]){
   const shader=g.createShader(type);g.shaderSource(shader,src);g.compileShader(shader);
   if(!g.getShaderParameter(shader,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(shader));g.attachShader(bake,shader);
  }
@@ -123,8 +131,18 @@ async ({preset, outfit})=>{
   if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('Incomplete UV bake target');
   g.disable(g.CULL_FACE);g.disable(g.DEPTH_TEST);g.disable(g.BLEND);g.disable(g.SCISSOR_TEST);
   g.colorMask(true,true,true,true);g.viewport(0,0,size,size);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
+  const data=new Uint8Array(size*size*4);
+  let faceGamut=0;
+  if(mat===40){
+   // Probe the actual fragment pigment before RGBA8 quantization, including profile tint and perfusion.
+   g.uniform1i(u('uFaceGamut'),1);g.drawArrays(g.TRIANGLES,0,mesh.count);
+   g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
+   for(let i=3;i<data.length;i+=4)if(data[i]){faceGamut=2;break;}
+   g.clear(g.COLOR_BUFFER_BIT);
+  }
+  g.uniform1i(u('uFaceGamut'),faceGamut);
   g.drawArrays(g.TRIANGLES,0,square?3:mesh.count);
-  const data=new Uint8Array(size*size*4);g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
+  g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
   if(g.getError()!==g.NO_ERROR)throw Error('UV material bake failed '+key);
   g.bindFramebuffer(g.FRAMEBUFFER,null);g.useProgram(program);
   let bytes='';for(let i=0;i<data.length;i+=8192)bytes+=String.fromCharCode(...data.subarray(i,i+8192));
