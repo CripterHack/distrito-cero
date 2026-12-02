@@ -19,7 +19,7 @@ No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 so
 
 ## Estado jugable
 
-El jugador y el residente del Mercado se pueden comparar en la misma acera al cambiar la luz de la ciudad. Los párpados dan sombra al ojo del jugador, el civil aprovecha el detalle del mismo juego de mapas que el vestuario urbano y el calzado de los demás peatones sigue las superficies de esa calle. [Comparativa y criterios de v0.20.33](specs/009-coherencia-personajes/README.md).
+El jugador y el residente del Mercado se pueden comparar en la misma acera al cambiar la luz de la ciudad. Los párpados dan sombra al ojo del jugador, el civil aprovecha el detalle del mismo juego de mapas que el vestuario urbano y el calzado de los demás peatones sigue las superficies de esa calle. [Rostros, escote y vídeo de marcha](qa/cast-lighting-v02033/README.md) · [Cambios y criterios de v0.20.33](specs/009-coherencia-personajes/README.md).
 
 En **Pausa → Editar personaje → Vestuario → Corte** puedes elegir **Urbano** o **Entallado** y teñir por separado chaqueta y pantalón. El corte urbano viste al jugador con las prendas adaptadas del residente de Higgsfield. El entallado incorpora pliegues en mangas y rodillas. Ambos usan el rostro, la complexión y el peinado del creador. [Comparar al jugador con el residente](specs/008-jugador-personalizable/README.md).
 

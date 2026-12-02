@@ -3,6 +3,7 @@
 - La luz sobre los ojos del jugador sigue el borde del párpado superior al mirar y parpadear.
 - El residente usa los mapas de 1024 × 1024 del mismo civil de Higgsfield que viste al jugador urbano. Se pueden exportar sus dos mallas de calle con las seis animaciones.
 - En el corte urbano, el ribete de la camiseta pasa por debajo de las solapas de la chaqueta y mantiene su propio color al teñirla. El vaquero se estira menos en la cadera al sentarse.
+- La exportación editable del corte entallado lleva el color, la rugosidad y el relieve del tejido que se ve en el juego. Blender puede iluminar por separado los paneles, las costuras y los pliegues de Aurora.
 - El calzado y la sombra de los peatones nativos toman la altura de la acera al caminar.
 
 # v0.20.32 · Barrio del Mercado · 2026-12-02

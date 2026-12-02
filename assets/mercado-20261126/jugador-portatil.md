@@ -10,6 +10,8 @@ La ropa urbana deriva del residente generado con Higgsfield/Tripo. Las dos expor
 
 ## Reproducción
 
+Para el corte entallado, el exportador toma el color, la rugosidad y el relieve que calcula el juego sobre la chaqueta y el pantalón. Los guarda en tres mapas de 1024 × 1024 por prenda. Cada prenda utiliza su propia distribución UV para que el tejido de la espalda o una costura de la manga ocupe su lugar en el modelo importado. El fichero `tools/data/fitted-cloth-uv.npz` guarda esas coordenadas y las huellas de las prendas de origen. Si se modifica la malla fuente, se pueden regenerar con `python3 tools/prepare_fitted_cloth_uv.py` en un entorno de autoría con `xatlas==0.0.11`. [Frente y espalda en Blender, distancias entre islas UV y reproducción](../../qa/fitted-cloth-export/README.md).
+
 Se necesitan Python con NumPy, SciPy, Pillow y Playwright, Node.js y Chromium con WebGL2. El proyecto usa MikkTSpace 1.1.1 para construir las tangentes. Desde la raíz de la revisión correspondiente se puede ejecutar la siguiente receta.
 
 ```sh
