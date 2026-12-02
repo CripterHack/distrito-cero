@@ -48,4 +48,5 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('profiles', type=Path)
     args = p.parse_args()
-    print(json.dumps({file.stem: inspect(file) for file in sorted(args.profiles.glob('*.glb'))}, indent=2))
+    print(json.dumps({name: inspect(args.profiles / (name + '.glb'))
+                      for name in ('aurora-entallado', 'nomada-urbano')}, indent=2))

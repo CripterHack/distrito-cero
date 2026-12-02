@@ -1,0 +1,23 @@
+{
+  "nomada": {
+    "glbSHA256": "f2ef2305aae64eccfedff728de0e469e5d816e76d72cfd66de2ae5e1ad058294",
+    "beforeRgbSHA256": "282c4450a1b9529b7b520c3f456d33a2a74cd0ec47a8fb5ec32a9dfc9bd1b261",
+    "afterRgbSHA256": "bd829763284909e04d3ce53e2522fda725ba12e60f2feebc2fd07df49a0a5209",
+    "pixelsOver8": 9549,
+    "pixels": 310000
+  },
+  "residente": {
+    "glbSHA256": "2041e7628dcdf77820f456d601b6c05b34f67c72d9f2157a40b7c5b500baafc1",
+    "beforeRgbSHA256": "38b3fe1d3523c2f59d402cbed0839d87b910d9aff8403a531f8d2f3e7360306c",
+    "afterRgbSHA256": "33d70b01fac1417eadc338600e25b08d87699da121ab793f8bc40bfd64ac9c22",
+    "pixelsOver8": 7753,
+    "pixels": 310000
+  },
+  "aurora": {
+    "glbSHA256": "9ea7aa5173acec9025f3465b69ea2bf663638cd422a4a7c83c87c7c04454f3c6",
+    "beforeRgbSHA256": "3541f8f981a8bc72c9a23f028fa99f4796c351613806ff8f81de2e409811c1ad",
+    "afterRgbSHA256": "d848d7428a450d62f336dbb3e9464d11d4cca935b254f15e3999e0bdb99a5d90",
+    "pixelsOver8": 10501,
+    "pixels": 310000
+  }
+}
