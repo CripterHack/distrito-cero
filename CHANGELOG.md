@@ -1,3 +1,9 @@
+# v0.20.33 · Barrio del Mercado · 2026-12-02
+
+- La luz sobre los ojos del jugador sigue el borde del párpado superior al mirar y parpadear.
+- El residente usa los mapas de 1024 × 1024 del mismo civil de Higgsfield que viste al jugador urbano. Se pueden exportar sus dos mallas de calle con las seis animaciones.
+- El calzado y la sombra de los peatones nativos toman la altura de la acera al caminar.
+
 # v0.20.32 · Barrio del Mercado · 2026-12-02
 
 - Dos cortes en el creador y en la edición durante la partida. Urbano adapta la chaqueta, la camiseta, los vaqueros y los zapatos del residente a la complexión del jugador. Entallado añade costuras, paneles y pliegues a las prendas originales.

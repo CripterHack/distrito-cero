@@ -1,3 +1,7 @@
+# v0.20.33 · Rostros y calzado en la acera
+
+En **Mis partidas → Importar JSON**, puedes abrir las visitas de [Nómada](../../specs/008-jugador-personalizable/partidas/nomada-urbano.json) y [Aurora](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json). Selecciona **Jugar** en la tarjeta de la visita. El residente está a pocos pasos. Acércate para observar la mirada, el cuello y el tejido de la chaqueta. En Pausa, **Luz · noche a día** permite comparar los materiales de ambos. Al seguir a otro peatón por la acera, fíjate en los zapatos y su sombra al dar cada paso.
+
 # v0.20.32 · El vestuario del jugador
 
 En una nueva historia, abre **Vestuario → Corte**. Elige **Urbano** para llevar la chaqueta abierta con camiseta, vaqueros y zapatos del Mercado, o **Entallado** para una silueta más ceñida. Las muestras de **Chaqueta** y **Pantalón** cambian cada tinte por separado. Durante una partida puedes volver al creador desde **Pausa → Editar personaje**. Las partidas antiguas se abren con el corte urbano y sus colores originales.
