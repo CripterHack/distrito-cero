@@ -158,7 +158,7 @@ def compare(before, after, out):
     for i, version in enumerate(versions):
         label(draw, (16 + i*868, 8), 'Mercado · v' + version, 24, True, MUTED)
         street.paste(photos['calle'][i], (16 + i*868, 45))
-    street.save(out/'calle.webp', quality=95, method=5)
+    street.save(out/'calle.webp', lossless=True, method=5)
     products = [name for _, name in VIEWS.values()] + ['ojos.webp', 'calle.webp']
     record = {'builds': dict(zip(versions, reports)), 'measurements': stats,
               'files': {f: sha256((out/f).read_bytes()).hexdigest() for f in products}}

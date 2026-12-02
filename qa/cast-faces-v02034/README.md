@@ -33,6 +33,10 @@ Al repetir la captura de v0.20.33 en otro contexto de Chromium, los dieciséis P
 
 Las mediciones de luz proceden de la imagen final. Se convierten los canales de sRGB a lineal y se calcula Y con pesos 0,2126, 0,7152 y 0,0722. Cada franja ocular frontal incluye piel del párpado e iris. Se contrasta con la mejilla del mismo lado. Izquierda y derecha identifican los lados de la imagen. El registro conserva los rectángulos, los promedios, las coordenadas del reparto, la óptica y las huellas SHA-256 de cada PNG. [Mediciones y cámaras](mediciones.json).
 
+## Comprobación del atlas en el HTML de entrega
+
+Se volvieron a renderizar las dieciséis tomas con el HTML definitivo `a7bb0a34aaac6556e9c5264a758a9d1fe0da1265e1da723972a5839abf34be35`, después de aislar el muestreo de la textura de los ojos en las prendas del residente. Los quince recortes de rostro y contorno ocular coinciden píxel a píxel. En el canvas completo cambian 18 píxeles en `calle`. Las posiciones y colores se conservan en el registro. En el plano conjunto, once píxeles corresponden a la cintura del vaquero del residente y siete al borde del puño del lado derecho de la imagen. En la cintura, cuatro píxeles superan un cambio de 8 sobre 255. En el puño, el máximo es 1 sobre 255. Para reproducir el control anterior se puede pasar al capturador el HTML de `d2189ed` y contrastar las huellas de sus PNG. La comprobación del vaquero durante la marcha sigue un recorrido específico del residente. [Huellas y diferencias por fotograma](control-atlas.json) · [Prueba de marcha y de los dos niveles de detalle](../market-resident-eyes-v02034/README.md).
+
 ## Reproducción
 
 Desde la revisión que incorporó v0.20.34, con Chromium, Playwright, Pillow y NumPy instalados, se puede repetir la comparación en carpetas nuevas.

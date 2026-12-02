@@ -1,0 +1,431 @@
+{
+  "htmlSha256": [
+    "ce41a601aa5750bb91f10adc3b175bf57a4af74a6ffcf7b25629958a0e91796b",
+    "a7bb0a34aaac6556e9c5264a758a9d1fe0da1265e1da723972a5839abf34be35"
+  ],
+  "frames": {
+    "calle": {
+      "pngSha256": [
+        "291bd40f97ae3a11bb9cbd3b3d115fce6d1c1ea8aafa448e78eab3fc03927c28",
+        "a82f856aa774f2fa4a635b8ed9ad697ae386fa0367f7c4d055030916fe729e6a"
+      ],
+      "changedCanvasPixels": 18,
+      "bounds": [
+        215,
+        358,
+        352,
+        378
+      ],
+      "pixels": [
+        {
+          "xy": [
+            215,
+            358
+          ],
+          "old": [
+            6,
+            8,
+            10
+          ],
+          "new": [
+            5,
+            7,
+            9
+          ]
+        },
+        {
+          "xy": [
+            216,
+            358
+          ],
+          "old": [
+            11,
+            12,
+            23
+          ],
+          "new": [
+            10,
+            10,
+            15
+          ]
+        },
+        {
+          "xy": [
+            217,
+            358
+          ],
+          "old": [
+            10,
+            10,
+            14
+          ],
+          "new": [
+            11,
+            11,
+            13
+          ]
+        },
+        {
+          "xy": [
+            218,
+            358
+          ],
+          "old": [
+            11,
+            12,
+            20
+          ],
+          "new": [
+            10,
+            10,
+            12
+          ]
+        },
+        {
+          "xy": [
+            216,
+            359
+          ],
+          "old": [
+            21,
+            23,
+            63
+          ],
+          "new": [
+            10,
+            10,
+            15
+          ]
+        },
+        {
+          "xy": [
+            217,
+            359
+          ],
+          "old": [
+            31,
+            34,
+            93
+          ],
+          "new": [
+            12,
+            12,
+            17
+          ]
+        },
+        {
+          "xy": [
+            218,
+            359
+          ],
+          "old": [
+            33,
+            33,
+            97
+          ],
+          "new": [
+            12,
+            12,
+            16
+          ]
+        },
+        {
+          "xy": [
+            215,
+            360
+          ],
+          "old": [
+            11,
+            15,
+            17
+          ],
+          "new": [
+            11,
+            16,
+            16
+          ]
+        },
+        {
+          "xy": [
+            216,
+            360
+          ],
+          "old": [
+            15,
+            15,
+            27
+          ],
+          "new": [
+            11,
+            12,
+            16
+          ]
+        },
+        {
+          "xy": [
+            217,
+            360
+          ],
+          "old": [
+            11,
+            13,
+            17
+          ],
+          "new": [
+            12,
+            12,
+            17
+          ]
+        },
+        {
+          "xy": [
+            218,
+            360
+          ],
+          "old": [
+            11,
+            11,
+            21
+          ],
+          "new": [
+            10,
+            10,
+            15
+          ]
+        },
+        {
+          "xy": [
+            350,
+            371
+          ],
+          "old": [
+            29,
+            35,
+            37
+          ],
+          "new": [
+            29,
+            36,
+            38
+          ]
+        },
+        {
+          "xy": [
+            351,
+            371
+          ],
+          "old": [
+            115,
+            133,
+            138
+          ],
+          "new": [
+            115,
+            133,
+            139
+          ]
+        },
+        {
+          "xy": [
+            349,
+            373
+          ],
+          "old": [
+            22,
+            28,
+            29
+          ],
+          "new": [
+            23,
+            29,
+            30
+          ]
+        },
+        {
+          "xy": [
+            348,
+            375
+          ],
+          "old": [
+            18,
+            24,
+            25
+          ],
+          "new": [
+            18,
+            24,
+            26
+          ]
+        },
+        {
+          "xy": [
+            349,
+            375
+          ],
+          "old": [
+            84,
+            100,
+            105
+          ],
+          "new": [
+            84,
+            101,
+            106
+          ]
+        },
+        {
+          "xy": [
+            349,
+            376
+          ],
+          "old": [
+            132,
+            150,
+            155
+          ],
+          "new": [
+            132,
+            150,
+            156
+          ]
+        },
+        {
+          "xy": [
+            348,
+            377
+          ],
+          "old": [
+            80,
+            96,
+            100
+          ],
+          "new": [
+            80,
+            96,
+            101
+          ]
+        }
+      ]
+    },
+    "day-ebano": {
+      "pngSha256": [
+        "d4cb832d5b7a3380f8ca6675a708d92b9ec6f88c30efc3497a198c63e26680ab",
+        "d4cb832d5b7a3380f8ca6675a708d92b9ec6f88c30efc3497a198c63e26680ab"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "day-residente": {
+      "pngSha256": [
+        "1f24b3cf328441800bf9d48ffb128700cfc60eddcb06d21afc5a86761829a3e6",
+        "1f24b3cf328441800bf9d48ffb128700cfc60eddcb06d21afc5a86761829a3e6"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "day-trigo": {
+      "pngSha256": [
+        "77883149547158426d779e8f5b8c7fc3bca68e1729e147b7e9d077ff78512210",
+        "77883149547158426d779e8f5b8c7fc3bca68e1729e147b7e9d077ff78512210"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "detalle-ebano": {
+      "pngSha256": [
+        "7b6873cd3b9c6cd3eb1d374cfb254f7667a07952c5683cf89ae1070b067bb18b",
+        "7b6873cd3b9c6cd3eb1d374cfb254f7667a07952c5683cf89ae1070b067bb18b"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "detalle-residente": {
+      "pngSha256": [
+        "f47eade408f3356c0b6164c0cbcd5c5bd6367352d3b0530e0c3f061477496149",
+        "f47eade408f3356c0b6164c0cbcd5c5bd6367352d3b0530e0c3f061477496149"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "detalle-trigo": {
+      "pngSha256": [
+        "159830983a1f0f808958b754ca5d734bcf152f0f3f81638946ad38cb931e71ef",
+        "159830983a1f0f808958b754ca5d734bcf152f0f3f81638946ad38cb931e71ef"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "night-ebano": {
+      "pngSha256": [
+        "f63a75798a75f4ec425b8b53d2dc4c9c04a128ccd62b3254950f0ea39cc7a667",
+        "f63a75798a75f4ec425b8b53d2dc4c9c04a128ccd62b3254950f0ea39cc7a667"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "night-residente": {
+      "pngSha256": [
+        "5146c7daa02f1cc694696fda3509cee1233e67cc61e4b0f48103a23397f09e01",
+        "5146c7daa02f1cc694696fda3509cee1233e67cc61e4b0f48103a23397f09e01"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "night-trigo": {
+      "pngSha256": [
+        "d92463fb01f74215b97241133df97791b5ba515073ae67dc8672968d3eb0453f",
+        "d92463fb01f74215b97241133df97791b5ba515073ae67dc8672968d3eb0453f"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "raking-ebano": {
+      "pngSha256": [
+        "83c55173938cf53f2742d80f14293b4f44577c8d7e89748f7b06ddf8abc0cecf",
+        "83c55173938cf53f2742d80f14293b4f44577c8d7e89748f7b06ddf8abc0cecf"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "raking-residente": {
+      "pngSha256": [
+        "5ec83b155b311cdc7a83a9ae5a12cc58b6eeed211f85cfe1ae7f263f008a6995",
+        "5ec83b155b311cdc7a83a9ae5a12cc58b6eeed211f85cfe1ae7f263f008a6995"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "raking-trigo": {
+      "pngSha256": [
+        "5fc2a964554c48346461efed1b3788d35f657d4f7d9be2d277c464c7529c04f3",
+        "5fc2a964554c48346461efed1b3788d35f657d4f7d9be2d277c464c7529c04f3"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "tres-cuartos-ebano": {
+      "pngSha256": [
+        "25b737b1ce8ff731278e1ac3a5bc20f640c262f4ffc16165b893c505d5d53368",
+        "25b737b1ce8ff731278e1ac3a5bc20f640c262f4ffc16165b893c505d5d53368"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "tres-cuartos-residente": {
+      "pngSha256": [
+        "5acc27d0033b59c4367830ba2ea6ec3cacecae2e27df2872e4cb164d8104666a",
+        "5acc27d0033b59c4367830ba2ea6ec3cacecae2e27df2872e4cb164d8104666a"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    },
+    "tres-cuartos-trigo": {
+      "pngSha256": [
+        "627ed3cb11e6a628cff7b47ff627fa993309b846ca0f5d3ea12f863b7cc7f31a",
+        "627ed3cb11e6a628cff7b47ff627fa993309b846ca0f5d3ea12f863b7cc7f31a"
+      ],
+      "changedCanvasPixels": 0,
+      "changedPortraitPixels": 0
+    }
+  }
+}
