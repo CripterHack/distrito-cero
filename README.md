@@ -19,7 +19,7 @@ No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 so
 
 ## Estado jugable
 
-En **Pausa → Editar aspecto → Vestuario → Corte** puedes elegir **Urbano** o **Entallado** y teñir por separado chaqueta y pantalón. El corte urbano viste al jugador con las prendas adaptadas del residente de Higgsfield. El entallado incorpora pliegues en mangas y rodillas. Ambos usan el rostro, la complexión y el peinado del creador. [Comparar al jugador con el residente](specs/008-jugador-personalizable/README.md).
+En **Pausa → Editar personaje → Vestuario → Corte** puedes elegir **Urbano** o **Entallado** y teñir por separado chaqueta y pantalón. El corte urbano viste al jugador con las prendas adaptadas del residente de Higgsfield. El entallado incorpora pliegues en mangas y rodillas. Ambos usan el rostro, la complexión y el peinado del creador. [Comparar al jugador con el residente](specs/008-jugador-personalizable/README.md).
 
 En la parada del Taller del Mercado hay un residente con el personaje 3D de Higgsfield. Camina hasta la esquina, frena sobre un pie, reúne el otro y da media vuelta en cinco pasos sobre la acera. Si tocas el claxon con Q desde un vehículo cercano, acelera el giro y sale corriendo. [Ver el último paso y reproducir el recorrido](specs/007-mercado-braking/README.md).
 
