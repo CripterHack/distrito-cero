@@ -9,10 +9,18 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from export_player_profiles import PlayerDocument, decode_bake, fitted_chart
+from export_player_profiles import PlayerDocument, brow_rgba, decode_bake, fitted_chart
 
 
 class PlayerProfileExport(unittest.TestCase):
+    def test_brow_map_preserves_linear_fibre_tones_and_webgl_coverage_in_gltf(self):
+        native = bytes([0, 14, 128, 196, 255, 8, 64, 237])
+        result = brow_rgba({"width": 2, "height": 2, "rg": base64.b64encode(native)})
+        np.testing.assert_array_equal(result[:, :, 0], [[255, 137], [0, 188]])
+        np.testing.assert_array_equal(result[:, :, 1], result[:, :, 0])
+        np.testing.assert_array_equal(result[:, :, 2], result[:, :, 0])
+        np.testing.assert_array_equal(result[:, :, 3], [[8, 237], [14, 196]])
+
     def test_glb_bake_flips_the_readback_and_extrudes_nearest_covered_texels(self):
         data = np.zeros((3, 3, 4), dtype=np.uint8)
         data[0, 1] = [10, 20, 30, 97]

@@ -191,11 +191,8 @@
   vMaterial=int(iScale.w+.1);vSeed=iExtra.z;vDetail=iExtra.w;vShadow=uLightVP*vec4(vWorld,1.);vReflection=uReflectVP*vec4(vWorld,1.);
   gl_Position=uVP*vec4(vWorld,1.);
  }`;
- const BROW_EDGE=`bool browGap(vec2 uv){
-  float lay=uv.x*(28.+uv.x*6.)+uv.y*(.18+.5*uv.x);
-  float edge=.76+.15*sin(lay*6.28318)+.06*sin(lay*11.);
-  return abs(2.*uv.y-1.)>edge || uv.x<.024+.022*sin(uv.y*21.);
- }`;
+ const BROW_EDGE=`uniform sampler2D uBrowFibres;
+ bool browGap(vec2 uv){return texture(uBrowFibres,uv).g<.44;}`;
  const FS=`#version 300 es
  precision highp float;
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vEyeSocket;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
@@ -522,11 +519,7 @@
   }
   if(detailMaterial(33)){
    if(browGap(vUV))discard;
-   // Short fibres angle upwards at the nose and turn towards the tapering tail.
-   float u=vUV.x,across=vUV.y-u*(5.-3.*u);
-   float strand=noise(vec2(across*18.,u*3.));
-   float aa=1.-smoothstep(.15,.85,fwidth(across)*18.);
-   base*=.97+(.5+(strand-.5)*aa)*.43;rough=.78;
+   base*=texture(uBrowFibres,vUV).r;rough=.78;
   }
   if(detailMaterial(46)||detailMaterial(47)){
    if(!gl_FrontFacing)n=-n;
@@ -736,7 +729,7 @@
    const gl=this.gl;this.sceneProgram=compile(gl,VS,FS);this.basicSceneProgram=compile(gl,VS,BASIC_FS);this.shadowProgram=compile(gl,VS,SHADOW_FS);this.skyProgram=compile(gl,SCREEN_VS,SKY_FS);this.postProgram=compile(gl,SCREEN_VS,POST_FS);this.uniforms=new Map();
    this.meshes={};this.static={};this.dynamic={};this.camera={eye:[-8,4,0],target:[5,1,13],yaw:0,pitch:.22,mode:0,initialized:false};this.frame=0;this.rain=1;this.bloom=1;this.shadowSize=1024;
    for(const[name,data]of Object.entries(geometry())){this.meshes[name]=this.createMesh(data);this.static[name]=[];this.dynamic[name]=[];}
-   this.emptyVAO=gl.createVertexArray();this.createSigns();this.createWhite();this.makeShadow();this.buildCity();
+   this.emptyVAO=gl.createVertexArray();this.createSigns();this.createBrowTexture();this.createWhite();this.makeShadow();this.buildCity();
    for(const name of Object.keys(this.meshes)){this.meshes[name].chunks=this.chunkInstances(this.static[name]);this.meshes[name].dynamicBuffer=gl.createBuffer();}
    this.lights=new Float32Array(48);this.lightTime=-1;this.resize();
   }
@@ -749,6 +742,16 @@
    if(this.playerSurfaceFrame)y=mat===37?this.playerSurfaceFrame.shadow:y+this.playerSurfaceFrame.lift;
    list[mesh].push(x,y,z,yaw,sx,sy,sz,mat,color[0],color[1],color[2],emission,pitch,roll,seed,detail);}
   createWhite(){let gl=this.gl;this.white=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.white);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);}
+  createBrowTexture(){
+   const gl=this.gl,{width,height,pixels}=D.HairGeometry.browMap();
+   this.browTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.browTexture);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,width,height,0,gl.RG,gl.UNSIGNED_BYTE,pixels);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.generateMipmap(gl.TEXTURE_2D);
+  }
   createSigns(){
    const c=document.createElement('canvas');c.width=2048;c.height=1024;const ctx=c.getContext('2d');
    const signs=['VÉRTICE','HOTEL  NÁCAR','24 / SIETE','MERCADO','CINE  ROXY','TALLER  84','PUERTO CERO','RADIO 94.6','NOCHE AZUL','CASA LÍA','LA ESQUINA','CAFÉ CENTRAL','DISTRITO CERO','TRANSMISIÓN','PARQUE LIBRE','SALIDA'];
@@ -948,6 +951,7 @@
    try{
    for(const program of basic?[basic,original]:[original]){
     gl.useProgram(program);gl.uniform1f(this.uniform(program,'uTime'),this.currentTime||0);
+    if(this.browTexture){gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,this.browTexture);gl.uniform1i(this.uniform(program,'uBrowFibres'),15);}
     if(this.appearanceTexture){gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,this.appearanceTexture);gl.uniform1i(this.uniform(program,'uCharacterLooks'),7);}
     if(this.crowdTexture){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,this.crowdTexture);gl.uniform1i(this.uniform(program,'uCrowdBones'),3);}
     if(this.dualTexture){gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,this.dualTexture);gl.uniform1i(this.uniform(program,'uCrowdDuals'),8);}

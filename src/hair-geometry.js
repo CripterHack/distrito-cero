@@ -141,19 +141,67 @@
   const parts=[{name:'root',material:47,data:new Float32Array(base.out)}];if(locks.out.length)parts.push({name:'locks',material:46,data:new Float32Array(locks.out)});
   cache.set(key,parts);return parts;
  }
+ // Coverage and linear reflectance of short brow hairs, in nose-to-temple UVs.
+ // Store the reusable map in bottom-up order for WebGL; the two brows mirror the same lay.
+ let cachedBrowMap;
+ function browMap(){
+  if(cachedBrowMap)return cachedBrowMap;
+  const width=512,height=80,pixels=new Uint8Array(width*height*2);
+  let state=765091;
+  function random(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;}
+  function stroke(x0,y0,x1,y1,radius,pigment){
+   const dx=x1-x0,dy=y1-y0,length2=dx*dx+dy*dy;
+   const minX=Math.max(0,Math.floor(Math.min(x0,x1)-radius-1));
+   const maxX=Math.min(width-1,Math.ceil(Math.max(x0,x1)+radius+1));
+   const minY=Math.max(0,Math.floor(Math.min(y0,y1)-radius-1));
+   const maxY=Math.min(height-1,Math.ceil(Math.max(y0,y1)+radius+1));
+   for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+    const u=Math.max(0,Math.min(1,((x+.5-x0)*dx+(y+.5-y0)*dy)/length2));
+    const ex=x+.5-(x0+u*dx),ey=y+.5-(y0+u*dy);
+    const alpha=Math.min(1,radius+.5-Math.sqrt(ex*ex+ey*ey));
+    if(alpha<=0)continue;
+    const i=(y*width+x)*2,below=(1-alpha)*pixels[i+1]/255,opacity=alpha+below;
+    pixels[i]=Math.round((pigment*alpha+pixels[i]*below)/opacity);
+    pixels[i+1]=Math.round(opacity*255);
+   }
+  }
+  for(let i=0;i<740;i++){
+   const u=random()*.95,body=smooth(.01,.18,u)*(1-.68*smooth(.76,.99,u));
+   if(random()>.46+.54*body)continue;
+   const length=(.55+.65*random())*(1-.40*smooth(.78,1,u));
+   // Medial hairs rise from the lower margin. Farther out, the upper and lower rows converge.
+   const lower=random()<.75-.18*body;
+   const rootY=lower?.12+random()*.39:.53+random()*.32;
+   const rise=lower?(.34+.35*random())*(1-.73*smooth(.07,.78,u)):-(.13+.28*random())*smooth(.035,.35,u);
+   const dx=width*(.015+.077*smooth(.015,.73,u)+random()*.022)*length;
+   const dy=height*rise*length;
+   const x0=width*u,y0=height*rootY;
+   const radius=.53+random()*.66,pigment=112+random()*87;
+   let x=x0,y=y0;
+   for(let j=1;j<=6;j++){
+    const t=j/6,arc=t*(1-t);
+    const nx=x0+dx*(t-.34*arc),ny=y0+dy*t+height*.24*arc;
+    stroke(x,y,nx,ny,radius*(1-.76*t*t),pigment+25*t);
+    x=nx;y=ny;
+   }
+  }
+  // Populate uncovered reflectance so minification filters opacity independently of tone.
+  for(let i=0;i<pixels.length;i+=2)if(!pixels[i+1])pixels[i]=170;
+  return cachedBrowMap={width,height,pixels};
+ }
  // Depth at the lower/upper edge of each arch, ray-sampled from the canonical face in 0.1 mm units.
  // The paired samples preserve the slight left/right asymmetry without decoding the head again at startup.
  const browDepth=[
-  [1150,1158,1150,1156,1150,1154,1148,1153,1148,1150,1147,1147,1145,1144,1143,1141,1140,1137,1135,1132,1130,1127,1126,1122,1121,1117,1115,1111,1104,1100,1093,1089,1082,1078,1072,1068,1057,1053,1041,1037,1025,1022,1009,1006,979,978,950,951,922,924],
-  [1152,1157,1151,1153,1150,1153,1149,1153,1148,1150,1147,1147,1145,1144,1143,1141,1140,1138,1136,1132,1131,1127,1127,1122,1122,1118,1115,1111,1104,1100,1094,1089,1083,1079,1072,1068,1057,1053,1041,1038,1025,1022,1009,1007,982,982,952,954,920,922]
+  [1137,1153,1133,1154,1127,1154,1127,1153,1129,1150,1131,1148,1131,1145,1130,1142,1130,1139,1128,1133,1125,1128,1123,1123,1119,1118,1113,1112,1103,1101,1093,1090,1082,1079,1072,1068,1056,1053,1040,1038,1022,1022,1006,1007,978,978,948,950,918,921],
+  [1139,1154,1134,1155,1132,1154,1132,1152,1132,1149,1131,1146,1131,1144,1130,1141,1130,1139,1126,1134,1122,1129,1119,1124,1117,1119,1113,1112,1104,1101,1094,1090,1083,1079,1072,1068,1057,1054,1041,1038,1024,1022,1006,1007,978,982,949,953,913,919]
  ];
  function brows(){
   const mesh=makeWriter();
   for(const [sideIndex,depth] of browDepth.entries()){
    const side=sideIndex*2-1,rows=[];
    for(let j=0;j<=24;j++){
-    const t=j/24,x=side*(.011+.047*t),y=1.6875+.006*Math.sin(Math.PI*t)-.0045*t;
-    const h=.0028*(.64+.36*Math.sin(Math.min(t/.1,1)*Math.PI/2))*(1-.9*t**1.8);
+    const t=j/24,x=side*(.011+.047*t),y=1.6838+.0066*Math.sin(Math.PI*t**1.17)-.0021*t;
+    const h=.0039*(.78+.22*Math.sin(Math.min(t/.14,1)*Math.PI/2))*(1-.82*t**1.85);
     rows.push([0,1].map(k=>{
      const z=depth[2*j+k]*.0001+.0008;
      return {p:[x,y+(k*2-1)*h,z],uv:[t,k]};
@@ -171,5 +219,5 @@
   }
   return new Float32Array(mesh.out);
  }
- D.HairGeometry=Object.freeze({build,brows,scalp,surface,edge,cacheSize:()=>cache.size,styles:11});
+ D.HairGeometry=Object.freeze({build,brows,browMap,scalp,surface,edge,cacheSize:()=>cache.size,styles:11});
 })(DC);

@@ -37,6 +37,18 @@ def decode_bake(encoded):
     return pixels
 
 
+def brow_rgba(pattern):
+    # WebGL stores linear reflectance and coverage from the bottom row; glTF base colour is sRGB.
+    native = np.frombuffer(base64.b64decode(pattern["rg"]), np.uint8)
+    native = native.reshape(pattern["height"], pattern["width"], 2)[::-1]
+    linear = native[:, :, 0].astype(np.float64) / 255
+    srgb = np.where(linear <= 0.0031308, linear * 12.92, 1.055 * linear ** (1 / 2.4) - 0.055)
+    rgba = np.empty((*linear.shape, 4), np.uint8)
+    rgba[:, :, :3] = np.rint(srgb[:, :, None] * 255).astype(np.uint8)
+    rgba[:, :, 3] = native[:, :, 1]
+    return rgba
+
+
 def fitted_chart(part, source):
     name = part["name"]
     with np.load(ROOT / "tools/data/fitted-cloth-uv.npz", allow_pickle=False) as charts:
@@ -118,6 +130,18 @@ class PlayerDocument(SkinnedDocument):
                     "roughnessFactor": 1,
                 },
                 "normalTexture": self.texture(name + " · relieve", png(maps)),
+            }
+        elif mat == 33 and baked is not None:
+            m = {
+                "pbrMetallicRoughness": {
+                    "baseColorFactor": [*tint.tolist(), 1],
+                    "baseColorTexture": self.texture("Ceja · fibras", png(baked)),
+                    "metallicFactor": 0,
+                    "roughnessFactor": 0.78,
+                },
+                "alphaMode": "MASK",
+                "alphaCutoff": 0.44,
+                "doubleSided": True,
             }
         elif mat == 41:
             m = {
@@ -296,6 +320,10 @@ def export(project, html, output, mikk, neutral_file=None):
                     baked = None
                     if fitted or part["material"] in (40, 41, 54, 55, 56, 57):
                         baked = decode_bake(page.evaluate("k=>readProfileColor(k)", part["key"]))
+                    if part["material"] == 33:
+                        brow = page.evaluate("readProfileBrow()")
+                        if brow is not None:
+                            baked = brow_rgba(brow)
                     part_maps = maps
                     if fitted:
                         normal = decode_bake(page.evaluate("k=>readProfileColor(k,true)", part["key"]))

@@ -97,6 +97,13 @@ async ({preset, outfit})=>{
  }
  const framebuffer=g.createFramebuffer(),target=g.createTexture();
  const fittedCharts=new Map();
+ window.readProfileBrow=()=>{
+  if(!D.HairGeometry.browMap)return null;
+  const {width,height,pixels}=D.HairGeometry.browMap();
+  let packed='';
+  for(let i=0;i<pixels.length;i+=8192)packed+=String.fromCharCode(...pixels.subarray(i,i+8192));
+  return {width,height,rg:btoa(packed)};
+ };
  window.setFittedChart=(key,encoded)=>{
   const raw=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),uv=new Uint16Array(raw.buffer);
   const chart=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,chart);g.bufferData(g.ARRAY_BUFFER,uv,g.STATIC_DRAW);

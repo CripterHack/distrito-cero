@@ -65,3 +65,21 @@ test('both loose lengths cover the back and sides continuously inside the outer 
   for(const bin of [0,1,2,5,6,7])assert.ok(sections.has(bin),[style,lod,bin]);
  }
 });
+
+test('the shared brow map separates fibres at the root and tapers towards the temple',()=>{
+ const {width,height,pixels}=DC.HairGeometry.browMap();
+ assert.equal(pixels.length,width*height*2);
+ function statistics(left,right,lower,upper){
+  let samples=0,covered=0;const pigment=[];
+  for(let y=Math.floor(height*lower);y<height*upper;y++)for(let x=Math.floor(width*left);x<width*right;x++){
+   const i=2*(y*width+x);samples++;
+   if(pixels[i+1]>=112){covered++;pigment.push(pixels[i]);}
+  }
+  return {coverage:covered/samples,colours:new Set(pigment).size};
+ }
+ const root=statistics(.02,.13,.15,.85),body=statistics(.22,.68,.25,.75),tip=statistics(.90,.99,.15,.85);
+ assert.ok(root.coverage>.15&&root.coverage<body.coverage);
+ assert.ok(body.coverage>.65&&body.colours>=32);
+ assert.ok(tip.coverage>.10&&tip.coverage<body.coverage);
+ assert.ok(statistics(0,1,0,.03).coverage<.12&&statistics(0,1,.97,1).coverage<.12);
+});
