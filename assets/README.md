@@ -1,6 +1,6 @@
 # Recursos de Distrito Cero
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.33**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.34**.
 
 El Taller del Mercado y la marquesina tienen originales 4K, procedencia y métricas en [mercado-20261126](mercado-20261126/).
 

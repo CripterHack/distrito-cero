@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Rostros del Mercado · v0.20.34
+
+El jugador emplea la piel Aksel CC0 de Mindfront sobre la cabeza HM08 de MakeHuman. El civil y la ropa urbana proceden del residente de Distrito Cero generado con Higgsfield/Tripo. La nueva revisión recupera detalles de estas fuentes en los modelos que se dibujan en la calle. [Procedencia, comprobaciones y autoría](../../specs/010-rostros-del-mercado/README.md).
+
 ## Atlas facial canónico · v0.20.23
 
 El [atlas nativo](NATIVE-FACE-ATLAS.md) sustituye las UV y mapas de face con

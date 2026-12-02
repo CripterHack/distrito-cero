@@ -26,7 +26,9 @@ blender -b --python-exit-code 1 -P tools/qa/assemble_cast_studio.py -- \
   artifacts/perfiles-jugador/nomada-urbano.glb \
   artifacts/residente-calle/lod0/residente-mercado-lod0.glb \
   artifacts/perfiles-jugador/aurora-entallado.glb \
-  artifacts/reparto.blend --render artifacts/reparto.png
+  artifacts/reparto.blend --render artifacts/reparto.png --portraits artifacts/retratos
 ```
+
+La escena principal conserva el plano general. Las tres escenas de retrato usan cámaras de 85 mm, con la misma escala respecto a los ojos y luz suave oblicua. Las mallas y los esqueletos están enlazados con la escena principal.
 
 La piel del residente en el juego tiene una respuesta adicional a la luz lateral y filtra los brillos al alejar la cámara. El GLB entrega el pigmento y los mapas de material en su espacio de color de autoría. La dispersión de la piel y la sombra dinámica del párpado del jugador dependen del renderizador que ilumina la escena.

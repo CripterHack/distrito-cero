@@ -11,3 +11,9 @@ La base de comparación es el merge `1cedf25` del PR #77, con el juego v0.20.33.
 | Modelos editables | Importar los dos perfiles y los dos niveles de detalle del residente en glTF. Comparar tres retratos en Blender con idéntica escala y luz. |
 
 Se conservan las partidas de visita de v0.20.32 y el HTML se reconstruye desde las fuentes. El contraste se evalúa con tomas reales de calle y de estudio. La aceptación artística y el rendimiento en GPU física se registran por separado. La revisión anterior se puede reproducir desde la rama del merge indicado. [Pruebas de v0.20.33](../009-coherencia-personajes/README.md).
+
+## Qué observar
+
+- En el detalle del jugador, las fibras del nacimiento de la ceja crecen hacia arriba y las siguientes se inclinan hacia la sien. La malla conserva 96 triángulos sobre la frente. El pasaje de color filtra la cobertura de las fibras sobre la piel. El mapa compartido con glTF tiene 512 × 80 muestras de cobertura y reflectancia. La sombra conserva su propio recorte.
+- A igual cámara, el par de pupilas del jugador ocupa 108 y 107 píxeles de día, frente a 442 y 442 píxeles por la noche. En la revisión anterior ocupaba 247 y 244 píxeles con ambas luces. [Pupila, limbo y parpadeo](../../qa/player-pupil-v02034/README.md).
+- La raíz y las mechas de Nómada y Aurora usan en glTF el pigmento, la rugosidad y el borde que tienen en el juego. La diferencia se aprecia donde el cabello se junta con la frente. [Comparación aislada de ambos perfiles en Blender](../../qa/portable-groom-v02034/README.md).

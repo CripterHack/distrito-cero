@@ -10,6 +10,8 @@ En la piel clara de Aurora el pigmento de la frente y las mejillas puede superar
 
 La ropa urbana deriva del residente generado con Higgsfield/Tripo. Las dos exportaciones usan la base craneal HM08 de MakeHuman y la piel Aksel de Mindfront, ambas CC0. El peinado, los ojos y las acciones proceden del jugador de Distrito Cero. [Origen del residente](../higgsfield-20261125/body-motion.md) · [Créditos de anatomía y piel](../ATTRIBUTION-v09.md)
 
+Las cejas comparten con el juego la distribución de pelos y su cobertura filtrada. La implantación y las mechas reciben pigmento y rugosidad del material nativo. El GLB se exporta con una pupila de exposición intermedia. [Mechas y línea de nacimiento en Blender](../../qa/portable-groom-v02034/README.md) · [Pupila bajo tres luces en el juego](../../qa/player-pupil-v02034/README.md).
+
 ## Reproducción
 
 Para el corte entallado, el exportador toma el color, la rugosidad y el relieve que calcula el juego sobre la chaqueta y el pantalón. Los guarda en tres mapas de 1024 × 1024 por prenda. Cada prenda utiliza su propia distribución UV para que el tejido de la espalda o una costura de la manga ocupe su lugar en el modelo importado. El fichero `tools/data/fitted-cloth-uv.npz` guarda esas coordenadas y las huellas de las prendas de origen. Si se modifica la malla fuente, se pueden regenerar con `python3 tools/prepare_fitted_cloth_uv.py` en un entorno de autoría con `xatlas==0.0.11`. [Frente y espalda en Blender, distancias entre islas UV y reproducción](../../qa/fitted-cloth-export/README.md).

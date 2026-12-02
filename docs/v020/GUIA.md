@@ -1,3 +1,7 @@
+# v0.20.34 · Mirada y piel en la calle
+
+Acércate al residente en la visita del Mercado y compara cuál de sus ojos recibe luz cuando cambias de lado. En **Pausa → Editar personaje** puedes alternar el tono de piel y el iris. Vuelve a la calle y usa **Luz · noche a día** para ver el diámetro de la pupila y la sombra bajo la ceja. [Partidas de visita de Nómada y Aurora](../../specs/008-jugador-personalizable/README.md).
+
 # v0.20.33 · Rostros y calzado en la acera
 
 En **Mis partidas → Importar JSON**, puedes abrir las visitas de [Nómada](../../specs/008-jugador-personalizable/partidas/nomada-urbano.json) y [Aurora](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json). Selecciona **Jugar** en la tarjeta de la visita. El residente está a pocos pasos. Acércate para observar la mirada, el cuello y el tejido de la chaqueta. En Pausa, **Luz · noche a día** permite comparar los materiales de ambos. Al seguir a otro peatón por la acera, fíjate en los zapatos y su sombra al dar cada paso.

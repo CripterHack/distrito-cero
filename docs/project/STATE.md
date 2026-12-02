@@ -1,3 +1,9 @@
+# Candidata v0.20.34 · Rostros del Mercado
+
+Se revisan el jugador personalizable y el residente con tres iluminaciones de calle y cámaras de retrato en Blender. El aspecto de los ojos depende de la luz de la escena y de los materiales que conserva cada modelo. [Comparaciones y reproducción](../../specs/010-rostros-del-mercado/README.md).
+
+## Registro anterior
+
 # Candidata v0.20.33 · Jugador y residentes en la calle
 
 La revisión compara al jugador con el civil del Mercado y a los peatones del reparto con la superficie de las aceras. Los dos modelos de calle del civil conservan 9.773 y 5.331 triángulos, comparten los mapas de mayor resolución que usa el jugador urbano y se pueden revisar individualmente en glTF. [Criterios y comparación](../../specs/009-coherencia-personajes/README.md).
