@@ -17,6 +17,7 @@ const rows = Array.from({length:packed.length / rowBytes}, (_,i) => {
   const offset = i * rowBytes;
   return {
     p:[0,1,2].map(axis => packed.readInt16LE(offset+2*axis) / 10000),
+    uv:[12,14].map(k => packed.readUInt16LE(offset+k) / 65535),
     joints:Array.from(packed.subarray(offset+16,offset+20)),
     weights:Array.from(packed.subarray(offset+20,offset+24), value => value / 255),
   };
@@ -100,5 +101,90 @@ test('garment edges deform continuously with native walk, run, crouch, reach and
       const shoe=parts.find(({part})=>part.name==='shoes');
       assert.ok(shoe.indices.some(i=>distance(rows[i].p,deformed[i])>.11),name+' shoes stayed in bind pose');
     }
+  }
+});
+
+
+test('the native collar lining is a two-boundary surface with one shared fabric seam', () => {
+  const jacket = parts.find(p => p.part.name === 'jacket');
+  const shirt = parts.find(p => p.part.name === 'shirt');
+  const shoes = parts.find(p => p.part.name === 'shoes');
+  const sourceJacketCorners = 4085*3;
+  const digest = indices => createHash('sha256').update(Buffer.concat(
+    indices.map(id => packed.subarray(id*rowBytes,(id+1)*rowBytes)))).digest('hex');
+  // Only the added facing may join the jacket draw. Protect the source fronts,
+  // fastener, cuffs, and footwear including their normals, UVs and bindings.
+  assert.equal(digest(jacket.indices.slice(0,sourceJacketCorners)),
+    '92bedecb0201f9d2c9411ba2705f291dd4f20d14a56a87970250843eba3bd101');
+  assert.equal(digest(shoes.indices),'6977bd0fbe75f735303b699dd1d6b83714f7436baa4acb718132d7510d5c91e5');
+
+  const edges = new Map();
+  let shirtFaces = 0;
+  for (const [material,indices] of [['jacket',jacket.indices.slice(sourceJacketCorners)],['shirt',shirt.indices]]) {
+    for (let i=0; i<indices.length; i+=3) {
+      const tri = indices.slice(i,i+3).map(id => rows[id]);
+      // Only the insert samples this gray jersey swatch from the donor.
+      if (material==='shirt' && !tri.every(({p,uv}) => p[1]>1.44 &&
+          Math.abs(uv[0]-982/1023)<.014 && Math.abs(uv[1]-600/1023)<.012)) continue;
+      if (material==='shirt') shirtFaces++;
+      const [a,b,c] = tri.map(v => v.p);
+      const up = (b[2]-a[2])*(c[0]-a[0]) - (b[0]-a[0])*(c[2]-a[2]);
+      assert.ok(up>=-1e-12,'a folded sector overlaps the top of the lining');
+      for (let j=0; j<3; j++) {
+        const start=tri[j].p.join(','), end=tri[(j+1)%3].p.join(',');
+        const key=[start,end].sort().join('|');
+        if (!edges.has(key)) edges.set(key,[]);
+        edges.get(key).push({material,start,end});
+      }
+    }
+  }
+  assert.ok(shirtFaces>220,'must exercise the jersey and crew binding');
+  const boundary = new Map();
+  let materialSeams = 0;
+  for (const uses of edges.values()) {
+    assert.ok(uses.length<=2,'overlapping lining surfaces');
+    const [a,b] = uses;
+    if (b) {
+      assert.equal(a.start,b.end,'two triangles face the same way along an interior edge');
+      assert.equal(a.end,b.start);
+      if (a.material!==b.material) materialSeams++;
+    } else {
+      for (const [aKey,bKey] of [[a.start,a.end],[a.end,a.start]]) {
+        if (!boundary.has(aKey)) boundary.set(aKey,[]);
+        boundary.get(aKey).push(bKey);
+      }
+    }
+  }
+  assert.ok(materialSeams>100,'the two fabrics must meet at the same fitted points');
+  assert.ok([...boundary.values()].every(adj=>adj.length===2),'an open seam ends in the lining');
+  const remaining = new Set(boundary.keys()), loops = [];
+  while (remaining.size) {
+    const stack = [remaining.values().next().value], ring = [];
+    while (stack.length) {
+      const at = stack.pop();
+      if (!remaining.delete(at)) continue;
+      ring.push(at.split(',').map(Number));
+      stack.push(...boundary.get(at));
+    }
+    loops.push(ring);
+  }
+  assert.equal(loops.length,2,'only the donor edge and hidden neck aperture may be open');
+  const meanRadius = loop => loop.reduce((sum,[x,,z])=>sum+Math.hypot(x,z+.016),0)/loop.length;
+  loops.sort((a,b)=>meanRadius(a)-meanRadius(b));
+  assert.ok(loops[0].length>=80 && meanRadius(loops[0])<.045);
+  assert.ok(meanRadius(loops[1])>.10);
+  assert.ok(parts.reduce((sum,{part})=>sum+part.triangles,0)<=8700,'fitted clothing exceeds its triangle budget');
+});
+
+test('the reviewed rear jeans edge follows the seated pelvis and thigh', () => {
+  const jeans = parts.find(p => p.part.name === 'jeans');
+  const endpoints = [[-.1248,.82,-.0795],[-.088,.9408,-.1293]].map(
+    p => jeans.indices.find(i => distance(p,rows[i].p)<.00001));
+  assert.ok(endpoints.every(Number.isInteger),'original rear hip seam must be present');
+  assert.ok(Math.abs(distance(...endpoints.map(i => rows[i].p))-.13575)<.0001);
+  for (const [actor,limit] of [[{seatBlend:1,seated:true},.202],[{walk:1,moveSpeed:.8,crouch:1},.183]]) {
+    const palette=dq.pack(rig.pose(actor,.5).matrices);
+    const points=endpoints.map(i => {const {p,joints,weights}=rows[i];return dq.transform(palette,p,joints,weights);});
+    assert.ok(distance(...points) <= limit, 'rear seam elongation '+distance(...points));
   }
 });

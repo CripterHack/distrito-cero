@@ -1,3 +1,11 @@
+# Continuación · v0.20.33 · refs #5
+
+La sombra de contacto del párpado del jugador responde al cierre y a la dirección de la mirada. Los controles de color y las capturas muestran qué detalle conserva el iris. En el residente, parte de la oscuridad alrededor de los ojos sigue presente en el pigmento original de Higgsfield. La siguiente revisión de rostro puede comparar ese pigmento bajo luz directa, rasante y difusa antes de retocar la cuenca. En el reparto nativo, repetir el apoyo del pie en bordillos y desniveles cuando se amplíen las superficies de la ciudad. Quedan la revisión artística de los personajes y medir tiempos de fotograma en una GPU física. [Criterios del reparto](../../specs/009-coherencia-personajes/README.md).
+
+Al abrir el reparto en Blender, los rostros de los dos jugadores siguen teniendo menos contraste que el civil del Mercado. La compresión de los tonos más claros en la exportación de Aurora recupera la variación del pigmento de su cara. Para una siguiente revisión de dirección artística, conviene encuadrar mejillas, cejas y párpados a la misma distancia en la calle y en el estudio. [Retratos del juego bajo tres luces](../../qa/cast-lighting-v02033/README.md).
+
+## Registro anterior
+
 # Continuación · v0.20.32 · refs #5
 
 Comparar al jugador con el residente en la marquesina del Mercado. En el creador, alternar el corte, un tinte claro y otro oscuro. Revisar el escote y las muñecas en movimiento, especialmente con cuello ancho y en primer plano. Quedan la aprobación visual de la pareja y el perfilado en una GPU física, incluido el coste de los tres mapas de ropa de 1024 × 1024. [Escenarios de revisión](../../specs/008-jugador-personalizable/README.md).

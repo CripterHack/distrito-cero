@@ -19,7 +19,7 @@ function points(name) {
 const face = points('face'), eyes = points('eye'), iris = points('iris'), pupils = points('pupil');
 
 // Frontmost skin in the socket, sampled from the actual head triangles in bind space.
-function socketAperture(side) {
+function socketSamples(side) {
   const coords = new Map();
   for (let i = 0; i < face.length; i += 3) {
     const tri = face.slice(i, i + 3);
@@ -40,6 +40,11 @@ function socketAperture(side) {
   }
   const open = [...coords].filter(([,z]) => z < .086).map(([k]) => k.split(',').map(Number));
   assert.ok(open.length > 100 && open.length < 190, 'Missing anatomical eyelid aperture');
+  return open;
+}
+
+function socketAperture(side) {
+  const open = socketSamples(side);
   return [0,1].map((d) => open.reduce((sum,p) => sum+p[d],0)/open.length/1000);
 }
 
@@ -69,6 +74,23 @@ test('reduced crowd levels keep the packed ocular bind positions', () => {
       for (let axis=0;axis<3;axis++) {
         assert.equal(crowd[16*i+axis], Math.fround(original.readInt16LE(24*i+2*axis)/10000));
       }
+    }
+  }
+});
+
+// Check the curve used by the GPU against an independently projected head. The
+// uppermost occupied grid point can sit up to 1 mm below the continuous rim.
+test('upper-lid contact follows the skin opening from inner to outer canthus', () => {
+  const shader = readFileSync('src/renderer.js', 'utf8');
+  const body = shader.match(/float upperLidMargin\(float x\)\s*\{([^}]+)\}/);
+  assert.ok(body, 'Lighting needs a socket-space upper-lid margin');
+  const margin = Function('x', 'abs', body[1].replaceAll('float ', 'const '));
+  for (const side of [-1, 1]) {
+    const top = new Map();
+    for (const [x, y] of socketSamples(side)) top.set(x, Math.max(top.get(x) || 0, y));
+    for (const [x, y] of top) {
+      const error = margin(side*x/1000, Math.abs) - y/1000;
+      assert.ok(error > -.00030 && error < .00125, `Contact misses lid at ${side*x} mm by ${error*1000} mm`);
     }
   }
 });

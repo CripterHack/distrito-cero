@@ -58,12 +58,29 @@ async ({preset, outfit})=>{
  const vertexSource=g.getShaderSource(source);
  if(!fragment.includes(beforeLight)||!vertexSource.includes(position))throw Error('Material bake hooks changed');
  const bake=g.createProgram();
- const output='vec3 srgb=mix(base*12.92,1.055*pow(max(base,vec3(0.)),vec3(1./2.4))-.055,greaterThan(base,vec3(.0031308)));frag=vec4(srgb,max(rough,.01));return;';
- const uvVertex=vertexSource.replace('void main(){','uniform int uBakeMode;uniform vec4 uDisc;void main(){')
+ // In UV rasterization, screen X and Y are chart U and V. The exported glTF
+ // reverses V; reconstruct its orthonormal tangent basis before encoding normals.
+ const normalOutput=`if(uBakeNormal==1){
+   vec3 normal=normalize(vNormal),du=dFdx(vWorld),dv=-dFdy(vWorld);
+   vec3 t=du-normal*dot(normal,du),local=vec3(0.,0.,1.);
+   if(dot(t,t)>1e-20){t=normalize(t);vec3 b=cross(normal,t);b*=sign(dot(b,dv));
+     local=normalize(vec3(dot(n,t),dot(n,b),dot(n,normal)));}
+   frag=vec4(local*.5+.5,1.);return;
+ }`;
+ // glTF base-color textures bound every channel to one. Preserve chromaticity when a
+ // native skin tint exceeds that range; a uniform shoulder leaves the darker pigment intact.
+ const faceOutput=`float peak=max(base.r,max(base.g,base.b));
+   if(uFaceGamut==1){frag=vec4(0.,0.,0.,peak>1.?1.:0.);return;}
+   if(uFaceGamut==2 && peak>.90){
+     float above=peak-.90;
+     base*=(.90+.10*above/(.10+above))/peak;
+   }`;
+ const output=normalOutput+faceOutput+'vec3 srgb=mix(base*12.92,1.055*pow(max(base,vec3(0.)),vec3(1./2.4))-.055,greaterThan(base,vec3(.0031308)));frag=vec4(srgb,max(rough,.01));return;';
+ const uvVertex=vertexSource.replace('void main(){','layout(location=9) in vec2 aChart;uniform int uBakeMode;uniform vec4 uDisc;void main(){')
   .replace(position,`if(uBakeMode==1){vUV=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));}
    if(uBakeMode==2)vUV=(vec2(abs(vSurface.x),vSurface.y)-uDisc.xy)*uDisc.zw;
-   gl_Position=vec4(vUV*2.-1.,0.,1.);`);
- for(const [type,src] of [[g.VERTEX_SHADER,uvVertex],[g.FRAGMENT_SHADER,fragment.replace(beforeLight,output+beforeLight)]]){
+   gl_Position=vec4((uBakeMode==3?aChart:vUV)*2.-1.,0.,1.);`);
+ for(const [type,src] of [[g.VERTEX_SHADER,uvVertex],[g.FRAGMENT_SHADER,fragment.replace('void main(){','uniform int uBakeNormal;uniform int uFaceGamut;void main(){').replace(beforeLight,output+beforeLight)]]){
   const shader=g.createShader(type);g.shaderSource(shader,src);g.compileShader(shader);
   if(!g.getShaderParameter(shader,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(shader));g.attachShader(bake,shader);
  }
@@ -79,7 +96,13 @@ async ({preset, outfit})=>{
   return [(lo[0]+hi[0]-span)*.5,(lo[1]+hi[1]-span)*.5,1/span,1/span];
  }
  const framebuffer=g.createFramebuffer(),target=g.createTexture();
- window.readProfileColor=key=>{
+ const fittedCharts=new Map();
+ window.setFittedChart=(key,encoded)=>{
+  const raw=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),uv=new Uint16Array(raw.buffer);
+  const chart=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,chart);g.bufferData(g.ARRAY_BUFFER,uv,g.STATIC_DRAW);
+  fittedCharts.set(key,{uv,chart});
+ };
+ window.readProfileColor=(key,normal=false)=>{
   const part=drawn.find(p=>p.key===key),mesh=r.meshes[key],mat=part.material;
   const size=mat===41?256:1024,square=mat>=54;
   g.useProgram(bake);g.bindVertexArray(vao);
@@ -89,7 +112,12 @@ async ({preset, outfit})=>{
   bind('uSkinRoughness',6,r.humanTextures.roughness);
   for(const [i,name] of ['uPlayerCoatColor','uPlayerCoatNormal','uPlayerCoatOrm'].entries())
    bind(name,12+i,r.playerOutfitTextures[i]);
-  g.uniform1i(u('uBakeMode'),square?1:mat===41?2:0);
+  const fitted=fittedCharts.get(key);
+  g.uniform1i(u('uBakeMode'),fitted?3:square?1:mat===41?2:0);
+  g.uniform1i(u('uBakeNormal'),normal?1:0);
+  g.uniform1i(u('uSkinned'),fitted?2:0);g.uniform1i(u('uCrowdDuals'),8);g.uniform1i(u('uCharacterLooks'),9);
+  if(fitted){g.bindBuffer(g.ARRAY_BUFFER,fitted.chart);g.enableVertexAttribArray(9);g.vertexAttribPointer(9,2,g.UNSIGNED_SHORT,true,0,0);}
+  else g.disableVertexAttribArray(9);
   if(mat===41)g.uniform4fv(u('uDisc'),irisBounds[key]);
   g.uniform3f(u('uEye'),0,1.65,.65);g.uniform1f(u('uTime'),1);
   g.vertexAttrib4f(4,1,1,1,mat);g.vertexAttrib4f(5,...part.color,0);
@@ -103,8 +131,18 @@ async ({preset, outfit})=>{
   if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('Incomplete UV bake target');
   g.disable(g.CULL_FACE);g.disable(g.DEPTH_TEST);g.disable(g.BLEND);g.disable(g.SCISSOR_TEST);
   g.colorMask(true,true,true,true);g.viewport(0,0,size,size);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
+  const data=new Uint8Array(size*size*4);
+  let faceGamut=0;
+  if(mat===40){
+   // Probe the actual fragment pigment before RGBA8 quantization, including profile tint and perfusion.
+   g.uniform1i(u('uFaceGamut'),1);g.drawArrays(g.TRIANGLES,0,mesh.count);
+   g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
+   for(let i=3;i<data.length;i+=4)if(data[i]){faceGamut=2;break;}
+   g.clear(g.COLOR_BUFFER_BIT);
+  }
+  g.uniform1i(u('uFaceGamut'),faceGamut);
   g.drawArrays(g.TRIANGLES,0,square?3:mesh.count);
-  const data=new Uint8Array(size*size*4);g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
+  g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
   if(g.getError()!==g.NO_ERROR)throw Error('UV material bake failed '+key);
   g.bindFramebuffer(g.FRAMEBUFFER,null);g.useProgram(program);
   let bytes='';for(let i=0;i<data.length;i+=8192)bytes+=String.fromCharCode(...data.subarray(i,i+8192));
@@ -123,6 +161,10 @@ async ({preset, outfit})=>{
   g.beginTransformFeedback(g.POINTS);g.drawArrays(g.POINTS,0,mesh.count);g.endTransformFeedback();g.disable(g.RASTERIZER_DISCARD);
   g.getBufferSubData(g.TRANSFORM_FEEDBACK_BUFFER,0,fitted);
   if(g.isContextLost()||g.getError()!==g.NO_ERROR)throw Error('GPU capture failed for '+key);
+  const fittedChart=fittedCharts.get(key);
+  if(fittedChart){
+   for(let i=0;i<mesh.count;i++){raw[i*16+6]=fittedChart.uv[i*2]/65535;raw[i*16+7]=fittedChart.uv[i*2+1]/65535;}
+  }
   if(part.material===41){
    const d=irisBounds[key]=discUV(raw);
    for(let i=0;i<raw.length;i+=16){raw[i+6]=(Math.abs(raw[i])-d[0])*d[2];raw[i+7]=(raw[i+1]-d[1])*d[3];}

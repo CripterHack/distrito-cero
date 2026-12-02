@@ -148,6 +148,26 @@ def fit_rest(vertices, old_names, old_pivots, bones):
     return np.column_stack([p, posed, unit(normals), np.clip(uv, 0, 1), all_w])
 
 
+def seated_hip_weights(rows, bones):
+    """Widen the rear denim's pelvis-to-thigh transition for hip flexion."""
+    result = rows.copy()
+    x,y,z = rows[:,3:6].T
+    ids = {name: i for i,(name,*_) in enumerate(bones)}
+    pelvis, thighs = 11+ids["pelvis"], [11+ids["thighL"],11+ids["thighR"]]
+    leg = rows[:,thighs].sum(axis=1)
+    core = leg+rows[:,pelvis]
+    def smooth(a, b, v):
+        t = np.clip((v - a) / (b - a), 0, 1)
+        return t * t * (3 - 2 * t)
+
+    blend = 0.70 * smooth(-0.025, -0.070, z) * smooth(0.66, 0.76, y) * (1 - smooth(0.95, 1.02, y))
+    blend *= (core > 0.96) & (leg > 0)
+    amount = (1 - blend) * leg + blend * core * (1 - smooth(0.56, 1.16, y))
+    result[:, pelvis] += leg - amount
+    result[:, thighs] *= np.divide(amount, leg, out=np.ones_like(leg), where=leg > 0)[:, None]
+    return result
+
+
 def samples(texture, uv):
     h, w = texture.shape[:2]
     return texture[
@@ -244,33 +264,17 @@ def pack(row):
 def trim_inner(row, section):
     inner = row.copy()
     p = row[3:6]
-    if section == "neck":
-        direction = unit(np.array([p[0], p[2] + 0.016]))
-        depth = direction[1]
-        inner[3:6] = [
-            direction[0] * 0.043,
-            1.479 - 0.010 * max(0, depth) + 0.010 * max(0, -depth),
-            direction[1] * 0.037 - 0.017,
-        ]
-        inner[6:9] = unit(np.array([-0.32 * direction[0], 0.86, -0.32 * depth]))
-        inner[11:] = 0
-        inner[11 + 2], inner[11 + 3] = 0.65, 0.35
-    else:
-        sign = 1 if section == "right" else -1
-        direction = unit(np.array([p[0] - sign * 0.2637, p[2]]))
-        inner[3:6] = [sign * 0.2637 + direction[0] * 0.011, 0.883, -0.001 + direction[1] * 0.017]
-        inner[6:9] = unit(np.array([direction[0] * 0.25, -1.0, direction[1] * 0.25]))
-        inner[11:] = 0
-        inner[11 + (7 if sign < 0 else 13)] = 1.0
+    sign = 1 if section == "right" else -1
+    direction = unit(np.array([p[0] - sign * 0.2637, p[2]]))
+    inner[3:6] = [sign * 0.2637 + direction[0] * 0.011, 0.883, -0.001 + direction[1] * 0.017]
+    inner[6:9] = unit(np.array([direction[0] * 0.25, -1.0, direction[1] * 0.25]))
+    inner[11:] = 0
+    inner[11 + (7 if sign < 0 else 13)] = 1.0
     return inner, np.arctan2(direction[1], direction[0]) / (2 * np.pi)
 
 
 def trim_strip(add, a, b, section, swatch):
-    """Bind the cut to a smooth, fabric-lined ring beneath the editable skin.
-
-    Give the entire segment its own contiguous UV quad in actual source fabric.
-    Interpolating between unrelated UV islands can display the donor's skin.
-    """
+    """Sew the donor sleeve to the native wrist with a lined fabric strip."""
     a, b = a.copy(), b.copy()
     ia, ta = trim_inner(a, section)
     ib, tb = trim_inner(b, section)
@@ -278,19 +282,177 @@ def trim_strip(add, a, b, section, swatch):
     step = np.copysign(max(abs(step), 0.008), step)
     start = (ta + 0.5) % 1
     end = start + step
-    name = "shirt" if section == "neck" else "jacket"
     a[6:9] = unit(a[6:9] * 0.2 + ia[6:9] * 0.8)
     b[6:9] = unit(b[6:9] * 0.2 + ib[6:9] * 0.8)
     for r, u, v in [(a, start, 0), (b, end, 0), (ia, start, 1), (ib, end, 1)]:
         r[9:11] = swatch + [0.022 * (u - 0.5), 0.007 * (v - 0.5)]
     ma, mb = (a + ia) / 2, (b + ib) / 2
-    if section == "neck":
-        ma[4] += 0.0025
-        mb[4] += 0.0025
-    add(name, b, a, ma)
-    add(name, b, ma, mb)
-    add(name, mb, ma, ia)
-    add(name, mb, ia, ib)
+    add("jacket", b, a, ma)
+    add("jacket", b, ma, mb)
+    add("jacket", mb, ma, ia)
+    add("jacket", mb, ia, ib)
+
+
+def neck_insert(add, segments, swatch, lining_swatch):
+    """Sew one UV chart around the collar, preserving every donor boundary edge."""
+
+    def key(r):
+        return tuple(np.rint(r[3:6] * 1e6).astype(int))
+
+    successor = {key(a): (a, b) for a, b in segments}
+    start = min(successor)
+    at = start
+    vertices = []
+    while at in successor:
+        a, b = successor.pop(at)
+        vertices.append(a.copy())
+        at = key(b)
+    if at != start or successor or len(vertices) != len(segments):
+        raise ValueError("Open or non-manifold source neckline")
+
+    # In top view the two raised lips of the jacket turn back on themselves.
+    # Fill each overhang at its own boundary before connecting the visible rim.
+    projected = np.asarray(vertices)[:, [3, 5]] - [0, -0.016]
+
+    def cross(a, b):
+        return a[0] * b[1] - a[1] * b[0]
+
+    faces = []
+    contour = list(range(len(vertices)))
+    while True:
+        folds = [
+            i
+            for i, a in enumerate(contour)
+            if cross(projected[a], projected[contour[(i + 1) % len(contour)]]) <= 0
+        ]
+        if not folds:
+            break
+        clipped = False
+        for i in folds:
+            for j in (i, (i + 1) % len(contour)):
+                a, b, c = contour[j - 1], contour[j], contour[(j + 1) % len(contour)]
+                u, v, w = projected[[a, b, c]]
+                if cross(v - u, w - v) <= 0:
+                    continue
+                if any(
+                    min(cross(v - u, p - u), cross(w - v, p - v), cross(u - w, p - w)) >= 0
+                    for k in contour
+                    if k not in (a, b, c)
+                    for p in [projected[k]]
+                ):
+                    continue
+                faces.append((c, b, a))
+                contour.pop(j)
+                clipped = True
+                break
+            if clipped:
+                break
+        if not clipped:
+            raise ValueError("Could not line the overhanging donor collar")
+
+    # March the two loops in angular order. A uniform inner ring avoids pulling
+    # tiny outer slivers or the broad centre-front panel all the way to the skin.
+    tau = 2 * np.pi
+    angles = np.unwrap(np.arctan2(projected[contour, 1], projected[contour, 0]))
+    theta = angles[0] + np.arange(96) * tau / 96
+    edge = np.array([vertices[i] for i in contour + [contour[0]]])
+    stops = np.r_[angles, angles[0] + tau]
+    donor = np.stack([np.interp(theta, stops, col) for col in edge.T], axis=1)
+    inner = donor.copy()
+    inner[:, 3] = 0.043 * np.cos(theta)
+    inner[:, 4] = 1.479 - 0.010 * np.sin(theta)
+    inner[:, 5] = -0.017 + 0.037 * np.sin(theta)
+    inner[:, 11:] = 0
+    inner[:, 13:15] = [0.65, 0.35]
+    previous = contour
+    previous_angles = angles
+    # Size the binding against the native neck at y=1.465..1.489 m. Its
+    # previous location followed the buried 43 mm closure and disappeared
+    # under the skin, leaving the entire exposed insert visually unbroken.
+    center = np.array([0.0, -0.016])
+    direction = np.column_stack([np.cos(theta), np.sin(theta)])
+    donor_radius = np.linalg.norm(donor[:, [3, 5]] - center, axis=1)
+    inner_radius = np.linalg.norm(inner[:, [3, 5]] - center, axis=1)
+    seam_radius = 1 / np.hypot(direction[:, 0] / 0.080, direction[:, 1] / 0.073)
+    seam_radius = np.minimum(seam_radius, donor_radius - 0.013)
+    seam_height = 1.478 - 0.014 * direction[:, 1]
+    # A 7 mm strip of the jersey folds back onto itself. Its rounded edge
+    # and slight trough catch light on either side of the stitching.
+    outer_rib = seam_radius + 0.007
+    sections = [
+        ((donor_radius + outer_rib) / 2, 0.0),
+        (outer_rib, -0.00055),
+        (seam_radius + 0.0056, 0.00105),
+        (seam_radius + 0.0014, 0.00155),
+        (seam_radius, 0.0003),
+        (inner_radius, 0.0),
+    ]
+    for radius, rise in sections:
+        t = (donor_radius - radius) / (donor_radius - inner_radius)
+        ring = donor * (1 - t[:, None]) + inner * t[:, None]
+        ring[:, [3, 5]] = center + radius[:, None] * direction
+        # The cloth slopes into the neck opening. Below the folded binding
+        # continue to the original hidden inner ring and its rig assignment.
+        outer_t = np.clip((donor_radius - radius) / (donor_radius - seam_radius), 0, 1)
+        inner_t = np.clip((seam_radius - radius) / (seam_radius - inner_radius), 0, 1)
+        ring[:, 4] = (
+            (1 - outer_t) * donor[:, 4] + outer_t * seam_height + inner_t * (inner[:, 4] - seam_height) + rise
+        )
+        current = list(range(len(vertices), len(vertices) + len(ring)))
+        vertices.extend(ring)
+        i = j = 0
+        outer_angles = np.r_[previous_angles, theta[0] + tau]
+        inner_angles = np.r_[theta, theta[0] + tau]
+        while i < len(previous) or j < len(current):
+            a = previous[i % len(previous)]
+            b = current[j % len(current)]
+            if i < len(previous) and (j == len(current) or outer_angles[i + 1] <= inner_angles[j + 1]):
+                faces.append((previous[(i + 1) % len(previous)], a, b))
+                i += 1
+            else:
+                faces.append((a, b, current[(j + 1) % len(current)]))
+                j += 1
+        previous, previous_angles = current, theta
+
+    garment = np.array(vertices)
+    # One planar chart and one area-weighted geometric normal per point,
+    # including the closure. Both the normal map and roughness read actual jersey.
+    garment[:, 9:11] = swatch + (garment[:, [3, 5]] - [0, 0.01]) * [0.096, 0.089]
+    triangles = np.array(faces)
+    p = garment[triangles, 3:6]
+    face_normals = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    normals = np.zeros((len(garment), 3))
+    for corner in triangles.T:
+        np.add.at(normals, corner, face_normals)
+    garment[:, 6:9] = unit(normals)
+    # The two raised returns and the back belong to the inside of the
+    # jacket. Follow the original zip opening at the front and leave the
+    # complete crew binding on the T-shirt beneath it.
+    boundary_radius = np.linalg.norm(edge[:, [3, 5]] - center, axis=1)
+
+    def jersey_edge(row):
+        delta = row[[3, 5]] - center
+        radius = np.linalg.norm(delta)
+        angle = (np.arctan2(delta[1], delta[0]) - angles[0]) % tau + angles[0]
+        outer_radius = np.interp(angle, stops, boundary_radius)
+        # Continue the zip edges inward along the open jacket. The inner
+        # return disappears beneath the skin before the shirt ring closes.
+        depth = np.clip((outer_radius - radius) / 0.067, 0, 1)
+        return max(shirt_edge(row) + 0.024 * depth, 0.050 - radius)
+
+    for face in garment[triangles]:
+        for material, sign in (("shirt", 1), ("jacket", -1)):
+            cut, _ = clip(list(face), lambda row: sign * jersey_edge(row))
+            if len(cut) < 3:
+                continue
+            cut = np.array(cut)
+            if material == "jacket":
+                cut[:, 9:11] = lining_swatch + (cut[:, [3, 5]] - [0, 0.01]) * [0.087, 0.028]
+            for i in range(1, len(cut) - 1):
+                a, b, c = cut[[0, i, i + 1]]
+                packed = np.rint(cut[[0, i, i + 1], 3:6] * 10000)
+                if np.any(np.cross(packed[1] - packed[0], packed[2] - packed[0])):
+                    add(material, a, b, c)
 
 
 def cloth_swatch(rows, tris, texture, mask, target):
@@ -310,10 +472,11 @@ def cloth_swatch(rows, tris, texture, mask, target):
 
 def prepare():
     data, vertices, tris, texture, names, source_pivots = read_source()
-    rows = fit_rest(vertices, names, source_pivots, native_bones())
+    bones = native_bones()
+    rows = fit_rest(vertices, names, source_pivots, bones)
+    denim = seated_hip_weights(rows, bones)
     labels = garment_labels(tris, rows, texture)
     centers = rows[tris, :3].mean(1)
-    shirt_mask = np.array([shirt_edge(p) > 0.014 for p in centers]) & (centers[:, 1] > 1.09)
     jacket_mask = (
         (labels == 0)
         & (centers[:, 1] > 1.15)
@@ -322,9 +485,12 @@ def prepare():
         & (abs(centers[:, 0]) > 0.12)
     )
     swatches = {
-        "neck": cloth_swatch(rows, tris, texture, shirt_mask, [68, 69, 68]),
+        # Interior of the donor's gray chest jersey (25 x 25 native map texels).
+        # All three PBR channels sample this same chart.
+        "neck": np.array([982., 600.]) / 1023,
         "cuff": cloth_swatch(rows, tris, texture, jacket_mask, [35, 35, 32]),
     }
+    neck_segments = []
     points = {}
     groups = defaultdict(list)
 
@@ -335,7 +501,8 @@ def prepare():
         groups[name].extend(points.setdefault(v, len(points)) for v in dt)
 
     for tri, label in zip(tris, labels):
-        poly = [rows[i] for i in tri]
+        cloth = denim if NAMES[label] == "jeans" else rows
+        poly = [cloth[i] for i in tri]
         # Most of the mesh does not touch a trim and can retain the original indices.
         boundaries = []
         for section, fn in [
@@ -367,7 +534,11 @@ def prepare():
                 for j, v in enumerate(poly)
             ):
                 a, b = b, a
-            trim_strip(add, a, b, section, swatches["neck" if section == "neck" else "cuff"])
+            if section == "neck":
+                neck_segments.append((a,b))
+            else:
+                trim_strip(add, a, b, section, swatches["cuff"])
+    neck_insert(add, neck_segments, swatches["neck"], swatches["cuff"])
     b64 = lambda arr: base64.b64encode(arr).decode("ascii")
     parts = [
         dict(name=k, triangles=len(groups[k]) // 3, indices=b64(np.array(groups[k], dtype="<u2").tobytes()))

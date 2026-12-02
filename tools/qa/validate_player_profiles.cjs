@@ -36,6 +36,19 @@ async function validateDirectory(directory, dependency, sourceHtml) {
   assert.deepEqual([...groups.keys()].sort(), [...common,...clothes].sort());
   const sourceCount = meta.drawn.reduce((n,p)=>n+p.vertices/3,0);
   assert.equal(meta.sourceTriangles,sourceCount);
+  if (outfit === 1) {
+   const textures = new Set();
+   for (const name of ['jacket','pants']) {
+    const material = doc.materials.find(m=>m.name===name);
+    const pbr = material.pbrMetallicRoughness;
+    for (const slot of [pbr.baseColorTexture,pbr.metallicRoughnessTexture,material.normalTexture]) {
+     assert.ok(Number.isInteger(slot?.index),'Missing fitted cloth map for '+name);
+     textures.add(slot.index);
+    }
+    assert.equal(pbr.roughnessFactor,1); assert.equal(pbr.metallicFactor,0);
+   }
+   assert.equal(textures.size,6,'Jacket and denim require their own chart textures');
+  }
   let triangles = 0;
   for (const [index,mesh] of doc.meshes.entries()) {
    const instances = doc.nodes.filter(n=>n.mesh===index);

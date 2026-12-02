@@ -33,6 +33,26 @@ function accessor(doc,binary,index){
  const value=(i,k=0)=>{const o=offset+i*stride+k*size;return a.componentType===5126?binary.readFloatLE(o):a.componentType===5125?binary.readUInt32LE(o):a.componentType===5123?binary.readUInt16LE(o):binary[o];};
  return {a,width,size,element,row,value};
 }
+// Mikk angle-weights incident faces. At a very thin corner both directions in
+// the smooth tangent plane can round to the same float, giving an isolated
+// chart a zero weight. Recover its own dP/dU, keeping Mikk's orientation.
+function narrowAngleTangent(positions,normals,uvs,corner){
+ const first=corner-corner%3,next=first+(corner+1)%3,previous=first+(corner+2)%3;
+ const n=normals.subarray(corner*3,corner*3+3);
+ function edge(other){
+  const d=Array.from(n,(_,k)=>positions[other*3+k]-positions[corner*3+k]);
+  const dot=d.reduce((sum,x,k)=>sum+x*n[k],0);
+  return d.map((x,k)=>x-dot*n[k]);
+ }
+ const a=edge(next),b=edge(previous),prod=Math.hypot(...a)*Math.hypot(...b);
+ const dot=a.reduce((sum,x,k)=>sum+x*b[k],0);
+ if(!prod||dot/prod<1-2**-22)return null;
+ const du1=uvs[next*2]-uvs[corner*2],du2=uvs[previous*2]-uvs[corner*2];
+ const dv1=uvs[next*2+1]-uvs[corner*2+1],dv2=uvs[previous*2+1]-uvs[corner*2+1];
+ const det=du1*dv2-du2*dv1;
+ const tangent=a.map((x,k)=>(x*dv2-b[k]*dv1)*Math.sign(det)),length=Math.hypot(...tangent);
+ return length?tangent.map(x=>x/length):null;
+}
 function addTangents(input,bytes,generateTangents){
  if(typeof generateTangents!=='function')throw new Error('Missing tangent generator');
  if(!Buffer.isBuffer(bytes)||input.buffers?.length!==1||input.buffers[0].uri||!integer(input.buffers[0].byteLength)||input.buffers[0].byteLength>bytes.length)throw new Error('Unsupported embedded buffer');
@@ -65,7 +85,7 @@ function addTangents(input,bytes,generateTangents){
   const result=generateTangents(positions,normals,uvs);
   if(!(result instanceof Float32Array)||result.length!==corners*4)throw new Error('Invalid tangent output length');
   if(!result.every(Number.isFinite))throw new Error('Nonfinite tangent output');
-  const tangents=Float32Array.from(result),collapsed=new Set();
+  const tangents=Float32Array.from(result),collapsed=new Set();let narrowCorners=0;
   for(let i=0;i<corners;i+=3){
    const q=i*2,det=(uvs[q+2]-uvs[q])*(uvs[q+5]-uvs[q+1])-(uvs[q+4]-uvs[q])*(uvs[q+3]-uvs[q+1]);
    if(det===0){
@@ -84,6 +104,10 @@ function addTangents(input,bytes,generateTangents){
   }
   for(let i=0;i<corners;i++){
    const t=tangents.subarray(i*4,i*4+4),n=normals.subarray(i*3,i*3+3);
+   if(t[0]===0&&t[1]===0&&t[2]===0){
+    const repaired=narrowAngleTangent(positions,normals,uvs,i);
+    if(repaired){t.set(repaired);narrowCorners++;}
+   }
    if(!t.every(Number.isFinite)||Math.abs(Math.hypot(...t.subarray(0,3))-1)>1e-4||
       Math.abs(t[0]*n[0]+t[1]*n[1]+t[2]*n[2])>1e-4||Math.abs(t[3])!==1)throw new Error('Invalid tangent frame');
    // mikktspace 1.1.1 documents this conversion for glTF image coordinates.
@@ -112,7 +136,7 @@ function addTangents(input,bytes,generateTangents){
   const indexBytes=sourceIds.length<65536?2:4,data=Buffer.alloc(newIndices.length*indexBytes);
   newIndices.forEach((v,i)=>indexBytes===2?data.writeUInt16LE(v,i*2):data.writeUInt32LE(v,i*4));
   p.indices=append(data,{componentType:indexBytes===2?5123:5125,type:'SCALAR',count:corners},34963);
-  records.push({mesh:mi,primitive:pi,inputVertices:count,referencedVertices:new Set(order).size,outputVertices:sourceIds.length,triangles:corners/3,degenerateUvTriangles:collapsed.size,fallbackTangentCorners:collapsed.size*3,splitVertices:sourceIds.length-new Set(order).size});
+  records.push({mesh:mi,primitive:pi,inputVertices:count,referencedVertices:new Set(order).size,outputVertices:sourceIds.length,triangles:corners/3,degenerateUvTriangles:collapsed.size,fallbackTangentCorners:collapsed.size*3,...(narrowCorners?{narrowAngleCorners:narrowCorners}:{}),splitVertices:sourceIds.length-new Set(order).size});
  }
  doc.buffers[0].byteLength=length;
  return {document:doc,binary:Buffer.concat(chunks),report:{algorithm:'MikkTSpace',packageVersion:PIN,degenerateUvPolicy:'Least-parallel-axis orthogonal frame, final W=+1; collapsed UVs remain unrepaired',gltfHandednessFlipped:true,originalBinaryBytes:bytes.length,addedBinaryBytes:length-bytes.length,primitives:records}};

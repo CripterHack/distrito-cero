@@ -1,3 +1,7 @@
+# Consistencia del reparto · v0.20.33
+
+La revisión compara el mismo rostro en dos cámaras y dos luces, separando la contribución de iris y esclerótica mediante un segundo render de control. El residente se compara con sus mapas originales de 4K y el peatón nativo con el plano real de la acera durante quince muestras de marcha. [Párpado y mirada](../../qa/player-eye-contact/README.md) · [Materiales del residente](../../qa/market-resident-material-v02033/README.md) · [Apoyo del reparto](../../qa/native-crowd-ground/README.md).
+
 # Jugador personalizable · v0.20.32
 
 La prueba `tests/player_identity_browser.py` recorre el creador, la edición, la cancelación, el catálogo, la exportación y la reimportación mediante los controles de la versión jugable. La regresión verifica también una apariencia de versión 1 sin el campo de corte. `tests/player_tailoring.test.py` compara la respuesta de los tintes y el relieve de las prendas entalladas desde una cámara fija. El benchmark cervical mantiene el corte entallado para comparar la misma prenda entre versiones.

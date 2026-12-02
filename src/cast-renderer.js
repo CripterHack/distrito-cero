@@ -68,6 +68,14 @@
    this.add(this.dynamic,'box',0,-.013,0,1.0,.01,1.0,[.055,.067,.065],45);
   }
   renderPerson(n,isPlayer=false){
+   // The player already has its own jump and vehicle-access frame. Seated
+   // drivers stay in the car frame; the studio has its own level floor.
+   if(isPlayer||n.seated||this.previewStudio||!this.playerSurface)return this.drawCastPerson(n,isPlayer);
+   const previous=this.playerSurfaceFrame;
+   this.playerSurfaceFrame=this.playerSurface(n.x,n.z);
+   try{return this.drawCastPerson(n,false);}finally{this.playerSurfaceFrame=previous;}
+  }
+  drawCastPerson(n,isPlayer){
    if(!this.lodParts||this.heroFallback)return super.renderPerson(n,isPlayer);
    if(!isPlayer&&this.castCursor>=128)return super.renderPerson(n,false);
    const distance=D.distance(n,this.currentSim.player),lod=this.chooseLOD(n,isPlayer,distance),slot=isPlayer?0:this.castCursor++,time=this.currentTime||0;

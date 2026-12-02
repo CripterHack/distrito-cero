@@ -1,6 +1,6 @@
 # Distrito Cero
 
-Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.32 · Barrio del Mercado (`0.20.32`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
+Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.33 · Barrio del Mercado (`0.20.33`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
 
 El proyecto es un prototipo integrado en desarrollo. La dirección artística busca realismo, pero **no se presenta como un juego AAA terminado ni como fotorrealista**.
 
@@ -18,6 +18,8 @@ Abrir `http://127.0.0.1:8080`. También se puede abrir `index.html` directamente
 No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 son los objetivos del entorno de integración continua. Las dependencias de `requirements-dev.txt` son exclusivamente de autoría y pruebas.
 
 ## Estado jugable
+
+El jugador y el residente del Mercado se pueden comparar en la misma acera al cambiar la luz de la ciudad. Los párpados dan sombra al ojo del jugador, el civil aprovecha el detalle del mismo juego de mapas que el vestuario urbano y el calzado de los demás peatones sigue las superficies de esa calle. [Rostros, escote y vídeo de marcha](qa/cast-lighting-v02033/README.md) · [Cambios y criterios de v0.20.33](specs/009-coherencia-personajes/README.md).
 
 En **Pausa → Editar personaje → Vestuario → Corte** puedes elegir **Urbano** o **Entallado** y teñir por separado chaqueta y pantalón. El corte urbano viste al jugador con las prendas adaptadas del residente de Higgsfield. El entallado incorpora pliegues en mangas y rodillas. Ambos usan el rostro, la complexión y el peinado del creador. [Comparar al jugador con el residente](specs/008-jugador-personalizable/README.md).
 

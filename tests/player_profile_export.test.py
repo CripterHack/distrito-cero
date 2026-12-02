@@ -2,13 +2,14 @@
 
 import base64
 import sys
+import subprocess
 import unittest
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from export_player_profiles import PlayerDocument, decode_bake
+from export_player_profiles import PlayerDocument, decode_bake, fitted_chart
 
 
 class PlayerProfileExport(unittest.TestCase):
@@ -21,6 +22,20 @@ class PlayerProfileExport(unittest.TestCase):
         np.testing.assert_array_equal(atlas[2], [[10, 20, 30, 97]] * 3)
         with self.assertRaisesRegex(ValueError, "no covered pixels"):
             decode_bake({"size": 1, "rgba": base64.b64encode(bytes(4)).decode()})
+
+    def test_fitted_charts_bind_to_source_and_cover_every_noncollapsed_face(self):
+        root = Path(__file__).resolve().parents[1]
+        js = "global.DC={};require(process.argv[1]);process.stdout.write(Buffer.from(DC.HeroAsset.parts.find(p=>p.name===process.argv[2]).data,'base64'));"
+        for name in ('jacket', 'pants'):
+            source = subprocess.check_output(['node', '-e', js, str(root/'src/hero-asset.js'), name])
+            part = {'name':name, 'vertices':len(source)//24}
+            with self.assertRaisesRegex(ValueError, 'Regenerate'):
+                fitted_chart(part, source[:-1])
+            coords = np.frombuffer(base64.b64decode(fitted_chart(part, source)), '<u2').reshape(-1,3,2).astype('i8')
+            pos = np.frombuffer(source, '<i2').reshape(-1,3,12)[:,:,:3].astype('i8')
+            area = np.cross(pos[:,1]-pos[:,0], pos[:,2]-pos[:,0])
+            ab, ac = coords[:,1]-coords[:,0], coords[:,2]-coords[:,0]
+            np.testing.assert_array_equal(np.any(area != 0, axis=1), ab[:,0]*ac[:,1] != ab[:,1]*ac[:,0])
 
     def test_normal_mapped_clothes_only_drop_collapses_with_identical_skin_influences(self):
         writer = PlayerDocument.__new__(PlayerDocument)
