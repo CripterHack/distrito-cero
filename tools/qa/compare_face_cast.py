@@ -28,6 +28,14 @@ EYE_BOUNDS = {
     'resident': {'brows': [(204, 349, 393, 407), (443, 348, 644, 405)],
                  'upperLidsAndIris': [(205, 405, 387, 467), (447, 405, 646, 467)]},
 }
+# Frontal samples cover the eye opening and neighboring lid skin. Each is paired
+# with skin on the same cheek to distinguish orbital changes from general exposure.
+FACE_SAMPLES = {
+    'player': {'leftEye': (333, 326, 399, 365), 'leftCheek': (318, 378, 354, 413),
+               'rightEye': (449, 326, 515, 365), 'rightCheek': (489, 378, 525, 413)},
+    'resident': {'leftEye': (322, 348, 402, 392), 'leftCheek': (318, 403, 356, 440),
+                 'rightEye': (441, 348, 521, 392), 'rightCheek': (492, 403, 530, 440)},
+}
 
 
 def image(folder, name, frame):
@@ -136,6 +144,10 @@ def compare(before, after, out):
                 stats[name][feature] = measure(photos[name], bounds)
         else:
             stats[name]['portrait'] = measure(photos[name], [FRONT])
+            if name.split('-')[0] in LIGHTS:
+                key = 'resident' if name.endswith('residente') else 'player'
+                for part, box in FACE_SAMPLES[key].items():
+                    stats[name][part] = measure(photos[name], [box])
     versions = [r['version'] for r in reports]
     for mode, (_, file) in VIEWS.items():
         portraits(photos, versions, mode, out/file)
