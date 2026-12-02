@@ -123,3 +123,16 @@ test('the gray shirt lining opens upward without overlapping backwards-facing ra
   }
   assert.equal(reversed,0,'a folded sector overlaps the upper shirt lining');
 });
+
+test('the reviewed rear jeans edge follows the seated pelvis and thigh', () => {
+  const jeans = parts.find(p => p.part.name === 'jeans');
+  const endpoints = [[-.1248,.82,-.0795],[-.088,.9408,-.1293]].map(
+    p => jeans.indices.find(i => distance(p,rows[i].p)<.00001));
+  assert.ok(endpoints.every(Number.isInteger),'original rear hip seam must be present');
+  assert.ok(Math.abs(distance(...endpoints.map(i => rows[i].p))-.13575)<.0001);
+  for (const [actor,limit] of [[{seatBlend:1,seated:true},.202],[{walk:1,moveSpeed:.8,crouch:1},.183]]) {
+    const palette=dq.pack(rig.pose(actor,.5).matrices);
+    const points=endpoints.map(i => {const {p,joints,weights}=rows[i];return dq.transform(palette,p,joints,weights);});
+    assert.ok(distance(...points) <= limit, 'rear seam elongation '+distance(...points));
+  }
+});

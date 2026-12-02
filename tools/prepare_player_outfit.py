@@ -148,6 +148,25 @@ def fit_rest(vertices, old_names, old_pivots, bones):
     return np.column_stack([p, posed, unit(normals), np.clip(uv, 0, 1), all_w])
 
 
+def seated_hip_weights(rows, bones):
+    """Widen the rear denim's pelvis-to-thigh transition for hip flexion."""
+    result = rows.copy()
+    x,y,z = rows[:,3:6].T
+    ids = {name: i for i,(name,*_) in enumerate(bones)}
+    pelvis, thighs = 11+ids["pelvis"], [11+ids["thighL"],11+ids["thighR"]]
+    leg = rows[:,thighs].sum(axis=1)
+    core = leg+rows[:,pelvis]
+    def smooth(a,b,v):
+        t = np.clip((v-a)/(b-a),0,1)
+        return t*t*(3-2*t)
+    blend = .70*smooth(-.025,-.070,z)*smooth(.66,.76,y)*(1-smooth(.95,1.02,y))
+    blend *= (core>.96) & (leg>0)
+    amount = (1-blend)*leg + blend*core*(1-smooth(.56,1.16,y))
+    result[:,pelvis] += leg-amount
+    result[:,thighs] *= np.divide(amount,leg,out=np.ones_like(leg),where=leg>0)[:,None]
+    return result
+
+
 def samples(texture, uv):
     h, w = texture.shape[:2]
     return texture[
@@ -388,7 +407,9 @@ def cloth_swatch(rows, tris, texture, mask, target):
 
 def prepare():
     data, vertices, tris, texture, names, source_pivots = read_source()
-    rows = fit_rest(vertices, names, source_pivots, native_bones())
+    bones = native_bones()
+    rows = fit_rest(vertices, names, source_pivots, bones)
+    denim = seated_hip_weights(rows, bones)
     labels = garment_labels(tris, rows, texture)
     centers = rows[tris, :3].mean(1)
     shirt_mask = np.array([shirt_edge(p) > 0.014 for p in centers]) & (centers[:, 1] > 1.09)
@@ -414,7 +435,8 @@ def prepare():
         groups[name].extend(points.setdefault(v, len(points)) for v in dt)
 
     for tri, label in zip(tris, labels):
-        poly = [rows[i] for i in tri]
+        cloth = denim if NAMES[label] == "jeans" else rows
+        poly = [cloth[i] for i in tri]
         # Most of the mesh does not touch a trim and can retain the original indices.
         boundaries = []
         for section, fn in [
