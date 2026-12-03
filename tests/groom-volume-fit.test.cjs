@@ -23,3 +23,26 @@ test('compressing and expanding the crown preserve the scalp and the tapered hai
   assert.ok(motionAtCrown>.004,'volume control at the crown '+[style,lod]);
  }
 });
+
+test('the packed gradient follows the fitted scalp in the side part and the swept crown',()=>{
+ function displacement(p){
+  const free=Math.max(0,radialGap(...p)-.00045);
+  return .014*(1-Math.exp(-.55*free/.014));
+ }
+ for(const style of [2,8]){
+  const data=DC.HairGeometry.build(style,0)[0].data,morph=DC.HairGeometry.volumeMorph(data);
+  let checked=0;
+  for(let i=0;i<data.length;i+=16*31){
+   const p=Array.from(data.subarray(i,i+3)),r=Math.hypot(p[0],p[1]-1.68,p[2]+.012);
+   if(radialGap(...p)<.003 || Math.hypot(p[0],p[2]+.012)<.02)continue;
+   // Along this ray the anatomical head radius is constant. Its derivative
+   // checks the denominator of the inverse-transpose normal transform.
+   const axis=[p[0]/r,(p[1]-1.68)/r,(p[2]+.012)/r];
+   const plus=p.map((x,k)=>x+.0001*axis[k]),minus=p.map((x,k)=>x-.0001*axis[k]);
+   const slope=(displacement(plus)-displacement(minus))/.0002;
+   const packed=axis.reduce((n,value,k)=>n+value*morph[i/4+1+k]/127,0);
+   assert.ok(Math.abs(slope-packed)<.007,'radial derivative '+[style,slope,packed]);checked++;
+  }
+  assert.ok(checked>80);
+ }
+});
