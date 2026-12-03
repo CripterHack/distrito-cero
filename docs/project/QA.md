@@ -1,3 +1,23 @@
+# Cabello del reparto · v0.20.35
+
+El HTML de 13.513.814 bytes tiene SHA-256 `63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246`. Los controles comparan el mismo perfil, la misma luz y la misma pose con y sin pelo en la acera del Mercado. En el estudio se importan los GLB y se comprueba la escena editable después de volver a abrirla. [Fotos de calle](../../qa/cast-hair-v02035/README.md) · [Volumen del corte lateral](../../qa/groom-volume-v02035/README.md) · [Movimiento y transiciones](../../qa/groom-motion-v02035/README.md) · [Coronillas en el estudio](../../qa/cast-crowns-v02035/README.md).
+
+El bloque de lógica de CI completó 805 pruebas. La referencia de personaje completó 222 comprobaciones y ejercitó cuatro perfiles en quince fotogramas de WebGL. También se importaron las dos visitas originales del Mercado en un navegador local, se cerró el proceso y cada visita volvió a abrirse junto al residente con sus catorce campos de aspecto. Los cuatro GLB pasaron el validador de Khronos con cero errores y cero avisos. [Partidas del Mercado](../../specs/008-jugador-personalizable/README.md).
+
+[Pruebas del juego y recuperación WebGL](https://github.com/CripterHack/distrito-cero/actions/runs/47082591964) · [Referencias del personaje y partidas guardadas](https://github.com/CripterHack/distrito-cero/actions/runs/47082591831) · [Exportación](https://github.com/CripterHack/distrito-cero/actions/runs/47082593013).
+
+## Registro anterior
+
+# Rostros de la calle y del estudio · v0.20.34
+
+La galería sitúa al residente y al jugador en la misma acera con la cámara y las luces registradas para cada toma. Una segunda inspección usa los GLB en Blender. Se miden por separado la cobertura de la pupila y la fidelidad de la piel al original. [Fotos y criterios de comparación](../../specs/010-rostros-del-mercado/README.md) · [Pupilas en el renderizador](../../qa/player-pupil-v02034/README.md) · [Piel y normales](../../qa/player-skin-source/README.md).
+
+El HTML de entrega tiene 13.505.320 bytes y SHA-256 `a7bb0a34aaac6556e9c5264a758a9d1fe0da1265e1da723972a5839abf34be35`. Pasaron 798 pruebas de Node, 222 comprobaciones de referencia de personaje y la importación y exportación de cuatro perfiles en quince fotogramas de WebGL. Se verificaron los cuatro GLB con Khronos. [Pruebas del juego](https://github.com/CripterHack/distrito-cero/actions/runs/46933508373) · [Referencia de personaje y partidas](https://github.com/CripterHack/distrito-cero/actions/runs/46933508687) · [Exportación](https://github.com/CripterHack/distrito-cero/actions/runs/46933508649).
+
+Durante cinco poses de marcha a dos distancias se activó y desactivó el material de las cuencas. A 3,37 m se distinguen entre 202 y 229 píxeles de detalle por toma y a 24,35 m, entre 7 y 12. El cambio máximo fuera del rectángulo de la cabeza fue cero en todos los fotogramas. [Controles de la cabeza durante la marcha](../../qa/market-resident-eyes-v02034/marcha.json).
+
+## Registro anterior
+
 # Consistencia del reparto · v0.20.33
 
 La revisión compara el mismo rostro en dos cámaras y dos luces, separando la contribución de iris y esclerótica mediante un segundo render de control. El residente se compara con sus mapas originales de 4K y el peatón nativo con el plano real de la acera durante quince muestras de marcha. [Párpado y mirada](../../qa/player-eye-contact/README.md) · [Materiales del residente](../../qa/market-resident-material-v02033/README.md) · [Apoyo del reparto](../../qa/native-crowd-ground/README.md).

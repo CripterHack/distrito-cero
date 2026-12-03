@@ -22,7 +22,7 @@ from character_benchmark import FIX
 from qa_support import launch_options
 
 
-def decode_bake(encoded):
+def decode_bake(encoded, *, keep_coverage=False):
     size = encoded["size"]
     pixels = (
         np.frombuffer(base64.b64decode(encoded["rgba"]), np.uint8).reshape(size, size, 4)[::-1].copy()
@@ -34,7 +34,26 @@ def decode_bake(encoded):
         # Continue edge colours beyond the UV islands for bilinear filtering and mipmaps.
         nearest = distance_transform_edt(~valid, return_distances=False, return_indices=True)
         pixels = pixels[tuple(nearest)]
+    if keep_coverage:
+        # RGB and roughness bleed across cut edges for filtering; the fifth channel keeps the actual silhouette.
+        if "coverage" in encoded:
+            coverage = np.frombuffer(base64.b64decode(encoded["coverage"]), np.uint8).reshape(size, size)[::-1]
+        else:
+            coverage = valid.astype(np.uint8) * 255
+        pixels = np.dstack((pixels, coverage))
     return pixels
+
+
+def brow_rgba(pattern):
+    # WebGL stores linear reflectance and coverage from the bottom row; glTF base colour is sRGB.
+    native = np.frombuffer(base64.b64decode(pattern["rg"]), np.uint8)
+    native = native.reshape(pattern["height"], pattern["width"], 2)[::-1]
+    linear = native[:, :, 0].astype(np.float64) / 255
+    srgb = np.where(linear <= 0.0031308, linear * 12.92, 1.055 * linear ** (1 / 2.4) - 0.055)
+    rgba = np.empty((*linear.shape, 4), np.uint8)
+    rgba[:, :, :3] = np.rint(srgb[:, :, None] * 255).astype(np.uint8)
+    rgba[:, :, 3] = native[:, :, 1]
+    return rgba
 
 
 def fitted_chart(part, source):
@@ -93,6 +112,14 @@ class PlayerDocument(SkinnedDocument):
             start = view.get("byteOffset", 0)
             self.face_images.append(binary[start : start + view["byteLength"]])
         self.cached_textures = {}
+        self.groom_sampler = None
+        if profile.get("directionalGroom"):
+            # Align the glTF tangent with hair growth and turn its two textures
+            # through the same angle. Longitude wraps around the scalp after the turn.
+            sampler = self.doc["samplers"][0]
+            self.groom_sampler = len(self.doc["samplers"])
+            self.doc["samplers"].append({**sampler, "wrapS": sampler["wrapT"], "wrapT": sampler["wrapS"]})
+            self.doc["extensionsUsed"] = ["KHR_materials_anisotropy"]
 
     def material(self, part, maps, baked):
         name, mat, tint = part["name"], part["material"], np.array(part["color"])
@@ -119,6 +146,44 @@ class PlayerDocument(SkinnedDocument):
                 },
                 "normalTexture": self.texture(name + " · relieve", png(maps)),
             }
+        elif mat == 33 and baked is not None:
+            m = {
+                "pbrMetallicRoughness": {
+                    "baseColorFactor": [*tint.tolist(), 1],
+                    "baseColorTexture": self.texture("Ceja · fibras", png(baked)),
+                    "metallicFactor": 0,
+                    "roughnessFactor": 0.78,
+                },
+                "alphaMode": "BLEND",
+                "doubleSided": True,
+            }
+        elif mat in (46, 47):
+            if self.groom_sampler is not None:
+                baked = np.rot90(baked, k=-1)
+            rgba = baked[:, :, [0, 1, 2, 4]]
+            orm = np.zeros_like(baked[:, :, :3])
+            orm[:, :, 0] = 255
+            orm[:, :, 1] = baked[:, :, 3]
+            m = {
+                'pbrMetallicRoughness': {
+                    'baseColorTexture': self.texture(name + ' · fibras y cobertura', png(rgba)),
+                    'metallicRoughnessTexture': self.texture(name + ' · rugosidad', png(orm)),
+                    'roughnessFactor': 1, 'metallicFactor': 0,
+                },
+                'alphaMode': 'MASK', 'alphaCutoff': .5, 'doubleSided': True,
+            }
+            if self.groom_sampler is not None:
+                pbr = m["pbrMetallicRoughness"]
+                for info in [pbr["baseColorTexture"], pbr["metallicRoughnessTexture"]]:
+                    self.doc["textures"][info["index"]]["sampler"] = self.groom_sampler
+                # The game's sheen is broad across fibres and narrow along them.
+                # Supply the transverse axis explicitly so importers also connect
+                # the UV tangent. Values of R=128 and G=255 encode (0.004,1).
+                direction = self.texture("Pelo · brillo transversal", png(np.array([[[128, 255, 255]]], np.uint8)))
+                m["extensions"] = {"KHR_materials_anisotropy": {
+                    "anisotropyStrength": .64 if mat == 46 else .48,
+                    "anisotropyTexture": direction,
+                }}
         elif mat == 41:
             m = {
                 "pbrMetallicRoughness": {
@@ -161,19 +226,15 @@ class PlayerDocument(SkinnedDocument):
                     "metallicFactor": 0.32 if mat == 3 else 0,
                 }
             }
-            if mat in (33, 46, 47):
+            if mat == 33:
                 m["doubleSided"] = True
-            if mat in (33, 46):
-                # Same stable edge cutouts as the native colour and shadow passes, baked to a portable mask.
+                # Older HTML carries the original procedural silhouette.
                 y, x = np.mgrid[0:128, 0:512]
                 u, v = (x + 0.5) / 512, 1 - (y + 0.5) / 128
-                if mat == 33:
-                    lay = u * (28 + u * 6) + v * (0.18 + 0.5 * u)
-                    coverage = (
-                        abs(2 * v - 1) <= 0.76 + 0.15 * np.sin(lay * 6.28318) + 0.06 * np.sin(lay * 11)
-                    ) & (u >= 0.024 + 0.022 * np.sin(v * 21))
-                else:
-                    coverage = abs(2 * (u - 0.5)) <= 0.965 - 0.035 * np.sin(v * 27)
+                lay = u * (28 + u * 6) + v * (0.18 + 0.5 * u)
+                coverage = (
+                    abs(2 * v - 1) <= 0.76 + 0.15 * np.sin(lay * 6.28318) + 0.06 * np.sin(lay * 11)
+                ) & (u >= 0.024 + 0.022 * np.sin(v * 21))
                 rgba = np.full((128, 512, 4), 255, np.uint8)
                 rgba[:, :, 3] = coverage * 255
                 m.update(alphaMode="MASK", alphaCutoff=0.5)
@@ -203,7 +264,12 @@ class PlayerDocument(SkinnedDocument):
         part["omittedCollapsedTriangles"] = dropped
         data, indices = np.unique(rows, axis=0, return_inverse=True)
         uv = data[:, 6:8].copy()
-        uv[:, 1] = 1 - uv[:, 1]
+        if part["material"] in (46, 47) and self.groom_sampler is not None:
+            # Native (u across, v along) becomes glTF (u along, v across).
+            # This is a 90-degree turn of the usual, vertically flipped glTF UV.
+            uv = uv[:, ::-1].copy()
+        else:
+            uv[:, 1] = 1 - uv[:, 1]
         joints = data[:, 8:12].copy()
         weights = data[:, 12:16]
         if (
@@ -294,8 +360,13 @@ def export(project, html, output, mikk, neutral_file=None):
                         page.evaluate("args=>setFittedChart(...args)", [part["key"], fitted_chart(part, base64.b64decode(source_blob))])
                     data = base64.b64decode(page.evaluate("k=>readProfilePart(k)", part["key"]))
                     baked = None
-                    if fitted or part["material"] in (40, 41, 54, 55, 56, 57):
-                        baked = decode_bake(page.evaluate("k=>readProfileColor(k)", part["key"]))
+                    groom = part["material"] in (46, 47)
+                    if fitted or groom or part["material"] in (40, 41, 54, 55, 56, 57):
+                        baked = decode_bake(page.evaluate("k=>readProfileColor(k)", part["key"]), keep_coverage=groom)
+                    if part["material"] == 33:
+                        brow = page.evaluate("readProfileBrow()")
+                        if brow is not None:
+                            baked = brow_rgba(brow)
                     part_maps = maps
                     if fitted:
                         normal = decode_bake(page.evaluate("k=>readProfileColor(k,true)", part["key"]))

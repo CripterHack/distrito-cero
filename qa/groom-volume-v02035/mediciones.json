@@ -1,0 +1,132 @@
+{
+  "tomas": {
+    "v0.20.34": {
+      "htmlSha256": "a7bb0a34aaac6556e9c5264a758a9d1fe0da1265e1da723972a5839abf34be35",
+      "parche": {
+        "minimo": {
+          "píxeles de piel visibles": 8937,
+          "píxeles de piel al ocultar el peinado": 19051
+        },
+        "medio": {
+          "píxeles de piel visibles": 0,
+          "píxeles de piel al ocultar el peinado": 19051
+        },
+        "maximo": {
+          "píxeles de piel visibles": 0,
+          "píxeles de piel al ocultar el peinado": 19051
+        }
+      },
+      "huellas PNG": {
+        "minimo": "e2d1661fbb5d936a4f447ad35ee6120ad2faf86f730c6b29b07473920efb7238",
+        "minimo-sin-pelo": "662f3251e763b6ae67a25b8d0d42aec9eb0993bb68924d5117a2d68045360f7c",
+        "medio": "d5e6c202093b56a18c2a1a543d53eaa6b30cfbe7d79b54f072b41ad7b96edd0f",
+        "maximo": "70e04ff042d621a710b29d2db42a18e51499f77953c78faabb524fb59dd13bc0",
+        "minimo-id": "00a094930c5c48e67f735a2c08aefa9d81c33597f04162799b4af076cd98ef76",
+        "minimo-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc",
+        "medio-id": "9c904bfc24bbffc1f708d03f681c0102efe78669b87b45cf429121ddb398b63f",
+        "medio-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc",
+        "maximo-id": "9c904bfc24bbffc1f708d03f681c0102efe78669b87b45cf429121ddb398b63f",
+        "maximo-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc"
+      }
+    },
+    "v0.20.35 · antes del ajuste": {
+      "htmlSha256": "283788ede209f8c441a873f203d4b94fb2c8fcf66ad2e105141185a6f1511de7",
+      "parche": {
+        "minimo": {
+          "píxeles de piel visibles": 11076,
+          "píxeles de piel al ocultar el peinado": 19051
+        },
+        "medio": {
+          "píxeles de piel visibles": 0,
+          "píxeles de piel al ocultar el peinado": 19051
+        },
+        "maximo": {
+          "píxeles de piel visibles": 0,
+          "píxeles de piel al ocultar el peinado": 19051
+        }
+      },
+      "huellas PNG": {
+        "minimo": "668cbc974fcfe39a16881c6ae085fccdccd1b24b422f3f0b86324a2fe2b3af12",
+        "minimo-sin-pelo": "662f3251e763b6ae67a25b8d0d42aec9eb0993bb68924d5117a2d68045360f7c",
+        "medio": "d27648715a2a203df508c7543345460ebc76649cda37c3059233f9413b702ee5",
+        "maximo": "8b80cf8539ff2f2491f0166f33841e3345d1f6bd306c25e04aff3d9b4b7a6b60",
+        "minimo-id": "c7635cb516413cda157fcc675ca25583248650424d69c34700e4567b609644ff",
+        "minimo-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc",
+        "medio-id": "9c904bfc24bbffc1f708d03f681c0102efe78669b87b45cf429121ddb398b63f",
+        "medio-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc",
+        "maximo-id": "9c904bfc24bbffc1f708d03f681c0102efe78669b87b45cf429121ddb398b63f",
+        "maximo-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc"
+      }
+    },
+    "v0.20.35 · entrega": {
+      "htmlSha256": "63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246",
+      "parche": {
+        "minimo": {
+          "píxeles de piel visibles": 0,
+          "píxeles de piel al ocultar el peinado": 19051
+        },
+        "medio": {
+          "píxeles de piel visibles": 0,
+          "píxeles de piel al ocultar el peinado": 19051
+        },
+        "maximo": {
+          "píxeles de piel visibles": 0,
+          "píxeles de piel al ocultar el peinado": 19051
+        }
+      },
+      "huellas PNG": {
+        "minimo": "967235d01f4022d32fa638ccfd249751591571f7231ae6903a55fecb0fdd12cb",
+        "minimo-sin-pelo": "662f3251e763b6ae67a25b8d0d42aec9eb0993bb68924d5117a2d68045360f7c",
+        "medio": "d27648715a2a203df508c7543345460ebc76649cda37c3059233f9413b702ee5",
+        "maximo": "c570a4ec632af21ff4b75ebbc114866849e6ded53ad8a5e0b470d186da2d462f",
+        "minimo-id": "9c904bfc24bbffc1f708d03f681c0102efe78669b87b45cf429121ddb398b63f",
+        "minimo-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc",
+        "medio-id": "9c904bfc24bbffc1f708d03f681c0102efe78669b87b45cf429121ddb398b63f",
+        "medio-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc",
+        "maximo-id": "9c904bfc24bbffc1f708d03f681c0102efe78669b87b45cf429121ddb398b63f",
+        "maximo-sin-pelo-id": "2e9a7c15448a8d58bea5dc197cb47b7533ba2b6395bb5dcc8157f9a84ddf66cc"
+      }
+    }
+  },
+  "cámara": {
+    "eye": [
+      157.10304022524397,
+      2.1,
+      149.47861481464352
+    ],
+    "target": [
+      156.62,
+      1.83,
+      149
+    ],
+    "fov": 0.53
+  },
+  "reloj": 22.216666666666686,
+  "recorte de imagen": [
+    202,
+    238,
+    621,
+    548
+  ],
+  "aspecto": {
+    "version": 1,
+    "outfit": 0,
+    "skin": 1,
+    "hair": 0,
+    "coat": 0,
+    "pants": 0,
+    "eyes": 1,
+    "hairStyle": 8,
+    "build": -0.25,
+    "face": -0.24,
+    "neck": 0,
+    "neckLength": 0,
+    "browMatch": true
+  },
+  "volúmenes": [
+    -1,
+    0,
+    1
+  ],
+  "color marcador": "R y B > 170, G < 45"
+}

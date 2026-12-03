@@ -17,10 +17,12 @@
   return out;
  }
  // Shared atlas upload for embedded street assets. Each promise belongs to one GL generation.
- D.loadStreetAtlas=function(renderer,texture,source,unit,maxLevel){
-  const g=renderer.gl,image=new Image();
+ D.loadStreetAtlas=function(renderer,texture,source,unit,maxLevel,topTile){
+  const g=renderer.gl,image=new Image(),top=topTile?new Image():null;
   return new Promise(resolve=>{
-   image.onload=()=>{
+   let pending=top?2:1,topLoaded=false;
+   const loaded=()=>{
+    if(--pending)return;
     if(!renderer.canRender()){resolve(false);return;}
     const previous=g.getParameter(g.ACTIVE_TEXTURE),flip=g.getParameter(g.UNPACK_FLIP_Y_WEBGL);
     g.activeTexture(g.TEXTURE0+unit);
@@ -28,7 +30,18 @@
     try{
      g.bindTexture(g.TEXTURE_2D,texture);
      g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);
-     g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,image);
+     if(top){
+      // A failed optional tile leaves this fourth square transparent.
+      g.texImage2D(g.TEXTURE_2D,0,g.RGBA,image.width,image.height+image.width,0,g.RGBA,g.UNSIGNED_BYTE,null);
+      g.texSubImage2D(g.TEXTURE_2D,0,0,0,g.RGBA,g.UNSIGNED_BYTE,image);
+      if(topLoaded&&top.width===image.width&&top.height===image.width){
+       // Premultiplied pigment and coverage can be averaged together in the mip chain.
+       const premultiply=g.getParameter(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL);
+       try{g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+        g.texSubImage2D(g.TEXTURE_2D,0,0,image.height,g.RGBA,g.UNSIGNED_BYTE,top);
+       }finally{g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,premultiply);}
+      }
+     }else g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,image);
      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);
      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAX_LEVEL,maxLevel);
@@ -38,7 +51,8 @@
     }catch{resolve(false);}
     finally{g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,flip);g.bindTexture(g.TEXTURE_2D,previousTexture);g.activeTexture(previous);}
    };
-   image.onerror=()=>resolve(false);
+   image.onload=loaded;image.onerror=()=>resolve(false);
+   if(top){top.onload=()=>{topLoaded=true;loaded();};top.onerror=loaded;top.src=topTile;}
    image.src=source;
   });
  };

@@ -5,9 +5,9 @@
  precision highp float;
  layout(location=0) in vec3 aPosition; layout(location=1) in vec3 aNormal; layout(location=2) in vec2 aUV;
  layout(location=3) in vec4 iPosition; layout(location=4) in vec4 iScale; layout(location=5) in vec4 iColor; layout(location=6) in vec4 iExtra;
- layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;
+ layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;layout(location=10) in vec4 aGroomMorph;
  uniform int uSkinned;uniform mat4 uBones[${D.SkinRig.bones.length}];uniform sampler2D uCrowdBones;uniform sampler2D uCharacterLooks;uniform sampler2D uCrowdDuals;uniform float uTime;
- uniform mat4 uVP; uniform mat4 uLightVP; uniform mat4 uReflectVP; uniform vec3 uChunkOffset;
+ uniform float uDaylight;uniform mat4 uVP; uniform mat4 uLightVP; uniform mat4 uReflectVP; uniform vec3 uChunkOffset;
  flat out vec4 vTraits;flat out vec4 vLook;out vec3 vSurface;out vec3 vEyeSocket;out vec3 vWorld; out vec3 vNormal; out vec3 vLocal; out vec3 vFace; out vec2 vUV; out vec4 vColor;
  out vec4 vShadow; out vec4 vReflection; flat out int vMaterial; flat out float vSeed; flat out float vDetail;
  mat4 crowdBone(int joint){int row=clamp(int(iExtra.w+.5)-200,0,127),x=joint*4;return mat4(texelFetch(uCrowdBones,ivec2(x,row),0),texelFetch(uCrowdBones,ivec2(x+1,row),0),texelFetch(uCrowdBones,ivec2(x+2,row),0),texelFetch(uCrowdBones,ivec2(x+3,row),0));}
@@ -95,6 +95,25 @@
   normal=normalize(cross(colY,colZ)*normal.x+cross(colZ,colX)*normal.y+cross(colX,colY)*normal.z);
   p.xz+=radial*k;
  }
+ // Gradient of optical sag and axial position on the asphere fitted by Realism.decode.
+ vec3 cornealSurface(vec2 q){
+  const vec2 axes=vec2(.0126,.0122);const float capRadius2=.0068*.0068,height=.00135;
+  float sphere=sqrt(max(.01,1.-dot(q/axes,q/axes)));
+  float cap=max(0.,1.-dot(q,q)/capRadius2);
+  vec2 gradient=axes.x*q/(axes*axes*sphere)+4.*height*cap*q/capRadius2;
+  return vec3(gradient,.0892+axes.x*sphere+height*cap*cap);
+ }
+ void adaptPupil(inout vec3 p,inout vec3 n){
+  vec2 center=vec2(sign(p.x)*.03365,1.66845),q=p.xy-center;
+  // Pupil and limbus share a draw. Only the pupil lies above the corneal
+  // profile inside the 2.2 mm authored radius. Preserve each facet's offset.
+  if(dot(q,q)>.00235*.00235)return;
+  float offset=p.z-cornealSurface(q).z;
+  if(offset<.00018)return;
+  float scale=mix(2.95/2.2,1.45/2.2,smoothstep(.10,.90,uDaylight));
+  q*=scale;vec3 surface=cornealSurface(q);
+  p=vec3(center+q,surface.z+offset);n=normalize(vec3(surface.xy,1.));
+ }
  float lidClosure(float time,float seed){
   float phase=mod(time+seed*7.31,3.7+seed*.8);
   float t=max(0.,1.-abs(phase-.085)/.085);
@@ -151,11 +170,17 @@
    if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
    if(humanMaterial==40){float jaw=exp(-pow((position.y-1.60)/.043,2.));float xs=1.+vLook.y*.075*jaw;position.x*=xs;normal.x/=xs;position.z+=exp(-pow(position.x/.019,2.)-pow((position.y-1.645)/.029,2.))*vLook.y*.002;}
-   if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.){
-    float vol=vTraits.y,sc=1.+vol*.018,dy=vol*.009*shapeSlope(1.68,1.77,position.y);
-    normal=normalize(vec3(normal.x/sc,normal.y/(1.+dy),normal.z/sc));
-    position.x*=sc;position.z=-.012+(position.z+.012)*sc;position.y+=vol*.009*smoothstep(1.68,1.77,position.y);
+   if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.&&aGroomMorph.x>0.){
+    vec3 radial=position-vec3(0.,1.68,-.012);
+    float radius=length(radial),travel=vTraits.y*.014*aGroomMorph.x;
+    vec3 direction=radial/radius,gradient=vTraits.y*aGroomMorph.yzw;
+    // Inverse transpose of a radial offset whose length depends on local thickness.
+    vec3 correction=gradient-(travel/radius)*direction;
+    normal=normalize(normal-correction*dot(normal,direction)/(1.+dot(gradient,direction)));
+    position+=direction*travel;
    }
+   if(uSkinned==2&&iExtra.w==200.&&humanMaterial==34&&dot(iColor.rgb,vec3(1.))<.12)
+    adaptPupil(position,normal);
    if(int(aJoints.x)==4&&(humanMaterial==41||humanMaterial==34)){
     float gt=(uTime+iExtra.z*7.)/2.4,cell=floor(gt),fade=smoothstep(0.,.075,fract(gt));
     vec2 from=vec2(sin((cell-1.)*12.71+iExtra.z*4.3),cos((cell-1.)*7.91+iExtra.z*5.6));
@@ -191,22 +216,83 @@
   vMaterial=int(iScale.w+.1);vSeed=iExtra.z;vDetail=iExtra.w;vShadow=uLightVP*vec4(vWorld,1.);vReflection=uReflectVP*vec4(vWorld,1.);
   gl_Position=uVP*vec4(vWorld,1.);
  }`;
- const BROW_EDGE=`bool browGap(vec2 uv){
-  float lay=uv.x*(28.+uv.x*6.)+uv.y*(.18+.5*uv.x);
-  float edge=.76+.15*sin(lay*6.28318)+.06*sin(lay*11.);
-  return abs(2.*uv.y-1.)>edge || uv.x<.024+.022*sin(uv.y*21.);
+ const BROW_EDGE=`uniform sampler2D uBrowFibres;
+ bool browGap(vec2 uv){return texture(uBrowFibres,uv).g<.44;}`;
+ // Material 46 stores U across a lock and V along its length. Material 47
+ // stores unwrapped scalp longitude and crown-to-hairline V. Keep every
+ // scalp frequency integral so the colour and silhouette meet at the seam.
+ const GROOM_SURFACE=`
+ float strandWave(float phase){
+  // Average a strand to its mean once a pixel spans a whole period.
+  float footprint=fwidth(phase);
+  return cos(6.2831853*phase)*(1.-smoothstep(.24,.85,footprint));
+ }
+ float lockPhase(vec2 uv){
+  return uv.x*13.+.31*sin(4.7*uv.y+2.8*uv.x)+.12*sin(8.1*uv.y-4.*uv.x);
+ }
+ float groomCoverage(bool locks,vec2 uv,vec3 bindPosition,float style){
+  float vAA=max(.001,fwidth(uv.y));
+  if(locks){
+   float phase=lockPhase(uv);
+   float strands=strandWave(phase);
+   float group=strandWave(uv.x*3.+.19*uv.y);
+   // Small bundles of fibres end at different lengths. The tuft is fullest
+   // through its centre; the longest fibres extend beyond the neighbouring tips.
+   float end=.922+.068*strands+.028*group-.053*abs(2.*uv.x-1.);
+   float width=.447+.028*cos(10.*uv.y+3.*uv.x)+.025*strands;
+   float across=width-abs(uv.x-.5);
+   float uAA=max(.001,fwidth(uv.x));
+   return smoothstep(-uAA,uAA,across)*smoothstep(-vAA,vAA,end-uv.y);
+  }
+  float angle=6.2831853*uv.x;
+  float strand=strandWave(uv.x*337.+.53*sin(angle*29.)+.19*sin(angle*61.));
+  float tuft=strandWave(uv.x*103.+.62*sin(angle*13.)+.16*sin(angle*37.));
+  // Individual front hairs end within a narrow band. Long, regular notches
+  // in the cap are visible as teeth in an oblique portrait.
+  float end=.977+.0068*strand+.0045*tuft+.0016*strandWave(uv.x*23.);
+  float margin=smoothstep(-vAA,vAA,end-uv.y);
+  if(style!=0.&&style!=2.)return margin;
+  // Keep the frontal hairline intact. Over the ear and at the nape, the shorter
+  // hairs leave visible scalp between them for the last centimetres of the cut.
+  vec2 radial=bindPosition.xz-vec2(0.,-.012);
+  float side=1.-smoothstep(.42,.81,radial.y/max(.001,length(radial)));
+  float taper=side*smoothstep(.76,.985,uv.y);
+  if(taper<=.001)return margin;
+  // Clippers leave short disconnected strokes. Offset each row and vary the
+  // centre and inclination per tuft to avoid a regular comb of long dark bars.
+  vec2 grid=uv*vec2(227.,119.);
+  grid.x+=fract(floor(grid.y)*.618034)*.82;
+  vec2 cell=floor(grid);cell.x=mod(cell.x,227.);
+  float jitter=fract(sin(dot(cell,vec2(37.13,17.31)))*17237.65)-.5;
+  vec2 p=fract(grid)-.5;
+  p.x=p.x+.38*jitter+.31*jitter*p.y;
+  p.y+=.17*jitter;
+  float radius=mix(1.08,.048,taper);
+  float aa=clamp(.48*max(fwidth(uv.x)*227.,fwidth(uv.y)*119.),.012,.42);
+  return margin*(1.-smoothstep(radius-aa,radius+aa,length(p*vec2(1.26,.82))));
+ }
+ vec2 groomPigment(bool locks,bool buzz,vec2 uv){
+  float strandPhase=locks?lockPhase(uv):uv.x*187.+.24*sin(uv.y*6.+6.2831853*uv.x*11.);
+  float groupPhase=locks?uv.x*3.+.07*sin(uv.y*4.):uv.x*57.+.20*sin(uv.y*5.+6.2831853*uv.x*7.);
+  float group=strandWave(groupPhase);
+  float fibres=.64*strandWave(strandPhase)+.36*strandWave(strandPhase*2.+.31*cos(6.2831853*groupPhase));
+  float body=.90+.14*smoothstep(.04,.80,uv.y);
+  float pigment=body+(buzz?.045:.13)*group+(buzz?.075:.22)*fibres;
+  float roughness=(buzz?.85:locks?.56:.65)-.048*group-.07*fibres;
+  return vec2(pigment,roughness);
  }`;
  const FS=`#version 300 es
  precision highp float;
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vEyeSocket;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
  flat in int vMaterial;flat in float vSeed;flat in float vDetail;
  uniform sampler2D uPlayerCoatColor;uniform sampler2D uPlayerCoatNormal;uniform sampler2D uPlayerCoatOrm;
- uniform vec2 uMarketPedBodyUV;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
+ uniform vec2 uMarketPedBodyUV;uniform vec2 uMarketEyeOrigins[3];uniform vec2 uMarketEyeSurface;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
  uniform sampler2D uSkinAlbedo;uniform sampler2D uSkinNormal;uniform sampler2D uSkinRoughness;
  uniform float uStudio;uniform float uDaylight;uniform vec3 uEye;uniform vec3 uSun;uniform vec4 uLights[12];uniform vec3 uHeadPos;uniform vec3 uHeadDir;
  uniform sampler2D uShadow;uniform sampler2D uReflection;uniform sampler2D uSigns;uniform float uTime;uniform float uRain;uniform float uShadowTexel;uniform int uPass;uniform int uShadows;uniform int uLightCount;
  out vec4 frag;
  ${BROW_EDGE}
+ ${GROOM_SURFACE}
  // Static batches prove that none of the detailed material paths is reachable.
  // The general program retains the original comparisons and every surface formula.
  bool detailMaterial(int material){
@@ -237,9 +323,14 @@
   vec3 f0=mix(vec3(dielectric),albedo,metal),f=f0+(1.-f0)*pow(1.-vh,5.);
   vec3 spec=d*g*f/max(4.*nv*nl,.001);vec3 diffuse=(1.-f)*(1.-metal)*albedo/3.141593;
   if((detailMaterial(46)||detailMaterial(47))&&dot(groomTangent,groomTangent)>.5){
+   // Offset the soft coloured lobe slightly from the narrow cuticle sheen.
+   // The sign of the derivative tangent can reverse on a mirrored island;
+   // orient growth from root to tip in the material setup below.
    float ht=dot(h,groomTangent);
-   float sheen=pow(max(0.,1.-ht*ht),mix(30.,9.,rough))*nh;
-   spec=spec*.58+(vec3(.007)+sqrt(albedo)*.018)*sheen;
+   float primary=pow(max(0.,1.-ht*ht),mix(51.,22.,rough));
+   float shifted=ht+.13;
+   float secondary=pow(max(0.,1.-shifted*shifted),14.);
+   spec=spec*.22+nh*(vec3(.013)*primary+sqrt(albedo)*.033*secondary);
   }
   // Clearcoat is a separate restrained lobe, not increased base-color saturation.
   if(vMaterial==5){float ca=.08*.08;float cd=ca/(3.141593*pow(nh*nh*(ca-1.)+1.,2.));spec+=vec3(.04+.96*pow(1.-vh,5.))*min(cd,30.)*.13;}
@@ -349,11 +440,19 @@
   if(abs(orientation)<1e-20)return normal;
   return normalize(mat3(tangent,bitangent*sign(orientation),normal)*sampleNormal);
  }
- void sampleStreetPBR(sampler2D atlas,vec2 uv,inout vec3 base,inout vec3 n,inout float rough,inout float metal){
-  base=pow(texture(atlas,uv).rgb,vec3(2.2));
-  vec3 orm=texture(atlas,uv+vec2(0.,1./3.)).rgb;
+ void sampleStreetPBR(sampler2D atlas,vec2 uv,float stride,inout vec3 base,inout vec3 n,inout float rough,inout float metal){
+  vec2 dx=dFdx(uv),dy=dFdy(uv);
+  if(stride==.25){
+   // The old body/finger swatches have four texels of border (max mip 2).
+   // Only the independent orbital tile uses the longer chain at street distances.
+   vec2 size=vec2(textureSize(atlas,0));
+   float cap=4./max(4.,max(length(dx*size),length(dy*size)));
+   dx*=cap;dy*=cap;
+  }
+  base=pow(textureGrad(atlas,uv,dx,dy).rgb,vec3(2.2));
+  vec3 orm=textureGrad(atlas,uv+vec2(0.,stride),dx,dy).rgb;
   rough=clamp(orm.g,.06,1.);metal=orm.b;
-  n=mappedNormal(n,texture(atlas,uv+vec2(0.,2./3.)).rgb*2.-1.);
+  n=mappedNormal(n,textureGrad(atlas,uv+vec2(0.,2.*stride),dx,dy).rgb*2.-1.);
  }
  // Quartic fit in metres to the upper opening of the HM08 head. The lateral
  // canthus sits higher than the medial one, mirrored separately for both eyes.
@@ -385,8 +484,9 @@
   if(uPass==1&&vWorld.y<.025)discard;
   bool groom=detailMaterial(42)||(detailMaterial(33)&&(vSurface.y>1.706||vSurface.z<.04));
   if(groom&&detailMaterial(42))discard;
-  if(detailMaterial(46)){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}
-  if(detailMaterial(47)&&vUV.y>.963){float cov=1.-smoothstep(.963,1.,vUV.y);vec2 q=floor(vSurface.xz*4100.)+floor(vSurface.y*3600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>cov)discard;}
+  if(detailMaterial(46)||detailMaterial(47)){
+   if(groomCoverage(detailMaterial(46),vUV,vSurface,vLook.z)<.5)discard;
+  }
   // Render aperture removes the closed shell behind the separately articulated driver door.
   if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;
   if(detailMaterial(37)){vec2 p=(vUV-.5)*2.;float f=1.-smoothstep(.06,1.,dot(p,p));if(f<.001)discard;frag=vec4(vColor.rgb,f*f*vColor.a);return;}
@@ -401,7 +501,7 @@
    // Each of the six 640px tiles includes an eight-texel extruded border.
    vec2 tile=(vec2(8.5)+clamp(vUV,0.,1.)*623.)/640.;
    vec2 uv=(tile+vec2(detailMaterial(50)?0.:1.,0.))/vec2(2.,3.);
-   sampleStreetPBR(uMercadoAtlas,uv,base,n,rough,metal);
+   sampleStreetPBR(uMercadoAtlas,uv,1./3.,base,n,rough,metal);
   }
   residentSkin=0.;
   if(detailMaterial(52)){
@@ -409,6 +509,24 @@
     vec2 bodyUV=vec2(vUV.x,1.-(1.-vUV.y)*uMarketPedBodyUV.x);
     // The resident and the urban cut come from the same 4K donor. These are its full 1K maps.
     vec3 pigment=texture(uPlayerCoatColor,bodyUV).rgb;
+    // Three original UV islands meet across the brow and lids. Their 4K donor
+    // crops share the fourth tile above the three fallback maps in unit 11.
+    vec2 sourcePixel=vec2(bodyUV.x,1.-bodyUV.y)*4096.;
+    vec2 scale=vec2(1./512.,-1./2048.);
+    vec2 dx=dFdx(sourcePixel)*scale,dy=dFdy(sourcePixel)*scale;
+    float orbitalCoverage=0.;
+    // A coarse mip can straddle a neighboring body island in the same UV crop.
+    // Gate by the bind-space face so the detail follows the head through both LODs.
+    if(vSurface.y>1.66 && vSurface.y<1.78 && abs(vSurface.x)<.11 && vSurface.z>.015){
+     for(int i=0;i<3;i++){
+      vec2 local=sourcePixel-uMarketEyeOrigins[i];
+      if(all(greaterThanEqual(local,vec2(0.)))&&all(lessThan(local,vec2(256.)))){
+       vec2 tilePixel=local+vec2(i%2,i/2)*256.;
+       vec4 detail=textureGrad(uMarketPedAtlas,vec2(0.,1.)+tilePixel*scale,dx,dy);
+       pigment=pigment*(1.-detail.a)+detail.rgb;orbitalCoverage=detail.a;
+      }
+     }
+    }
     base=mix(pigment/12.92,pow((pigment+.055)/1.055,vec3(2.4)),greaterThan(pigment,vec3(.04045)));
     vec3 orm=texture(uPlayerCoatOrm,bodyUV).rgb;
     vec3 tangentNormal=texture(uPlayerCoatNormal,bodyUV).rgb*2.-1.;
@@ -419,10 +537,14 @@
     residentSkin=smoothstep(1.55,1.62,vSurface.y)*smoothstep(.6,1.4,dot(orbit,orbit))*
                  smoothstep(.045,.16,pigment.r-pigment.g)*smoothstep(.16,.34,pigment.r);
     metal=orm.b*(1.-residentSkin);
+    // Shallow eyelid skin has much softer relief than the leather on the same
+    // donor. The full slope creates a hard silver facet at the medial canthus.
+    tangentNormal.xy*=mix(1.,uMarketEyeSurface.x,orbitalCoverage);
+    rough=mix(rough,max(rough,uMarketEyeSurface.y),orbitalCoverage);
     n=mappedNormal(n,tangentNormal);
    }else{
     vec2 tile=(vec2(4.5)+clamp(vUV,0.,1.)*503.)/512.;
-    sampleStreetPBR(uMarketPedAtlas,tile/vec2(1.,3.),base,n,rough,metal);
+    sampleStreetPBR(uMarketPedAtlas,tile/vec2(1.,4.),.25,base,n,rough,metal);
    }
   }
   if(detailMaterial(54)||detailMaterial(55)||detailMaterial(56)||detailMaterial(57)){
@@ -520,24 +642,20 @@
    }
    n=surfaceBump(n,clothHeight*detailFade);
   }
+  float browOpacity=1.;
   if(detailMaterial(33)){
-   if(browGap(vUV))discard;
-   // Short fibres angle upwards at the nose and turn towards the tapering tail.
-   float u=vUV.x,across=vUV.y-u*(5.-3.*u);
-   float strand=noise(vec2(across*18.,u*3.));
-   float aa=1.-smoothstep(.15,.85,fwidth(across)*18.);
-   base*=.97+(.5+(strand-.5)*aa)*.43;rough=.78;
+   vec2 fibres=texture(uBrowFibres,vUV).rg;
+   if(fibres.g<.005)discard;
+   base*=fibres.r;rough=.78;browOpacity=fibres.g;
   }
   if(detailMaterial(46)||detailMaterial(47)){
    if(!gl_FrontFacing)n=-n;
    bool locks=detailMaterial(46),buzz=vLook.z==1.;
-   vec2 uv=locks?vec2(vUV.x*13.+sin(vUV.y*4.)*.4,vUV.y*2.):vUV*vec2(185.,15.);
-   float aa=1.-smoothstep(.28,1.2,fwidth(uv.x));
-   float fibers=(noise(uv)-.5)*aa;
-   base*=.96+fibers*(buzz?.18:.32);
-   rough=(locks?.58:buzz?.88:.74)+fibers*.14;
+   vec2 hair=groomPigment(locks,buzz,vUV);
+   base*=hair.x;rough=hair.y;
    // UV-v follows root to tip. Recover its direction after skeletal and volume deformation.
    vec3 alongV=dFdx(vUV.x)*dFdy(vWorld)-dFdy(vUV.x)*dFdx(vWorld);
+   alongV*=sign(dFdx(vUV.x)*dFdy(vUV.y)-dFdy(vUV.x)*dFdx(vUV.y));
    alongV-=n*dot(n,alongV);
    float l2=dot(alongV,alongV);
    groomTangent=l2>1e-23?alongV*inversesqrt(l2):vec3(0.);
@@ -599,7 +717,7 @@
    if(!gl_FrontFacing)n=-n;rough=.89;
    base*=.76+noise(vLocal.xz*8.+vLocal.y)*.48;
   }
-  if(detailMaterial(46)){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}if(detailMaterial(42)){float coverage=1.-smoothstep(.88,.995,vUV.y);if(hash(floor(vSurface.xz*3800.)+floor(vSurface.y*2600.))>coverage)discard;}
+  if(detailMaterial(42)){float coverage=1.-smoothstep(.88,.995,vUV.y);if(hash(floor(vSurface.xz*3800.)+floor(vSurface.y*2600.))>coverage)discard;}
   float socketCover=0.;
   if(vDetail==200.){
    if(detailMaterial(34)||detailMaterial(41))socketCover=coveredSocket(vEyeSocket.x,vEyeSocket.y,vEyeSocket.z,false);
@@ -663,10 +781,12 @@
   light+=emission*(1.-uDaylight*.80);
   float dist=length(uEye-vWorld);float fog=1.-exp(-dist*.0045);fog*=.78+.22*exp(-max(vWorld.y,0.)*.02);
   vec3 fogColor=mix(vec3(.115,.175,.205),vec3(.38,.47,.52),uDaylight);light=mix(light,fogColor,clamp(fog,0.,.94));
-  frag=vec4(light/(1.+light),vMaterial==6?clamp(.18+.42*pow(1.-nv,4.),.18,.62):1.);
+  frag=vec4(light/(1.+light),vMaterial==6?clamp(.18+.42*pow(1.-nv,4.),.18,.62):browOpacity);
  }`;
  const BASIC_FS=FS.replace('#version 300 es','#version 300 es\n#define DC_BASIC_MATERIALS');
- const SHADOW_FS=`#version 300 es\nprecision highp float;flat in vec4 vLook;in vec3 vSurface;in vec4 vColor;flat in int vMaterial;in vec2 vUV;${BROW_EDGE}void main(){if(vMaterial==33&&browGap(vUV))discard;if(vMaterial==47&&vUV.y>.963){float cov=1.-smoothstep(.963,1.,vUV.y);vec2 q=floor(vSurface.xz*4100.)+floor(vSurface.y*3600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>cov)discard;}bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==46){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
+ const SHADOW_FS=`#version 300 es\nprecision highp float;flat in vec4 vLook;in vec3 vSurface;in vec4 vColor;flat in int vMaterial;in vec2 vUV;${BROW_EDGE}
+ ${GROOM_SURFACE}
+ void main(){if(vMaterial==33&&browGap(vUV))discard;if((vMaterial==46||vMaterial==47)&&groomCoverage(vMaterial==46,vUV,vSurface,vLook.z)<.5)discard;bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
  const SCREEN_VS=`#version 300 es
  precision highp float;out vec2 uv;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));uv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
  const SKY_FS=`#version 300 es
@@ -948,6 +1068,7 @@
    try{
    for(const program of basic?[basic,original]:[original]){
     gl.useProgram(program);gl.uniform1f(this.uniform(program,'uTime'),this.currentTime||0);
+    if(this.browTexture){gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,this.browTexture);gl.uniform1i(this.uniform(program,'uBrowFibres'),15);}
     if(this.appearanceTexture){gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,this.appearanceTexture);gl.uniform1i(this.uniform(program,'uCharacterLooks'),7);}
     if(this.crowdTexture){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,this.crowdTexture);gl.uniform1i(this.uniform(program,'uCrowdBones'),3);}
     if(this.dualTexture){gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,this.dualTexture);gl.uniform1i(this.uniform(program,'uCrowdDuals'),8);}
@@ -967,8 +1088,15 @@
      gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,count);
     }
    };
-    for(const m of Object.values(this.meshes))if(!m.transparent)draw(m);
-    if(withTransparent){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const m of Object.values(this.meshes))if(m.transparent)draw(m);gl.depthMask(true);gl.disable(gl.BLEND);}
+    const meshes=Object.values(this.meshes),shadow=original===this.shadowProgram;
+    for(const m of meshes)if(!m.transparent&&(shadow||!m.browOverlay))draw(m);
+    if(!shadow&&(withTransparent||this.browTexture)){
+     gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+     try{
+      for(const m of meshes)if(m.browOverlay)draw(m);
+      if(withTransparent)for(const m of meshes)if(m.transparent)draw(m);
+     }finally{gl.depthMask(true);gl.disable(gl.BLEND);}
+    }
    }finally{gl.useProgram(original);}
   }
   sky(eye,target,up,time,aspect,fov){const gl=this.gl,p=this.skyProgram;gl.useProgram(p);gl.bindVertexArray(this.emptyVAO);gl.disable(gl.DEPTH_TEST);let forward=D.normalize(target.map((v,i)=>v-eye[i])),right=D.normalize(D.cross(forward,up)),skyUp=D.cross(right,forward);for(const [n,v]of [['uForward',forward],['uRight',right],['uUp',skyUp]])gl.uniform3fv(this.uniform(p,n),v);gl.uniform1f(this.uniform(p,'uTime'),time);gl.uniform1f(this.uniform(p,'uAspect'),aspect);gl.uniform1f(this.uniform(p,'uFov'),Math.tan(fov/2));gl.uniform1f(this.uniform(p,'uDaylight'),this.daylight||0);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST);}
@@ -985,7 +1113,7 @@
    if(this.lightTime<sim.time-.35||this.lightTime<0||this.lightRevision!==sim.dynamics?.lightRevision||this.lightWorld!==sim.dynamics){const sorted=this.sceneLights(sim).sort((a,b)=>Math.hypot(a.x-c.target[0],a.z-c.target[2])-Math.hypot(b.x-c.target[0],b.z-c.target[2]));for(let i=0;i<12;i++){const l=sorted[i];this.lights.set(l?[l.x-o[0],l.y,l.z-o[1],l.downlight?-l.downlight:l.warm?1:0]:[0,-1000,0,0],i*4);}this.lightTime=sim.time;this.lightRevision=sim.dynamics?.lightRevision;this.lightWorld=sim.dynamics;}
    gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
    if(this.frame%3===1||!this.lightVP){let t=[Math.round(targetLocal[0]/4)*4,0,Math.round(targetLocal[2]/4)*4],eye=t.map((v,i)=>v+this.sun[i]*170);this.lightVP=D.M4.multiply(D.M4.ortho(this.previewStudio?-3:-110,this.previewStudio?3:110,this.previewStudio?-3:-110,this.previewStudio?3:110,1,350),D.M4.lookAt(eye,t));
-    if(this.quality!=='eco'){gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFB);gl.viewport(0,0,this.shadowSize,this.shadowSize);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(this.shadowProgram);gl.uniform1f(this.uniform(this.shadowProgram,'uTime'),sim.time);gl.uniformMatrix4fv(this.uniform(this.shadowProgram,'uVP'),false,this.lightVP);this.setFrustum(this.lightVP);this.drawMeshes();}
+    if(this.quality!=='eco'){gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFB);gl.viewport(0,0,this.shadowSize,this.shadowSize);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(this.shadowProgram);gl.uniform1f(this.uniform(this.shadowProgram,'uTime'),sim.time);gl.uniform1f(this.uniform(this.shadowProgram,'uDaylight'),this.daylight||0);gl.uniformMatrix4fv(this.uniform(this.shadowProgram,'uVP'),false,this.lightVP);this.setFrustum(this.lightVP);this.drawMeshes();}
    }
    if(this.rain>.01){gl.bindFramebuffer(gl.FRAMEBUFFER,this.reflection.fb);gl.viewport(0,0,this.reflection.w,this.reflection.h);gl.clear(gl.DEPTH_BUFFER_BIT);this.sky(re,rt,[0,-1,0],sim.time,aspect,fov);this.sceneUniforms(this.reflectVP,re,1,sim,this.basicSceneProgram);this.sceneUniforms(this.reflectVP,re,1,sim);this.drawMeshes(true);}
    gl.bindFramebuffer(gl.FRAMEBUFFER,this.scene.fb);gl.viewport(0,0,this.scene.w,this.scene.h);gl.clear(gl.DEPTH_BUFFER_BIT);this.sky(eyeLocal,targetLocal,[0,1,0],sim.time,aspect,fov);this.sceneUniforms(this.vp,eyeLocal,0,sim,this.basicSceneProgram);this.sceneUniforms(this.vp,eyeLocal,0,sim);this.drawMeshes(true);

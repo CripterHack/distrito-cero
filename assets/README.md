@@ -1,6 +1,6 @@
 # Recursos de Distrito Cero
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.33**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.35**.
 
 El Taller del Mercado y la marquesina tienen originales 4K, procedencia y métricas en [mercado-20261126](mercado-20261126/).
 
@@ -9,6 +9,8 @@ El [escaparate modular «La Esquina»](mercado-20261126/escaparate-esquina.glb) 
 El [civil del Mercado](higgsfield-20261125/character-walk.glb) tiene un rig de 49 huesos y seis animaciones. Las dos frenadas permiten examinar el último paso con el apoyo izquierdo o derecho antes de la media vuelta. Sus dos mallas de juego, los materiales y las poses se reconstruyen desde ese GLB. [Modelo, recorrido y validación](../specs/007-mercado-braking/README.md).
 
 El corte urbano del jugador deriva de las prendas del mismo civil. El juego usa cuatro mallas ajustadas al esqueleto nativo y tres mapas de 1024 × 1024 para color, normales y propiedades del material. El rostro, las manos y el cabello vienen del creador. [Receta de los mapas](../tools/prepare_player_outfit_maps.py) · [Identidad y vestuario](../specs/008-jugador-personalizable/README.md).
+
+El pelo se genera a partir de la anatomía del jugador. [Geometría, materiales y revisión de la coronilla](../specs/011-coronilla-y-mechones/README.md).
 
 Los modelos editables de Nómada (Urbano) y Aurora (Entallado) incorporan las mallas del perfil, materiales PBR, 49 huesos y once acciones. La receta parte del HTML jugable y genera un GLB por apariencia. [Exportación de los perfiles del jugador](mercado-20261126/jugador-portatil.md).
 

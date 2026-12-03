@@ -7,12 +7,16 @@
  function fitEyes(data,part){
   const iris=part==='iris',globe=part==='eye';
   for(let i=0;i<data.length;i+=16){
-   const side=Math.sign(data[i]),x=data[i]-side*.0307781,y=data[i+1]-1.6708135,z=data[i+2];
+   const side=Math.sign(data[i]),z=data[i+2],pupil=!iris&&!globe&&z>.10019;
+   // The iris pigment already darkens toward its edge. Leave a fine physical
+   // limbus outside it instead of a second broad ring of pupil material.
+   const limbus=part==='pupil'&&!pupil,scale=limbus ? .95 : 1;
+   const x=(data[i]-side*.0307781)*scale,y=(data[i+1]-1.6708135)*scale;
    data[i]=side*.03365+x;data[i+1]=1.66845+y;
    if(globe){data[i+2]=z+.0016;continue;}
    // The iris, pupil and limbus share an aspherical tear surface. Their
    // front faces follow its curvature and retain a small separation in depth.
-   const pupil=!iris&&z>.10019,rx=.0126,ry=.0122,capRadius=.0068;
+   const rx=.0126,ry=.0122,capRadius=.0068;
    const sphere=Math.sqrt(Math.max(.01,1-(x/rx)**2-(y/ry)**2));
    const cap=Math.max(0,1-(x*x+y*y)/(capRadius*capRadius)),height=.00135;
    const originalMid=iris?.1000:pupil?.10063:.0995;
@@ -76,7 +80,7 @@
     g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,this.humanTextures[key]);g.uniform1i(this.uniform(p,name),unit);
    }
   }
-  deleteMesh(m){const g=this.gl;g.deleteVertexArray(m.vao);g.deleteBuffer(m.vbo);if(m.dynamicBuffer)g.deleteBuffer(m.dynamicBuffer);for(const c of m.chunks||[])g.deleteBuffer(c.buffer);}
+  deleteMesh(m){const g=this.gl;g.deleteVertexArray(m.vao);g.deleteBuffer(m.vbo);if(m.groomMorph)g.deleteBuffer(m.groomMorph);if(m.dynamicBuffer)g.deleteBuffer(m.dynamicBuffer);for(const c of m.chunks||[])g.deleteBuffer(c.buffer);}
   createSkinMesh(data){
    const g=this.gl,vao=g.createVertexArray(),vbo=g.createBuffer();g.bindVertexArray(vao);g.bindBuffer(g.ARRAY_BUFFER,vbo);g.bufferData(g.ARRAY_BUFFER,data,g.STATIC_DRAW);
    for(const [loc,size,offset] of [[0,3,0],[1,3,12],[2,2,24],[7,4,32],[8,4,48]]){g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,size,g.FLOAT,false,64,offset);g.vertexAttribDivisor(loc,0);}

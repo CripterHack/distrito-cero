@@ -94,3 +94,12 @@ test('upper-lid contact follows the skin opening from inner to outer canthus', (
     }
   }
 });
+
+test('the peripheral limbus forms a narrow continuous border around the iris', () => {
+  for (const side of [-1, 1]) {
+    const radius = p => Math.hypot(p[0]-side*.03365, p[1]-1.66845);
+    const rim = mesh => Math.max(...mesh.filter(p => p[0]*side>0).map(radius));
+    const width = rim(pupils)-rim(iris);
+    assert.ok(width > .00014 && width < .00038, `Opaque limbal ring is ${width*1000} mm wide`);
+  }
+});

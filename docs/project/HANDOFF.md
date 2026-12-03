@@ -1,3 +1,21 @@
+# Continuación · v0.20.35 · refs #5
+
+Nómada y Aurora se pueden examinar desde arriba en el estudio y en las capturas de calle. El remolino está cerrado, el pelo sobre la oreja tiene una transición más corta hacia la piel y al contraer el corte lateral se conserva la cobertura de la sien. En el primer plano extremo aún se aprecia algo de punteado sobre la oreja y una implantación frontal densa. [Coronilla y sien](../../specs/011-coronilla-y-mechones/README.md).
+
+En el plano de cuerpo entero, la chaqueta y el pantalón entallados de Aurora se ven más lisos que las prendas del residente. Conviene comparar los pliegues de hombros, codos y rodillas en ese mismo encuadre al revisar el vestuario. [Estudio del reparto](../../qa/cast-crowns-v02035/README.md).
+
+Al alternar los retratos se aprecia la mirada fija del civil de Higgsfield. El iris del civil forma parte de la cabeza y de su textura 4K. Para incorporar movimiento conviene partir de los acercamientos ópticos de las cuencas y conservar los dos niveles de detalle y las seis acciones. Siguen pendientes la revisión artística del reparto y las medidas de rendimiento en GPU física. [Ojos del residente](../../qa/market-resident-eyes-v02034/README.md).
+
+## Registro anterior
+
+# Continuación · v0.20.34 · refs #5
+
+Los dos perfiles jugables y el residente se pueden comparar en la misma acera de día, con luz rasante y de noche. El jugador recupera piel y cejas con variación visible, y el iris queda más descubierto al sol. En el residente se distingue el iris que quedaba en sombra y desaparece el reflejo triangular del lagrimal a distancia de retrato. En el acercamiento óptico queda un punto claro pequeño. [Cámaras y galería](../../qa/cast-faces-v02034/README.md) · [Mediciones del residente](../../qa/market-resident-eyes-v02034/README.md).
+
+La siguiente revisión visual puede trabajar con la escena de estudio a 85 mm. Las cuencas del residente siguen siendo más profundas y su mirada está pintada en la cabeza. En el jugador, algunos mechones de la coronilla se leen como láminas en primer plano. Las cejas y la raíz ya conservan su cobertura al importar los modelos en Blender. En los GLB del jugador la pupila corresponde a la iluminación intermedia del juego. Quedan la revisión artística del reparto y la medición en GPU física. [Comparación en Blender](../../qa/cast-portraits-v02034/README.md) · [Modelos, cámaras y reproducción](../../assets/mercado-20261126/residente-de-calle.md).
+
+## Registro anterior
+
 # Continuación · v0.20.33 · refs #5
 
 La sombra de contacto del párpado del jugador responde al cierre y a la dirección de la mirada. Los controles de color y las capturas muestran qué detalle conserva el iris. En el residente, parte de la oscuridad alrededor de los ojos sigue presente en el pigmento original de Higgsfield. La siguiente revisión de rostro puede comparar ese pigmento bajo luz directa, rasante y difusa antes de retocar la cuenca. En el reparto nativo, repetir el apoyo del pie en bordillos y desniveles cuando se amplíen las superficies de la ciudad. Quedan la revisión artística de los personajes y medir tiempos de fotograma en una GPU física. [Criterios del reparto](../../specs/009-coherencia-personajes/README.md).

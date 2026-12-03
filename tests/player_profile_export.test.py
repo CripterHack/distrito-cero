@@ -1,18 +1,28 @@
 """Regression guards for the native-player GLB export."""
 
 import base64
+import io
 import sys
 import subprocess
 import unittest
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from export_player_profiles import PlayerDocument, decode_bake, fitted_chart
+from export_player_profiles import PlayerDocument, brow_rgba, decode_bake, fitted_chart
 
 
 class PlayerProfileExport(unittest.TestCase):
+    def test_brow_map_preserves_linear_fibre_tones_and_webgl_coverage_in_gltf(self):
+        native = bytes([0, 14, 128, 196, 255, 8, 64, 237])
+        result = brow_rgba({"width": 2, "height": 2, "rg": base64.b64encode(native)})
+        np.testing.assert_array_equal(result[:, :, 0], [[255, 137], [0, 188]])
+        np.testing.assert_array_equal(result[:, :, 1], result[:, :, 0])
+        np.testing.assert_array_equal(result[:, :, 2], result[:, :, 0])
+        np.testing.assert_array_equal(result[:, :, 3], [[8, 237], [14, 196]])
+
     def test_glb_bake_flips_the_readback_and_extrudes_nearest_covered_texels(self):
         data = np.zeros((3, 3, 4), dtype=np.uint8)
         data[0, 1] = [10, 20, 30, 97]
@@ -20,8 +30,66 @@ class PlayerProfileExport(unittest.TestCase):
         atlas = decode_bake({"size": 3, "rgba": base64.b64encode(data.tobytes()).decode()})
         np.testing.assert_array_equal(atlas[0], [[246, 198, 52, 230]] * 3)
         np.testing.assert_array_equal(atlas[2], [[10, 20, 30, 97]] * 3)
+        cutout = decode_bake({'size': 3, 'rgba': base64.b64encode(data.tobytes()).decode()}, keep_coverage=True)
+        np.testing.assert_array_equal(cutout[:, :, :4], atlas)
+        np.testing.assert_array_equal(cutout[:, :, 4], [[0, 255, 0], [0, 0, 0], [0, 255, 0]])
         with self.assertRaisesRegex(ValueError, "no covered pixels"):
             decode_bake({"size": 1, "rgba": base64.b64encode(bytes(4)).decode()})
+
+    def test_filtered_groom_preserves_subpixel_coverage_independently_of_roughness(self):
+        data = np.array([[[20, 22, 24, 147], [23, 25, 27, 148]],
+                         [[25, 27, 29, 149], [29, 31, 33, 150]]], np.uint8)
+        coverage = np.array([[0, 78], [186, 255]], np.uint8)
+        encoded = {'size': 2, 'rgba': base64.b64encode(data),
+                   'coverage': base64.b64encode(coverage)}
+        atlas = decode_bake(encoded, keep_coverage=True)
+        np.testing.assert_array_equal(atlas[:, :, :4], data[::-1])
+        np.testing.assert_array_equal(atlas[:, :, 4], coverage[::-1])
+
+    def test_directional_gltf_hair_rotates_texels_and_uvs_together(self):
+        writer = PlayerDocument.__new__(PlayerDocument)
+        writer.doc = {"bufferViews": [], "accessors": [], "materials": [], "images": [],
+                      "textures": [], "meshes": [], "nodes": [], "scenes": [{"nodes": []}]}
+        writer.binary = bytearray()
+        writer.cached_textures = {}
+        writer.groom_sampler = 1
+        rows = np.zeros((3, 16), dtype="<f4")
+        rows[:, :2] = [[0,0], [1,0], [0,1]]
+        rows[:, 5] = 1
+        rows[:, 6:8] = rows[:, :2]
+        rows[:, 12] = 1
+        # Already in the vertically flipped glTF image convention.
+        baked = np.arange(2 * 2 * 5, dtype=np.uint8).reshape(2, 2, 5)
+        part = {"name": "locks", "material": 46, "color": [.14,.1,.02], "vertices": 3, "key": "locks"}
+        writer.add(part, rows.tobytes(), None, baked)
+        prim = writer.doc["meshes"][0]["primitives"][0]
+        def view(index):
+            spec = writer.doc["bufferViews"][index]
+            start = spec.get("byteOffset", 0)
+            return bytes(writer.binary[start:start + spec["byteLength"]])
+        def attribute(name, width):
+            index = prim["attributes"][name]
+            return np.frombuffer(view(writer.doc["accessors"][index]["bufferView"]), "<f4").reshape(-1, width)
+        # Native longitude is transverse (x in this triangle); glTF U follows growth (y).
+        positions = attribute("POSITION", 3)
+        np.testing.assert_array_equal(attribute("TEXCOORD_0", 2), positions[:, [1, 0]])
+        mat = writer.doc["materials"][0]
+        self.assertEqual(mat["alphaMode"], "MASK")
+        self.assertTrue(mat["doubleSided"])
+        pbr = mat["pbrMetallicRoughness"]
+        def texture(info):
+            tex = writer.doc["textures"][info["index"]]
+            self.assertEqual(tex["sampler"], writer.groom_sampler)
+            data = view(writer.doc["images"][tex["source"]]["bufferView"])
+            return np.asarray(Image.open(io.BytesIO(data)))
+        colour = texture(pbr["baseColorTexture"])
+        roughness = texture(pbr["metallicRoughnessTexture"])[:, :, 1]
+        # Original top-left (native u=0, v=1) is rotated to top-right of both images.
+        for y in range(2):
+            for x in range(2):
+                np.testing.assert_array_equal(colour[x, 1-y], baked[y, x, [0, 1, 2, 4]])
+                self.assertEqual(roughness[x, 1-y], baked[y, x, 3])
+        self.assertGreater(mat["extensions"]["KHR_materials_anisotropy"]["anisotropyStrength"], 0)
 
     def test_fitted_charts_bind_to_source_and_cover_every_noncollapsed_face(self):
         root = Path(__file__).resolve().parents[1]

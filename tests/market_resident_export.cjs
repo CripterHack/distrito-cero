@@ -52,6 +52,11 @@ for (const [lod, level] of resident.levels.entries()) {
   }));
   assert.equal(groups.length, 2);
   assert.ok(prims[0].attributes.TANGENT !== undefined);
+  const body = doc.materials[prims[0].material];
+  assert.equal(body.pbrMetallicRoughness.baseColorTexture.texCoord, 1, 'orbital colour needs its own UV set');
+  assert.equal(body.normalTexture.texCoord ?? 0, 0);
+  assert.equal(body.pbrMetallicRoughness.metallicRoughnessTexture.texCoord ?? 0, 0);
+  assert.ok(groups[0].attr.TEXCOORD_1);
   for (let i = 0; i < model.length; i += 16) {
     const wall = model[i+7] < .05, g = groups[Number(wall)], idx = g.index.value(g.corner++);
     const uv = wall ? [(4.5+503*model[i+6])/512, (23.5-503*model[i+7])/28]

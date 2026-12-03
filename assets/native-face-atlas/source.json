@@ -53,14 +53,25 @@
       "uvAlgorithm": "Smart Project 66 degrees, area weight .5, island margin .018"
     }
   },
+  "facialReprojection": {
+    "license": "CC0",
+    "maps": {
+      "Aksel_Skin_NRM.png": "2bf3632a4bfb1631d9ae15568c7de5c7254c780e5168f1546827f32d50f5212d",
+      "Aksel_Skin_diffuse.png": "268ee6d1ea9665f8050d040c7b47971884428628021418ae52f68912859f5e60"
+    },
+    "referenceGit": "1cedf25503ad96f6540e0a2e5e3edf7783ecd4c7",
+    "sampling": "2x2 native texel, original OBJ corner UV, OpenGL tangent-space normals",
+    "source": "Aksel Skin by Mindfront / MakeHuman HM08",
+    "sourceTriangles": 8424
+  },
   "maps": {
     "albedo": {
       "file": "albedo.webp",
-      "sha256": "7219a0f44124d8928d2b325fd8da94bfb5dfb989aea695ccf520370e463c7ff1"
+      "sha256": "5073aae171156bd2aa6372c72f0dc0fa6e4252548c7bceb28b3f3d0c4be724b7"
     },
     "normal": {
       "file": "normal.webp",
-      "sha256": "6e4cf81950bb2f2865624f07d97df419ec062f735863cb2362ec012bd9877216"
+      "sha256": "3efbc537ef888a8505b3640fa4b925cf24a073996ac791cd579bb3d33ef0191b"
     },
     "roughness": {
       "file": "roughness.webp",
@@ -112,7 +123,7 @@
   "runtimeSha256": {
     "assets/native-face-uv-source.json": "479fe8f7fa9a3b248d1076df1739d194cfbd34f3358ae9ea0cbb1d626d95f02f",
     "src/hero-asset.js": "df11a1ce85b35ea16c288d4380661af0f69fa318a321c86cbae039382daaec4b",
-    "src/human-materials.js": "3c2897596b1ac21d1190c035f6b0418585a35e57c7928c4b22ac46f37b3d133a"
+    "src/human-materials.js": "970480aef06eec31157685e2d5bd3f5f35e89d29f80f86abaa3ffcd9a3560048"
   },
   "schema": 1,
   "seedSha256": "479fe8f7fa9a3b248d1076df1739d194cfbd34f3358ae9ea0cbb1d626d95f02f",

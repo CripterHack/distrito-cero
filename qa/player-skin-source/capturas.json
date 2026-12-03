@@ -1,0 +1,194 @@
+{
+  "resolution": [
+    852,
+    744
+  ],
+  "crop": [
+    271,
+    221,
+    578,
+    601
+  ],
+  "frames": {
+    "day-trigo": {
+      "pngSha256": [
+        "78f547245f6159214928ce92f7ede4f0a9b0511802a1ef84a2468df11a476d21",
+        "967c94dff74c8fdc73fe55450db2a9c7adcf62deb5ffd5201939970802d47122"
+      ],
+      "mejilla": {
+        "rect": [
+          317,
+          405,
+          357,
+          447
+        ],
+        "lumaMediana": [
+          151.8,
+          150.68
+        ]
+      },
+      "menton": {
+        "rect": [
+          388,
+          540,
+          455,
+          563
+        ],
+        "lumaMediana": [
+          78.71,
+          76.44
+        ]
+      }
+    },
+    "day-ebano": {
+      "pngSha256": [
+        "3b0150ea026194f4f0f5e4bd38f032e7d049e237f94a684c4794a80bb5780325",
+        "dd8398e693c479c065ab8648454406f5d362ac1987fd4172a8b1e16ca887c865"
+      ],
+      "mejilla": {
+        "rect": [
+          317,
+          405,
+          357,
+          447
+        ],
+        "lumaMediana": [
+          48.24,
+          47.24
+        ]
+      },
+      "menton": {
+        "rect": [
+          388,
+          540,
+          455,
+          563
+        ],
+        "lumaMediana": [
+          16.82,
+          15.89
+        ]
+      }
+    },
+    "day-marfil": {
+      "pngSha256": [
+        "2a94f684a6c6ddd27ebe63a8a117c8b0da27daf4bfb5d8f56ca92176f5cf08b3",
+        "91888eb09ddb3c29b47ea50d472be713fcc3c34145a53dc2cd0ff5c1a39bf6a5"
+      ],
+      "mejilla": {
+        "rect": [
+          317,
+          405,
+          357,
+          447
+        ],
+        "lumaMediana": [
+          184.69,
+          183.94
+        ]
+      },
+      "menton": {
+        "rect": [
+          388,
+          540,
+          455,
+          563
+        ],
+        "lumaMediana": [
+          114.72,
+          112.5
+        ]
+      }
+    },
+    "raking-trigo": {
+      "pngSha256": [
+        "0b059aedae7857806b3ed7fec6505c52ba417ce772df8d169058bf659372e6b2",
+        "2c9654378b08c74bdf0920f047bc565c40e9fcde814e3c6e693da42eb8d482f4"
+      ],
+      "mejilla": {
+        "rect": [
+          317,
+          405,
+          357,
+          447
+        ],
+        "lumaMediana": [
+          135.96,
+          134.67
+        ]
+      },
+      "menton": {
+        "rect": [
+          388,
+          540,
+          455,
+          563
+        ],
+        "lumaMediana": [
+          93.75,
+          98.78
+        ]
+      }
+    },
+    "raking-ebano": {
+      "pngSha256": [
+        "8c2d2b0986a8c787fee221b87efc32c79d48767d32188416738d5159ac477ba0",
+        "95b0f36367f4e1e3777a112d141ea7fa945feab3f5f062fd01f964f7d677993c"
+      ],
+      "mejilla": {
+        "rect": [
+          317,
+          405,
+          357,
+          447
+        ],
+        "lumaMediana": [
+          38.83,
+          37.92
+        ]
+      },
+      "menton": {
+        "rect": [
+          388,
+          540,
+          455,
+          563
+        ],
+        "lumaMediana": [
+          20.96,
+          22.23
+        ]
+      }
+    },
+    "raking-marfil": {
+      "pngSha256": [
+        "a82f55ec808240fb477f4f1516ddc606edbdd509f521be5e31fe20eef9447675",
+        "c5b7241eb6aa249dec0704f763aecf5b014253ce909c1b6c7f2434a33b2a3247"
+      ],
+      "mejilla": {
+        "rect": [
+          317,
+          405,
+          357,
+          447
+        ],
+        "lumaMediana": [
+          171.78,
+          170.78
+        ]
+      },
+      "menton": {
+        "rect": [
+          388,
+          540,
+          455,
+          563
+        ],
+        "lumaMediana": [
+          132.0,
+          137.28
+        ]
+      }
+    }
+  }
+}

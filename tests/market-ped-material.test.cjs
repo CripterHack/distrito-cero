@@ -5,7 +5,7 @@ const {decodeGlb,accessor} = require('../tools/export_human_tangents.cjs');
 
 function resident(){
  const ctx=vm.createContext({DC:{Renderer:class{sceneUniforms(){}}},atob,Uint8Array,Float32Array,DataView});
- for(const source of ['data','pose','asset','renderer'])
+ for(const source of ['data','pose','asset','eyes','renderer'])
   vm.runInContext(fs.readFileSync('src/market-ped-'+source+'.js','utf8'),ctx);
  return ctx.DC;
 }
@@ -14,8 +14,8 @@ function uniforms(D,ready,pass){
  const writes=new Map(),units=[];
  const r=Object.create(D.Renderer.prototype);
  Object.assign(r,{sceneProgram:{},basicSceneProgram:{},marketPedLoaded:true,playerOutfitLoaded:ready,
-  uniform:(_,name)=>name,marketPedTexture:{},gl:{TEXTURE0:0,TEXTURE_2D:1,activeTexture:unit=>units.push(unit),
-   bindTexture(){},uniform1i:(key,value)=>writes.set(key,value),uniform2f:(key,a,b)=>writes.set(key,[a,b])}});
+  marketEyeOrigins:new Float32Array(D.MarketPedEyes.origins.flat()),uniform:(_,name)=>name,marketPedTexture:{},gl:{TEXTURE0:0,TEXTURE_2D:1,activeTexture:unit=>units.push(unit),
+   bindTexture(){},uniform1i:(key,value)=>writes.set(key,value),uniform2fv:(key,v)=>writes.set(key,Array.from(v)),uniform2f:(key,a,b)=>writes.set(key,[a,b])}});
  r.sceneUniforms(null,null,0,{},pass==='basic'?r.basicSceneProgram:r.sceneProgram);
  return {writes,units};
 }
@@ -66,4 +66,27 @@ test('the 1K pigment, normal and ORM and the street mesh have the same 4K donor'
  assert.equal(D.PlayerOutfitMaps.sourceSha256,D.MarketPedData.sourceSha256);
  assert.equal(D.PlayerOutfitMaps.size,1024);
  for(const kind of ['color','normal','orm'])assert.match(D.PlayerOutfitMaps[kind],/^data:image\/webp;base64,/);
+});
+
+test('the optional orbital tile shares unit 11, filters in premultiplied color, and can fail independently', async()=>{
+ for(const success of [false,true]){
+  const images=[],sub=[],params=new Map([['active',3],['bind','prior'],['flip',false],['premult',false]]);
+  class Image{constructor(){images.push(this)}}
+  const gl={ACTIVE_TEXTURE:'active',TEXTURE_BINDING_2D:'bind',UNPACK_FLIP_Y_WEBGL:'flip',
+   UNPACK_PREMULTIPLY_ALPHA_WEBGL:'premult',TEXTURE0:0,TEXTURE_2D:'2d',RGBA:'rgba',UNSIGNED_BYTE:'u8',
+   getParameter:k=>params.get(k),activeTexture:u=>params.set('active',u),bindTexture:(_,t)=>params.set('bind',t),
+   pixelStorei:(k,v)=>params.set(k,v),texParameteri(){},generateMipmap(){},
+   texImage2D(...args){assert.equal(args[3],512);assert.equal(args[4],2048);},
+   texSubImage2D(...args){sub.push([args[3],args.at(-1).src,params.get('premult')]);}};
+  const ctx=vm.createContext({DC:{Renderer:class{}},Image});
+  vm.runInContext(fs.readFileSync('src/mercado-renderer.js','utf8'),ctx);
+  const done=ctx.DC.loadStreetAtlas({gl,canRender:()=>true},{},'cuerpo',11,6,'ojos');
+  Object.assign(images[0],{width:512,height:1536});images[0].onload();
+  assert.deepEqual(sub,[]);
+  Object.assign(images[1],{width:512,height:512});
+  if(success)images[1].onload();else images[1].onerror();
+  assert.equal(await done,true);
+  assert.deepEqual(sub,success?[[0,'cuerpo',false],[1536,'ojos',true]]:[[0,'cuerpo',false]]);
+  assert.deepEqual([...params.values()],[3,'prior',false,false]);
+ }
 });

@@ -63,7 +63,12 @@ function addTangents(input,bytes,generateTangents){
   const ix=doc.accessors.length;doc.accessors.push({...descriptor,bufferView:vi});return ix;
  }
  for(let mi=0;mi<doc.meshes.length;mi++)for(let pi=0;pi<doc.meshes[mi].primitives.length;pi++){
-  const p=doc.meshes[mi].primitives[pi],texture=doc.materials?.[p.material]?.normalTexture;
+  const p=doc.meshes[mi].primitives[pi],material=doc.materials?.[p.material];
+  const anisotropy=material?.extensions?.KHR_materials_anisotropy;
+  const direction=anisotropy?.anisotropyTexture,normalMap=material?.normalTexture;
+  if(direction&&(direction.extensions||normalMap&&(normalMap.texCoord??0)!==(direction.texCoord??0)))
+   throw Error('Normal and anisotropic shading require the same tangent UV frame');
+  const texture=normalMap??(anisotropy&&(direction??{}));
   if(!texture)continue;
   if((p.mode??4)!==4||p.targets||p.extensions||texture.extensions||p.attributes.TANGENT!==undefined)throw new Error('Unsupported tangent primitive, morph or UV transform');
   const attributes=Object.fromEntries(Object.entries(p.attributes).map(([name,ix])=>[name,accessor(input,bytes,ix)]));

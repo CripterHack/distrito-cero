@@ -63,19 +63,20 @@ const legacyJacket = '3d7125a498abde6def16c410be2e4b768cc20a0faa866de94a7c278972
 // checks brow clearance. Pin their resulting GPU buffers and budgets as well.
 const portraitUpdates = [
  {
-  hair: [96, '226a9c0fb1dcc46c2562040505d765455c3f94f66faa3dc99d90df6a2d4e79cd'],
+  hair: [96, '77774a9fafdb0f5f5f1ee51268c4964199c58e0cfcdad88d5605b5f268959cec'],
   eye: [2176, 'b6a1fd6d0bb5d66df4ad32f563ecb148e08a72747c243e7d2c827121043370fd'],
   iris: [1664, 'ddc7f910a23182761c26cfca79646f81683ef5a3d2a9717e38f74a36288afe69'],
-  pupil: [2464, 'b59368b782b97e723494d357521c8ea7b214c44ec57498f653a355ebeec8b829'],
+  pupil: [2464, '54366a6689c01866b1e72d981961630859df981148aba87ac591454594c5d10a'],
  },
  {
-  hair: [8, '00e8d19de2419b147e0b0e3d0ce30b269dd01e6e06a36c16adb83b5b97fd295b'],
+  hair: [22, 'e75169b64c0eae264fa4d685f0279cc87d2bdaad7e5790fb8d67e36e691f9bbe'],
  },
  {
-  hair: [4, '304b13476c3f72542e7a1394130dde7d6f9df682b298833cc3b49e55ce022eb4'],
+  hair: [10, '003b98fd97e4e542de50390d29081aa75e438bef213a5e1ff9247f54cbc738e9'],
  },
 ];
-const triangleBudgets = [77467, 16808, 9123];
+// The tapered brow retains 14 additional triangles at LOD1 and 6 at LOD2.
+const triangleBudgets = [77467, 16822, 9129];
 test('the six updated brow and ocular meshes match their fitted buffers and budgets',()=>{
  for(const [lod, updates] of portraitUpdates.entries()){
   for(const [name,[triangles,sha]] of Object.entries(updates)){

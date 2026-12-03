@@ -1,0 +1,19 @@
+{
+  "htmlSha256": "63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246",
+  "style": 8,
+  "volume": -1,
+  "parts": {
+    "root": {
+      "corners": 9720,
+      "maximumErrorMm": 0,
+      "missingAttributeDisplacementMm": 9.7008,
+      "fittedSHA256": "dc015b339b3fbc381d6d74c092ddd4aec720d8cae490d3784b33f096fad8a180"
+    },
+    "locks": {
+      "corners": 33480,
+      "maximumErrorMm": 0,
+      "missingAttributeDisplacementMm": 11.1339,
+      "fittedSHA256": "bafa65cc664d908608127224fbb10262caaddd574b8c967d10def8a825dc8418"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+"""Recover the resident's original 4K orbital detail and remove broad photographic socket shadow."""
+import argparse
+import base64
+import hashlib
+import io
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
+
+from skinned_glb import read_glb
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / 'assets/higgsfield-20261125/character-walk.glb'
+OUTPUT = ROOT / 'src/market-ped-eyes.js'
+# Three different UV islands meet inside the frontal orbital band. Coordinates are
+# top-down texels in the source GLB; preserve its UV rotation on each island.
+ORIGINS = ((748, 552), (568, 2320), (2664, 3492))
+EXTENT, SIZE = 256, 512
+PIXELS_PER_METRE = 2000
+LEFT, TOP = -.086, 1.763
+
+
+def smooth(low, high, x):
+    t = np.clip((x-low)/(high-low), 0, 1)
+    return t*t*(3-2*t)
+
+
+def accessor(doc, binary, index):
+    a = doc['accessors'][index]
+    view = doc['bufferViews'][a['bufferView']]
+    dtype = {5123:'<u2', 5125:'<u4', 5126:'<f4'}[a['componentType']]
+    size = {'SCALAR':1,'VEC2':2,'VEC3':3}[a['type']]
+    return np.frombuffer(binary, dtype, a['count']*size, view.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,size)
+
+
+def pixels(triangle, width, height):
+    x0, y0 = np.maximum(0, np.ceil(triangle.min(axis=0))).astype(int)
+    x1, y1 = np.minimum((width-1,height-1), np.floor(triangle.max(axis=0))).astype(int)
+    if x1 < x0 or y1 < y0:
+        return None
+    a, b, c = triangle
+    edges = np.column_stack((b-a,c-a))
+    if abs(np.linalg.det(edges)) < 1e-8:
+        return None
+    yy, xx = np.mgrid[y0:y1+1,x0:x1+1]
+    st = np.stack((xx-a[0],yy-a[1]),axis=-1) @ np.linalg.inv(edges).T
+    w = np.dstack((1-st.sum(axis=2),st))
+    i,j = np.where((w >= -1e-7).all(axis=2))
+    return yy[i,j], xx[i,j], w[i,j]
+
+
+def landmarks(x,y):
+    lateral = abs(x)-.034
+    aperture = (lateral/.020)**2 + ((y-1.7158-.018*lateral)/.0060)**2
+    brow_y = 1.7250 + .0090*np.exp(-((abs(x)-.046)/.020)**2)
+    brow = (1-smooth(.0030,.0075,abs(y-brow_y))) * (1-smooth(.022,.030,abs(lateral)))
+    iris = (lateral/.0077)**2 + ((y-1.7169)/.0070)**2
+    return aperture,brow,1-smooth(.72,1.36,iris)
+
+
+def linear(srgb):
+    v = srgb/255
+    return np.where(v <= .04045,v/12.92,((v+.055)/1.055)**2.4)
+
+
+def encoded(rgb):
+    return np.uint8(np.rint(np.clip(np.where(rgb<=.0031308,12.92*rgb,1.055*np.maximum(rgb,0)**(1/2.4)-.055),0,1)*255))
+
+
+def socket_gain(p, uv, faces, pigment):
+    # Accumulate the donor's low-frequency lighting on a metric frontal projection.
+    # The z-buffer rejects the neck, back of head and interior of the nasal bridge.
+    w, h = 345, 175
+    xy = np.column_stack(((p[:,0]-LEFT)*PIXELS_PER_METRE,(TOP-p[:,1])*PIXELS_PER_METRE))
+    depth, tex = np.full((h,w),-1.), np.zeros((h,w,2))
+    for ids in faces:
+        patch = pixels(xy[ids],w,h)
+        if patch is None: continue
+        i,j,weights = patch
+        z = weights @ p[ids,2]
+        take = z > depth[i,j]
+        i,j,weights = i[take], j[take], weights[take]
+        depth[i,j], tex[i,j] = z[take], weights @ uv[ids]
+    coords = (tex[:,:,1]*4096-.5,tex[:,:,0]*4096-.5)
+    rgb = np.stack([map_coordinates(pigment[:,:,c],coords,order=1) for c in range(3)],axis=-1)
+    yy,xx = np.mgrid[:h,:w]
+    x,y = LEFT+xx/PIXELS_PER_METRE, TOP-yy/PIXELS_PER_METRE
+    aperture,brow,_ = landmarks(x,y)
+    skin = (depth>.035)*smooth(1.38,2.4,aperture)*(1-brow)**2
+    log_luminance = np.log(np.maximum(linear(rgb) @ [.2126,.7152,.0722],.0008))
+    spread = .0065*PIXELS_PER_METRE
+    local = gaussian_filter(log_luminance*skin,spread)/np.maximum(gaussian_filter(skin,spread),1e-5)
+    # Sample exposed cheek and forehead on both sides. Retain natural pigmentation
+    # near the lids and the falloff into each corner; remove only a broad exposure deficit.
+    reference = .48*local[round((TOP-1.746)*PIXELS_PER_METRE)] + .52*local[round((TOP-1.691)*PIXELS_PER_METRE)]
+    reference = .60*reference + .40*reference[::-1] + np.log(.80)
+    return np.clip(.88*(reference-local),0,np.log(3.2))
+
+
+def tile_patch(origin, p, uv, faces, pigment, gain):
+    pos = np.zeros((EXTENT,EXTENT,3)); valid = np.zeros((EXTENT,EXTENT), dtype=bool)
+    local = uv*4096-np.array(origin)-.5
+    for ids in faces:
+        patch = pixels(local[ids], EXTENT, EXTENT)
+        if patch is None: continue
+        i,j,weights = patch
+        pos[i,j] = weights @ p[ids]
+        valid[i,j] = True
+    if not valid.any(): raise ValueError('Empty orbital chart')
+    # Extend across the padding at the donor's UV seams for bilinear and mip filtering.
+    dist, nearest = distance_transform_edt(~valid, return_indices=True)
+    pos = pos[tuple(nearest)]
+    x,y,z = pos.transpose(2,0,1)
+    radius = np.hypot((abs(x)-.034)/.0335,(y-1.7173)/.0230)
+    coverage = (1-smooth(.79,1.15,radius))*smooth(.038,.058,z)*(1-smooth(3,7,dist))
+    aperture,brow,iris = landmarks(x,y)
+    # Keep the pigment of the brown irises, lashes and brows. The photographic
+    # shadow on the surrounding skin and exposed sclera can change with lighting.
+    lash_y = 1.716 + .0054*np.sqrt(np.maximum(0,1-((abs(x)-.034)/.020)**2))
+    lash = (1-smooth(.0009,.0027,abs(y-lash_y)))*(1-smooth(.016,.022,abs(abs(x)-.034)))
+    shadow = map_coordinates(gain,((TOP-y)*PIXELS_PER_METRE,(x-LEFT)*PIXELS_PER_METRE),order=1,mode='nearest')
+    lift = np.exp(shadow*(1-iris)*(1-.92*brow)*(1-.75*lash))
+    x0,y0 = origin
+    rgb = pigment[y0:y0+EXTENT,x0:x0+EXTENT]
+    corrected = linear(rgb)*lift[:,:,None]
+    # The source has a warm cast and markedly unequal exposure across the two eyes.
+    # Near-neutral pigment inside the aperture identifies each visible crescent of
+    # sclera. Preserve the brown iris, dark lash line and pink inner corner.
+    neutral = smooth(.52,.79,rgb[:,:,2]/np.maximum(rgb[:,:,0],1))
+    sclera = neutral*(1-smooth(.52,1.,aperture))*(1-iris)*(1-lash)
+    luminance = corrected @ [.2126,.7152,.0722]
+    recovery = np.minimum(1.9,np.sqrt(np.maximum(1,.28/np.maximum(luminance,.008))))
+    corrected *= (1+sclera*(recovery-1))[:,:,None]
+    rgba = np.dstack((encoded(corrected),np.uint8(np.rint(coverage*255))))
+    rgba[rgba[:,:,3]==0] = 0
+    return rgba
+
+
+def bake(source):
+    doc,binary = read_glb(source)
+    primitive = doc['meshes'][0]['primitives'][0]
+    p = accessor(doc,binary,primitive['attributes']['POSITION'])
+    uv = accessor(doc,binary,primitive['attributes']['TEXCOORD_0']).astype(float)
+    faces = accessor(doc,binary,primitive['indices']).reshape(-1,3)
+    pp = p[faces]
+    faces = faces[(pp[:,:,1].max(1)>1.668)&(pp[:,:,1].min(1)<1.772)&(pp[:,:,2].max(1)>.025)]
+    pbr = doc['materials'][primitive['material']]['pbrMetallicRoughness']
+    tex = doc['textures'][pbr['baseColorTexture']['index']]
+    view = doc['bufferViews'][doc['images'][tex['source']]['bufferView']]
+    start = view.get('byteOffset',0)
+    pigment = np.asarray(Image.open(io.BytesIO(binary[start:start+view['byteLength']])).convert('RGB'))
+    if pigment.shape!=(4096,4096,3): raise ValueError('Expected the reviewed 4K resident')
+    gain = socket_gain(p,uv,faces,pigment)
+    result = Image.new('RGBA',(SIZE,SIZE))
+    for i,origin in enumerate(ORIGINS):
+        rgba = tile_patch(origin,p,uv,faces,pigment,gain)
+        result.paste(Image.fromarray(rgba),(i%2*EXTENT,i//2*EXTENT))
+    output = io.BytesIO(); result.save(output,'PNG',optimize=True)
+    return {'sourceSha256':hashlib.sha256(source.read_bytes()).hexdigest(),'size':SIZE,'extent':EXTENT,'sourceSize':4096,
+            'origins':ORIGINS,'normalSlope':.43,'roughnessFloor':.64,'color':'data:image/png;base64,'+base64.b64encode(output.getvalue()).decode('ascii')}
+
+
+def module_text(maps):
+    return '/* Authored by tools/prepare_market_eyes.py from the resident GLB. */\nDC.MarketPedEyes=Object.freeze('+json.dumps(maps,separators=(',',':'))+');\n'
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    text=module_text(bake(SOURCE))
+    if args.check:
+        if text!=OUTPUT.read_text():raise SystemExit('Orbital map differs from the donor recipe')
+    else:OUTPUT.write_text(text)

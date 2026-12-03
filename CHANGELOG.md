@@ -1,3 +1,15 @@
+# v0.20.35 · Barrio del Mercado · 2026-12-03
+
+- Nómada y Aurora ganan mechones más finos y una coronilla cerrada. El material descompone las puntas y suaviza el reflejo según la dirección del pelo.
+- El control de volumen mide el pelo que hay sobre el cráneo para que los laterales cortos conserven su implantación al comprimir el corte.
+
+# v0.20.34 · Barrio del Mercado · 2026-12-02
+
+- El jugador recupera detalle de la piel Aksel en párpados, mejillas, nariz y labios. Las cejas siguen el relieve de la frente y dejan piel visible entre los pelos.
+- La pupila se contrae de día y se abre de noche. Un limbo más fino deja ver mejor el color elegido para el iris.
+- El residente del Mercado recupera el detalle de ambas cuencas y de los iris del original de Higgsfield en sus dos mallas de calle.
+- En los GLB del jugador, la línea de nacimiento del pelo y las cejas conservan su cobertura. La raíz y las mechas tienen rugosidad propia. El estudio de Blender incorpora primeros planos a la misma escala para Nómada, el residente y Aurora.
+
 # v0.20.33 · Barrio del Mercado · 2026-12-02
 
 - La luz sobre los ojos del jugador sigue el borde del párpado superior al mirar y parpadear.

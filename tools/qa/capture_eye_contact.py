@@ -56,8 +56,8 @@ PORTRAIT = """async () => {
     ctx.putImageData(data,0,0);
     return canvas;
   }
-  window.eyeContact=({skin,angle,light,time,ids,resident,gaze})=>{
-    sim.setIdentity('Retrato',Object.assign(DC.Appearance.default(),{skin}));
+  window.eyeContact=({skin,eyes=DC.Appearance.default().eyes,angle,light,time,ids,resident,gaze,fov=.48})=>{
+    sim.setIdentity('Retrato',Object.assign(DC.Appearance.default(),{skin,eyes}));
     // To isolate a fixation, freeze the identical 1 s skeleton and change only
     // the visual clock during native draws. Shadows see the same ocular pose.
     gazeTime=gaze?time/1000:null;
@@ -68,7 +68,7 @@ PORTRAIT = """async () => {
     const center=[actor.x,ground+(resident?1.695:1.655),actor.z+.018];
     const rad=angle*Math.PI/180;
     r.camera.eye=[center[0]+Math.sin(rad)*distance,center[1]+.012,center[2]+Math.cos(rad)*distance];
-    r.camera.target=center;r.camera.initialized=true;r.fovOverride=.48;
+    r.camera.target=center;r.camera.initialized=true;r.fovOverride=fov;
     r.render(sim);r.gl.finish();
     if(!r.meshes.hero_eye.dynamicCount||!r.meshes.hero_iris.dynamicCount||
        !r.meshes.hero_pupil.dynamicCount||!r.meshes.marketPed0.dynamicCount)
