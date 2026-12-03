@@ -230,7 +230,7 @@
  float lockPhase(vec2 uv){
   return uv.x*13.+.31*sin(4.7*uv.y+2.8*uv.x)+.12*sin(8.1*uv.y-4.*uv.x);
  }
- float groomCoverage(bool locks,vec2 uv){
+ float groomCoverage(bool locks,vec2 uv,vec3 bindPosition,float style){
   float vAA=max(.001,fwidth(uv.y));
   if(locks){
    float phase=lockPhase(uv);
@@ -250,7 +250,26 @@
   // Individual front hairs end within a narrow band. Long, regular notches
   // in the cap are visible as teeth in an oblique portrait.
   float end=.977+.0068*strand+.0045*tuft+.0016*strandWave(uv.x*23.);
-  return smoothstep(-vAA,vAA,end-uv.y);
+  float margin=smoothstep(-vAA,vAA,end-uv.y);
+  if(style!=0.&&style!=2.)return margin;
+  // Keep the frontal hairline intact. Over the ear and at the nape, the shorter
+  // hairs leave visible scalp between them for the last centimetres of the cut.
+  vec2 radial=bindPosition.xz-vec2(0.,-.012);
+  float side=1.-smoothstep(.42,.81,radial.y/max(.001,length(radial)));
+  float taper=side*smoothstep(.76,.985,uv.y);
+  if(taper<=.001)return margin;
+  // Clippers leave short disconnected strokes. Offset each row and vary the
+  // centre and inclination per tuft to avoid a regular comb of long dark bars.
+  vec2 grid=uv*vec2(227.,119.);
+  grid.x+=fract(floor(grid.y)*.618034)*.82;
+  vec2 cell=floor(grid);cell.x=mod(cell.x,227.);
+  float jitter=fract(sin(dot(cell,vec2(37.13,17.31)))*17237.65)-.5;
+  vec2 p=fract(grid)-.5;
+  p.x=p.x+.38*jitter+.31*jitter*p.y;
+  p.y+=.17*jitter;
+  float radius=mix(1.08,.048,taper);
+  float aa=clamp(.48*max(fwidth(uv.x)*227.,fwidth(uv.y)*119.),.012,.42);
+  return margin*(1.-smoothstep(radius-aa,radius+aa,length(p*vec2(1.26,.82))));
  }
  vec2 groomPigment(bool locks,bool buzz,vec2 uv){
   float strandPhase=locks?lockPhase(uv):uv.x*187.+.24*sin(uv.y*6.+6.2831853*uv.x*11.);
@@ -466,7 +485,7 @@
   bool groom=detailMaterial(42)||(detailMaterial(33)&&(vSurface.y>1.706||vSurface.z<.04));
   if(groom&&detailMaterial(42))discard;
   if(detailMaterial(46)||detailMaterial(47)){
-   if(groomCoverage(detailMaterial(46),vUV)<.5)discard;
+   if(groomCoverage(detailMaterial(46),vUV,vSurface,vLook.z)<.5)discard;
   }
   // Render aperture removes the closed shell behind the separately articulated driver door.
   if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;
@@ -767,7 +786,7 @@
  const BASIC_FS=FS.replace('#version 300 es','#version 300 es\n#define DC_BASIC_MATERIALS');
  const SHADOW_FS=`#version 300 es\nprecision highp float;flat in vec4 vLook;in vec3 vSurface;in vec4 vColor;flat in int vMaterial;in vec2 vUV;${BROW_EDGE}
  ${GROOM_SURFACE}
- void main(){if(vMaterial==33&&browGap(vUV))discard;if((vMaterial==46||vMaterial==47)&&groomCoverage(vMaterial==46,vUV)<.5)discard;bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
+ void main(){if(vMaterial==33&&browGap(vUV))discard;if((vMaterial==46||vMaterial==47)&&groomCoverage(vMaterial==46,vUV,vSurface,vLook.z)<.5)discard;bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
  const SCREEN_VS=`#version 300 es
  precision highp float;out vec2 uv;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));uv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
  const SKY_FS=`#version 300 es

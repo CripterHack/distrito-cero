@@ -9,7 +9,7 @@ from qa_support import launch_options
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RENDER = """({material, size, offset}) => {
+RENDER = """({material, size, offset, style, position}) => {
  const canvas = document.createElement('canvas');
  canvas.width = canvas.height = size;
  const gl = canvas.getContext('webgl2');
@@ -23,16 +23,18 @@ RENDER = """({material, size, offset}) => {
  out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
  gl_Position=vec4(uv*2.-1.,0.,1.);}`));
  gl.attachShader(p,shader(gl.FRAGMENT_SHADER,`#version 300 es
- precision highp float;in vec2 uv;out vec4 frag;uniform bool locks;uniform float shift;
+ precision highp float;in vec2 uv;out vec4 frag;uniform bool locks;uniform float shift,style;uniform vec3 bindPosition;
  ${window.productionGroom}
  void main(){
    vec2 chart=uv+vec2(shift,0.);
    vec2 pbr=groomPigment(locks,false,chart);
-   frag=vec4(pbr.x*.5,pbr.y,groomCoverage(locks,chart),1.);
+   frag=vec4(pbr.x*.5,pbr.y,groomCoverage(locks,chart,bindPosition,style),1.);
  }`));
  gl.linkProgram(p);
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
  gl.useProgram(p);gl.uniform1i(gl.getUniformLocation(p,'locks'),material==='locks');
+ gl.uniform1f(gl.getUniformLocation(p,'style'),style);
+ gl.uniform3fv(gl.getUniformLocation(p,'bindPosition'),position);
  gl.uniform1f(gl.getUniformLocation(p,'shift'),offset);gl.disable(gl.DITHER);
  gl.drawArrays(gl.TRIANGLES,0,3);
  const rgba=new Uint8Array(size*size*4);gl.readPixels(0,0,size,size,gl.RGBA,gl.UNSIGNED_BYTE,rgba);
@@ -57,8 +59,8 @@ class GroomSurface(unittest.TestCase):
         cls.browser.close()
         cls.driver.stop()
 
-    def render(self, material, size=256, offset=0):
-        raw = self.page.evaluate(RENDER, {'material':material, 'size':size, 'offset':offset})
+    def render(self, material, size=256, offset=0, style=0, position=(0.,1.72,.085)):
+        raw = self.page.evaluate(RENDER, {'material':material, 'size':size, 'offset':offset, 'style':style, 'position':position})
         return np.frombuffer(base64.b64decode(raw), np.uint8).reshape((size,size,4))
 
     def test_dense_lock_body_splits_into_individual_tips(self):
@@ -81,6 +83,20 @@ class GroomSurface(unittest.TestCase):
         self.assertTrue(.12 < (root[500,:,2]>=128).mean() < .9)
         coarse=self.render('root',32)
         self.assertLess(np.std(coarse[14,:,0]), np.std(root[224,:,0])*.55)
+
+    def test_short_temples_expose_progressively_more_scalp_and_leave_the_forehead_intact(self):
+        temple = (.095,1.69,-.001)
+        front = self.render('root',512)
+        side = self.render('root',512,position=temple)
+        mask = side[:,:,2] >= 128
+        bands = [mask[a:b].mean() for a,b in ((380,397),(428,446),(459,475),(486,498))]
+        self.assertGreater(bands[0], .99)
+        self.assertGreater(bands[1], bands[2]+.25)
+        self.assertGreater(bands[2], bands[3]+.08)
+        self.assertLess(bands[3], .20)
+        self.assertTrue(np.array_equal(side[:378],front[:378]))
+        self.assertTrue(np.array_equal(side,self.render('root',512,style=2,position=temple)))
+        self.assertTrue(np.array_equal(front,self.render('root',512,style=1,position=temple)))
 
 
 if __name__ == '__main__':

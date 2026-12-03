@@ -136,3 +136,23 @@ test('slicked-back crown paths continue over the top toward the nape',()=>{
  const back=guides.filter(g=>g.root[2]-g.tip[2]>.012);
  assert.ok(back.length/guides.length>.95,'short or folded guides at the crown');
 });
+
+test('crown guides narrow into clipped hair at the temple and nape of the short cuts',()=>{
+ for(const style of [0,2,4]){
+  const data=DC.HairGeometry.build(style,0)[1].data;
+  const widths=[];
+  for(let i=0;i<data.length;i+=48){
+   for(const j of [i,i+16,i+32])for(const k of [i,i+16,i+32]){
+    if(data[k+7]!==data[j+7]||data[k+6]<=data[j+6])continue;
+    const x=(data[k]+data[j])/2,z=(data[k+2]+data[j+2])/2+.012;
+    const y=(data[k+1]+data[j+1])/2-1.68,r=Math.hypot(x,z),phi=Math.atan2(x,z);
+    if(z/r>.35 || Math.atan2(r,y)<DC.HairGeometry.edge(phi,style)-.10)continue;
+    const chord=Math.hypot(data[k]-data[j],data[k+1]-data[j+1],data[k+2]-data[j+2]);
+    widths.push(chord/(data[k+6]-data[j+6]));
+   }
+  }
+  assert.ok(widths.length>=36,'insufficient samples at the hairline');
+  if(style===4)assert.ok(Math.max(...widths)>.002,'textured cut keeps its fuller edge');
+  else assert.ok(Math.max(...widths)<.0003,'long lock visible in the shaved edge');
+ }
+});

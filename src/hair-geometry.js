@@ -68,6 +68,12 @@
   }
   return scalp(phi,theta,lift);
  }
+ // Fraction of a long crown guide replaced by clipped hair above the ear and neckline.
+ function clipperFade(phi,theta){
+  const side=1-smooth(.42,.81,Math.cos(phi));
+  const line=edge(phi,0);
+  return side*smooth(line-.29,line-.07,theta);
+ }
  function makeWriter(){
   const out=[];
   function vertex(p,n,uv){out.push(...p,...n,...uv,4,0,0,0,1,0,0,0);}
@@ -104,17 +110,22 @@
   for(let j=0;j<T;j++)for(let i=0;i<S;i++){const v=[rows[j][i],rows[j][i+1],rows[j+1][i+1],rows[j+1][i]];base.quad(v.map(v=>v.p),v.map(v=>v.n),v.map(v=>v.uv));}
   const styleSeed=(style+1)*3791;let seed=styleSeed;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
   // Curved 3-wide locks give a rounded cross section and a finer broken silhouette.
-  function ribbon(path,width,N=[9,6,4][lod]){
+  function ribbon(path,width,N=[9,6,4][lod],widthAt=null){
    const row=[];for(let j=0;j<=N;j++){
     const t=j/N,p=path(t),pa=path(Math.max(0,t-.005)),pb=path(Math.min(1,t+.005)),tangent=norm(pb.map((v,i)=>v-pa[i]));
     let outward=norm([p[0],Math.max(.015,p[1]-C[1]),p[2]-C[2]]);if(p[1]<C[1])outward=norm([p[0],.12,p[2]-C[2]]);
     let across=norm(cross(tangent,outward));if(Math.hypot(...across)<.3)across=[1,0,0];outward=norm(cross(across,tangent));
-    const taper=(.66+.34*smooth(0,.24,t))*(1-.95*Math.pow(t,1.45)),w=width*taper;
+    const taper=(.66+.34*smooth(0,.24,t))*(1-.95*Math.pow(t,1.45)),w=width*taper*(widthAt?widthAt(p):1);
     row.push([-1,0,1].map((k,ii)=>({p:p.map((v,i)=>v+across[i]*w*k+outward[i]*w*.18*(1-k*k)),n:norm(outward.map((v,i)=>v+across[i]*k*.25)),uv:[ii/2,t]})));
    }
    for(let j=0;j<N;j++)for(let k=0;k<2;k++){const v=[row[j][k],row[j][k+1],row[j+1][k+1],row[j+1][k]];locks.quad(v.map(v=>v.p),v.map(v=>v.n),v.map(v=>v.uv));}
   }
   if(style!==1){
+   const clipped=style===0||style===2;
+   const widthAt=clipped?p=>{
+    const x=p[0],z=p[2]-C[2],y=p[1]-C[1];
+    return 1-.96*clipperFade(Math.atan2(x,z),Math.atan2(Math.hypot(x,z),y));
+   }:null;
    const count=(style===6?[240,105,44]:[360,156,60])[lod],segments=[6,4,2][lod];
    for(let i=0;i<count;i++){
     // A nested low-discrepancy sequence samples area, not latitude, so the
@@ -138,11 +149,13 @@
      const a=t*length;
      const d=norm(root.map((v,k)=>v*Math.cos(a)+tangent[k]*Math.sin(a)+side[k]*bend*Math.sin(Math.PI*t)));
      const ph=Math.atan2(d[0],d[2]),th=Math.acos(D.clamp(d[1],-1,1));
-     const p=surface(ph,th,style);
+     let p=surface(ph,th,style);
+     const fade=clipped?clipperFade(ph,th):0;
+     if(fade>0)p=mix(p,scalp(ph,th,.00014),fade);
      // The root enters the underlayer and the tip settles back into the surrounding hair.
      const h=-.00031+.00048*t+arch*Math.sin(Math.PI*t);
-     return p.map((v,k)=>v+d[k]*h);
-    },width,segments);
+     return p.map((v,k)=>v+d[k]*h*(1-fade));
+    },width,segments,widthAt);
    }
   }
   // A nested angular sequence and separate random streams keep the same guide endpoints at all three LODs.
