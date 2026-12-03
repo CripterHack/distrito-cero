@@ -32,14 +32,20 @@ def bounds(mask):
     return [int(x.min()), int(y.min()), int(x.max())+1, int(y.max())+1]
 
 
-def appearance(series):
-    metadata, frames = series
+def shared_orbit_interior(builds):
+    # Sample the exact same screen pixels in all fourteen views and trim two pixels
+    # around every edge to keep the changed hairline out of the luminance comparison.
+    masks = [frames[f'orbit-{i:02}'][1] for frames in builds for i in range(7)]
+    common = np.logical_and.reduce(masks)
+    inner = np.asarray(Image.fromarray(common.astype('uint8') * 255).filter(ImageFilter.MinFilter(5))) > 0
+    if not inner.any():
+        raise ValueError('No shared interior of the crown in the two sweeps')
+    return inner
+
+
+def appearance(metadata, frames, inner):
     walking = [frames[f'walk-{i:02}'] for i in range(8)]
     orbit = [frames[f'orbit-{i:02}'] for i in range(7)]
-    # One unscaled pixel grid throughout the sweep. Discard a two-pixel band around
-    # the silhouette and any hairline pixel where either control does not see the groom.
-    common = np.logical_and.reduce([m for _, m in orbit])
-    inner = np.asarray(Image.fromarray(common.astype('uint8')*255).filter(ImageFilter.MinFilter(5))) > 0
     luma = np.array([.2126, .7152, .0722])
     changes = np.concatenate([np.abs((a[inner]-b[inner]) @ luma) for (a,_), (b,_) in zip(orbit[1:], orbit)])
     if metadata['frames']['walk-07']['visibleSha256'] != metadata['frames']['orbit-00']['visibleSha256']:
@@ -92,11 +98,12 @@ def compare(before, after, output):
     records = [json.loads((path/'capture.json').read_text()) for path in (before,after)]
     if any(records[0][key] != records[1][key] for key in ('renderer','chromium','save','stage')):
         raise ValueError('Stage, equipment or browser changed between builds')
-    frames, summaries = [], []
+    frames = []
     for path, record in zip((before,after),records):
         captures = {name:frame(path,name,metadata) for name,metadata in record['frames'].items()}
         frames.append(captures)
-        summaries.append(appearance((record,captures)))
+    inner = shared_orbit_interior(frames)
+    summaries = [appearance(record, build, inner) for record, build in zip(records, frames)]
     for name, meta in records[0]['frames'].items():
         other = records[1]['frames'][name]
         for key in ('camera','groom','lod','slot','head','time','pos','phase','yaw','playerRange'):
