@@ -10,10 +10,17 @@
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
- function skullRadius(phi,theta){
-  const x=((phi/TAU%1)+1)%1*GRID.segments,y=D.clamp((theta-.005)/2.02,0,1)*(GRID.bands-1),i=Math.floor(x),j=Math.min(GRID.bands-2,Math.floor(y)),u=x-i,v=y-j;
-  const at=(a,b)=>GRID.radii[b*GRID.segments+(a%GRID.segments)];
-  return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v;
+ function skullRadius(phi,theta,slope){
+  const x=((phi/TAU%1)+1)%1*GRID.segments,y=D.clamp((theta-.005)/2.02,0,1)*(GRID.bands-1);
+  const i=Math.floor(x),j=Math.min(GRID.bands-2,Math.floor(y)),u=x-i,v=y-j;
+  const k=j*GRID.segments+i,l=j*GRID.segments+(i+1)%GRID.segments;
+  const a=GRID.radii[k],b=GRID.radii[l],c=GRID.radii[k+GRID.segments],d=GRID.radii[l+GRID.segments];
+  const lower=a*(1-u)+b*u,upper=c*(1-u)+d*u;
+  if(slope){
+   slope[0]=((b-a)*(1-v)+(d-c)*v)*GRID.segments/TAU;
+   slope[1]=theta>.005&&theta<2.025?(upper-lower)*(GRID.bands-1)/2.02:0;
+  }
+  return lower*(1-v)+upper*v;
  }
  function scalp(phi,theta,lift=0){
   const r=skullRadius(phi,theta)+lift;
@@ -272,26 +279,24 @@
  // The amount of hair above the anatomical scalp controls how far volume can move it.
  // Store radial travel and its rest-space gradient in a normalized four-byte attribute.
  function volumeMorph(data){
-  const packed=new Int8Array(data.length/4),epsilon=.012,travelLimit=.014;
+  const packed=new Int8Array(data.length/4),slope=[0,0],travelLimit=.014;
   for(let i=0;i<data.length;i+=16){
    const x=data[i]-C[0],y=data[i+1]-C[1],z=data[i+2]-C[2];
-   const horizontal=Math.hypot(x,z),radius=Math.hypot(horizontal,y);
+   const horizontal=Math.sqrt(x*x+z*z),radius=Math.sqrt(x*x+y*y+z*z);
    const phi=Math.atan2(x,z),theta=Math.atan2(horizontal,y);
-   const free=radius-skullRadius(phi,theta)-.00045;
+   const free=radius-skullRadius(phi,theta,slope)-.00045;
    if(free<=0)continue;
    const remaining=Math.exp(-.55*free/travelLimit);
    const index=i/4;
    packed[index]=Math.floor(127*(1-remaining));
    if(!packed[index])continue;
-   // The artist's skull samples are bilinear. Average their slope over one
-   // small angular interval so normals remain continuous across cell edges.
-   const angular=(skullRadius(phi+epsilon,theta)-skullRadius(phi-epsilon,theta))/(2*epsilon*Math.max(.005,horizontal));
-   const polar=(skullRadius(phi,theta+epsilon)-skullRadius(phi,theta-epsilon))/(2*epsilon*radius);
-   const sinPhi=Math.sin(phi),cosPhi=Math.cos(phi),cosTheta=y/radius;
-   const gradient=[x/radius-angular*cosPhi-polar*cosTheta*sinPhi,
-                   cosTheta+polar*horizontal/radius,
-                   z/radius+angular*sinPhi-polar*cosTheta*cosPhi];
-   for(let k=0;k<3;k++)packed[index+1+k]=Math.round(127*D.clamp(.55*remaining*gradient[k],-1,1));
+   // Convert the two derivatives of the fitted head radius to world-space axes.
+   const angular=slope[0]/Math.max(.005,horizontal),polar=slope[1]/radius;
+   const sinPhi=horizontal>0?x/horizontal:0,cosPhi=horizontal>0?z/horizontal:1,cosTheta=y/radius;
+   const scale=127*.55*remaining;
+   packed[index+1]=Math.round(D.clamp(scale*(x/radius-angular*cosPhi-polar*cosTheta*sinPhi),-127,127));
+   packed[index+2]=Math.round(D.clamp(scale*(cosTheta+polar*horizontal/radius),-127,127));
+   packed[index+3]=Math.round(D.clamp(scale*(z/radius+angular*sinPhi-polar*cosTheta*cosPhi),-127,127));
   }
   return packed;
  }
