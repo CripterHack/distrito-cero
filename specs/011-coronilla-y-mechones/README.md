@@ -15,6 +15,6 @@ El cambio se puede revertir como una unidad sobre v0.20.34. Los modelos del civi
 
 ## Perfil y ajuste sobre el cráneo
 
-En el nivel cercano de los peinados corto y hacia atrás se trazan 360 guías en lugar de 240. La anchura mediana, medida entre los lados de una guía en su sección más ancha, pasa de 5,12 a 2,42 mm en Nómada y de 5,21 a 2,48 mm en Aurora. Ambas mallas siguen usando un lote para la base y otro para los mechones. Sus tres niveles suman respectivamente 11.880, 3.984 y 936 triángulos por peinado.
+En el nivel cercano de los peinados corto y hacia atrás se trazan 360 guías en lugar de 240. La anchura mediana, medida entre los lados de una guía en su sección más ancha, pasa de 5,12 a 2,22 mm en Nómada y de 5,21 a 2,44 mm en Aurora. Ambas mallas siguen usando un lote para la base y otro para los mechones. Sus tres niveles suman respectivamente 11.880, 3.984 y 936 triángulos por peinado.
 
 En el corte lateral, el ajuste de volumen anterior podía introducir la raíz hasta unos 10 mm en el cráneo. En la nueva malla cada vértice guarda en cuatro bytes el desplazamiento radial disponible y su gradiente para corregir la normal. El ajuste sigue la superficie craneal al contraer el corte y preserva la implantación. Los atributos de la apariencia y los pesos del esqueleto se conservan. [Regresión sobre los tres niveles](../../tests/groom-volume-fit.test.cjs).
