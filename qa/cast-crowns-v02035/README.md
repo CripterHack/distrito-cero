@@ -22,6 +22,8 @@ Los PNG de 500 × 620 píxeles se renderizan con Cycles en CPU, con 48 muestras 
 
 La escena de entrega se volvió a abrir en Blender 4.3.2 y se cotejó con tres importaciones independientes de los GLB definitivos. Coinciden las coordenadas locales, topología, normales de esquina, UV, pesos, articulaciones de los vértices y texturas empaquetadas de cada perfil. Las siete escenas se guardaron en el fotograma 1 con 35 imágenes incorporadas. Cada actor tiene 49 huesos. Nómada y Aurora conservan once acciones cada uno y el civil, seis. [Inspección del archivo reabierto](modelos.json).
 
+La película del reparto reúne 60 ángulos distintos por actor, a 12 fps y durante cinco segundos. Los tres primeros fotogramas individuales coinciden con una nueva captura desde el archivo completo a 250 × 310 píxeles y 16 muestras de Cycles. El MP4 mide 782 × 364 e incluye los nombres encima de las tres vistas. [Datos de las vueltas y del vídeo](orbita.json).
+
 ## Reproducción
 
 Ejecutar la misma orden con los GLB y una carpeta de salida nueva para cada versión.
