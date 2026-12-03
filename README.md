@@ -19,7 +19,7 @@ No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 so
 
 ## Estado jugable
 
-En v0.20.35 el remolino queda cubierto en Nómada y Aurora. Los mechones de Aurora siguen la forma de la cabeza hacia la nuca. El ajuste de volumen utiliza el grosor del corte sobre el cráneo y mantiene la implantación al mover el deslizador. [Cabello del reparto](specs/011-coronilla-y-mechones/README.md).
+En v0.20.35 el remolino queda cubierto en Nómada y Aurora. Los mechones de Aurora siguen la forma de la cabeza hacia la nuca. El ajuste de volumen utiliza el grosor del corte sobre el cráneo y mantiene la implantación al mover el deslizador. [Cabello del reparto](specs/011-coronilla-y-mechones/README.md) · [Comparación en la calle](qa/cast-hair-v02035/README.md) · [Comparación en Blender](qa/cast-crowns-v02035/README.md).
 
 En v0.20.34 se aprecia el pelo individual en el nacimiento de las cejas, la pupila responde a la luz de la calle y el jugador recupera el pigmento de su fuente anatómica en labios, mejillas y alas nasales. La revisión del civil utiliza el detalle de los ojos del original de Higgsfield. [Retratos en el juego](qa/cast-faces-v02034/README.md) · [Retratos en Blender](qa/cast-portraits-v02034/README.md) · [Criterios de comparación](specs/010-rostros-del-mercado/README.md).
 

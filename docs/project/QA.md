@@ -1,3 +1,13 @@
+# Cabello del reparto · v0.20.35
+
+El HTML de 13.513.814 bytes tiene SHA-256 `63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246`. Los controles comparan el mismo perfil, la misma luz y la misma pose con y sin pelo en la acera del Mercado. En el estudio se importan los GLB y se comprueba la escena editable después de volver a abrirla. [Fotos de calle](../../qa/cast-hair-v02035/README.md) · [Volumen del corte lateral](../../qa/groom-volume-v02035/README.md) · [Movimiento y transiciones](../../qa/groom-motion-v02035/README.md) · [Coronillas en el estudio](../../qa/cast-crowns-v02035/README.md).
+
+El bloque de lógica de CI completó 805 pruebas. La referencia de personaje completó 222 comprobaciones y ejercitó cuatro perfiles en quince fotogramas de WebGL. También se importaron las dos visitas originales del Mercado en un navegador local, se cerró el proceso y cada visita volvió a abrirse junto al residente con sus catorce campos de aspecto. Los cuatro GLB pasaron el validador de Khronos con cero errores y cero avisos. [Partidas del Mercado](../../specs/008-jugador-personalizable/README.md).
+
+[Pruebas del juego y recuperación WebGL](https://github.com/CripterHack/distrito-cero/actions/runs/47082591964) · [Referencias del personaje y partidas guardadas](https://github.com/CripterHack/distrito-cero/actions/runs/47082591831) · [Exportación](https://github.com/CripterHack/distrito-cero/actions/runs/47082593013).
+
+## Registro anterior
+
 # Rostros de la calle y del estudio · v0.20.34
 
 La galería sitúa al residente y al jugador en la misma acera con la cámara y las luces registradas para cada toma. Una segunda inspección usa los GLB en Blender. Se miden por separado la cobertura de la pupila y la fidelidad de la piel al original. [Fotos y criterios de comparación](../../specs/010-rostros-del-mercado/README.md) · [Pupilas en el renderizador](../../qa/player-pupil-v02034/README.md) · [Piel y normales](../../qa/player-skin-source/README.md).

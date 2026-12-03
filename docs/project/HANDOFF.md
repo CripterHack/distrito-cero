@@ -1,3 +1,13 @@
+# Continuación · v0.20.35 · refs #5
+
+Nómada y Aurora se pueden examinar desde arriba en el estudio y en las capturas de calle. El remolino está cerrado, el pelo sobre la oreja tiene una transición más corta hacia la piel y al contraer el corte lateral se conserva la cobertura de la sien. En el primer plano extremo aún se aprecia algo de punteado sobre la oreja y una implantación frontal densa. [Coronilla y sien](../../specs/011-coronilla-y-mechones/README.md).
+
+En el plano de cuerpo entero, la chaqueta y el pantalón entallados de Aurora se ven más lisos que las prendas del residente. Conviene comparar los pliegues de hombros, codos y rodillas en ese mismo encuadre al revisar el vestuario. [Estudio del reparto](../../qa/cast-crowns-v02035/README.md).
+
+Al alternar los retratos se aprecia la mirada fija del civil de Higgsfield. El iris del civil forma parte de la cabeza y de su textura 4K. Para incorporar movimiento conviene partir de los acercamientos ópticos de las cuencas y conservar los dos niveles de detalle y las seis acciones. Siguen pendientes la revisión artística del reparto y las medidas de rendimiento en GPU física. [Ojos del residente](../../qa/market-resident-eyes-v02034/README.md).
+
+## Registro anterior
+
 # Continuación · v0.20.34 · refs #5
 
 Los dos perfiles jugables y el residente se pueden comparar en la misma acera de día, con luz rasante y de noche. El jugador recupera piel y cejas con variación visible, y el iris queda más descubierto al sol. En el residente se distingue el iris que quedaba en sombra y desaparece el reflejo triangular del lagrimal a distancia de retrato. En el acercamiento óptico queda un punto claro pequeño. [Cámaras y galería](../../qa/cast-faces-v02034/README.md) · [Mediciones del residente](../../qa/market-resident-eyes-v02034/README.md).
