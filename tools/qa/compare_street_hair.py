@@ -67,7 +67,10 @@ def sheet(title, columns, versions, crop, path):
             y = top + row*(height+band+gap)
             label(draw,(x,y),f'{caption} · v{version}',17,True)
             out.paste(photo.crop(crop),(x,y+band))
-    out.save(path,lossless=True,method=5)
+    out.save(path, lossless=True, method=5)
+    with Image.open(path) as saved:
+        if not np.array_equal(np.asarray(saved.convert('RGB')), np.asarray(out)):
+            raise ValueError('Lossless gallery pixels changed: ' + str(path))
 
 
 def statistics(photos, controls):
@@ -95,6 +98,28 @@ def statistics(photos, controls):
             'coverageIoU':round(float(both.sum()/(masks[0]|masks[1]).sum()),5),'samples':material}
 
 
+def temple_coverage(photos, controls):
+    """Keep the source-pixel columns and v0.20.34 temple margin fixed for both releases."""
+    difference = [np.abs(np.asarray(photo, dtype=np.int16) - np.asarray(control, dtype=np.int16)).max(axis=2)
+                  for photo, control in zip(photos, controls)]
+    columns = np.arange(462, 520)
+    # Search down toward the temple in each column of the original haircut.
+    band = difference[0][330:550, columns] > 25
+    if not np.all(band.any(axis=0)):
+        raise ValueError('Temple reference edge missing')
+    margin = 549 - band[::-1].argmax(axis=0)
+    levels = (9, 19, 39)
+    samples = []
+    for delta in difference:
+        fractions = []
+        for height in levels:
+            rows = margin[:, None] - np.arange(height, height + 4)
+            fractions.append(round(float(np.mean(delta[rows, columns[:, None]] > 22)), 4))
+        samples.append(fractions)
+    return {'columns': [462, 520], 'referenceMarginThreshold': 25, 'threshold': 22,
+            'bandHeight': 4, 'pixelsAboveMargin': levels, 'coverage': samples}
+
+
 def compare(before, after, out):
     out.mkdir(parents=True,exist_ok=True)
     dirs = (before,after)
@@ -109,6 +134,8 @@ def compare(before, after, out):
         if name in keys:
             controls = photos[name+'-control']
             metrics[name] = statistics(pair,controls)
+            if name.endswith('-day-crown'):
+                metrics[name]['temple'] = temple_coverage(pair, controls)
             if name.endswith('-whorl'):
                 exposed = []
                 for photo, control in zip(pair, controls):
@@ -120,8 +147,10 @@ def compare(before, after, out):
                                   WHORL[0] + int(x.max()) + 1, WHORL[1] + int(y.max()) + 1]
                     exposed.append({'pixelsMatchingBareScalp':int(len(x)),'bounds':bounds})
                 metrics[name]['whorlInterior'] = {'box':WHORL,'samples':exposed}
-    resident = [np.asarray(photo.crop((180,80,640,620))) for photo in photos['residente']]
-    resident_changed = int(changed(*resident,0).sum())
+    resident = [np.asarray(photo) for photo in photos['residente']]
+    resident_changed = int(changed(*resident, 0).sum())
+    if resident_changed:
+        raise ValueError(f'Resident reference has {resident_changed} changed pixels')
     products = []
     for view,(title,filename,box) in VIEWS.items():
         sheet(title,[(name,photos[f'{slug}-{view}']) for name,slug in zip(('Nómada','Aurora'),PROFILES)],
@@ -133,7 +162,7 @@ def compare(before, after, out):
     sheet('El reparto a la luz del día',current,versions[1:],VIEWS['day-crown'][2],out/'reparto.webp')
     products.append('reparto.webp')
     output = {'builds':dict(zip(versions,reports)),'hair':metrics,'backgroundSwatch':SWATCH,
-              'residentCrop':[180,80,640,620],'residentChangedPixels':resident_changed,
+              'residentFrameSize':photos['residente'][0].size,'residentChangedPixels':resident_changed,
               'files':{name:sha256((out/name).read_bytes()).hexdigest() for name in products}}
     (out/'mediciones.json').write_text(json.dumps(output,separators=(',',':'))+'\n')
 
