@@ -4,13 +4,15 @@
 
 La receta abre el HTML autónomo en Chromium/WebGL2, identifica las mallas dibujadas para cada perfil y lee sus buffers. El vertex shader de producción aplica los ajustes de volumen y los pliegues sobre la paleta de reposo. La receta hornea el pigmento facial, los iris y los tintes urbanos antes de la iluminación. Los mapas se integran como PNG dentro del GLB. Los conjuntos urbanos comparten sus mapas de normales y rugosidad-metal. Los tintes de chaqueta y vaqueros tienen imágenes de color independientes.
 
-El rig tiene 49 articulaciones y conserva las once acciones procedurales del exportador humano. Para probarlo en Blender, importar cada GLB en una escena nueva, seleccionar su armadura y elegir una acción en el *Action Editor*. El juego usa cuaterniones duales y Blender importa deformación lineal de glTF. El parpadeo animado, la mirada, los reflejos direccionales del pelo y la iluminación se resuelven en el juego. El GLB conserva una pose ocular abierta y aproximaciones PBR editables de sus materiales.
+El rig tiene 49 articulaciones y conserva las once acciones procedurales del exportador humano. Para probarlo en Blender, importar cada GLB en una escena nueva, seleccionar su armadura y elegir una acción en el *Action Editor*. El juego usa cuaterniones duales y Blender importa deformación lineal de glTF. El parpadeo animado y la mirada se resuelven en el juego. El GLB conserva una pose ocular abierta y aproximaciones PBR editables de sus materiales.
 
 En la piel clara de Aurora el pigmento de la frente y las mejillas puede superar el máximo representable en la textura editable. En ese caso el exportador comprime las altas luces preservando la proporción entre rojo, verde y azul. [Comparación con el pigmento nativo y reproducción](../../qa/player-face-gamut-v02033/README.md).
 
 La ropa urbana deriva del residente generado con Higgsfield/Tripo. Las dos exportaciones usan la base craneal HM08 de MakeHuman y la piel Aksel de Mindfront, ambas CC0. El peinado, los ojos y las acciones proceden del jugador de Distrito Cero. [Origen del residente](../higgsfield-20261125/body-motion.md) · [Créditos de anatomía y piel](../ATTRIBUTION-v09.md)
 
 Las cejas comparten con el juego la distribución de pelos y su cobertura filtrada. La implantación y las mechas reciben pigmento y rugosidad del material nativo. El GLB se exporta con una pupila de exposición intermedia. [Mechas y línea de nacimiento en Blender](../../qa/portable-groom-v02034/README.md) · [Pupila bajo tres luces en el juego](../../qa/player-pupil-v02034/README.md).
+
+En v0.20.35 la raíz y las mechas conservan los valores intermedios de cobertura que calcula el juego en el nacimiento del pelo y en las puntas. La base ocupa un mapa de 1024 × 1024 y cada material de mechas reutiliza un mapa de 512 × 512. En glTF el eje U va de raíz a punta. Las imágenes y sus modos de repetición giran con las coordenadas para que el pigmento, la máscara y la rugosidad sigan cubriendo los mismos puntos del peinado. Los materiales incluyen tangentes MikkTSpace y la extensión opcional `KHR_materials_anisotropy` para el reflejo transversal a la fibra. Este modelo aproxima las dos contribuciones de brillo del shader del juego. Un visor con los materiales básicos de glTF conserva el color de pelo, la rugosidad y el recorte.
 
 ## Reproducción
 
