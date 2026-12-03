@@ -1,5 +1,6 @@
 """Open two exported player profiles and the near resident together in metric Blender space."""
 import argparse
+import math
 import sys
 from pathlib import Path
 
@@ -32,13 +33,13 @@ def import_actor(path, x, label, idle, expected_actions):
     return rig.name
 
 
-def add_portrait(scene, rig_name, label, eye_height):
+def add_portrait(scene, rig_name, label, eye_height, crown=False):
     """Link the original actor into a metric headshot with the same camera and lights for all three."""
     rig = bpy.data.objects[rig_name]
     root = rig
     while root.parent:
         root = root.parent
-    portrait = bpy.data.scenes.new('Retrato · ' + label)
+    portrait = bpy.data.scenes.new(('Coronilla · ' if crown else 'Retrato · ') + label)
     portrait.unit_settings.system = 'METRIC'
     for obj in (root, *root.children_recursive):
         portrait.collection.objects.link(obj)
@@ -48,12 +49,34 @@ def add_portrait(scene, rig_name, label, eye_height):
     centre = rig.matrix_world @ rig.pose.bones['head'].head + Vector((0, -.070, eye_height - .019))
     camera = bpy.data.objects.new('85 mm · ' + label, bpy.data.cameras.new(label))
     portrait.collection.objects.link(camera)
-    camera.location = centre + Vector((.045, -1.05, .025))
+    target = centre
+    if crown:
+        # A little behind the frontal hairline, above the eyes. Keep registration independent of the hairstyle.
+        target = centre + Vector((0, .048, .075))
+        camera.location = target + Vector((.36, -.56, .46))
+    else:
+        camera.location = target + Vector((.045, -1.05, .025))
     camera.data.lens = 85
     camera.data.sensor_fit = 'VERTICAL'
     camera.data.sensor_height = 32
-    aim(camera, centre)
+    aim(camera, target)
     portrait.camera = camera
+    if crown:
+        # One turn in five seconds. The first frame is the registered still.
+        pivot = bpy.data.objects.new('Órbita · ' + label, None)
+        portrait.collection.objects.link(pivot)
+        pivot.location = target
+        camera.parent = pivot
+        camera.location -= target
+        first = scene.frame_current
+        period = 5 * portrait.render.fps
+        pivot.keyframe_insert('rotation_euler', index=2, frame=first)
+        pivot.rotation_euler.z = math.tau
+        pivot.keyframe_insert('rotation_euler', index=2, frame=first + period)
+        for key in pivot.animation_data.action.fcurves[0].keyframe_points:
+            key.interpolation = 'LINEAR'
+        portrait.frame_start, portrait.frame_end = first, first + period - 1
+        portrait.frame_set(first)
 
     portrait.world = bpy.data.worlds.new('Gris neutro · ' + label)
     portrait.world.use_nodes = True
@@ -89,9 +112,11 @@ def main():
     parser.add_argument('blend', type=Path)
     parser.add_argument('--render', type=Path)
     parser.add_argument('--portraits', type=Path, help='Create three editable portrait scenes and render their PNGs to a new directory')
+    parser.add_argument('--crowns', type=Path, help='Create three elevated three-quarter hair views and render their PNGs to a new directory')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     blend = args.blend.resolve()
-    if blend.exists() or (args.render and args.render.exists()) or (args.portraits and args.portraits.exists()):
+    destinations = [p.resolve() for p in (blend, args.render, args.portraits, args.crowns) if p]
+    if any(p.exists() for p in destinations) or len(set(destinations)) != len(destinations):
         raise FileExistsError("Use a new studio output")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -132,10 +157,15 @@ def main():
     scene.cycles.device, scene.cycles.samples, scene.cycles.use_denoising = 'CPU', 24, False
     scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = 1152,760,100
     scene.render.image_settings.file_format = 'PNG'
-    portraits = []
-    if args.portraits:
-        for name, label, eye_height in zip(rigs, ('Nómada', 'Residente', 'Aurora'), (.039, .088, .039)):
-            portraits.append(add_portrait(scene, name, label, eye_height))
+    captures = []
+    for directory, crown in ((args.portraits, False), (args.crowns, True)):
+        if not directory:
+            continue
+        directory.mkdir(parents=True)
+        for name, label, filename, eye_height in zip(rigs, ('Nómada', 'Residente', 'Aurora'),
+                                                      ('nomada', 'residente', 'aurora'), (.039, .088, .039)):
+            view = add_portrait(scene, name, label, eye_height, crown)
+            captures.append((view, directory / (filename + '.png')))
     for area in bpy.context.screen.areas:
         if area.type == 'VIEW_3D':
             area.spaces.active.region_3d.view_perspective = 'CAMERA'
@@ -151,12 +181,9 @@ def main():
     if args.render:
         bpy.context.scene.render.filepath = str(args.render.resolve())
         bpy.ops.render.render(write_still=True)
-    if args.portraits:
-        args.portraits.mkdir(parents=True)
-        for name, filename in zip(portraits, ('nomada', 'residente', 'aurora')):
-            portrait = bpy.data.scenes[name]
-            portrait.render.filepath = str((args.portraits / (filename + '.png')).resolve())
-            bpy.ops.render.render(write_still=True, scene=name)
+    for view, output in captures:
+        bpy.data.scenes[view].render.filepath = str(output.resolve())
+        bpy.ops.render.render(write_still=True, scene=view)
 
 
 if __name__ == '__main__':
