@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091314"><meta name="description" content="Distrito Cero. Una aventura criminal 3D original, sin dependencias externas.">
-<meta name="application-version" content="0.20.34">
-<meta name="build-source" content="cabd90503ec693e8398d12a3ff770311bca1503143017295349a7b509a795ffc">
-<title>Distrito Cero v0.20.34 · Barrio del Mercado</title>
+<meta name="application-version" content="0.20.35">
+<meta name="build-source" content="4e578917369d80f8b36e52261a0155e1c1eeb4136456fc4de5b2c4168bf77a02">
+<title>Distrito Cero v0.20.35 · Barrio del Mercado</title>
 <style>:root{color-scheme:dark;--bg:#081011;--ink:#f0f1e8;--muted:#9eaaa6;--accent:#d5ee94;--accent-dark:#182417;--line:#ffffff20;--danger:#fb826d;--panel:#0b1414ed;--font:Arial,Helvetica,sans-serif;--mono:'Courier New',monospace}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink);overscroll-behavior:none}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:hover{filter:brightness(1.12)}[hidden]{display:none!important}#world{display:block;width:100%;height:100%;touch-action:none}#app{position:fixed;inset:0;pointer-events:none}button,select,input,a{pointer-events:auto}.mono{font-family:var(--mono);font-size:10px;letter-spacing:1.7px;text-transform:uppercase}.muted{color:var(--muted)}.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;font-weight:400}.accent{color:var(--accent)}
 #loading{position:fixed;inset:0;z-index:100;background:#091112;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}.loadmark{font-size:60px;font-weight:900;letter-spacing:-6px}.loading-line{width:160px;height:2px;background:#25332c;overflow:hidden}.loading-line:after{content:'';display:block;width:70px;height:2px;background:var(--accent);animation:load 1.2s infinite}@keyframes load{to{transform:translateX(160px)}}#error{position:fixed;inset:0;background:#0b1515;z-index:101;padding:12%;display:grid;place-content:center;pointer-events:auto}#error p{max-width:620px;line-height:1.7;color:var(--muted)}
@@ -140,7 +140,7 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
  <div class="landing-top"><div class="brand"><div class="brand-mark">DC.</div><div class="brand-name">DISTRITO CERO<br><span class="muted" style="font-size:8px;letter-spacing:1.6px">UNA CIUDAD. TUS REGLAS.</span></div></div><div class="right"><span class="mono muted">HORIZONTE / MUNDO PROCEDURAL</span><button id="landingAudio" class="icon-btn" aria-label="Activar o silenciar el sonido" title="Sonido">♫</button><button id="landingSettings" class="icon-btn" aria-label="Abrir ajustes" title="Ajustes">⚙</button></div></div>
  <div class="landing-content"><div class="live-label">AVENTURA CRIMINAL · UN HORIZONTE ABIERTO</div><h1>DISTRITO<br><span>CERO</span></h1><p class="landing-description">La ciudad tiene un precio.<br><strong>Esta noche, tú decides quién lo paga.</strong></p><div class="start-buttons"><button id="start" class="primary">Entrar a la ciudad <span class="arrow">↗</span></button><button id="continue" class="secondary" hidden>Continuar</button></div><div class="landing-links"><button id="freeRoam" class="text-btn">Explorar sin historia ↗</button><button id="exploreHorizon" class="text-btn">Atlas de regiones ↗</button><button id="landingSaves" class="text-btn">Mis partidas ↗</button><button id="landingControls" class="text-btn">Controles y ajustes</button></div></div>
  <div class="district-tag mono">UN TERRITORIO. MUCHAS FORMAS DE VIVIR.</div><div class="chapter-preview"><div class="number">CAPÍTULO 01 / 06</div><h3>La llamada</h3><p>Un coche prestado.<br>Un encargo sencillo.<br>Demasiados nombres.</p></div>
- <div class="landing-bottom"><div class="landing-footer-left mono"><span>CIUDAD FICTICIA<br><span class="accent">NINGÚN CAMINO ES INOCENTE</span></span><span class="platform">EXPLORA / CONDUCE / DECIDE<br>EXPERIENCIA 3D EN TU NAVEGADOR</span></div><div class="landing-footer-right mono">AURICULARES RECOMENDADOS<br><span id="buildLabel" data-build-version="0.20.34" style="opacity:.85">PROTOTIPO JUGABLE · v0.20.34 · BARRIO DEL MERCADO</span></div></div>
+ <div class="landing-bottom"><div class="landing-footer-left mono"><span>CIUDAD FICTICIA<br><span class="accent">NINGÚN CAMINO ES INOCENTE</span></span><span class="platform">EXPLORA / CONDUCE / DECIDE<br>EXPERIENCIA 3D EN TU NAVEGADOR</span></div><div class="landing-footer-right mono">AURICULARES RECOMENDADOS<br><span id="buildLabel" data-build-version="0.20.35" style="opacity:.85">PROTOTIPO JUGABLE · v0.20.35 · BARRIO DEL MERCADO</span></div></div>
 </section>
 <section id="hud" hidden aria-label="Interfaz del juego">
  <div class="hud-top"><div class="hud-wordmark"><span></span>DISTRITO CERO</div><div class="objective"><h2 id="objectiveTitle">LA LLAMADA</h2><p id="objectiveText">Contesta el teléfono de Lía.</p><span class="meta" id="objectiveMeta">CAPÍTULO 01 / 06</span></div></div>
@@ -151,7 +151,7 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
  <aside id="equipmentHUD" hidden aria-label="Equipamiento activo"><div class="equipment-line"><button id="openArsenal" title="Selector de equipo (Tab)" aria-label="Abrir selector de armas y equipo"><span aria-hidden="true">▦</span><small>TAB</small></button><div><strong id="weaponName">Manos libres</strong><small id="weaponMode">TAB · EQUIPAMIENTO</small></div><b id="weaponAmmo">—</b></div><div id="weaponGauge" hidden><i id="weaponGaugeFill"></i></div><div class="equipment-actions"><button id="weaponAim" hidden aria-pressed="false">Z · Apuntar</button><button id="weaponReload" hidden>L · Recargar</button><button id="opticDown" hidden aria-label="Reducir zoom de binoculares">−</button><button id="opticUp" hidden aria-label="Aumentar zoom de binoculares">+</button><button id="opticMark" hidden>H · GPS</button></div></aside>
 <div id="weaponReticle" hidden aria-hidden="true"><i></i><b id="chargeText"></b></div>
 <div id="opticsOverlay" hidden aria-label="Vista de binoculares"><div class="optic-lenses"></div><div class="optic-top mono">ÓPTICA DE CAMPO <span id="opticMagnification">2×</span></div><div class="optic-compass mono" id="opticHeading">000°</div><div class="optic-center"><i></i></div><div class="optic-readout mono"><b id="opticRange">SIN RETORNO</b><span id="opticTarget">OBSERVANDO</span><small>RUEDA / + − · ZOOM &nbsp; H · MARCAR GPS</small></div></div>
-<div id="impactRibbon" hidden role="status"></div><aside id="interactionDrawer" hidden aria-label="Guía de interacciones"><button id="closeInteractions" aria-label="Cerrar interacciones">×</button><small data-build-version="0.20.34">INTERACCIONES / v0.20.34</small><h3>Una ciudad con ocupantes.</h3><p><kbd>F</kbd> Entrar, salir o cancelar</p><p class="note">Detén el coche y deja espacio junto a la puerta. Espera al cierre para conducir. Moverte cancela la secuencia.</p><p><kbd>E</kbd> Recoger, soltar o restaurar</p><p><kbd>G</kbd> Lanzar o empujar</p><p><kbd>X</kbd> Agacharse</p><p><kbd>Q</kbd> Esquivar a pie / bocina al conducir</p><p><kbd>V</kbd> Mantener junto al auto para reparar</p><p><kbd>ESPACIO</kbd> Saltar / freno de mano</p><button id="crouchButton" aria-pressed="false">AGACHARSE / LEVANTARSE</button><p class="note">Prueba las cajas junto al cruce inicial. Los golpes dañan zonas distintas del auto. Un poste roto deja de alumbrar. Restaurar el entorno cuesta $60.</p></aside><div id="marker" hidden><div class="marker-icon"></div><span id="markerDistance"></span></div><aside id="policePanel" hidden aria-label="Estado de la persecución">
+<div id="impactRibbon" hidden role="status"></div><aside id="interactionDrawer" hidden aria-label="Guía de interacciones"><button id="closeInteractions" aria-label="Cerrar interacciones">×</button><small data-build-version="0.20.35">INTERACCIONES / v0.20.35</small><h3>Una ciudad con ocupantes.</h3><p><kbd>F</kbd> Entrar, salir o cancelar</p><p class="note">Detén el coche y deja espacio junto a la puerta. Espera al cierre para conducir. Moverte cancela la secuencia.</p><p><kbd>E</kbd> Recoger, soltar o restaurar</p><p><kbd>G</kbd> Lanzar o empujar</p><p><kbd>X</kbd> Agacharse</p><p><kbd>Q</kbd> Esquivar a pie / bocina al conducir</p><p><kbd>V</kbd> Mantener junto al auto para reparar</p><p><kbd>ESPACIO</kbd> Saltar / freno de mano</p><button id="crouchButton" aria-pressed="false">AGACHARSE / LEVANTARSE</button><p class="note">Prueba las cajas junto al cruce inicial. Los golpes dañan zonas distintas del auto. Un poste roto deja de alumbrar. Restaurar el entorno cuesta $60.</p></aside><div id="marker" hidden><div class="marker-icon"></div><span id="markerDistance"></span></div><aside id="policePanel" hidden aria-label="Estado de la persecución">
  <div class="police-head"><span class="police-dot"></span><strong id="policePhase">PERSECUCIÓN ACTIVA</strong></div>
  <p id="policeHint"></p>
  <div id="bustWrap" hidden><div class="police-meter-label"><span>CAPTURA</span><b id="capturePercent">0%</b></div><div class="progress" role="progressbar" aria-label="Progreso de captura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="captureProgress"><i id="bustFill"></i></div></div>
@@ -162,7 +162,7 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
  <div id="touchControls"><div id="joystick" class="joystick" aria-label="Mando de movimiento" role="application"><div class="joystick-knob" id="joystickKnob"></div></div><div class="touch-buttons"><div class="row" id="touchWeaponRow" hidden><button class="touch-btn" id="touchAim" aria-label="Mantener para apuntar u observar">APUNTAR</button><button class="touch-btn primary-touch" id="touchFire" aria-label="Mantener para disparar o cargar Gauss">FUEGO</button></div><div class="row"><button class="touch-btn" id="touchHorn" aria-label="Bocina">BOCINA</button><button class="touch-btn" id="touchCar" aria-label="Entrar o salir del vehículo">SUBIR</button></div><div class="row"><button class="touch-btn" id="touchBrake" aria-label="Freno de mano o correr">CORRER</button><button class="touch-btn primary-touch" id="touchAction" aria-label="Interactuar">ACCIÓN</button></div><div class="row"><button class="touch-btn" id="touchPush" aria-label="Lanzar o empujar">EMPUJAR</button><button class="touch-btn" id="touchJump" aria-label="Saltar">SALTAR</button></div></div></div>
 </section>
 <div id="toast" role="status" aria-live="polite"></div><div id="chapter"><small id="chapterLabel">DISTRITO CERO</small><h2 id="chapterText"></h2></div>
-<section id="pause" class="overlay" hidden aria-label="Menú de pausa"><div class="panel"><div class="panel-head"><div><div class="eyebrow accent">LA CIUDAD PUEDE ESPERAR</div><h2 id="pauseTitle">Pausa</h2></div><button class="close" id="closePause" aria-label="Cerrar pausa">×</button></div><div class="panel-body"><div class="pause-grid"><div class="pause-actions"><button class="primary" id="resume">Volver a la ciudad <span>↗</span></button><button class="secondary" id="saveGame">Guardar progreso</button><button class="secondary" id="pauseSaves">Mis partidas</button><button class="secondary" id="pauseArsenal">Equipamiento · TAB</button><button class="secondary" id="editAppearance">Editar personaje</button><p id="activeSaveStatus" class="identity-note" role="status"></p><button class="secondary" id="openMapPause">Mapa de la ciudad</button><button class="secondary" id="toggleStory">Cambiar a exploración libre</button><button class="secondary" id="mainMenu">Menú principal</button><div class="pause-info" id="pauseStats"></div><p id="releaseInfo" class="note" data-build-version="0.20.34">v0.20.34 · Barrio del Mercado · prototipo<br>Build cabd90503ec6</p></div><div class="settings"><h3>ATMÓSFERA Y RENDIMIENTO</h3><label class="setting">Luz · noche a día<input id="daylight" type="range" min="0" max="100" value="62" aria-label="Luz solar"></label><label class="setting">Calidad gráfica<select id="quality"><option value="eco">Económica</option><option value="balanced" selected>Equilibrada</option><option value="high">Alta</option></select></label><label class="setting">Volumen<input id="volume" type="range" min="0" max="100" value="50"></label><div class="setting">Sonido<button class="toggle" id="soundToggle">SÍ</button></div><div class="setting">Lluvia y reflejos<button class="toggle" id="rainToggle">SÍ</button></div><div class="setting">Resplandor de luces<button class="toggle" id="bloomToggle">SÍ</button></div><div class="setting">Controles táctiles<button class="toggle" id="touchToggle">AUTO</button></div><div class="setting">Pantalla completa<button class="toggle" id="fullscreen">ABRIR</button></div><p class="note">Si la imagen pierde fluidez, usa calidad económica o desactiva lluvia y reflejos. El mundo y sus reglas no cambian.</p></div></div><div class="controls-grid"><div>Objetos: recoger / lanzar <kbd>E / G</kbd></div><div>Agacharse / esquivar <kbd>X / Q</kbd></div><div>Reparar junto al auto <kbd>MANTENER V · $90</kbd></div><div>Guía de interacciones <kbd>I</kbd></div><div>Moverte / conducir <kbd>W A S D / ↑ ← ↓ →</kbd></div><div>Subir / bajar del coche <kbd>F</kbd></div><div>Interactuar <kbd>E</kbd></div><div>Correr a pie <kbd>SHIFT</kbd></div><div>Freno de mano / saltar <kbd>ESPACIO</kbd></div><div>Mirar alrededor <kbd>ARRASTRAR RATÓN</kbd></div><div>Cambiar cámara / bocina <kbd>C / Q</kbd></div><div>Mapa / foto / radio <kbd>M / P / T</kbd></div><div>Rendirse cerca de una patrulla <kbd>MANTENER R · DETENIDO</kbd></div><div>Selector de equipo <kbd>TAB</kbd></div><div>Disparar / cargar y soltar Gauss <kbd>CLIC IZQ. / J</kbd></div><div>Apuntar y mover vista <kbd>CLIC DER. + ARRASTRAR / Z</kbd></div><div>Recargar <kbd>L</kbd></div><div>Binoculares / zoom / marcar <kbd>B / RUEDA / H</kbd></div><div>Pausar <kbd>ESC</kbd></div><div>Móvil <kbd>JOYSTICK + ARRASTRAR VISTA</kbd></div></div><div class="save-tools"><button id="exportSave">Exportar partida ↗</button><button id="importSave">Importar partida ↗</button><button id="cancelJob">Cancelar encargo activo</button><button id="newGame" class="danger">Reiniciar partida</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><div class="pause-info police-help">POLICÍA · Un roce no detiene el coche. Maniobra en reversa y gira para separarte. La captura solo sube si estás detenido y a la vista. Al perderte, las patrullas buscan tu última posición. Mantén R o el botón de rendición durante 1.8 segundos, detenido cerca de una patrulla, para entregar $150 en lugar de $300. Suelta o muévete para cancelar.</div><div class="pause-info">El autoguardado actualiza únicamente la partida activa. Mis partidas permite nombrar, duplicar y respaldar cada historia. Encargos temporizados y transmisiones en curso no se guardan.</div></div></div></section>
+<section id="pause" class="overlay" hidden aria-label="Menú de pausa"><div class="panel"><div class="panel-head"><div><div class="eyebrow accent">LA CIUDAD PUEDE ESPERAR</div><h2 id="pauseTitle">Pausa</h2></div><button class="close" id="closePause" aria-label="Cerrar pausa">×</button></div><div class="panel-body"><div class="pause-grid"><div class="pause-actions"><button class="primary" id="resume">Volver a la ciudad <span>↗</span></button><button class="secondary" id="saveGame">Guardar progreso</button><button class="secondary" id="pauseSaves">Mis partidas</button><button class="secondary" id="pauseArsenal">Equipamiento · TAB</button><button class="secondary" id="editAppearance">Editar personaje</button><p id="activeSaveStatus" class="identity-note" role="status"></p><button class="secondary" id="openMapPause">Mapa de la ciudad</button><button class="secondary" id="toggleStory">Cambiar a exploración libre</button><button class="secondary" id="mainMenu">Menú principal</button><div class="pause-info" id="pauseStats"></div><p id="releaseInfo" class="note" data-build-version="0.20.35">v0.20.35 · Barrio del Mercado · prototipo<br>Build 4e578917369d</p></div><div class="settings"><h3>ATMÓSFERA Y RENDIMIENTO</h3><label class="setting">Luz · noche a día<input id="daylight" type="range" min="0" max="100" value="62" aria-label="Luz solar"></label><label class="setting">Calidad gráfica<select id="quality"><option value="eco">Económica</option><option value="balanced" selected>Equilibrada</option><option value="high">Alta</option></select></label><label class="setting">Volumen<input id="volume" type="range" min="0" max="100" value="50"></label><div class="setting">Sonido<button class="toggle" id="soundToggle">SÍ</button></div><div class="setting">Lluvia y reflejos<button class="toggle" id="rainToggle">SÍ</button></div><div class="setting">Resplandor de luces<button class="toggle" id="bloomToggle">SÍ</button></div><div class="setting">Controles táctiles<button class="toggle" id="touchToggle">AUTO</button></div><div class="setting">Pantalla completa<button class="toggle" id="fullscreen">ABRIR</button></div><p class="note">Si la imagen pierde fluidez, usa calidad económica o desactiva lluvia y reflejos. El mundo y sus reglas no cambian.</p></div></div><div class="controls-grid"><div>Objetos: recoger / lanzar <kbd>E / G</kbd></div><div>Agacharse / esquivar <kbd>X / Q</kbd></div><div>Reparar junto al auto <kbd>MANTENER V · $90</kbd></div><div>Guía de interacciones <kbd>I</kbd></div><div>Moverte / conducir <kbd>W A S D / ↑ ← ↓ →</kbd></div><div>Subir / bajar del coche <kbd>F</kbd></div><div>Interactuar <kbd>E</kbd></div><div>Correr a pie <kbd>SHIFT</kbd></div><div>Freno de mano / saltar <kbd>ESPACIO</kbd></div><div>Mirar alrededor <kbd>ARRASTRAR RATÓN</kbd></div><div>Cambiar cámara / bocina <kbd>C / Q</kbd></div><div>Mapa / foto / radio <kbd>M / P / T</kbd></div><div>Rendirse cerca de una patrulla <kbd>MANTENER R · DETENIDO</kbd></div><div>Selector de equipo <kbd>TAB</kbd></div><div>Disparar / cargar y soltar Gauss <kbd>CLIC IZQ. / J</kbd></div><div>Apuntar y mover vista <kbd>CLIC DER. + ARRASTRAR / Z</kbd></div><div>Recargar <kbd>L</kbd></div><div>Binoculares / zoom / marcar <kbd>B / RUEDA / H</kbd></div><div>Pausar <kbd>ESC</kbd></div><div>Móvil <kbd>JOYSTICK + ARRASTRAR VISTA</kbd></div></div><div class="save-tools"><button id="exportSave">Exportar partida ↗</button><button id="importSave">Importar partida ↗</button><button id="cancelJob">Cancelar encargo activo</button><button id="newGame" class="danger">Reiniciar partida</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><div class="pause-info police-help">POLICÍA · Un roce no detiene el coche. Maniobra en reversa y gira para separarte. La captura solo sube si estás detenido y a la vista. Al perderte, las patrullas buscan tu última posición. Mantén R o el botón de rendición durante 1.8 segundos, detenido cerca de una patrulla, para entregar $150 en lugar de $300. Suelta o muévete para cancelar.</div><div class="pause-info">El autoguardado actualiza únicamente la partida activa. Mis partidas permite nombrar, duplicar y respaldar cada historia. Encargos temporizados y transmisiones en curso no se guardan.</div></div></div></section>
 <section id="mapOverlay" class="overlay" hidden aria-label="Atlas del mundo">
  <div class="panel" id="mapPanel"><div class="panel-head"><div><div class="eyebrow accent">HORIZONTE · ATLAS PROCEDURAL</div><h2 id="atlasTitle">El mundo continúa.</h2></div><button class="close" id="closeMap" aria-label="Cerrar mapa">×</button></div>
  <div class="map-body"><div class="atlas-toolbar"><div class="atlas-tabs"><button id="localView" aria-pressed="false">Calles</button><button id="regionalView" aria-pressed="true">Regiones</button></div><div class="atlas-zoom"><button id="zoomIn" aria-label="Acercar mapa">+</button><button id="zoomOut" aria-label="Alejar mapa">−</button><button id="centerMap">Centrar</button></div><span id="atlasPosition" class="mono"></span></div>
@@ -289,7 +289,7 @@ var DC = globalThis.DC = globalThis.DC || {};
  ];
 })(DC);
 
-DC.BuildInfo = Object.freeze({"schema":1,"version":"0.20.34","name":"Barrio del Mercado","channel":"prototype","date":"2026-12-02","label":"v0.20.34","product":"Distrito Cero","sourceSha256":"cabd90503ec693e8398d12a3ff770311bca1503143017295349a7b509a795ffc"});
+DC.BuildInfo = Object.freeze({"schema":1,"version":"0.20.35","name":"Barrio del Mercado","channel":"prototype","date":"2026-12-03","label":"v0.20.35","product":"Distrito Cero","sourceSha256":"4e578917369d80f8b36e52261a0155e1c1eeb4136456fc4de5b2c4168bf77a02"});
 
 
 'use strict';
@@ -3078,19 +3078,32 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
 'use strict';
 (function(D){
  const GRID={"center":[0.0,1.68,-0.012],"segments":80,"bands":49,"thetaMax":2.025,"radii":[0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.1065,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10651,0.10696,0.10696,0.10696,0.10695,0.10694,0.10692,0.10691,0.10678,0.10677,0.10675,0.10673,0.10672,0.1067,0.10668,0.10666,0.10665,0.10663,0.10661,0.1066,0.10659,0.10657,0.10656,0.10655,0.10654,0.10653,0.10653,0.10652,0.10652,0.10651,0.10651,0.1065,0.1065,0.1065,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.1065,0.1065,0.1065,0.10651,0.10651,0.10652,0.10652,0.10653,0.10653,0.10654,0.10655,0.10656,0.10657,0.10659,0.1066,0.10661,0.10663,0.10665,0.10666,0.10668,0.1067,0.10672,0.10673,0.10675,0.10677,0.10678,0.10691,0.10692,0.10694,0.10695,0.10696,0.10696,0.10808,0.10808,0.10805,0.10801,0.10796,0.1079,0.10782,0.10774,0.1074,0.10732,0.10724,0.10716,0.10708,0.107,0.10693,0.10687,0.10681,0.10676,0.10671,0.10667,0.10664,0.10662,0.1066,0.10658,0.10657,0.10656,0.10655,0.10655,0.10654,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10654,0.10655,0.10655,0.10656,0.10657,0.10658,0.1066,0.10662,0.10664,0.10667,0.10671,0.10676,0.10681,0.10687,0.10693,0.107,0.10708,0.10716,0.10724,0.10732,0.1074,0.10774,0.10782,0.1079,0.10796,0.10801,0.10805,0.10808,0.11165,0.11165,0.11165,0.11165,0.11165,0.10958,0.10943,0.10926,0.10873,0.10852,0.10829,0.10806,0.10782,0.10759,0.10737,0.10717,0.107,0.10685,0.10673,0.10664,0.10652,0.10649,0.10644,0.10643,0.10643,0.10643,0.10639,0.10639,0.10639,0.10639,0.10639,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10639,0.10639,0.10639,0.10639,0.10639,0.10643,0.10643,0.10643,0.10644,0.10649,0.10652,0.10664,0.10673,0.10685,0.107,0.10717,0.10737,0.10759,0.10782,0.10806,0.10829,0.10852,0.10873,0.10926,0.10943,0.10958,0.11165,0.11165,0.11165,0.11165,0.11165,0.11165,0.11165,0.11165,0.11165,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.10886,0.10847,0.10807,0.10768,0.10734,0.10705,0.10671,0.10658,0.1065,0.10644,0.10641,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10641,0.10644,0.1065,0.10658,0.10671,0.10705,0.10734,0.10768,0.10807,0.10847,0.10886,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.11165,0.11165,0.11165,0.11165,0.11165,0.11165,0.11165,0.11165,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.10857,0.10808,0.10762,0.10706,0.10681,0.10665,0.10654,0.10647,0.10643,0.1064,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10649,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.1064,0.10643,0.10647,0.10654,0.10665,0.10681,0.10706,0.10762,0.10808,0.10857,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.11158,0.11165,0.11165,0.11165,0.11166,0.11167,0.11172,0.11173,0.11169,0.1116,0.11158,0.11158,0.11158,0.11158,0.11096,0.11096,0.11096,0.11096,0.11096,0.10803,0.1075,0.1071,0.10672,0.10662,0.10658,0.10658,0.10658,0.10658,0.10658,0.10642,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.1049,0.10475,0.10463,0.10445,0.10437,0.10432,0.10431,0.10432,0.10437,0.10445,0.10463,0.10475,0.1049,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10639,0.10642,0.10658,0.10658,0.10658,0.10658,0.10658,0.10662,0.10672,0.1071,0.1075,0.10803,0.11096,0.11096,0.11096,0.11096,0.11096,0.11158,0.11158,0.11158,0.11158,0.1116,0.11169,0.11173,0.11172,0.11167,0.11166,0.11167,0.11173,0.1117,0.11161,0.11158,0.11159,0.11158,0.11158,0.11115,0.11096,0.11096,0.11096,0.11096,0.11096,0.10845,0.10777,0.10723,0.10671,0.1066,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10639,0.10639,0.1049,0.10459,0.10435,0.10419,0.10409,0.10403,0.10386,0.10382,0.10384,0.10383,0.10384,0.10382,0.10386,0.10403,0.10409,0.10419,0.10435,0.10459,0.1049,0.10639,0.10639,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.1066,0.10671,0.10723,0.10777,0.10845,0.11096,0.11096,0.11096,0.11096,0.11096,0.11115,0.11158,0.11158,0.11159,0.11158,0.11161,0.1117,0.11173,0.11167,0.11204,0.11211,0.11205,0.11187,0.11169,0.11161,0.11159,0.11158,0.11107,0.111,0.11098,0.11096,0.11096,0.11096,0.11012,0.11012,0.10788,0.10701,0.10666,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10464,0.10413,0.10382,0.10368,0.10358,0.10358,0.10357,0.10366,0.10367,0.10367,0.10366,0.10367,0.10367,0.10366,0.10357,0.10358,0.10358,0.10368,0.10382,0.10413,0.10464,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10658,0.10666,0.10701,0.10788,0.11012,0.11012,0.11096,0.11096,0.11096,0.11098,0.111,0.11107,0.11158,0.11159,0.11161,0.11169,0.11187,0.11205,0.11211,0.11414,0.11409,0.11416,0.11329,0.11269,0.11228,0.11181,0.11129,0.111,0.11096,0.11096,0.11096,0.11043,0.11012,0.11012,0.11012,0.11012,0.10676,0.10637,0.10618,0.10612,0.10611,0.10611,0.10615,0.10658,0.10658,0.10658,0.10658,0.105,0.1046,0.10422,0.10378,0.10345,0.10323,0.10316,0.1032,0.10326,0.10366,0.10366,0.10366,0.10366,0.10366,0.10366,0.10366,0.10326,0.1032,0.10316,0.10323,0.10345,0.10378,0.10422,0.1046,0.105,0.10658,0.10658,0.10658,0.10658,0.10615,0.10611,0.10611,0.10612,0.10618,0.10637,0.10676,0.11012,0.11012,0.11012,0.11012,0.11043,0.11096,0.11096,0.11096,0.111,0.11129,0.11181,0.11228,0.11269,0.11329,0.11416,0.11409,0.11848,0.11848,0.11815,0.11815,0.11512,0.11419,0.11328,0.1122,0.11144,0.11106,0.11096,0.11028,0.11016,0.11012,0.11012,0.11012,0.11012,0.10694,0.10614,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10499,0.10462,0.10433,0.10429,0.10429,0.10337,0.10307,0.10303,0.10305,0.1031,0.10366,0.10366,0.10366,0.10366,0.10366,0.10366,0.10366,0.1031,0.10305,0.10303,0.10307,0.10337,0.10429,0.10429,0.10433,0.10462,0.10499,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10614,0.10694,0.11012,0.11012,0.11012,0.11012,0.11016,0.11028,0.11096,0.11106,0.11144,0.1122,0.11328,0.11419,0.11512,0.11815,0.11815,0.11848,0.11848,0.11848,0.11815,0.11815,0.11751,0.11751,0.11751,0.11751,0.11274,0.11153,0.11059,0.11014,0.11012,0.11012,0.11012,0.11012,0.11012,0.1064,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10462,0.10425,0.10429,0.10429,0.10429,0.10429,0.10429,0.1031,0.10303,0.10304,0.10302,0.10311,0.10366,0.10366,0.10366,0.10366,0.10366,0.10311,0.10302,0.10304,0.10303,0.1031,0.10429,0.10429,0.10429,0.10429,0.10429,0.10425,0.10462,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.10598,0.1064,0.11012,0.11012,0.11012,0.11012,0.11012,0.11014,0.11059,0.11153,0.11274,0.11751,0.11751,0.11751,0.11751,0.11815,0.11815,0.11848,0.11848,0.11848,0.11815,0.11815,0.11751,0.11751,0.11751,0.11575,0.11568,0.11568,0.11123,0.11031,0.11012,0.11012,0.10867,0.10835,0.10835,0.10613,0.10501,0.10457,0.10445,0.10476,0.10598,0.10598,0.10598,0.10598,0.10409,0.10391,0.10394,0.10429,0.10429,0.10429,0.10429,0.10349,0.10312,0.10302,0.10302,0.10302,0.10366,0.10366,0.10366,0.10366,0.10366,0.10302,0.10302,0.10302,0.10312,0.10349,0.10429,0.10429,0.10429,0.10429,0.10394,0.10391,0.10409,0.10598,0.10598,0.10598,0.10598,0.10476,0.10445,0.10457,0.10501,0.10613,0.10835,0.10835,0.10867,0.11012,0.11012,0.11031,0.11123,0.11568,0.11568,0.11575,0.11751,0.11751,0.11751,0.11815,0.11815,0.11848,0.11881,0.11861,0.11825,0.11824,0.11764,0.11751,0.11751,0.11578,0.11568,0.11568,0.11238,0.11042,0.10899,0.1084,0.10836,0.10835,0.10835,0.10537,0.10446,0.10412,0.10406,0.1041,0.1043,0.10432,0.10598,0.10385,0.10385,0.10385,0.10385,0.10388,0.10429,0.10429,0.10429,0.10429,0.10307,0.10302,0.10302,0.10302,0.10366,0.10366,0.10183,0.10366,0.10366,0.10302,0.10302,0.10302,0.10307,0.10429,0.10429,0.10429,0.10429,0.10388,0.10385,0.10385,0.10385,0.10385,0.10598,0.10432,0.1043,0.1041,0.10406,0.10412,0.10446,0.10537,0.10835,0.10835,0.10836,0.1084,0.10899,0.11042,0.11238,0.11568,0.11568,0.11578,0.11751,0.11751,0.11764,0.11824,0.11825,0.11861,0.12122,0.1209,0.1202,0.11973,0.11852,0.11786,0.11672,0.1157,0.11568,0.11568,0.11401,0.11072,0.10881,0.10836,0.10835,0.10835,0.10835,0.10484,0.10406,0.10406,0.10406,0.10406,0.10406,0.10406,0.10259,0.10254,0.10385,0.10385,0.10385,0.10385,0.10385,0.10429,0.10429,0.10429,0.10429,0.10167,0.10119,0.10103,0.10092,0.10097,0.10104,0.10097,0.10092,0.10103,0.10119,0.10167,0.10429,0.10429,0.10429,0.10429,0.10385,0.10385,0.10385,0.10385,0.10385,0.10254,0.10259,0.10406,0.10406,0.10406,0.10406,0.10406,0.10406,0.10484,0.10835,0.10835,0.10835,0.10836,0.10881,0.11072,0.11401,0.11568,0.11568,0.1157,0.11672,0.11786,0.11852,0.11973,0.1202,0.1209,0.12498,0.12459,0.12459,0.12458,0.12458,0.11971,0.11757,0.11601,0.11568,0.11424,0.11401,0.11401,0.1092,0.10835,0.10835,0.10553,0.10487,0.10406,0.10406,0.10406,0.10406,0.10406,0.10406,0.10406,0.10166,0.10169,0.10182,0.10385,0.10385,0.10385,0.10385,0.10429,0.10429,0.10172,0.10116,0.10053,0.10016,0.10027,0.10047,0.10068,0.10072,0.10068,0.10047,0.10027,0.10016,0.10053,0.10116,0.10172,0.10429,0.10429,0.10385,0.10385,0.10385,0.10385,0.10182,0.10169,0.10166,0.10406,0.10406,0.10406,0.10406,0.10406,0.10406,0.10406,0.10487,0.10553,0.10835,0.10835,0.1092,0.11401,0.11401,0.11424,0.11568,0.11601,0.11757,0.11971,0.12458,0.12458,0.12459,0.12459,0.12499,0.1247,0.12464,0.12458,0.12458,0.1225,0.1225,0.11766,0.11519,0.11401,0.11401,0.11401,0.10941,0.10669,0.10442,0.10384,0.10377,0.10371,0.10083,0.09981,0.09971,0.10038,0.10069,0.10086,0.10107,0.10107,0.1011,0.10138,0.10385,0.10385,0.10385,0.10385,0.10066,0.10073,0.10066,0.10016,0.09984,0.09984,0.10013,0.10068,0.10068,0.10068,0.10013,0.09984,0.09984,0.10016,0.10066,0.10073,0.10066,0.10385,0.10385,0.10385,0.10385,0.10138,0.1011,0.10107,0.10107,0.10086,0.10069,0.10038,0.09971,0.09981,0.10083,0.10371,0.10377,0.10384,0.10442,0.10669,0.10941,0.11401,0.11401,0.11401,0.11519,0.11766,0.1225,0.1225,0.12458,0.12458,0.12464,0.1247,0.12539,0.12497,0.12501,0.12458,0.12458,0.12258,0.1225,0.12031,0.11606,0.11413,0.11401,0.11054,0.10933,0.10566,0.10382,0.10371,0.10371,0.10371,0.09945,0.09889,0.09888,0.09889,0.09884,0.09892,0.09921,0.10107,0.10107,0.10107,0.10148,0.10385,0.10385,0.09931,0.09936,0.10066,0.10066,0.10018,0.09978,0.09978,0.09993,0.10068,0.10068,0.10068,0.09993,0.09978,0.09978,0.10018,0.10066,0.10066,0.09936,0.09931,0.10385,0.10385,0.10148,0.10107,0.10107,0.10107,0.09921,0.09892,0.09884,0.09889,0.09888,0.09889,0.09945,0.10371,0.10371,0.10371,0.10382,0.10566,0.10933,0.11054,0.11401,0.11413,0.11606,0.12031,0.1225,0.12258,0.12458,0.12458,0.12501,0.12497,0.12979,0.12914,0.12914,0.1254,0.12465,0.12258,0.1225,0.12048,0.12031,0.11458,0.11118,0.10936,0.10933,0.10573,0.10378,0.10371,0.10371,0.10371,0.09884,0.09884,0.09884,0.09884,0.09884,0.09773,0.09792,0.09897,0.10107,0.10107,0.10107,0.09847,0.09809,0.09812,0.09838,0.10066,0.10066,0.10066,0.09978,0.09978,0.09978,0.10068,0.10068,0.10068,0.09978,0.09978,0.09978,0.10066,0.10066,0.10066,0.09838,0.09812,0.09809,0.09847,0.10107,0.10107,0.10107,0.09897,0.09792,0.09773,0.09884,0.09884,0.09884,0.09884,0.09884,0.10371,0.10371,0.10371,0.10378,0.10573,0.10933,0.10936,0.11118,0.11458,0.12031,0.12048,0.1225,0.12258,0.12465,0.1254,0.12914,0.12914,0.12979,0.12914,0.12834,0.12802,0.12634,0.12413,0.12219,0.12031,0.12031,0.11469,0.11027,0.10933,0.10933,0.10933,0.10371,0.10371,0.10371,0.0971,0.09884,0.09884,0.09884,0.09884,0.09751,0.09751,0.09751,0.09764,0.10107,0.10107,0.10107,0.09588,0.09577,0.09791,0.09791,0.10066,0.10066,0.10066,0.09978,0.09978,0.09978,0.10068,0.10068,0.10068,0.09978,0.09978,0.09978,0.10066,0.10066,0.10066,0.09791,0.09791,0.09577,0.09588,0.10107,0.10107,0.10107,0.09764,0.09751,0.09751,0.09751,0.09884,0.09884,0.09884,0.09884,0.0971,0.10371,0.10371,0.10371,0.10933,0.10933,0.10933,0.11027,0.11469,0.12031,0.12031,0.12219,0.12413,0.12634,0.12802,0.12834,0.12914,0.13031,0.12968,0.12877,0.12803,0.12646,0.12634,0.12357,0.12049,0.12031,0.11376,0.11296,0.10933,0.10933,0.10199,0.0989,0.09695,0.09621,0.09557,0.09463,0.09426,0.09484,0.09884,0.09751,0.09751,0.09751,0.09751,0.09751,0.09529,0.09487,0.0942,0.09406,0.09791,0.09791,0.09841,0.10066,0.10066,0.09978,0.09763,0.09747,0.09743,0.09757,0.09743,0.09747,0.09763,0.09978,0.10066,0.10066,0.09841,0.09791,0.09791,0.09406,0.0942,0.09487,0.09529,0.09751,0.09751,0.09751,0.09751,0.09751,0.09884,0.09484,0.09426,0.09463,0.09557,0.09621,0.09695,0.0989,0.10199,0.10933,0.10933,0.11296,0.11376,0.12031,0.12049,0.12357,0.12634,0.12646,0.12803,0.12877,0.12968,0.13185,0.1312,0.13019,0.13019,0.12665,0.12634,0.12557,0.12557,0.11602,0.11296,0.11296,0.10933,0.10168,0.09874,0.09816,0.09562,0.09557,0.09557,0.09369,0.09353,0.09359,0.09353,0.09272,0.09751,0.09751,0.09751,0.0937,0.09173,0.09224,0.0938,0.0938,0.09495,0.09791,0.09791,0.10066,0.09683,0.09637,0.09621,0.09631,0.09657,0.09659,0.09657,0.09631,0.09621,0.09637,0.09683,0.10066,0.09791,0.09791,0.09495,0.0938,0.0938,0.09224,0.09173,0.0937,0.09751,0.09751,0.09751,0.09272,0.09353,0.09359,0.09353,0.09369,0.09557,0.09557,0.09562,0.09816,0.09874,0.10168,0.10933,0.11296,0.11296,0.11602,0.12557,0.12557,0.12634,0.12665,0.13019,0.13019,0.1312,0.13185,0.13121,0.13034,0.13019,0.12851,0.12669,0.12557,0.12557,0.11601,0.11298,0.11296,0.10372,0.09916,0.09816,0.09816,0.09557,0.09557,0.09557,0.09353,0.09353,0.09353,0.09199,0.09129,0.09167,0.09751,0.09751,0.09143,0.09033,0.09054,0.0938,0.0938,0.09399,0.09791,0.0951,0.09514,0.0952,0.09538,0.09566,0.0957,0.09639,0.09639,0.09639,0.0957,0.09566,0.09538,0.0952,0.09514,0.0951,0.09791,0.09399,0.0938,0.0938,0.09054,0.09033,0.09143,0.09751,0.09751,0.09167,0.09129,0.09199,0.09353,0.09353,0.09353,0.09557,0.09557,0.09557,0.09816,0.09816,0.09916,0.10372,0.11296,0.11298,0.11601,0.12557,0.12557,0.12669,0.12851,0.13019,0.13034,0.13121,0.13251,0.13249,0.13087,0.13019,0.12851,0.12851,0.12557,0.11975,0.11591,0.11296,0.10539,0.10147,0.09898,0.09816,0.09816,0.09557,0.09557,0.09126,0.09046,0.09353,0.09353,0.09103,0.09103,0.09103,0.09103,0.0893,0.0901,0.0901,0.0901,0.0938,0.0938,0.09201,0.09249,0.09364,0.09416,0.09456,0.09469,0.09564,0.09564,0.09639,0.09639,0.09639,0.09564,0.09564,0.09469,0.09456,0.09416,0.09364,0.09249,0.09201,0.0938,0.0938,0.0901,0.0901,0.0901,0.0893,0.09103,0.09103,0.09103,0.09103,0.09353,0.09353,0.09046,0.09126,0.09557,0.09557,0.09816,0.09816,0.09898,0.10147,0.10539,0.11296,0.11591,0.11975,0.12557,0.12851,0.12851,0.13019,0.13087,0.13249,0.13251,0.13249,0.13216,0.13216,0.12897,0.12609,0.12541,0.11914,0.1159,0.1159,0.1037,0.10131,0.10131,0.09816,0.0933,0.09092,0.09029,0.08955,0.08875,0.08967,0.08934,0.08899,0.09103,0.09103,0.0886,0.08682,0.08785,0.0901,0.0901,0.08967,0.09061,0.09043,0.09059,0.09353,0.09353,0.09456,0.09456,0.09564,0.09564,0.09639,0.09639,0.09639,0.09564,0.09564,0.09456,0.09456,0.09353,0.09353,0.09059,0.09043,0.09061,0.08967,0.0901,0.0901,0.08785,0.08682,0.0886,0.09103,0.09103,0.08899,0.08934,0.08967,0.08875,0.08955,0.09029,0.09092,0.0933,0.09816,0.10131,0.10131,0.1037,0.1159,0.1159,0.11914,0.12541,0.12609,0.12897,0.13216,0.13216,0.13249,0.13254,0.13254,0.13219,0.1313,0.1305,0.12671,0.12541,0.11846,0.11826,0.10659,0.1044,0.10131,0.09647,0.09275,0.09114,0.0899,0.08964,0.089,0.08868,0.08868,0.08737,0.08696,0.09103,0.09103,0.08709,0.08633,0.0867,0.0901,0.0901,0.08778,0.08861,0.09001,0.09006,0.09353,0.09353,0.09456,0.09456,0.09564,0.09564,0.09639,0.09639,0.09639,0.09564,0.09564,0.09456,0.09456,0.09353,0.09353,0.09006,0.09001,0.08861,0.08778,0.0901,0.0901,0.0867,0.08633,0.08709,0.09103,0.09103,0.08696,0.08737,0.08868,0.08868,0.089,0.08964,0.0899,0.09114,0.09275,0.09647,0.10131,0.1044,0.10659,0.11826,0.11846,0.12541,0.12671,0.1305,0.1313,0.13219,0.13254,0.13255,0.13275,0.13285,0.13162,0.1305,0.12659,0.12656,0.11855,0.11826,0.10649,0.1044,0.09857,0.09355,0.092,0.09098,0.08968,0.08964,0.08868,0.08868,0.08868,0.08678,0.08662,0.08686,0.08686,0.08632,0.08632,0.08632,0.0856,0.08726,0.08728,0.08759,0.09001,0.09002,0.09353,0.09353,0.09456,0.09161,0.09151,0.09126,0.09223,0.09315,0.09223,0.09126,0.09151,0.09161,0.09456,0.09353,0.09353,0.09002,0.09001,0.08759,0.08728,0.08726,0.0856,0.08632,0.08632,0.08632,0.08686,0.08686,0.08662,0.08678,0.08868,0.08868,0.08868,0.08964,0.08968,0.09098,0.092,0.09355,0.09857,0.1044,0.10649,0.11826,0.11855,0.12656,0.12659,0.1305,0.13162,0.13285,0.13275,0.13241,0.13244,0.13285,0.13164,0.13147,0.12782,0.12204,0.11916,0.11071,0.10744,0.1044,0.0959,0.09308,0.09307,0.09098,0.08964,0.08964,0.08574,0.08868,0.08868,0.08662,0.08662,0.08565,0.08482,0.08632,0.08632,0.08392,0.08285,0.08726,0.08726,0.08726,0.09001,0.09001,0.09353,0.08997,0.0897,0.08929,0.09003,0.08993,0.09149,0.09287,0.09149,0.08993,0.09003,0.08929,0.0897,0.08997,0.09353,0.09001,0.09001,0.08726,0.08726,0.08726,0.08285,0.08392,0.08632,0.08632,0.08482,0.08565,0.08662,0.08662,0.08868,0.08868,0.08574,0.08964,0.08964,0.09098,0.09307,0.09308,0.0959,0.1044,0.10744,0.11071,0.11916,0.12204,0.12782,0.13147,0.13164,0.13285,0.13244,0.13238,0.13225,0.13254,0.13148,0.13147,0.12782,0.12261,0.11916,0.11032,0.10744,0.09898,0.09518,0.09311,0.09307,0.08752,0.08584,0.08473,0.08382,0.08366,0.08363,0.08662,0.08662,0.08461,0.08443,0.08443,0.08632,0.08228,0.08197,0.08413,0.08726,0.08726,0.08697,0.08719,0.08802,0.0882,0.0888,0.08869,0.08976,0.08976,0.09287,0.09287,0.09287,0.08976,0.08976,0.08869,0.0888,0.0882,0.08802,0.08719,0.08697,0.08726,0.08726,0.08413,0.08197,0.08228,0.08632,0.08443,0.08443,0.08461,0.08662,0.08662,0.08363,0.08366,0.08382,0.08473,0.08584,0.08752,0.09307,0.09311,0.09518,0.09898,0.10744,0.11032,0.11916,0.12261,0.12782,0.13147,0.13148,0.13254,0.13225,0.13216,0.13154,0.13182,0.13107,0.12932,0.12842,0.12362,0.11704,0.11031,0.10441,0.09771,0.09521,0.09518,0.08815,0.08598,0.08573,0.08446,0.08324,0.08318,0.08228,0.08238,0.08662,0.08443,0.08443,0.08443,0.08189,0.08193,0.08193,0.083,0.08726,0.08479,0.0855,0.08625,0.08698,0.08802,0.08868,0.08868,0.08976,0.08976,0.09287,0.09287,0.09287,0.08976,0.08976,0.08868,0.08868,0.08802,0.08698,0.08625,0.0855,0.08479,0.08726,0.083,0.08193,0.08193,0.08189,0.08443,0.08443,0.08443,0.08662,0.08238,0.08228,0.08318,0.08324,0.08446,0.08573,0.08598,0.08815,0.09518,0.09521,0.09771,0.10441,0.11031,0.11704,0.12362,0.12842,0.12932,0.13107,0.13182,0.13154,0.13166,0.13113,0.13157,0.13088,0.12913,0.12886,0.12362,0.11523,0.11283,0.10159,0.09791,0.09518,0.08946,0.08742,0.08592,0.08573,0.08446,0.08318,0.08318,0.08171,0.0817,0.08172,0.08443,0.08443,0.08029,0.0806,0.0819,0.0819,0.08149,0.08406,0.08412,0.08444,0.08615,0.08639,0.08802,0.08802,0.08868,0.08976,0.08976,0.09287,0.09287,0.09287,0.08976,0.08976,0.08868,0.08802,0.08802,0.08639,0.08615,0.08444,0.08412,0.08406,0.08149,0.0819,0.0819,0.0806,0.08029,0.08443,0.08443,0.08172,0.0817,0.08171,0.08318,0.08318,0.08446,0.08573,0.08592,0.08742,0.08946,0.09518,0.09791,0.10159,0.11283,0.11523,0.12362,0.12886,0.12913,0.13088,0.13157,0.13113,0.13133,0.13114,0.13171,0.13091,0.12939,0.12569,0.12458,0.11542,0.10893,0.10429,0.10095,0.09186,0.08882,0.08746,0.08609,0.08458,0.08339,0.08255,0.0822,0.08167,0.08167,0.08068,0.08127,0.08104,0.07966,0.07991,0.0819,0.0806,0.08037,0.08212,0.08406,0.0842,0.08615,0.08615,0.08802,0.08802,0.08725,0.08741,0.08786,0.08878,0.08934,0.08878,0.08786,0.08741,0.08725,0.08802,0.08802,0.08615,0.08615,0.0842,0.08406,0.08212,0.08037,0.0806,0.0819,0.07991,0.07966,0.08104,0.08127,0.08068,0.08167,0.08167,0.0822,0.08255,0.08339,0.08458,0.08609,0.08746,0.08882,0.09186,0.10095,0.10429,0.10893,0.11542,0.12458,0.12569,0.12939,0.13091,0.13171,0.13114,0.13103,0.1311,0.13186,0.13125,0.13023,0.12655,0.12156,0.11765,0.10811,0.1044,0.09594,0.091,0.08899,0.08741,0.0852,0.08376,0.08293,0.08205,0.08186,0.08162,0.08097,0.08054,0.08054,0.08024,0.07966,0.07966,0.07926,0.0802,0.08021,0.08134,0.08406,0.08406,0.08615,0.08493,0.08568,0.08587,0.08644,0.08676,0.08698,0.08777,0.08801,0.08777,0.08698,0.08676,0.08644,0.08587,0.08568,0.08493,0.08615,0.08406,0.08406,0.08134,0.08021,0.0802,0.07926,0.07966,0.07966,0.08024,0.08054,0.08054,0.08097,0.08162,0.08186,0.08205,0.08293,0.08376,0.0852,0.08741,0.08899,0.091,0.09594,0.1044,0.10811,0.11765,0.12156,0.12655,0.13023,0.13125,0.13186,0.1311,0.13085,0.13103,0.13193,0.13194,0.13105,0.12773,0.12243,0.12007,0.11096,0.10724,0.09484,0.09164,0.08917,0.08594,0.08463,0.08369,0.08291,0.08207,0.08184,0.08162,0.08048,0.08054,0.08005,0.07999,0.07966,0.07803,0.07845,0.0802,0.0802,0.08085,0.08406,0.08255,0.08368,0.08374,0.08518,0.08531,0.0863,0.08648,0.08685,0.08741,0.08791,0.08741,0.08685,0.08648,0.0863,0.08531,0.08518,0.08374,0.08368,0.08255,0.08406,0.08085,0.0802,0.0802,0.07845,0.07803,0.07966,0.07999,0.08005,0.08054,0.08048,0.08162,0.08184,0.08207,0.08291,0.08369,0.08463,0.08594,0.08917,0.09164,0.09484,0.10724,0.11096,0.12007,0.12243,0.12773,0.13105,0.13194,0.13193,0.13103,0.13035,0.13102,0.13208,0.13198,0.13158,0.12879,0.12372,0.11775,0.11441,0.10225,0.09736,0.09401,0.08808,0.08508,0.08463,0.08369,0.08253,0.0817,0.08162,0.08162,0.07983,0.08008,0.07999,0.07999,0.07861,0.07768,0.078,0.0802,0.0802,0.07998,0.08134,0.08149,0.08338,0.08339,0.08518,0.0852,0.0863,0.08632,0.08685,0.08719,0.08791,0.08719,0.08685,0.08632,0.0863,0.0852,0.08518,0.08339,0.08338,0.08149,0.08134,0.07998,0.0802,0.0802,0.078,0.07768,0.07861,0.07999,0.07999,0.08008,0.07983,0.08162,0.08162,0.0817,0.08253,0.08369,0.08463,0.08508,0.08808,0.09401,0.09736,0.10225,0.11441,0.11775,0.12372,0.12879,0.13158,0.13198,0.13208,0.13102,0.13016,0.13118,0.13165,0.13178,0.13169,0.12963,0.12508,0.11934,0.11136,0.10419,0.09838,0.09223,0.08749,0.0851,0.08463,0.08318,0.08226,0.08117,0.08131,0.08162,0.07977,0.07981,0.07999,0.07939,0.07841,0.07769,0.07784,0.07835,0.07824,0.07894,0.08131,0.08131,0.08338,0.08338,0.08518,0.08518,0.0863,0.0863,0.08685,0.08685,0.08791,0.08685,0.08685,0.0863,0.0863,0.08518,0.08518,0.08338,0.08338,0.08131,0.08131,0.07894,0.07824,0.07835,0.07784,0.07769,0.07841,0.07939,0.07999,0.07981,0.07977,0.08162,0.08131,0.08117,0.08226,0.08318,0.08463,0.0851,0.08749,0.09223,0.09838,0.10419,0.11136,0.11934,0.12508,0.12963,0.13169,0.13178,0.13165,0.13118,0.13007,0.13118,0.13108,0.10844,0.11219,0.11026,0.12643,0.1206,0.11241,0.10764,0.09801,0.09161,0.08739,0.08712,0.08403,0.08342,0.08281,0.08136,0.08133,0.08108,0.08007,0.07975,0.07999,0.07903,0.079,0.07772,0.07764,0.07804,0.07804,0.0784,0.08131,0.08131,0.08338,0.08338,0.08518,0.08518,0.08451,0.08493,0.08573,0.08629,0.08684,0.08629,0.08573,0.08493,0.08451,0.08518,0.08518,0.08338,0.08338,0.08131,0.08131,0.0784,0.07804,0.07804,0.07764,0.07772,0.079,0.07903,0.07999,0.07975,0.08007,0.08108,0.08133,0.08136,0.08281,0.08342,0.08403,0.08712,0.08739,0.09161,0.09801,0.10764,0.11241,0.1206,0.12643,0.11026,0.11219,0.10844,0.13108,0.13118,0.12892,0.12949,0.12907,0.10265,0.11879,0.11109,0.12271,0.11905,0.11264,0.10499,0.09699,0.09382,0.08933,0.08712,0.08431,0.08342,0.0816,0.08212,0.08982,0.08272,0.08078,0.07975,0.07925,0.079,0.079,0.07741,0.07727,0.07804,0.07804,0.07826,0.08131,0.08131,0.08135,0.08153,0.08256,0.08274,0.08377,0.08423,0.0854,0.08601,0.08684,0.08601,0.0854,0.08423,0.08377,0.08274,0.08256,0.08153,0.08135,0.08131,0.08131,0.07826,0.07804,0.07804,0.07727,0.07741,0.079,0.079,0.07925,0.07975,0.08078,0.08272,0.08982,0.08212,0.0816,0.08342,0.08431,0.08712,0.08933,0.09382,0.09699,0.10499,0.11264,0.11905,0.12271,0.11109,0.11879,0.10265,0.12907,0.12949,0.12728,0.12534,0.11062,0.12041,0.09469,0.12379,0.12279,0.11785,0.11443,0.106,0.09875,0.09393,0.08933,0.08628,0.08431,0.08313,0.08136,0.0802,0.08982,0.09038,0.08047,0.07942,0.07921,0.079,0.07878,0.07729,0.07722,0.07752,0.07804,0.07823,0.07917,0.07952,0.08065,0.08073,0.08236,0.08238,0.0837,0.08388,0.0854,0.08585,0.08684,0.08585,0.0854,0.08388,0.0837,0.08238,0.08236,0.08073,0.08065,0.07952,0.07917,0.07823,0.07804,0.07752,0.07722,0.07729,0.07878,0.079,0.07921,0.07942,0.08047,0.09038,0.08982,0.0802,0.08136,0.08313,0.08431,0.08628,0.08933,0.09393,0.09875,0.106,0.11443,0.11785,0.12279,0.12379,0.09469,0.12041,0.11062,0.12534,0.12679,0.12205,0.10692,0.12127,0.10823,0.12221,0.11961,0.1182,0.11332,0.10618,0.10007,0.09484,0.08952,0.08679,0.08582,0.08313,0.08344,0.08744,0.08359,0.09089,0.08015,0.07942,0.07921,0.07881,0.07878,0.07745,0.07726,0.07718,0.07722,0.07791,0.0789,0.07893,0.08065,0.08065,0.08236,0.08237,0.0837,0.08379,0.0854,0.08575,0.08684,0.08575,0.0854,0.08379,0.0837,0.08237,0.08236,0.08065,0.08065,0.07893,0.0789,0.07791,0.07722,0.07718,0.07726,0.07745,0.07878,0.07881,0.07921,0.07942,0.08015,0.09089,0.08359,0.08744,0.08344,0.08313,0.08582,0.08679,0.08952,0.09484,0.10007,0.10618,0.11332,0.1182,0.11961,0.12221,0.10823,0.12127,0.10692,0.12205,0.12827,0.12115,0.11728,0.12246,0.10438,0.11968,0.1189,0.11768,0.11252,0.10613,0.09935,0.09366,0.08982,0.08802,0.08495,0.08391,0.0845,0.08998,0.08851,0.0883,0.09113,0.08029,0.0784,0.07879,0.07878,0.07774,0.07741,0.07694,0.07666,0.07743,0.07887,0.07887,0.08065,0.08065,0.08236,0.08236,0.0837,0.0837,0.0854,0.0854,0.08684,0.0854,0.0854,0.0837,0.0837,0.08236,0.08236,0.08065,0.08065,0.07887,0.07887,0.07743,0.07666,0.07694,0.07741,0.07774,0.07878,0.07879,0.0784,0.08029,0.09113,0.0883,0.08851,0.08998,0.0845,0.08391,0.08495,0.08802,0.08982,0.09366,0.09935,0.10613,0.11252,0.11768,0.1189,0.11968,0.10438,0.12246,0.11728,0.12115,0.13193,0.12457,0.10981,0.12256,0.12351,0.11961,0.1191,0.11647,0.1128,0.10618,0.10288,0.09521,0.09181,0.08802,0.08574,0.08439,0.08538,0.08417,0.08864,0.09033,0.0917,0.08165,0.07851,0.07886,0.07878,0.0777,0.07752,0.07688,0.07658,0.07717,0.07887,0.07896,0.07966,0.08065,0.0808,0.08108,0.08197,0.08251,0.08406,0.0848,0.08588,0.0848,0.08406,0.08251,0.08197,0.08108,0.0808,0.08065,0.07966,0.07896,0.07887,0.07717,0.07658,0.07688,0.07752,0.0777,0.07878,0.07886,0.07851,0.08165,0.0917,0.09033,0.08864,0.08417,0.08538,0.08439,0.08574,0.08802,0.09181,0.09521,0.10288,0.10618,0.1128,0.11647,0.1191,0.11961,0.12351,0.12256,0.10981,0.12457,0.14133,0.1335,0.12132,0.11599,0.11881,0.12067,0.11988,0.11814,0.11282,0.10732,0.10288,0.09717,0.09492,0.08963,0.08574,0.0844,0.08678,0.08312,0.0891,0.09143,0.09178,0.0819,0.07932,0.07949,0.07949,0.07756,0.07754,0.07699,0.07663,0.07735,0.07946,0.07946,0.07945,0.07944,0.0805,0.08055,0.08169,0.08193,0.084,0.08453,0.08588,0.08453,0.084,0.08193,0.08169,0.08055,0.0805,0.07944,0.07945,0.07946,0.07946,0.07735,0.07663,0.07699,0.07754,0.07756,0.07949,0.07949,0.07932,0.0819,0.09178,0.09143,0.0891,0.08312,0.08678,0.0844,0.08574,0.08963,0.09492,0.09717,0.10288,0.10732,0.11282,0.11814,0.11988,0.12067,0.11881,0.11599,0.12132,0.1335,0.14631,0.13742,0.1256,0.1088,0.10385,0.12178,0.12063,0.11834,0.11368,0.10794,0.1017,0.09706,0.09492,0.08963,0.08811,0.08497,0.08651,0.08417,0.09026,0.09319,0.09221,0.08492,0.0804,0.0795,0.07949,0.07767,0.0776,0.07725,0.07701,0.07793,0.07946,0.07946,0.07939,0.07927,0.0805,0.0805,0.08169,0.08184,0.084,0.08436,0.08588,0.08436,0.084,0.08184,0.08169,0.0805,0.0805,0.07927,0.07939,0.07946,0.07946,0.07793,0.07701,0.07725,0.0776,0.07767,0.07949,0.0795,0.0804,0.08492,0.09221,0.09319,0.09026,0.08417,0.08651,0.08497,0.08811,0.08963,0.09492,0.09706,0.1017,0.10794,0.11368,0.11834,0.12063,0.12178,0.10385,0.1088,0.1256,0.13742,0.15029,0.1382,0.1277,0.12612,0.12408,0.1268,0.12508,0.12211,0.11669,0.11136,0.10438,0.09816,0.09492,0.08963,0.08751,0.08546,0.08613,0.08463,0.08859,0.09537,0.0902,0.08209,0.07986,0.07961,0.07949,0.07847,0.07793,0.07747,0.07738,0.07946,0.07946,0.07946,0.07943,0.07931,0.0805,0.08058,0.08169,0.08191,0.084,0.084,0.08588,0.084,0.084,0.08191,0.08169,0.08058,0.0805,0.07931,0.07943,0.07946,0.07946,0.07946,0.07738,0.07747,0.07793,0.07847,0.07949,0.07961,0.07986,0.08209,0.0902,0.09537,0.08859,0.08463,0.08613,0.08546,0.08751,0.08963,0.09492,0.09816,0.10438,0.11136,0.11669,0.12211,0.12508,0.1268,0.12408,0.12612,0.1277,0.1382,0.15029,0.13435,0.13172,0.12612,0.12742,0.1268,0.12508,0.12211,0.11669,0.11136,0.10277,0.09967,0.09792,0.09217,0.08776,0.08717,0.08568,0.08451,0.08333,0.09648,0.09687,0.08445,0.07996,0.08009,0.07973,0.07968,0.07968,0.07743,0.07734,0.0783,0.07946,0.07949,0.07974,0.07974,0.08057,0.08068,0.08182,0.08183,0.0821,0.08308,0.08477,0.08308,0.0821,0.08183,0.08182,0.08068,0.08057,0.07974,0.07974,0.07949,0.07946,0.0783,0.07734,0.07743,0.07968,0.07968,0.07973,0.08009,0.07996,0.08445,0.09687,0.09648,0.08333,0.08451,0.08568,0.08717,0.08776,0.09217,0.09792,0.09967,0.10277,0.11136,0.11669,0.12211,0.12508,0.1268,0.12742,0.12612,0.13172,0.13435,0.10785,0.10785,0.09827,0.09715,0.12742,0.1268,0.12508,0.12211,0.11536,0.10951,0.10848,0.09964,0.09792,0.09217,0.09084,0.08734,0.08625,0.08284,0.08304,0.09729,0.08535,0.08322,0.0809,0.08064,0.08008,0.07968,0.07968,0.07749,0.07735,0.07849,0.0799,0.07966,0.08032,0.08032,0.08057,0.08059,0.08182,0.08183,0.08177,0.08246,0.08477,0.08246,0.08177,0.08183,0.08182,0.08059,0.08057,0.08032,0.08032,0.07966,0.0799,0.07849,0.07735,0.07749,0.07968,0.07968,0.08008,0.08064,0.0809,0.08322,0.08535,0.09729,0.08304,0.08284,0.08625,0.08734,0.09084,0.09217,0.09792,0.09964,0.10848,0.10951,0.11536,0.12211,0.12508,0.1268,0.12742,0.09715,0.09827,0.10785,0.08822,0.09311,0.08557,0.08661,0.09037,0.10005,0.12508,0.12211,0.11536,0.11063,0.10848,0.09923,0.09792,0.09217,0.09084,0.09102,0.09012,0.08257,0.0842,0.09737,0.09489,0.0825,0.08093,0.08064,0.08064,0.0797,0.07968,0.07806,0.07779,0.0799,0.0799,0.0799,0.08032,0.08032,0.08057,0.08058,0.08182,0.08185,0.08197,0.08262,0.08477,0.08262,0.08197,0.08185,0.08182,0.08058,0.08057,0.08032,0.08032,0.0799,0.0799,0.0799,0.07779,0.07806,0.07968,0.0797,0.08064,0.08064,0.08093,0.0825,0.09489,0.09737,0.0842,0.08257,0.09012,0.09102,0.09084,0.09217,0.09792,0.09923,0.10848,0.11063,0.11536,0.12211,0.12508,0.10005,0.09037,0.08661,0.08557,0.09311,0.08693,0.08717,0.08812,0.0871,0.08887,0.09156,0.10567,0.11565,0.11536,0.11066,0.10848,0.09953,0.09792,0.09217,0.09061,0.09061,0.09012,0.08259,0.08663,0.09906,0.08829,0.08319,0.08152,0.08073,0.081,0.08011,0.07928,0.07857,0.07857,0.0799,0.0799,0.0799,0.08032,0.08032,0.08057,0.08067,0.08182,0.0822,0.08359,0.08359,0.08439,0.08359,0.08359,0.0822,0.08182,0.08067,0.08057,0.08032,0.08032,0.0799,0.0799,0.0799,0.07857,0.07857,0.07928,0.08011,0.081,0.08073,0.08152,0.08319,0.08829,0.09906,0.08663,0.08259,0.09012,0.09061,0.09061,0.09217,0.09792,0.09953,0.10848,0.11066,0.11536,0.11565,0.10567,0.09156,0.08887,0.0871,0.08812,0.08717]},TAU=Math.PI*2,C=GRID.center,cache=new Map();
+ const crownLifts=[.016,0,.032,0,.034,.051,.034,.039,.020,.017,.027];
  const smooth=(a,b,x)=>{const t=D.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
  const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
- function scalp(phi,theta,lift=0){
+ function skullRadius(phi,theta){
   const x=((phi/TAU%1)+1)%1*GRID.segments,y=D.clamp((theta-.005)/2.02,0,1)*(GRID.bands-1),i=Math.floor(x),j=Math.min(GRID.bands-2,Math.floor(y)),u=x-i,v=y-j;
   const at=(a,b)=>GRID.radii[b*GRID.segments+(a%GRID.segments)];
-  const r=(at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v+lift;
+  return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v;
+ }
+ function scalp(phi,theta,lift=0){
+  const r=skullRadius(phi,theta)+lift;
   return[C[0]+r*Math.sin(theta)*Math.sin(phi),C[1]+r*Math.cos(theta),C[2]+r*Math.sin(theta)*Math.cos(phi)];
  }
+ function direction(phi,theta){return [Math.sin(theta)*Math.sin(phi),Math.cos(theta),Math.sin(theta)*Math.cos(phi)];}
  function edge(phi,style){
   const f=Math.max(0,Math.cos(phi)),b=Math.max(0,-Math.cos(phi));
-  return 1.62-.50*f+.28*b+.016*Math.sin(phi*5)+.009*Math.sin(phi*11);
+  let margin=1.62-.50*f+.28*b+.016*Math.sin(phi*5)+.009*Math.sin(phi*11);
+  if(style===0||style===2||style===4||style===5){
+   const angle=Math.acos(Math.cos(phi));
+   // Recede over the upper ear and keep a short tapered sideburn in front of it.
+   const sideburn=(angle-1.25)/.13,aboveEar=(angle-1.58)/.24;
+   margin+=.085*(Math.exp(-sideburn*sideburn)-Math.exp(-aboveEar*aboveEar));
+  }
+  return margin;
  }
  // Longitude of the growth channel. The small turn at the crown leads into the lay of each cut.
  function sweep(phi,style){
@@ -3107,14 +3120,18 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
   if(style===4)lift=.006+top*.028+(Math.sin(phi*7+theta*10)*.003+Math.sin(phi*13-theta*5)*.002)*top;
   if(style===5)lift=.0015+smooth(.15,.64,top)*(.045+front*.008);
   if(style===6)lift=.010+top*.020+side*.008;
-  if(style===7)lift=.006+top*.027+(Math.sin(phi)<0?.009:0)*front;
+  if(style===7)lift=.006+top*.027+.009*smooth(-.26,.32,-Math.sin(phi))*front;
   if(style===8)lift=.0015+smooth(-.16,.24,-Math.sin(phi))*smooth(.05,.62,top)*.029;
   if(style===9)lift=.005+top*.012;
   if(style===10)lift=.008+top*.016+side*.006;
   if(style!==1){
+   // Azimuth is undefined at the pole. Blend the directional quiff into one continuous dome.
+   const crownLift=crownLifts[style];
+   lift=crownLift+(lift-crownLift)*smooth(0,.58,theta);
    const u=channel(phi,theta,style);
    const ridges=Math.cos(12*u+.5*Math.sin(3*u))*.65+Math.cos(19*u)*.35;
-   lift+=(style===4?.0031:.0018)*ridges*Math.sin(theta)*smooth(.02,.35,top);
+   lift+=(style===4?.0014:.00065)*ridges*Math.sin(theta)*smooth(.02,.35,top);
+   if(style!==6&&style!==10)lift=.00085+(lift-.00085)*smooth(0,.21,edge(phi,style)-theta);
   }
   return scalp(phi,theta,lift);
  }
@@ -3129,11 +3146,28 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
   if(!Number.isInteger(style)||style<0||style>10||!Number.isInteger(lod)||lod<0||lod>2)throw Error('Invalid hair style or level of detail');
   const key=style+':'+lod;if(cache.has(key))return cache.get(key);if(style===3){cache.set(key,[]);return[];}
   const base=makeWriter(),locks=makeWriter(),S=[72,48,24][lod],T=[23,16,10][lod],rows=[];
-  for(let j=0;j<=T;j++){const row=[];for(let i=0;i<=S;i++){const ph=i/S*TAU-(style===1?0:Math.PI),th=.008+(edge(ph,style)-.008)*j/T;
+  // Constant U follows a meridian from the whorl to the hairline. Slick and tied cuts
+  // converge at the back, so the texture and lock tangents run over the top together.
+  const combed=style===2||style===9;
+  const crown=norm(combed?[.055,.52,-.85]:[-.085,1,-.18]);
+  const rims=style===1?[]:Array.from({length:S+1},(_,i)=>{
+   const phi=i/S*TAU-Math.PI,theta=edge(phi,style);
+   const d=direction(phi,theta);
+   const angle=Math.acos(D.clamp(dot(d,crown),-1,1));
+   return {angle,along:norm(d.map((v,k)=>v-crown[k]*Math.cos(angle)))};
+  });
+  for(let j=0;j<=T;j++){const row=[];for(let i=0;i<=S;i++){
+   const u=i/S,v=j/T,meridian=u*TAU-Math.PI;
+   let ph=u*TAU,th=.008+(edge(ph,style)-.008)*v;
+   if(style!==1){
+    const {angle,along}=rims[i],a=angle*v;
+    const d=crown.map((c,k)=>c*Math.cos(a)+along[k]*Math.sin(a));
+    ph=Math.atan2(d[0],d[2]);th=Math.acos(D.clamp(d[1],-1,1));
+   }
    const p=surface(ph,th,style),eps=.001;
    const left=surface(ph-eps,th,style),up=surface(ph,th-eps,style);
    const dp=surface(ph+eps,th,style).map((v,k)=>v-left[k]),dt=surface(ph,th+eps,style).map((v,k)=>v-up[k]);
-   let n=norm(cross(dt,dp));if(n.reduce((s,v,k)=>s+v*(p[k]-C[k]),0)<0)n=n.map(v=>-v);row.push({p,n,uv:[style===1?i/S:(channel(ph,th,style)+Math.PI)/TAU,j/T]});}rows.push(row);}
+   let n=norm(cross(dt,dp));if(n.reduce((s,v,k)=>s+v*(p[k]-C[k]),0)<0)n=n.map(v=>-v);row.push({p,n,uv:[style===1?u:(channel(meridian,v*edge(meridian,style),style)+Math.PI)/TAU,v]});}rows.push(row);}
   for(let j=0;j<T;j++)for(let i=0;i<S;i++){const v=[rows[j][i],rows[j][i+1],rows[j+1][i+1],rows[j+1][i]];base.quad(v.map(v=>v.p),v.map(v=>v.n),v.map(v=>v.uv));}
   const styleSeed=(style+1)*3791;let seed=styleSeed;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
   // Curved 3-wide locks give a rounded cross section and a finer broken silhouette.
@@ -3148,18 +3182,34 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
    for(let j=0;j<N;j++)for(let k=0;k<2;k++){const v=[row[j][k],row[j][k+1],row[j+1][k+1],row[j+1][k]];locks.quad(v.map(v=>v.p),v.map(v=>v.n),v.map(v=>v.uv));}
   }
   if(style!==1){
-   const count=(style===6?[160,70,22]:[240,105,30])[lod];
+   const count=(style===6?[240,105,44]:[360,156,60])[lod],segments=[6,4,2][lod];
    for(let i=0;i<count;i++){
-    let phi=rand()*TAU,th=.10+rand()*(edge(phi,style)-.20),length=.20+rand()*.33;
-    if(style===5||style===8)th=.12+rand()*1.05;
-    const width=.0015+rand()*.0028,offset=(rand()-.5)*.11,arch=.0014+rand()*.0018;
+    // A nested low-discrepancy sequence samples area, not latitude, so the
+    // pole cannot accumulate guides while a neighbouring crown patch stays bare.
+    const phi=TAU*(((i+.5)*.754877666+(rand()-.5)*.015)%1);
+    const area=((i+.5)*.569840291+style*.173+(rand()-.5)*.015)%1;
+    const limit=(style===5||style===8)?1.17:edge(phi,style)-.035;
+    const theta=Math.acos(1-area*(1-Math.cos(limit)));
+    const root=direction(phi,theta);
+    const polar=dot(crown,root),distance=Math.acos(D.clamp(polar,-1,1));
+    const away=norm(root.map((v,k)=>polar*v-crown[k]));
+    const side=cross(root,away);
+    const turn=combed?-.055:.36*sweep(phi,style)+.72*Math.exp(-distance*distance/.24);
+    const tangent=norm(away.map((v,k)=>(combed?-v:v)+turn*side[k]));
+    let length=.22+.30*rand();
+    if(combed)length=Math.min(length,distance*.86);
+    else length=Math.min(length,Math.max(.035,limit-theta+.016+.014*rand()));
+    const bend=(rand()-.5)*(style===4?.068:.026);
+    const width=.00077+.00127*rand(),arch=.00033+rand()*.00075+(style===4?.0016:0);
     ribbon(t=>{
-     let ph=phi+(sweep(phi,style)*length+offset)*t;
-     let theta=th+Math.min(edge(ph,style)+.012-th,length)*t;
-     if(style===2||style===9){ph=phi+Math.sin(phi)*.19*t;theta=Math.max(.06,th+length*t*(-Math.cos(phi)));}
-     const p=surface(ph,theta,style),normal=norm(p.map((v,j)=>v-C[j]));const h=.00018+.00032*t+Math.sin(Math.PI*t)*(arch+(style===4?.004:0));
-     return p.map((v,j)=>v+normal[j]*h);
-    },width);
+     const a=t*length;
+     const d=norm(root.map((v,k)=>v*Math.cos(a)+tangent[k]*Math.sin(a)+side[k]*bend*Math.sin(Math.PI*t)));
+     const ph=Math.atan2(d[0],d[2]),th=Math.acos(D.clamp(d[1],-1,1));
+     const p=surface(ph,th,style);
+     // The root enters the underlayer and the tip settles back into the surrounding hair.
+     const h=-.00031+.00048*t+arch*Math.sin(Math.PI*t);
+     return p.map((v,k)=>v+d[k]*h);
+    },width,segments);
    }
   }
   // A nested angular sequence and separate random streams keep the same guide endpoints at all three LODs.
@@ -3293,7 +3343,33 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
   }
   return new Float32Array(mesh.out);
  }
- D.HairGeometry=Object.freeze({build,brows,browMap,scalp,surface,edge,cacheSize:()=>cache.size,styles:11});
+ // The amount of hair above the anatomical scalp controls how far volume can move it.
+ // Store radial travel and its rest-space gradient in a normalized four-byte attribute.
+ function volumeMorph(data){
+  const packed=new Int8Array(data.length/4),epsilon=.012,travelLimit=.014;
+  for(let i=0;i<data.length;i+=16){
+   const x=data[i]-C[0],y=data[i+1]-C[1],z=data[i+2]-C[2];
+   const horizontal=Math.hypot(x,z),radius=Math.hypot(horizontal,y);
+   const phi=Math.atan2(x,z),theta=Math.atan2(horizontal,y);
+   const free=radius-skullRadius(phi,theta)-.00045;
+   if(free<=0)continue;
+   const remaining=Math.exp(-.55*free/travelLimit);
+   const index=i/4;
+   packed[index]=Math.floor(127*(1-remaining));
+   if(!packed[index])continue;
+   // The artist's skull samples are bilinear. Average their slope over one
+   // small angular interval so normals remain continuous across cell edges.
+   const angular=(skullRadius(phi+epsilon,theta)-skullRadius(phi-epsilon,theta))/(2*epsilon*Math.max(.005,horizontal));
+   const polar=(skullRadius(phi,theta+epsilon)-skullRadius(phi,theta-epsilon))/(2*epsilon*radius);
+   const sinPhi=Math.sin(phi),cosPhi=Math.cos(phi),cosTheta=y/radius;
+   const gradient=[x/radius-angular*cosPhi-polar*cosTheta*sinPhi,
+                   cosTheta+polar*horizontal/radius,
+                   z/radius+angular*sinPhi-polar*cosTheta*cosPhi];
+   for(let k=0;k<3;k++)packed[index+1+k]=Math.round(127*D.clamp(.55*remaining*gradient[k],-1,1));
+  }
+  return packed;
+ }
+ D.HairGeometry=Object.freeze({build,brows,browMap,volumeMorph,scalp,surface,edge,cacheSize:()=>cache.size,styles:11});
 })(DC);
 
 
@@ -3362,7 +3438,7 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
  precision highp float;
  layout(location=0) in vec3 aPosition; layout(location=1) in vec3 aNormal; layout(location=2) in vec2 aUV;
  layout(location=3) in vec4 iPosition; layout(location=4) in vec4 iScale; layout(location=5) in vec4 iColor; layout(location=6) in vec4 iExtra;
- layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;
+ layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;layout(location=10) in vec4 aGroomMorph;
  uniform int uSkinned;uniform mat4 uBones[${D.SkinRig.bones.length}];uniform sampler2D uCrowdBones;uniform sampler2D uCharacterLooks;uniform sampler2D uCrowdDuals;uniform float uTime;
  uniform float uDaylight;uniform mat4 uVP; uniform mat4 uLightVP; uniform mat4 uReflectVP; uniform vec3 uChunkOffset;
  flat out vec4 vTraits;flat out vec4 vLook;out vec3 vSurface;out vec3 vEyeSocket;out vec3 vWorld; out vec3 vNormal; out vec3 vLocal; out vec3 vFace; out vec2 vUV; out vec4 vColor;
@@ -3527,10 +3603,14 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
    if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
    if(humanMaterial==40){float jaw=exp(-pow((position.y-1.60)/.043,2.));float xs=1.+vLook.y*.075*jaw;position.x*=xs;normal.x/=xs;position.z+=exp(-pow(position.x/.019,2.)-pow((position.y-1.645)/.029,2.))*vLook.y*.002;}
-   if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.){
-    float vol=vTraits.y,sc=1.+vol*.018,dy=vol*.009*shapeSlope(1.68,1.77,position.y);
-    normal=normalize(vec3(normal.x/sc,normal.y/(1.+dy),normal.z/sc));
-    position.x*=sc;position.z=-.012+(position.z+.012)*sc;position.y+=vol*.009*smoothstep(1.68,1.77,position.y);
+   if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.&&aGroomMorph.x>0.){
+    vec3 radial=position-vec3(0.,1.68,-.012);
+    float radius=length(radial),travel=vTraits.y*.014*aGroomMorph.x;
+    vec3 direction=radial/radius,gradient=vTraits.y*aGroomMorph.yzw;
+    // Inverse transpose of a radial offset whose length depends on local thickness.
+    vec3 correction=gradient-(travel/radius)*direction;
+    normal=normalize(normal-correction*dot(normal,direction)/(1.+dot(gradient,direction)));
+    position+=direction*travel;
    }
    if(uSkinned==2&&iExtra.w==200.&&humanMaterial==34&&dot(iColor.rgb,vec3(1.))<.12)
     adaptPupil(position,normal);
@@ -3571,6 +3651,50 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
  }`;
  const BROW_EDGE=`uniform sampler2D uBrowFibres;
  bool browGap(vec2 uv){return texture(uBrowFibres,uv).g<.44;}`;
+ // Material 46 stores U across a lock and V along its length. Material 47
+ // stores unwrapped scalp longitude and crown-to-hairline V. Keep every
+ // scalp frequency integral so the colour and silhouette meet at the seam.
+ const GROOM_SURFACE=`
+ float strandWave(float phase){
+  // Average a strand to its mean once a pixel spans a whole period.
+  float footprint=fwidth(phase);
+  return cos(6.2831853*phase)*(1.-smoothstep(.24,.85,footprint));
+ }
+ float lockPhase(vec2 uv){
+  return uv.x*13.+.31*sin(4.7*uv.y+2.8*uv.x)+.12*sin(8.1*uv.y-4.*uv.x);
+ }
+ float groomCoverage(bool locks,vec2 uv){
+  float vAA=max(.001,fwidth(uv.y));
+  if(locks){
+   float phase=lockPhase(uv);
+   float strands=strandWave(phase);
+   float group=strandWave(uv.x*3.+.19*uv.y);
+   // Small bundles of fibres end at different lengths. The tuft is fullest
+   // through its centre; the longest fibres extend beyond the neighbouring tips.
+   float end=.922+.068*strands+.028*group-.053*abs(2.*uv.x-1.);
+   float width=.447+.028*cos(10.*uv.y+3.*uv.x)+.025*strands;
+   float across=width-abs(uv.x-.5);
+   float uAA=max(.001,fwidth(uv.x));
+   return smoothstep(-uAA,uAA,across)*smoothstep(-vAA,vAA,end-uv.y);
+  }
+  float angle=6.2831853*uv.x;
+  float strand=strandWave(uv.x*337.+.53*sin(angle*29.)+.19*sin(angle*61.));
+  float tuft=strandWave(uv.x*103.+.62*sin(angle*13.)+.16*sin(angle*37.));
+  // Individual front hairs end within a narrow band. Long, regular notches
+  // in the cap are visible as teeth in an oblique portrait.
+  float end=.977+.0068*strand+.0045*tuft+.0016*strandWave(uv.x*23.);
+  return smoothstep(-vAA,vAA,end-uv.y);
+ }
+ vec2 groomPigment(bool locks,bool buzz,vec2 uv){
+  float strandPhase=locks?lockPhase(uv):uv.x*187.+.24*sin(uv.y*6.+6.2831853*uv.x*11.);
+  float groupPhase=locks?uv.x*3.+.07*sin(uv.y*4.):uv.x*57.+.20*sin(uv.y*5.+6.2831853*uv.x*7.);
+  float group=strandWave(groupPhase);
+  float fibres=.64*strandWave(strandPhase)+.36*strandWave(strandPhase*2.+.31*cos(6.2831853*groupPhase));
+  float body=.90+.14*smoothstep(.04,.80,uv.y);
+  float pigment=body+(buzz?.045:.13)*group+(buzz?.075:.22)*fibres;
+  float roughness=(buzz?.85:locks?.56:.65)-.048*group-.07*fibres;
+  return vec2(pigment,roughness);
+ }`;
  const FS=`#version 300 es
  precision highp float;
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vEyeSocket;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
@@ -3582,6 +3706,7 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
  uniform sampler2D uShadow;uniform sampler2D uReflection;uniform sampler2D uSigns;uniform float uTime;uniform float uRain;uniform float uShadowTexel;uniform int uPass;uniform int uShadows;uniform int uLightCount;
  out vec4 frag;
  ${BROW_EDGE}
+ ${GROOM_SURFACE}
  // Static batches prove that none of the detailed material paths is reachable.
  // The general program retains the original comparisons and every surface formula.
  bool detailMaterial(int material){
@@ -3612,9 +3737,14 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
   vec3 f0=mix(vec3(dielectric),albedo,metal),f=f0+(1.-f0)*pow(1.-vh,5.);
   vec3 spec=d*g*f/max(4.*nv*nl,.001);vec3 diffuse=(1.-f)*(1.-metal)*albedo/3.141593;
   if((detailMaterial(46)||detailMaterial(47))&&dot(groomTangent,groomTangent)>.5){
+   // Offset the soft coloured lobe slightly from the narrow cuticle sheen.
+   // The sign of the derivative tangent can reverse on a mirrored island;
+   // orient growth from root to tip in the material setup below.
    float ht=dot(h,groomTangent);
-   float sheen=pow(max(0.,1.-ht*ht),mix(30.,9.,rough))*nh;
-   spec=spec*.58+(vec3(.007)+sqrt(albedo)*.018)*sheen;
+   float primary=pow(max(0.,1.-ht*ht),mix(51.,22.,rough));
+   float shifted=ht+.13;
+   float secondary=pow(max(0.,1.-shifted*shifted),14.);
+   spec=spec*.22+nh*(vec3(.013)*primary+sqrt(albedo)*.033*secondary);
   }
   // Clearcoat is a separate restrained lobe, not increased base-color saturation.
   if(vMaterial==5){float ca=.08*.08;float cd=ca/(3.141593*pow(nh*nh*(ca-1.)+1.,2.));spec+=vec3(.04+.96*pow(1.-vh,5.))*min(cd,30.)*.13;}
@@ -3768,8 +3898,9 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
   if(uPass==1&&vWorld.y<.025)discard;
   bool groom=detailMaterial(42)||(detailMaterial(33)&&(vSurface.y>1.706||vSurface.z<.04));
   if(groom&&detailMaterial(42))discard;
-  if(detailMaterial(46)){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}
-  if(detailMaterial(47)&&vUV.y>.963){float cov=1.-smoothstep(.963,1.,vUV.y);vec2 q=floor(vSurface.xz*4100.)+floor(vSurface.y*3600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>cov)discard;}
+  if(detailMaterial(46)||detailMaterial(47)){
+   if(groomCoverage(detailMaterial(46),vUV)<.5)discard;
+  }
   // Render aperture removes the closed shell behind the separately articulated driver door.
   if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;
   if(detailMaterial(37)){vec2 p=(vUV-.5)*2.;float f=1.-smoothstep(.06,1.,dot(p,p));if(f<.001)discard;frag=vec4(vColor.rgb,f*f*vColor.a);return;}
@@ -3934,13 +4065,11 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
   if(detailMaterial(46)||detailMaterial(47)){
    if(!gl_FrontFacing)n=-n;
    bool locks=detailMaterial(46),buzz=vLook.z==1.;
-   vec2 uv=locks?vec2(vUV.x*13.+sin(vUV.y*4.)*.4,vUV.y*2.):vUV*vec2(185.,15.);
-   float aa=1.-smoothstep(.28,1.2,fwidth(uv.x));
-   float fibers=(noise(uv)-.5)*aa;
-   base*=.96+fibers*(buzz?.18:.32);
-   rough=(locks?.58:buzz?.88:.74)+fibers*.14;
+   vec2 hair=groomPigment(locks,buzz,vUV);
+   base*=hair.x;rough=hair.y;
    // UV-v follows root to tip. Recover its direction after skeletal and volume deformation.
    vec3 alongV=dFdx(vUV.x)*dFdy(vWorld)-dFdy(vUV.x)*dFdx(vWorld);
+   alongV*=sign(dFdx(vUV.x)*dFdy(vUV.y)-dFdy(vUV.x)*dFdx(vUV.y));
    alongV-=n*dot(n,alongV);
    float l2=dot(alongV,alongV);
    groomTangent=l2>1e-23?alongV*inversesqrt(l2):vec3(0.);
@@ -4002,7 +4131,7 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
    if(!gl_FrontFacing)n=-n;rough=.89;
    base*=.76+noise(vLocal.xz*8.+vLocal.y)*.48;
   }
-  if(detailMaterial(46)){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}if(detailMaterial(42)){float coverage=1.-smoothstep(.88,.995,vUV.y);if(hash(floor(vSurface.xz*3800.)+floor(vSurface.y*2600.))>coverage)discard;}
+  if(detailMaterial(42)){float coverage=1.-smoothstep(.88,.995,vUV.y);if(hash(floor(vSurface.xz*3800.)+floor(vSurface.y*2600.))>coverage)discard;}
   float socketCover=0.;
   if(vDetail==200.){
    if(detailMaterial(34)||detailMaterial(41))socketCover=coveredSocket(vEyeSocket.x,vEyeSocket.y,vEyeSocket.z,false);
@@ -4069,7 +4198,9 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
   frag=vec4(light/(1.+light),vMaterial==6?clamp(.18+.42*pow(1.-nv,4.),.18,.62):browOpacity);
  }`;
  const BASIC_FS=FS.replace('#version 300 es','#version 300 es\n#define DC_BASIC_MATERIALS');
- const SHADOW_FS=`#version 300 es\nprecision highp float;flat in vec4 vLook;in vec3 vSurface;in vec4 vColor;flat in int vMaterial;in vec2 vUV;${BROW_EDGE}void main(){if(vMaterial==33&&browGap(vUV))discard;if(vMaterial==47&&vUV.y>.963){float cov=1.-smoothstep(.963,1.,vUV.y);vec2 q=floor(vSurface.xz*4100.)+floor(vSurface.y*3600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>cov)discard;}bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==46){float edge=abs(vUV.x-.5)*2.;float cut=.965-.035*sin(vUV.y*27.);if(edge>cut)discard;}if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
+ const SHADOW_FS=`#version 300 es\nprecision highp float;flat in vec4 vLook;in vec3 vSurface;in vec4 vColor;flat in int vMaterial;in vec2 vUV;${BROW_EDGE}
+ ${GROOM_SURFACE}
+ void main(){if(vMaterial==33&&browGap(vUV))discard;if((vMaterial==46||vMaterial==47)&&groomCoverage(vMaterial==46,vUV)<.5)discard;bool groom=vMaterial==42||(vMaterial==33&&(vSurface.y>1.706||vSurface.z<.04));if(groom&&vMaterial==42)discard;if(vMaterial==42){float coverage=1.-smoothstep(.88,.995,vUV.y);vec2 q=floor(vSurface.xz*3800.)+floor(vSurface.y*2600.);if(fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)>coverage)discard;}if(vMaterial==5&&vColor.a<-.04&&vSurface.x<-.65&&vSurface.y>.52&&vSurface.y<1.05&&vSurface.z>-.95&&vSurface.z<.81)discard;}`;
  const SCREEN_VS=`#version 300 es
  precision highp float;out vec2 uv;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));uv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
  const SKY_FS=`#version 300 es
@@ -4611,7 +4742,7 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
     g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,this.humanTextures[key]);g.uniform1i(this.uniform(p,name),unit);
    }
   }
-  deleteMesh(m){const g=this.gl;g.deleteVertexArray(m.vao);g.deleteBuffer(m.vbo);if(m.dynamicBuffer)g.deleteBuffer(m.dynamicBuffer);for(const c of m.chunks||[])g.deleteBuffer(c.buffer);}
+  deleteMesh(m){const g=this.gl;g.deleteVertexArray(m.vao);g.deleteBuffer(m.vbo);if(m.groomMorph)g.deleteBuffer(m.groomMorph);if(m.dynamicBuffer)g.deleteBuffer(m.dynamicBuffer);for(const c of m.chunks||[])g.deleteBuffer(c.buffer);}
   createSkinMesh(data){
    const g=this.gl,vao=g.createVertexArray(),vbo=g.createBuffer();g.bindVertexArray(vao);g.bindBuffer(g.ARRAY_BUFFER,vbo);g.bufferData(g.ARRAY_BUFFER,data,g.STATIC_DRAW);
    for(const [loc,size,offset] of [[0,3,0],[1,3,12],[2,2,24],[7,4,32],[8,4,48]]){g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,size,g.FLOAT,false,64,offset);g.vertexAttribDivisor(loc,0);}
@@ -5054,7 +5185,17 @@ DC.MercadoModels={"taller":{"size":[6.5325,6.5,8.5286],"levels":[{"triangles":65
   }
   getHairParts(style,lod){
    const id=style+':'+lod;if(this.hairParts.has(id))return this.hairParts.get(id);
-   const parts=D.HairGeometry.build(style,lod).map(p=>{const key='groom_'+style+'_'+lod+'_'+p.name,m=this.createSkinMesh(p.data);m.crowd=true;this.meshes[key]=m;this.dynamic[key]=[];this.static[key]=[];return{key,name:p.name,material:p.material,vertices:p.data.length/16,color:[.03,.02,.01]};});
+   const parts=D.HairGeometry.build(style,lod).map(part=>{
+    const key='groom_'+style+'_'+lod+'_'+part.name,mesh=this.createSkinMesh(part.data);
+    if(style!==1){
+     const g=this.gl;
+     mesh.groomMorph=g.createBuffer();g.bindVertexArray(mesh.vao);
+     g.bindBuffer(g.ARRAY_BUFFER,mesh.groomMorph);g.bufferData(g.ARRAY_BUFFER,D.HairGeometry.volumeMorph(part.data),g.STATIC_DRAW);
+     g.enableVertexAttribArray(10);g.vertexAttribPointer(10,4,g.BYTE,true,0,0);
+    }
+    mesh.crowd=true;this.meshes[key]=mesh;this.dynamic[key]=[];this.static[key]=[];
+    return {key,name:part.name,material:part.material,vertices:part.data.length/16,color:[.03,.02,.01]};
+   });
    this.hairParts.set(id,parts);return parts;
   }
   updateDynamic(sim){
