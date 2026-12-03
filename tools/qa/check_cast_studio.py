@@ -91,6 +91,8 @@ def main():
     parser.add_argument('report', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     base = bpy.context.scene
+    if any(scene.frame_current != 1 for scene in bpy.data.scenes):
+        raise ValueError('A saved camera or the full cast does not open on frame 1')
     saved, framing = {}, {}
     for label in ('Nómada', 'Residente', 'Aurora'):
         crown = bpy.data.scenes['Coronilla · ' + label]

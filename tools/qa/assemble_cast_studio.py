@@ -126,7 +126,8 @@ def main():
         import_actor(args.residente.resolve(), 0, 'Residente del Mercado', 'Reposo', 6),
         import_actor(args.aurora.resolve(), .84, 'Aurora · Entallado', 'Idle procedural', 11),
     ]
-    scene.frame_set(6)
+    # Frame 6 is the existing face benchmark. The orbit opens on the first playable frame.
+    scene.frame_set(1 if args.crowns else 6)
     bpy.ops.mesh.primitive_plane_add(size=100)
     floor = bpy.context.object
     floor.name = 'Suelo'
