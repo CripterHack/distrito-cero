@@ -83,3 +83,56 @@ test('the shared brow map separates fibres at the root and tapers towards the te
  assert.ok(tip.coverage>.10&&tip.coverage<body.coverage);
  assert.ok(statistics(0,1,0,.03).coverage<.12&&statistics(0,1,.97,1).coverage<.12);
 });
+
+test('the scalp closes at a single crown point for every layered cut',()=>{
+ for(const style of [0,2,4,5,6,7,8,9,10])for(const lod of [0,1,2]){
+  const root=DC.HairGeometry.build(style,lod)[0].data,apex=new Set();
+  for(let i=0;i<root.length;i+=16)if(root[i+7]===0){
+   apex.add(Array.from(root.subarray(i,i+3)).join(','));
+  }
+  assert.equal(apex.size,1,'split crown height '+[style,lod]);
+ }
+});
+
+function crownLocks(style,lod){
+ const locks=DC.HairGeometry.build(style,lod).find(p=>p.name==='locks').data;
+ const guides=[];let current;
+ for(let i=0;i<locks.length;i+=48){
+  const points=[i,i+16,i+32];
+  if(!current || current.tip&&points.some(j=>locks[j+7]===0)){
+   current={width:0};guides.push(current);
+  }
+  for(const j of points){
+   if(locks[j+6]===.5){
+    if(locks[j+7]===0)current.root=Array.from(locks.subarray(j,j+3));
+    if(locks[j+7]===1)current.tip=Array.from(locks.subarray(j,j+3));
+   }
+   for(const k of points)if(locks[k+7]===locks[j+7]&&locks[k+6]>locks[j+6]){
+    const chord=Math.hypot(locks[k]-locks[j],locks[k+1]-locks[j+1],locks[k+2]-locks[j+2]);
+    current.width=Math.max(current.width,chord/(locks[k+6]-locks[j+6]));
+   }
+  }
+ }
+ return guides;
+}
+
+test('portrait cuts have fine separated locks within the existing crown triangle budgets',()=>{
+ for(const style of [0,2,4,5]){
+  const limits=[11952,4056,960];
+  for(let lod=0;lod<3;lod++){
+   const parts=DC.HairGeometry.build(style,lod),guides=crownLocks(style,lod);
+   assert.equal(parts.map(p=>p.name).join(','),'root,locks');
+   assert.ok(guides.length>=[320,145,42][lod],'sparse crown '+[style,lod,guides.length]);
+   assert.ok(Math.max(...guides.map(g=>g.width))<.004,'broad crown strips '+[style,lod]);
+   assert.ok(parts.reduce((n,p)=>n+p.data.length/48,0)<=limits[lod]);
+  }
+ }
+});
+
+test('slicked-back crown paths continue over the top toward the nape',()=>{
+ // Keep the upper forehead and crown. Guides beside the gathering point at the nape turn inward.
+ const guides=crownLocks(2,0).filter(g=>g.root[1]>1.735&&Math.abs(g.root[0])<.060&&g.root[2]>-.060);
+ assert.ok(guides.length>24);
+ const back=guides.filter(g=>g.root[2]-g.tip[2]>.012);
+ assert.ok(back.length/guides.length>.95,'short or folded guides at the crown');
+});
