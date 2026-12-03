@@ -240,9 +240,12 @@
    float uAA=max(.001,fwidth(uv.x));
    return smoothstep(-uAA,uAA,across)*smoothstep(-vAA,vAA,end-uv.y);
   }
-  float strand=strandWave(uv.x*143.+.18*sin(6.2831853*uv.x*9.));
-  float tuft=strandWave(uv.x*47.+.19*sin(6.2831853*uv.x*5.));
-  float end=.977+.014*strand+.009*tuft;
+  float angle=6.2831853*uv.x;
+  float strand=strandWave(uv.x*337.+.53*sin(angle*29.)+.19*sin(angle*61.));
+  float tuft=strandWave(uv.x*103.+.62*sin(angle*13.)+.16*sin(angle*37.));
+  // Individual front hairs end within a narrow band. Long, regular notches
+  // in the cap are visible as teeth in an oblique portrait.
+  float end=.977+.0068*strand+.0045*tuft+.0016*strandWave(uv.x*23.);
   return smoothstep(-vAA,vAA,end-uv.y);
  }
  vec2 groomPigment(bool locks,bool buzz,vec2 uv){
