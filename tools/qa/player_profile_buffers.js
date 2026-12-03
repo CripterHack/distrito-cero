@@ -1,13 +1,13 @@
 /* Authoring only. Read one rendered player, then evaluate the production vertex
    shader over its real VBOs in the rig's bind pose. Runs in a private page. */
-async ({preset, outfit})=>{
+async ({preset, outfit, appearance})=>{
  const D=window.DC, app=DC_APP, r=app.renderer, g=r.gl;
  app.stopFrame?.();qaStopFrames();window.requestAnimationFrame=()=>0;
  await r.humanReady;
  if(!await r.playerOutfitReady||!r.playerOutfitLoaded)throw Error('Urban garment maps did not load');
  const record=D.Appearance.presets.find(p=>p.id===preset);
  if(!record)throw Error('Unknown creator preset');
- const sim=new D.Simulation(new D.World(1337)),look={...record.look,outfit};
+ const sim=new D.Simulation(new D.World(1337)),look={...(appearance||record.look),outfit};
  sim.setIdentity(record.name,look);sim.free=true;sim.time=1;
  sim.peds.forEach(n=>n.hidden=true);r.world=sim.world;r.previewStudio=true;
  Object.assign(sim.player,{x:0,z:0,y:0,yaw:0,car:null,walk:0,moveSpeed:0});

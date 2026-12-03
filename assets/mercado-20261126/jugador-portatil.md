@@ -12,7 +12,9 @@ La ropa urbana deriva del residente generado con Higgsfield/Tripo. Las dos expor
 
 Las cejas comparten con el juego la distribución de pelos y su cobertura filtrada. La implantación y las mechas reciben pigmento y rugosidad del material nativo. El GLB se exporta con una pupila de exposición intermedia. [Mechas y línea de nacimiento en Blender](../../qa/portable-groom-v02034/README.md) · [Pupila bajo tres luces en el juego](../../qa/player-pupil-v02034/README.md).
 
-En v0.20.35 la raíz y las mechas conservan los valores intermedios de cobertura que calcula el juego en el nacimiento del pelo y en las puntas. La base ocupa un mapa de 1024 × 1024 y cada material de mechas reutiliza un mapa de 512 × 512. En glTF el eje U va de raíz a punta. Las imágenes y sus modos de repetición giran con las coordenadas para que el pigmento, la máscara y la rugosidad sigan cubriendo los mismos puntos del peinado. Los materiales incluyen tangentes MikkTSpace y la extensión opcional `KHR_materials_anisotropy` para el reflejo transversal a la fibra. Este modelo aproxima las dos contribuciones de brillo del shader del juego. Un visor con los materiales básicos de glTF conserva el color de pelo, la rugosidad y el recorte.
+En v0.20.35 la raíz y las mechas conservan los valores intermedios de cobertura que calcula el juego en el nacimiento del pelo y en las puntas. Los mapas de la raíz se hornean a 1024 × 1024 y los de las mechas a 512 × 512. En glTF el eje U va de raíz a punta. Las imágenes y sus modos de repetición giran con las coordenadas para que el pigmento, la máscara y la rugosidad sigan cubriendo los mismos puntos del peinado. Los materiales incluyen tangentes MikkTSpace y la extensión opcional `KHR_materials_anisotropy` para el reflejo transversal a la fibra. Este modelo aproxima las dos contribuciones de brillo del shader del juego. Un visor con los materiales básicos de glTF conserva el color de pelo, la rugosidad y el recorte.
+
+En el corte lateral 8 a volumen mínimo, la exportación se coteja con el conjunto de atributos que el juego enlaza a la malla. Las 9.720 esquinas de la raíz y las 33.480 del pelo coinciden con las del juego bajo la misma pose. Al desconectar el atributo de volumen, el control mide un desplazamiento de hasta 9,70 mm en la raíz y 11,13 mm en las mechas. [Medición sobre la compilación de entrega](../../qa/portable-groom-v02035/volumen.json).
 
 ## Reproducción
 
@@ -26,6 +28,7 @@ python3 build.py --check
 DC_QA_BROWSER=/usr/bin/chromium python3 tools/export_player_profiles.py --output artifacts/perfiles-jugador
 node tools/qa/validate_player_profiles.cjs artifacts/perfiles-jugador artifacts/gltf-tools/node_modules/gltf-validator index.html
 python3 tests/player_profile_export.test.py
+DC_QA_BROWSER=/usr/bin/chromium python3 tools/qa/check_export_groom_volume.py --html index.html --out artifacts/perfiles-jugador/volumen.json
 ```
 
 El directorio de destino recibe los dos GLB y un manifiesto por perfil con la huella SHA-256 del HTML y del modelo, las opciones de apariencia y los lotes de geometría de origen. Para reutilizar un rig neutral ya generado por `tools/export_current_human.py`, pasar su archivo mediante `--neutral`.
