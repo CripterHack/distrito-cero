@@ -78,10 +78,12 @@ async ({preset, outfit})=>{
    }`;
  // The new surface defines a continuous alpha. Read it independently from roughness
  // and keep shading the underlying pigment up to and across transparent edges.
- const groomCut='if(groomCoverage(detailMaterial(46),vUV)<.5)discard;';
+ const spatialGroom=fragment.includes('groomCoverage(detailMaterial(46),vUV,vSurface,vLook.z)');
+ const groomArgs=spatialGroom?'detailMaterial(46),vUV,vSurface,vLook.z':'detailMaterial(46),vUV';
+ const groomCut='if(groomCoverage('+groomArgs+')<.5)discard;';
  const directionalGroom=fragment.includes(groomCut);
  if(fragment.includes('float groomCoverage(')&&!directionalGroom)throw Error('Hair coverage bake hook changed');
- const groomRead='if(uBakeCoverage==1){frag=vec4(vec3(groomCoverage(detailMaterial(46),vUV)),1.);return;}';
+ const groomRead='if(uBakeCoverage==1){frag=vec4(vec3(groomCoverage('+groomArgs+')),1.);return;}';
  const bakeFragment=fragment.replace(groomCut,groomRead).replace('void main(){',
    'uniform int uBakeNormal;uniform int uFaceGamut;uniform int uBakeCoverage;void main(){');
  const output=normalOutput+faceOutput+'vec3 srgb=mix(base*12.92,1.055*pow(max(base,vec3(0.)),vec3(1./2.4))-.055,greaterThan(base,vec3(.0031308)));frag=vec4(srgb,max(rough,.01));return;';
@@ -131,9 +133,10 @@ async ({preset, outfit})=>{
   const part=drawn.find(p=>p.key===key),mesh=r.meshes[key],mat=part.material;
   const groom=mat===46||mat===47;
   // Every lock uses the same UV pigment and edge mask; one UV triangle avoids overdraw from stacked cards.
-  // Earlier scalp shaders read bind-space position; only those versions require the actual mesh.
-  const size=mat===41?256:mat===46||mat===47&&!directionalGroom?512:1024;
-  const square=mat>=54||mat===46||(mat===47&&directionalGroom);
+  // The temple taper and the original hairline mask both depend on the actual scalp surface.
+  const compactGroom=mat===46||(mat===47&&!directionalGroom);
+  const size=mat===41?256:compactGroom?512:1024;
+  const square=mat>=54||mat===46||(mat===47&&directionalGroom&&!spatialGroom);
   g.useProgram(bake);g.bindVertexArray(vao);
   const u=name=>g.getUniformLocation(bake,name);
   const bind=(name,slot,tex)=>{g.activeTexture(g.TEXTURE0+slot);g.bindTexture(g.TEXTURE_2D,tex);g.uniform1i(u(name),slot);};
@@ -179,7 +182,8 @@ async ({preset, outfit})=>{
   };
   const result={size,rgba:encode(data)};
   if(groom&&directionalGroom){
-   g.uniform1i(u('uBakeCoverage'),1);g.drawArrays(g.TRIANGLES,0,3);
+   g.uniform1i(u('uBakeCoverage'),1);g.clear(g.COLOR_BUFFER_BIT);
+   g.drawArrays(g.TRIANGLES,0,square?3:mesh.count);
    g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
    const coverage=new Uint8Array(size*size);
    for(let i=0;i<coverage.length;i++)coverage[i]=data[4*i];
