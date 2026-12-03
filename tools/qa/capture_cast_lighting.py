@@ -67,9 +67,9 @@ SAMPLE = """(options) => {
       if (fb !== r.scene.fb || target === gl.READ_FRAMEBUFFER || patched.length) return result
       const resident = r.dynamic.marketPed0
       if (resident.length !== 16) throw Error('Expected one native resident instance')
-      const slot = omit === 'player' ? 200 : resident[15]
+      const slot = omit === 'resident' ? resident[15] : 200
       for (const [name, mesh] of Object.entries(r.meshes)) {
-        if (!mesh.crowd) continue
+        if (!mesh.crowd || (omit === 'playerHair' && !name.startsWith('groom_'))) continue
         const instances = r.dynamic[name]
         for (let i = 0; i < instances.length; i += 16)
           if (instances[i + 15] === slot)
@@ -84,7 +84,7 @@ SAMPLE = """(options) => {
       gl.bindFramebuffer = bind
       write(false)
     }
-    if (patched.length < (omit === 'resident' ? 1 : 5)) throw Error('Incomplete actor color control')
+    if (patched.length < (omit === 'resident' ? 1 : omit === 'playerHair' ? 2 : 5)) throw Error('Incomplete actor color control')
     frame.colorControl = { hidden: omit, instances: patched.length }
   }
   const uniform = (key) => gl.getUniform(program, gl.getUniformLocation(program, key))

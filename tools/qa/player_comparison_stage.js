@@ -75,19 +75,19 @@
   }
   function camera(view, who) {
     const focus = who === 'player' ? p : ped
-    const group = who === 'group',
-      angle = view === 'threeQuarter' ? 0.61 : view === 'back' ? Math.PI : 0,
-      theta = (group ? ped.yaw : focus.yaw) + angle
-    const [distance, height, lift, fov] =
-      view === 'street' || view === 'back'
-        ? [3.36, 0.99, 0.16, 0.7]
-        : view === 'neckline'
-          ? [0.93, 1.445, 0.025, 0.54]
-          : view === 'clothes'
-            ? [1.43, 1.1, 0.035, 0.72]
-            : view === 'eyes'
-              ? [0.84, who === 'resident' ? 1.721 : 1.607, 0.012, 0.265]
-              : [0.84, who === 'resident' ? 1.704 : 1.59, 0.012, 0.54]
+    const group = who === 'group'
+    const angles = { threeQuarter: 0.61, back: Math.PI, crown: 0.79, whorl: -2.77 }
+    const theta = (group ? ped.yaw : focus.yaw) + (angles[view] || 0)
+    const street = [3.36, 0.99, 0.16, 0.7]
+    const framing = {
+      street, back: street,
+      neckline: [0.93, 1.445, 0.025, 0.54],
+      clothes: [1.43, 1.1, 0.035, 0.72],
+      eyes: [0.84, who === 'resident' ? 1.721 : 1.607, 0.012, 0.265],
+      crown: [0.68, who === 'resident' ? 1.794 : 1.68, 0.27, 0.53],
+      whorl: [0.25, 1.70, 0.63, 0.54],
+    }
+    const [distance, height, lift, fov] = framing[view] || [0.84, who === 'resident' ? 1.704 : 1.59, 0.012, 0.54]
     const x = group ? (p.x + ped.x) / 2 : focus.x,
       z = group ? (p.z + ped.z) / 2 : focus.z
     const target = [x, ground + height, z],

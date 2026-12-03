@@ -41,6 +41,18 @@ async function validateDirectory(directory, dependency, sourceHtml) {
    const pbr=material.pbrMetallicRoughness;
    assert.ok(Number.isInteger(pbr.baseColorTexture?.index),name+' needs native hair pigment and coverage');
    assert.ok(Number.isInteger(pbr.metallicRoughnessTexture?.index),name+' needs native fiber roughness');
+   if(meta.directionalGroom){
+    const model=material.extensions?.KHR_materials_anisotropy;
+    assert.ok(doc.extensionsUsed.includes('KHR_materials_anisotropy') && model?.anisotropyStrength>0);
+    assert.ok(Number.isInteger(model.anisotropyTexture?.index),'A standard viewer must receive the strand axis');
+    const geometry=doc.meshes.find(mesh=>mesh.name===name).primitives[0];
+    assert.ok(Number.isInteger(geometry.attributes.TANGENT),'Directional fibres require an authored tangent');
+    for(const info of [pbr.baseColorTexture,pbr.metallicRoughnessTexture]){
+     const sampler=doc.samplers[doc.textures[info.index].sampler];
+     assert.equal(sampler.wrapS,33071,'Clamp along the strands');
+     assert.equal(sampler.wrapT,10497,'Wrap around the scalp');
+    }
+   }
    assert.equal(material.alphaMode,'MASK');assert.equal(material.alphaCutoff,.5);assert.equal(material.doubleSided,true);
   }
   if (outfit === 1) {

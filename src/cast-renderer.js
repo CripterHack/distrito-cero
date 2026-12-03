@@ -48,7 +48,17 @@
   }
   getHairParts(style,lod){
    const id=style+':'+lod;if(this.hairParts.has(id))return this.hairParts.get(id);
-   const parts=D.HairGeometry.build(style,lod).map(p=>{const key='groom_'+style+'_'+lod+'_'+p.name,m=this.createSkinMesh(p.data);m.crowd=true;this.meshes[key]=m;this.dynamic[key]=[];this.static[key]=[];return{key,name:p.name,material:p.material,vertices:p.data.length/16,color:[.03,.02,.01]};});
+   const parts=D.HairGeometry.build(style,lod).map(part=>{
+    const key='groom_'+style+'_'+lod+'_'+part.name,mesh=this.createSkinMesh(part.data);
+    if(style!==1){
+     const g=this.gl;
+     mesh.groomMorph=g.createBuffer();g.bindVertexArray(mesh.vao);
+     g.bindBuffer(g.ARRAY_BUFFER,mesh.groomMorph);g.bufferData(g.ARRAY_BUFFER,D.HairGeometry.volumeMorph(part.data),g.STATIC_DRAW);
+     g.enableVertexAttribArray(10);g.vertexAttribPointer(10,4,g.BYTE,true,0,0);
+    }
+    mesh.crowd=true;this.meshes[key]=mesh;this.dynamic[key]=[];this.static[key]=[];
+    return {key,name:part.name,material:part.material,vertices:part.data.length/16,color:[.03,.02,.01]};
+   });
    this.hairParts.set(id,parts);return parts;
   }
   updateDynamic(sim){

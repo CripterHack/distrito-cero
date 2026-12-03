@@ -41,6 +41,12 @@ test('mirrored tangent bases split vertices without changing any triangle attrib
 test('consistent shared corners remain indexed instead of duplicating every triangle',()=>{
  const {doc,bin}=fixture(),out=call(doc,bin,generated),p=out.document.meshes[0].primitives[0];assert.equal(out.document.accessors[p.attributes.POSITION].count,3);
 });
+test('directional hair on UV0 gets Mikk tangents even without a normal map',()=>{
+ const {doc,bin}=fixture();
+ doc.materials[0]={extensions:{KHR_materials_anisotropy:{anisotropyStrength:.6,anisotropyTexture:{index:0}}}};
+ const primitive=call(doc,bin,generated).document.meshes[0].primitives[0];
+ assert.ok(Number.isInteger(primitive.attributes.TANGENT));
+});
 test('meshes without normal maps are preserved verbatim',()=>{
  const {doc,bin}=fixture();doc.materials=[{}];const out=call(doc,bin,()=>assert.fail('unneeded generation'));
  assert.deepEqual(out.document,doc);assert.deepEqual(out.binary,bin);

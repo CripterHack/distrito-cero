@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Cabello del jugador · v0.20.35
+
+Las guías, la superficie de la raíz y las puntas se crean a partir de la malla craneal del proyecto y se comparten con los peatones nativos. El corte corto de Nómada y el peinado de Aurora se revisan junto al civil original de Higgsfield/Tripo. [Procedencia y referencia visual](../../specs/011-coronilla-y-mechones/README.md).
+
 ## Rostros del Mercado · v0.20.34
 
 El jugador emplea la piel Aksel CC0 de Mindfront sobre la cabeza HM08 de MakeHuman. El civil y la ropa urbana proceden del residente de Distrito Cero generado con Higgsfield/Tripo. La nueva revisión recupera detalles de estas fuentes en los modelos que se dibujan en la calle. [Procedencia, comprobaciones y autoría](../../specs/010-rostros-del-mercado/README.md).

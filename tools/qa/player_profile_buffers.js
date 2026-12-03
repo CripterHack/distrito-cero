@@ -1,13 +1,13 @@
 /* Authoring only. Read one rendered player, then evaluate the production vertex
    shader over its real VBOs in the rig's bind pose. Runs in a private page. */
-async ({preset, outfit})=>{
+async ({preset, outfit, appearance})=>{
  const D=window.DC, app=DC_APP, r=app.renderer, g=r.gl;
  app.stopFrame?.();qaStopFrames();window.requestAnimationFrame=()=>0;
  await r.humanReady;
  if(!await r.playerOutfitReady||!r.playerOutfitLoaded)throw Error('Urban garment maps did not load');
  const record=D.Appearance.presets.find(p=>p.id===preset);
  if(!record)throw Error('Unknown creator preset');
- const sim=new D.Simulation(new D.World(1337)),look={...record.look,outfit};
+ const sim=new D.Simulation(new D.World(1337)),look={...(appearance||record.look),outfit};
  sim.setIdentity(record.name,look);sim.free=true;sim.time=1;
  sim.peds.forEach(n=>n.hidden=true);r.world=sim.world;r.previewStudio=true;
  Object.assign(sim.player,{x:0,z:0,y:0,yaw:0,car:null,walk:0,moveSpeed:0});
@@ -76,12 +76,22 @@ async ({preset, outfit})=>{
      float above=peak-.90;
      base*=(.90+.10*above/(.10+above))/peak;
    }`;
+ // The new surface defines a continuous alpha. Read it independently from roughness
+ // and keep shading the underlying pigment up to and across transparent edges.
+ const spatialGroom=fragment.includes('groomCoverage(detailMaterial(46),vUV,vSurface,vLook.z)');
+ const groomArgs=spatialGroom?'detailMaterial(46),vUV,vSurface,vLook.z':'detailMaterial(46),vUV';
+ const groomCut='if(groomCoverage('+groomArgs+')<.5)discard;';
+ const directionalGroom=fragment.includes(groomCut);
+ if(fragment.includes('float groomCoverage(')&&!directionalGroom)throw Error('Hair coverage bake hook changed');
+ const groomRead='if(uBakeCoverage==1){frag=vec4(vec3(groomCoverage('+groomArgs+')),1.);return;}';
+ const bakeFragment=fragment.replace(groomCut,groomRead).replace('void main(){',
+   'uniform int uBakeNormal;uniform int uFaceGamut;uniform int uBakeCoverage;void main(){');
  const output=normalOutput+faceOutput+'vec3 srgb=mix(base*12.92,1.055*pow(max(base,vec3(0.)),vec3(1./2.4))-.055,greaterThan(base,vec3(.0031308)));frag=vec4(srgb,max(rough,.01));return;';
  const uvVertex=vertexSource.replace('void main(){','layout(location=9) in vec2 aChart;uniform int uBakeMode;uniform vec4 uDisc;void main(){')
   .replace(position,`if(uBakeMode==1){vUV=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));}
    if(uBakeMode==2)vUV=(vec2(abs(vSurface.x),vSurface.y)-uDisc.xy)*uDisc.zw;
    gl_Position=vec4((uBakeMode==3?aChart:vUV)*2.-1.,0.,1.);`);
- for(const [type,src] of [[g.VERTEX_SHADER,uvVertex],[g.FRAGMENT_SHADER,fragment.replace('void main(){','uniform int uBakeNormal;uniform int uFaceGamut;void main(){').replace(beforeLight,output+beforeLight)]]){
+ for(const [type,src] of [[g.VERTEX_SHADER,uvVertex],[g.FRAGMENT_SHADER,bakeFragment.replace(beforeLight,output+beforeLight)]]){
   const shader=g.createShader(type);g.shaderSource(shader,src);g.compileShader(shader);
   if(!g.getShaderParameter(shader,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(shader));g.attachShader(bake,shader);
  }
@@ -98,6 +108,15 @@ async ({preset, outfit})=>{
  }
  const framebuffer=g.createFramebuffer(),target=g.createTexture();
  const fittedCharts=new Map();
+ // Reproduce the optional signed-byte crown volume binding on this private VAO.
+ function bindGroomMorph(mesh){
+  if(mesh.groomMorph){
+   g.bindBuffer(g.ARRAY_BUFFER,mesh.groomMorph);g.enableVertexAttribArray(10);
+   g.vertexAttribPointer(10,4,g.BYTE,true,0,0);
+  }else{
+   g.disableVertexAttribArray(10);g.vertexAttrib4f(10,0,0,0,0);
+  }
+ }
  window.readProfileBrow=()=>{
   if(!D.HairGeometry.browMap)return null;
   const {width,height,pixels}=D.HairGeometry.browMap();
@@ -114,8 +133,10 @@ async ({preset, outfit})=>{
   const part=drawn.find(p=>p.key===key),mesh=r.meshes[key],mat=part.material;
   const groom=mat===46||mat===47;
   // Every lock uses the same UV pigment and edge mask; one UV triangle avoids overdraw from stacked cards.
-  // The scalp cutout also reads the underlying position, so render its real mesh.
-  const size=mat===41?256:groom?512:1024,square=mat>=54||mat===46;
+  // The temple taper and the original hairline mask both depend on the actual scalp surface.
+  const compactGroom=mat===46||(mat===47&&!directionalGroom);
+  const size=mat===41?256:compactGroom?512:1024;
+  const square=mat>=54||mat===46||(mat===47&&directionalGroom&&!spatialGroom);
   g.useProgram(bake);g.bindVertexArray(vao);
   const u=name=>g.getUniformLocation(bake,name);
   const bind=(name,slot,tex)=>{g.activeTexture(g.TEXTURE0+slot);g.bindTexture(g.TEXTURE_2D,tex);g.uniform1i(u(name),slot);};
@@ -125,12 +146,13 @@ async ({preset, outfit})=>{
    bind(name,12+i,r.playerOutfitTextures[i]);
   const fitted=fittedCharts.get(key);
   g.uniform1i(u('uBakeMode'),fitted?3:square?1:mat===41?2:0);
-  g.uniform1i(u('uBakeNormal'),normal?1:0);
+  g.uniform1i(u('uBakeNormal'),normal?1:0);g.uniform1i(u('uBakeCoverage'),0);
   g.uniform1i(u('uSkinned'),fitted||groom?2:0);g.uniform1i(u('uCrowdDuals'),8);g.uniform1i(u('uCharacterLooks'),9);
   if(fitted){g.bindBuffer(g.ARRAY_BUFFER,fitted.chart);g.enableVertexAttribArray(9);g.vertexAttribPointer(9,2,g.UNSIGNED_SHORT,true,0,0);}
   else g.disableVertexAttribArray(9);
   if(mat===41)g.uniform4fv(u('uDisc'),irisBounds[key]);
   g.uniform3f(u('uEye'),0,1.65,.65);g.uniform1f(u('uTime'),1);
+  bindGroomMorph(mesh);
   g.vertexAttrib4f(4,1,1,1,mat);g.vertexAttrib4f(5,...part.color,0);
   g.bindBuffer(g.ARRAY_BUFFER,mesh.vbo);
   for(const [loc,size,offset] of [[0,3,0],[1,3,12],[2,2,24],[7,4,32],[8,4,48]])
@@ -154,14 +176,27 @@ async ({preset, outfit})=>{
   g.uniform1i(u('uFaceGamut'),faceGamut);
   g.drawArrays(g.TRIANGLES,0,square?3:mesh.count);
   g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
+  const encode=values=>{
+   let bytes='';for(let i=0;i<values.length;i+=8192)bytes+=String.fromCharCode(...values.subarray(i,i+8192));
+   return btoa(bytes);
+  };
+  const result={size,rgba:encode(data)};
+  if(groom&&directionalGroom){
+   g.uniform1i(u('uBakeCoverage'),1);g.clear(g.COLOR_BUFFER_BIT);
+   g.drawArrays(g.TRIANGLES,0,square?3:mesh.count);
+   g.readPixels(0,0,size,size,g.RGBA,g.UNSIGNED_BYTE,data);
+   const coverage=new Uint8Array(size*size);
+   for(let i=0;i<coverage.length;i++)coverage[i]=data[4*i];
+   result.coverage=encode(coverage);
+  }
   if(g.getError()!==g.NO_ERROR)throw Error('UV material bake failed '+key);
   g.bindFramebuffer(g.FRAMEBUFFER,null);g.useProgram(program);
-  let bytes='';for(let i=0;i<data.length;i+=8192)bytes+=String.fromCharCode(...data.subarray(i,i+8192));
-  return {size,rgba:btoa(bytes)};
+  return result;
  };
  window.readProfilePart=key=>{
   const part=drawn.find(p=>p.key===key),mesh=r.meshes[key];
   const raw=new Float32Array(mesh.count*16),fitted=new Float32Array(mesh.count*6);
+  bindGroomMorph(mesh);
   g.bindBuffer(g.ARRAY_BUFFER,mesh.vbo);g.getBufferSubData(g.ARRAY_BUFFER,0,raw);
   for(const [loc,size,start] of [[0,3,0],[1,3,12],[2,2,24],[7,4,32],[8,4,48]]){
    g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,size,g.FLOAT,false,64,start);
@@ -185,5 +220,5 @@ async ({preset, outfit})=>{
   for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));
   return btoa(text);
  };
- return {preset,look,name:record.name,outfit:D.Appearance.outfits[outfit],drawn,version:D.BuildInfo.version};
+ return {preset,look,...(directionalGroom?{directionalGroom:true}:{}),name:record.name,outfit:D.Appearance.outfits[outfit],drawn,version:D.BuildInfo.version};
 }
