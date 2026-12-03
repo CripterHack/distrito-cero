@@ -35,8 +35,10 @@ def compare(old, intermediate, current, out):
             scalp[stem]={'píxeles de piel visibles':int(visible.sum()),'píxeles de piel al ocultar el peinado':int(landmark.sum())}
         report[name]={'htmlSha256':doc['htmlSha256'],'parche':scalp,'huellas PNG':{key:f['pngSha256'] for key,f in doc['frames'].items()}}
     counts=[row['parche']['minimo']['píxeles de piel visibles'] for row in report.values()]
-    if counts[0]<100 or counts[1]<100 or counts[2]>=min(counts[:2])*.12:
-        raise ValueError('Expected exposed skin in both baselines and substantial recovery at minimum volume: '+str(counts))
+    if min(counts[:2])<100 or counts[2]:
+        raise ValueError('Expected exposed baseline skin and full coverage at minimum volume: '+str(counts))
+    if any(row['parche'][level]['píxeles de piel visibles'] for row in report.values() for level in ('medio','maximo')):
+        raise ValueError('Hair must cover the upper side of the scalp at medium and maximum volume')
     crop=(202,238,621,548)
     margin,gap,top,row_text=20,11,92,32
     w,h=crop[2]-crop[0],crop[3]-crop[1]
