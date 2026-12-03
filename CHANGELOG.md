@@ -1,3 +1,8 @@
+# v0.20.35 · Barrio del Mercado · 2026-12-03
+
+- Nómada y Aurora ganan mechones más finos y una coronilla cerrada. El material descompone las puntas y suaviza el reflejo según la dirección del pelo.
+- El control de volumen mide el pelo que hay sobre el cráneo para que los laterales cortos conserven su implantación al comprimir el corte.
+
 # v0.20.34 · Barrio del Mercado · 2026-12-02
 
 - El jugador recupera detalle de la piel Aksel en párpados, mejillas, nariz y labios. Las cejas siguen el relieve de la frente y dejan piel visible entre los pelos.

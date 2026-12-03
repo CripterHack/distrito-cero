@@ -1,3 +1,7 @@
+# v0.20.35 · Peinados y volumen
+
+Abre una de las visitas de Nómada o Aurora en **Mis partidas**, pulsa **Jugar** y entra en **Pausa → Editar personaje**. Gira la vista del personaje para ver el recorrido del pelo hacia la nuca. En la sección de cabello puedes cambiar el peinado y el volumen. El corte lateral permite ver cómo la parte apurada conserva su ajuste al llevar el volumen al mínimo. [Partidas de visita](../../specs/008-jugador-personalizable/partidas).
+
 # v0.20.34 · Mirada y piel en la calle
 
 Acércate al residente en la visita del Mercado y compara cuál de sus ojos recibe luz cuando cambias de lado. En **Pausa → Editar personaje** puedes alternar el tono de piel y el iris. Vuelve a la calle y usa **Luz · noche a día** para ver el diámetro de la pupila y la sombra bajo la ceja. [Partidas de visita de Nómada y Aurora](../../specs/008-jugador-personalizable/README.md).

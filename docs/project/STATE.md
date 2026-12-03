@@ -1,3 +1,9 @@
+# Candidata v0.20.35 · Cabello del reparto
+
+La revisión compara la coronilla y los laterales de los dos perfiles jugables con el civil del Mercado en la acera y en Blender. Se conserva la personalización en las visitas antiguas. [Especificación](../../specs/011-coronilla-y-mechones/README.md).
+
+## Registro anterior
+
 # Candidata v0.20.34 · Rostros del Mercado
 
 Se revisan el jugador personalizable y el residente con tres iluminaciones de calle y cámaras de retrato en Blender. El aspecto de los ojos depende de la luz de la escena y de los materiales que conserva cada modelo. [Comparaciones y reproducción](../../specs/010-rostros-del-mercado/README.md).
