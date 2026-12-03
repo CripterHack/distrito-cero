@@ -5,7 +5,7 @@
  precision highp float;
  layout(location=0) in vec3 aPosition; layout(location=1) in vec3 aNormal; layout(location=2) in vec2 aUV;
  layout(location=3) in vec4 iPosition; layout(location=4) in vec4 iScale; layout(location=5) in vec4 iColor; layout(location=6) in vec4 iExtra;
- layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;
+ layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;layout(location=10) in vec4 aGroomMorph;
  uniform int uSkinned;uniform mat4 uBones[${D.SkinRig.bones.length}];uniform sampler2D uCrowdBones;uniform sampler2D uCharacterLooks;uniform sampler2D uCrowdDuals;uniform float uTime;
  uniform float uDaylight;uniform mat4 uVP; uniform mat4 uLightVP; uniform mat4 uReflectVP; uniform vec3 uChunkOffset;
  flat out vec4 vTraits;flat out vec4 vLook;out vec3 vSurface;out vec3 vEyeSocket;out vec3 vWorld; out vec3 vNormal; out vec3 vLocal; out vec3 vFace; out vec2 vUV; out vec4 vColor;
@@ -170,10 +170,14 @@
    if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
    if(humanMaterial==40){float jaw=exp(-pow((position.y-1.60)/.043,2.));float xs=1.+vLook.y*.075*jaw;position.x*=xs;normal.x/=xs;position.z+=exp(-pow(position.x/.019,2.)-pow((position.y-1.645)/.029,2.))*vLook.y*.002;}
-   if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.){
-    float vol=vTraits.y,sc=1.+vol*.018,dy=vol*.009*shapeSlope(1.68,1.77,position.y);
-    normal=normalize(vec3(normal.x/sc,normal.y/(1.+dy),normal.z/sc));
-    position.x*=sc;position.z=-.012+(position.z+.012)*sc;position.y+=vol*.009*smoothstep(1.68,1.77,position.y);
+   if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.&&aGroomMorph.x>0.){
+    vec3 radial=position-vec3(0.,1.68,-.012);
+    float radius=length(radial),travel=vTraits.y*.014*aGroomMorph.x;
+    vec3 direction=radial/radius,gradient=vTraits.y*aGroomMorph.yzw;
+    // Inverse transpose of a radial offset whose length depends on local thickness.
+    vec3 correction=gradient-(travel/radius)*direction;
+    normal=normalize(normal-correction*dot(normal,direction)/(1.+dot(gradient,direction)));
+    position+=direction*travel;
    }
    if(uSkinned==2&&iExtra.w==200.&&humanMaterial==34&&dot(iColor.rgb,vec3(1.))<.12)
     adaptPupil(position,normal);
