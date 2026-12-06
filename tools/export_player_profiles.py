@@ -104,6 +104,13 @@ class PlayerDocument(SkinnedDocument):
             "appearance": profile["look"],
             "htmlSha256": profile["htmlSha256"],
         }
+        if profile.get("fittedRelief"):
+            self.doc["asset"]["copyright"] = (
+                "MakeHuman HM08 and adult target CC0; Aksel Skin by Mindfront CC0; "
+                "fitted clothing by Distrito Cero with crease relief adapted from the Mercado resident "
+                "generated with Higgsfield/Tripo; eyes, groom and procedural motion by Distrito Cero"
+            )
+            self.doc["extras"]["fittedRelief"] = profile["fittedRelief"]
         self.copy_rig_accessors(source, binary)
         self.face_material = copy.deepcopy(next(m for m in source["materials"] if m["name"] == "face"))
         self.face_images = []

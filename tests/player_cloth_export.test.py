@@ -1,5 +1,6 @@
 """The portable fitted garments must match their native vertex arrays corner for corner."""
 import base64
+import hashlib
 from pathlib import Path
 import sys
 import unittest
@@ -23,6 +24,9 @@ class FittedClothExport(unittest.TestCase):
             page.set_content(html.replace("<script>", "<script>" + FIX, 1), timeout=240000)
             page.wait_for_function("!!window.DC_APP", timeout=240000)
             profile = page.evaluate(reader, {"preset": "aurora", "outfit": 1})
+            donor = profile["fittedRelief"]
+            self.assertEqual(donor["source"], "assets/higgsfield-20261125/character-walk.glb")
+            self.assertEqual(hashlib.sha256((ROOT / donor["source"]).read_bytes()).hexdigest(), donor["sourceSha256"])
             garments = {p["name"]: p for p in profile["drawn"] if p["material"] in (31, 32)}
             self.assertEqual(set(garments), {"jacket", "pants"})
             for name, part in garments.items():

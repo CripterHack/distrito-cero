@@ -223,5 +223,14 @@ async ({preset, outfit, appearance})=>{
   for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));
   return btoa(text);
  };
- return {preset,look,...(directionalGroom?{directionalGroom:true}:{}),name:record.name,outfit:D.Appearance.outfits[outfit],drawn,version:D.BuildInfo.version};
+ const relief=D.FittedClothRelief;
+ let fittedRelief;
+ if(outfit===1&&relief){
+  for(const part of drawn.filter(p=>p.material===31||p.material===32))
+   if(!r.meshes[part.key].clothRelief)throw Error('Missing fitted relief stream '+part.name);
+  const {source,sourceSha256,outfitSha256}=relief;
+  fittedRelief={source,sourceSha256,outfitSha256};
+ }
+ return {preset,look,...(directionalGroom?{directionalGroom:true}:{}),...(fittedRelief?{fittedRelief}:{}),
+  name:record.name,outfit:D.Appearance.outfits[outfit],drawn,version:D.BuildInfo.version};
 }
