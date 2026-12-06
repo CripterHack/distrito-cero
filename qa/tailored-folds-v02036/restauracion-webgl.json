@@ -1,0 +1,59 @@
+{
+  "htmlSha256": "a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b",
+  "browser": "156.0.8078.79",
+  "beforeAndAfter": {
+    "channels": {
+      "hero_jacket": {
+        "corners": 48078,
+        "bytes": 192312,
+        "sha256": "0f761878f933fb8db736c4c86b322ff7334cb35cab909ce4f7eb90278d50e01d"
+      },
+      "hero_pants": {
+        "corners": 53817,
+        "bytes": 215268,
+        "sha256": "4879da548e1afcc6287a10b36b9855112382148e156cd571686cc164da87335b"
+      }
+    },
+    "scope": [
+      "hero_jacket",
+      "hero_pants"
+    ],
+    "generic": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maxAttributes": 16,
+    "error": 0,
+    "lod": [
+      [
+        "hero_jacket",
+        "hero_pants"
+      ],
+      [
+        "crowd1_jacket",
+        "crowd1_pants"
+      ],
+      [
+        "crowd1_jacket",
+        "crowd2_pants"
+      ]
+    ]
+  },
+  "oldRendererReleased": {
+    "total": 0,
+    "counts": {
+      "Buffer": 0,
+      "Texture": 0,
+      "Framebuffer": 0,
+      "Renderbuffer": 0,
+      "VertexArray": 0,
+      "Program": 0,
+      "Shader": 0
+    },
+    "disposed": true
+  },
+  "recovered": true,
+  "resumed": true
+}

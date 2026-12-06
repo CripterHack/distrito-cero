@@ -16,6 +16,8 @@ En v0.20.35 la raíz y las mechas conservan los valores intermedios de cobertura
 
 En el corte lateral 8 a volumen mínimo, la exportación se coteja con el conjunto de atributos que el juego enlaza a la malla. Las 9.720 esquinas de la raíz y las 33.480 del pelo coinciden con las del juego bajo la misma pose. Al desconectar el atributo de volumen, el control mide un desplazamiento de hasta 9,70 mm en la raíz y 11,13 mm en las mechas. [Medición sobre la compilación de entrega](../../qa/portable-groom-v02035/volumen.json).
 
+En v0.20.36 el corte entallado usa una muestra del relieve de las mangas de la chaqueta y las perneras del vaquero del residente. El exportador lee el desplazamiento y la normal de cada vértice al extraer la malla de Aurora. Los colores siguen el tinte que el jugador guarda para cada prenda. La tabla de autoría se puede cotejar con su fuente mediante `python3 tools/prepare_fitted_relief.py --check`. [Criterios del vestuario y procedencia](../../specs/012-pliegues-del-vestuario/README.md).
+
 ## Reproducción
 
 Para el corte entallado, el exportador toma el color, la rugosidad y el relieve que calcula el juego sobre la chaqueta y el pantalón. Los guarda en tres mapas de 1024 × 1024 por prenda. Cada prenda utiliza su propia distribución UV para que el tejido de la espalda o una costura de la manga ocupe su lugar en el modelo importado. El fichero `tools/data/fitted-cloth-uv.npz` guarda esas coordenadas y las huellas de las prendas de origen. Si se modifica la malla fuente, se pueden regenerar con `python3 tools/prepare_fitted_cloth_uv.py` en un entorno de autoría con `xatlas==0.0.11`. [Frente y espalda en Blender, distancias entre islas UV y reproducción](../../qa/fitted-cloth-export/README.md).

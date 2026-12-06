@@ -1,3 +1,21 @@
+# Pliegues del vestuario · v0.20.36
+
+El HTML de 13.537.085 bytes tiene SHA-256 `a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b`. En el control WebGL se activa y desactiva el relieve para leer las posiciones en reposo de las mismas dos prendas. El percentil 90 de la rodilla alcanza 6,91 mm a la izquierda y 6,31 mm a la derecha. La prueba recorre también los anclajes, las normales y la orientación de todos los triángulos. [Mediciones por zona y procedimiento](../../specs/012-pliegues-del-vestuario/README.md).
+
+Con la cámara frontal, en la muestra de codos el contraste de los pliegues pasa de 0,130 a 0,195. De lado pasa de 0,387 a 0,329 al romperse la banda horizontal. El control del centro de la chaqueta conserva sus 7.812 píxeles RGB y el encuadre separado del residente conserva sus 633.888. La luz y la pose son iguales para cada comparación. [Galería y método](../../qa/tailored-folds-v02036/README.md) · [Tintes, cortes y visita guardada](../../qa/aurora-wardrobe-v02036/README.md).
+
+Otra prueba perdió y restauró el contexto WebGL de la sesión. Los búferes de la chaqueta (192.312 bytes) y del pantalón (215.268 bytes) recuperaron sus huellas y el botón de reanudación devolvió el control al juego. [Registro de ambos búferes](../../qa/tailored-folds-v02036/restauracion-webgl.json).
+
+La prueba de autoría coteja las 48.078 esquinas de la chaqueta y las 53.817 del pantalón con los búferes que dibuja el juego. El GLB conserva los 33.965 triángulos de ambas prendas, sus pesos y sus UV. Las 33.868 caras que tenían área mantienen su orientación. Las otras 97 ya tenían área cero en v0.20.35 (44 en la chaqueta y 53 en el pantalón). En Aurora cambian los dos mapas de normales de la ropa. Los cuatro modelos editables pasan el validador de Khronos con cero errores y cero avisos. [Modelos editables y comprobación en Blender](../../qa/portable-tailoring-v02036/README.md) · [Control del exportador](../../tests/player_cloth_export.test.py) · [Integración del Mercado](https://github.com/CripterHack/distrito-cero/pull/78) · [Pruebas y revisión de v0.20.36](https://github.com/CripterHack/distrito-cero/pull/80).
+
+### Tiempo de las pruebas de navegador
+
+En la primera ejecución del PR #80, dos productores de pruebas de juego alcanzaron su límite de 1.800 s. `sight-base` registró 48 de 56 comprobaciones y `sight-revolver-reload` registró 38 de 48. Todas las comprobaciones registradas pasaron. El proceso se detuvo a mitad del siguiente caso en ambas máquinas. [Ejecución original](https://github.com/CripterHack/distrito-cero/actions/runs/47636308181).
+
+La duración de este trabajo incluye el render, las capturas y la interacción con el navegador. En v0.20.35 el mismo grupo base terminó en 1.698 s en Azure y en 1.235 s en AWS. En los primeros 516 dibujos de dos trabajos de la misma región de Azure, el render acumuló 1.222 s en v0.20.35 y 1.448 s en v0.20.36. Se utilizaron máquinas distintas. [PR anterior](https://github.com/CripterHack/distrito-cero/actions/runs/47633668301) · [Push anterior](https://github.com/CripterHack/distrito-cero/actions/runs/47636272204).
+
+## Registro anterior
+
 # Cabello del reparto · v0.20.35
 
 El HTML de 13.513.814 bytes tiene SHA-256 `63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246`. Los controles comparan el mismo perfil, la misma luz y la misma pose con y sin pelo en la acera del Mercado. En el estudio se importan los GLB y se comprueba la escena editable después de volver a abrirla. [Fotos de calle](../../qa/cast-hair-v02035/README.md) · [Volumen del corte lateral](../../qa/groom-volume-v02035/README.md) · [Movimiento y transiciones](../../qa/groom-motion-v02035/README.md) · [Coronillas en el estudio](../../qa/cast-crowns-v02035/README.md).
@@ -191,19 +209,15 @@ todas las imágenes, teclas y umbrales. `all` conserva el orden original y agreg
 los cuatro casos nuevos. La distribución usa la capacidad observada, sin cambiar
 las escenas ni asignarles una preparación más favorable.
 
-GitHub Actions reparte `sight-cross-family` entre dos ejecutores independientes.
-`sight-cross-family-first` ejecuta los primeros cinco intercambios y
-`sight-cross-family-second` los últimos cinco. Cada uno produce 22 comprobaciones
-y 45 PNG, comprueba las cinco guardas y valida que su informe identifique los
-cinco casos en orden. Ambos conservan la resolución de 820 × 680, los 60 pasos
-a 60 Hz, los límites de cada medida y el plazo de 1800 s por productor.
-Para repetir los diez casos en un solo navegador se mantiene
-`python3 -m tools.qa.run --suite sight-cross-family --headed --timeout 1800`.
+GitHub Actions ejecuta cada una de las tres particiones de `sight` en dos trabajos. Los sufijos `-first` y `-second` seleccionan mitades consecutivas de la lista que recorre la suite pública. Cada intercambio conserva su orden, resolución de 820 × 680, 60 pasos a 60 Hz, capturas y límites de aceptación. El plazo por productor sigue siendo de 1.800 s.
 
-El gate estricto de #56 se mantiene: cinco guardas canónicas por partición,
-contadas dentro de base y reportadas separadamente por las demás. La interfaz
-se comprueba después del último equipo de cada partición. HTTP no acepta estas
-suites fixture. Una partición inválida falla antes de lanzar el navegador.
+| Suite pública | Intercambios por mitad | Comprobaciones por mitad |
+| --- | --- | --- |
+| `sight-base` | 4 + 4 | 40 + 16 |
+| `sight-cross-family` | 5 + 5 | 22 + 22 |
+| `sight-revolver-reload` | 5 + 5 | 23 + 25 |
+
+`sight-base-first` incluye las acciones iniciales y las ocho poses de la suite base. Cada trabajo valida las cinco guardas del renderer, la interfaz, las entradas, el almacenamiento y los errores. La primera mitad de base cuenta las guardas dentro de sus 40 comprobaciones. Las demás las registran aparte. Cada productor verifica la interfaz después de su último intercambio. El ejecutor comprueba que el informe corresponde a las poses e intercambios de la mitad solicitada. Las tres suites completas, sus nombres y su selección con `--suite sight` siguen disponibles para trabajar en un solo equipo.
 
 ```sh
 python3 tests/qa_runner.test.py

@@ -5,7 +5,7 @@
  precision highp float;
  layout(location=0) in vec3 aPosition; layout(location=1) in vec3 aNormal; layout(location=2) in vec2 aUV;
  layout(location=3) in vec4 iPosition; layout(location=4) in vec4 iScale; layout(location=5) in vec4 iColor; layout(location=6) in vec4 iExtra;
- layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;layout(location=10) in vec4 aGroomMorph;
+ layout(location=7) in vec4 aJoints;layout(location=8) in vec4 aWeights;layout(location=10) in vec4 aGroomMorph;layout(location=11) in vec4 aClothRelief;
  uniform int uSkinned;uniform mat4 uBones[${D.SkinRig.bones.length}];uniform sampler2D uCrowdBones;uniform sampler2D uCharacterLooks;uniform sampler2D uCrowdDuals;uniform float uTime;
  uniform float uDaylight;uniform mat4 uVP; uniform mat4 uLightVP; uniform mat4 uReflectVP; uniform vec3 uChunkOffset;
  flat out vec4 vTraits;flat out vec4 vLook;out vec3 vSurface;out vec3 vEyeSocket;out vec3 vWorld; out vec3 vNormal; out vec3 vLocal; out vec3 vFace; out vec2 vUV; out vec4 vColor;
@@ -65,6 +65,20 @@
   n=normalize(cross(colY,colZ)*n.x+cross(colZ,colX)*n.y+cross(colX,colY)*n.z);
   p.x*=scale;p.z=-.010+(p.z+.010)*scale;
  }
+ // The sampled field scales a ray out from the joint. Use its complete
+ // inverse-transpose Jacobian so compressed sides receive grazing light.
+ void transferredCloth(inout vec3 p,inout vec3 n,int material){
+  if(all(equal(aClothRelief,vec4(0.))))return;
+  float k=aClothRelief.x*.23,side=sign(p.x);
+  float slope=material==31?-.125*side:0.;
+  float cx=material==31?.2538*side+(p.y-1.135)*slope:.108*side;
+  vec3 radial=vec3(p.x-cx,0.,p.z),gradient=aClothRelief.yzw*24.;
+  vec3 colX=vec3(1.+k,0.,0.)+radial*gradient.x;
+  vec3 colY=vec3(-slope*k,1.,0.)+radial*gradient.y;
+  vec3 colZ=vec3(0.,0.,1.+k)+radial*gradient.z;
+  n=normalize(cross(colY,colZ)*n.x+cross(colZ,colX)*n.y+cross(colX,colY)*n.z);
+  p+=radial*k;
+ }
  // Add ease to the player sleeve and to denim where it bunches at the
  // knee and the ankle. The interval endpoints have zero offset and slope.
  void shapePlayerGarment(inout vec3 p,inout vec3 normal,int material){
@@ -83,8 +97,11 @@
   float t=(y-low)/(high-low),bell=4.*t*(1.-t);
   float envelope=bell*bell,envelopeSlope=8.*bell*(1.-2.*t)/(high-low);
   float phase=(y-low)*frequency+p.z*30.+side*.53;
-  float fold=.69+.31*cos(phase);
-  float k=fullness*envelope*fold,phaseSlope=-fullness*envelope*.31*sin(phase);
+  // The transferred cloth now provides the local crease. Keep the mean ease
+  // of the knee and sleeve and the full original gather at the ankle.
+  float ripple=(material==32&&y<.25)?.31:.13;
+  float fold=.69+ripple*cos(phase);
+  float k=fullness*envelope*fold,phaseSlope=-fullness*envelope*ripple*sin(phase);
   float dy=fullness*envelopeSlope*fold+phaseSlope*frequency,dz=phaseSlope*30.;
   vec2 radial=p.xz-vec2(centre,0.);
   // Cofactors of the rest-space deformation Jacobian transform the lit
@@ -164,8 +181,10 @@
     normal=normalize(mix(normal,lidNormal,closure*.82));
    }
    // Bound visual volume only. Segment lengths and hand/sole contacts remain unchanged.
-   if(uSkinned==2&&iExtra.w==200.&&(humanMaterial==31||humanMaterial==32))
+   if(uSkinned==2&&iExtra.w==200.&&(humanMaterial==31||humanMaterial==32)){
+    transferredCloth(position,normal,humanMaterial);
     shapePlayerGarment(position,normal,humanMaterial);
+   }
    int fitMaterial=(humanMaterial==54||humanMaterial==55)?31:humanMaterial==56?32:humanMaterial;
    if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);

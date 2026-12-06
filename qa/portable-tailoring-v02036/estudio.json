@@ -1,0 +1,18 @@
+{
+  "manga": {
+    "width": 500,
+    "height": 440,
+    "changedPixels": 53281,
+    "overEightLevels": 10950,
+    "topLeftControlPixels": 2100,
+    "topLeftChanged": 0
+  },
+  "rodilla": {
+    "width": 500,
+    "height": 440,
+    "changedPixels": 112494,
+    "overEightLevels": 29675,
+    "topLeftControlPixels": 2100,
+    "topLeftChanged": 0
+  }
+}

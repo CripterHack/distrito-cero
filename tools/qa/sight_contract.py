@@ -2,7 +2,11 @@
 
 SIGHT_PARTITIONS = (('base', 56), ('cross-family', 44), ('revolver-reload', 48))
 # Explicit CI selections. The local 'sight' and 'all' aliases keep the complete producer.
-CI_SIGHT_PARTITIONS = (('cross-family-first', 22), ('cross-family-second', 22))
+CI_SIGHT_PARTITIONS = (
+    ('base-first', 40), ('base-second', 16),
+    ('cross-family-first', 22), ('cross-family-second', 22),
+    ('revolver-reload-first', 23), ('revolver-reload-second', 25),
+)
 SWITCH_CASES = (
     ('pistol', 'revolver', None), ('revolver', 'pistol', None),
     ('pistol', 'revolver', .46), ('revolver', 'pistol', .46),
@@ -32,6 +36,38 @@ SIGHT_GUARDS = {
 }
 
 
+def runs_base_actions(partition: str) -> bool:
+    return partition in ('all', 'base', 'base-first')
+
+
+def validate_ci_cases(report: dict, partition: str) -> None:
+    """Check the selected exchanges in the order recorded by each evidence list."""
+    expected_groups = {'switchCases': [], 'reloadSwitchCases': [], 'crossFamilyCases': []}
+    for source, target, phase in sight_cases(partition):
+        if source not in ('pistol', 'revolver') or target not in ('pistol', 'revolver'):
+            group = 'crossFamilyCases'
+        elif phase is not None:
+            group = 'reloadSwitchCases'
+        else:
+            group = 'switchCases'
+        expected_groups[group].append((source, target, phase))
+    for group, expected in expected_groups.items():
+        rows = report.get(group, [])
+        if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+            raise ValueError('Invalid sight exchange evidence: ' + group)
+        observed = [(row.get('from'), row.get('to'), row.get('reloadPhase')) for row in rows]
+        if observed != expected:
+            raise ValueError('Sight exchange evidence does not match the selected CI cases: ' + group)
+
+    poses = report.get('cases', [])
+    if not isinstance(poses, list) or not all(isinstance(row, dict) for row in poses):
+        raise ValueError('Invalid base pose evidence.')
+    expected_poses = [item+'-'+pose for item in ('pistol', 'revolver')
+                      for pose in ('neutral', 'crouch', 'up', 'down')] if runs_base_actions(partition) else []
+    if [row.get('name') for row in poses] != expected_poses:
+        raise ValueError('Base pose evidence does not match the selected CI cases.')
+
+
 def validate_sight_report(report: dict, partition: str) -> None:
     """Reject diagnostic, incomplete or mislabelled sight evidence, without retries."""
     expected = dict(SIGHT_PARTITIONS + CI_SIGHT_PARTITIONS).get(partition)
@@ -56,7 +92,9 @@ def validate_sight_report(report: dict, partition: str) -> None:
         raise ValueError('Duplicate sight check names.')
     required = set(SIGHT_GUARDS.values())
     guards = report.get('guards')
-    if partition == 'base':
+    if partition in dict(CI_SIGHT_PARTITIONS):
+        validate_ci_cases(report, partition)
+    if runs_base_actions(partition):
         if guards != [] or not required.issubset(names):
             raise ValueError('Base sight guards must occur once inside checks.')
         return
@@ -72,13 +110,6 @@ def validate_sight_report(report: dict, partition: str) -> None:
         guard_names.append(name)
     if set(guard_names) != required:
         raise ValueError('Missing, duplicate or unknown sight guard names.')
-    if partition in dict(CI_SIGHT_PARTITIONS):
-        cases = report.get('crossFamilyCases')
-        if not isinstance(cases, list) or not all(isinstance(case, dict) for case in cases):
-            raise ValueError('Missing cross-family case evidence.')
-        observed = tuple((case.get('from'), case.get('to'), case.get('reloadPhase')) for case in cases)
-        if observed != sight_cases(partition):
-            raise ValueError('Cross-family evidence does not match the selected CI cases.')
 
 
 def sight_cases(partition: str) -> tuple:
@@ -89,10 +120,11 @@ def sight_cases(partition: str) -> tuple:
         return SWITCH_CASES[:4] + SWITCH_CASES[16:18] + SWITCH_CASES[20:22]
     if partition == 'cross-family':
         return SWITCH_CASES[4:10] + SWITCH_CASES[18:19] + SWITCH_CASES[22:23] + SWITCH_CASES[24:26]
-    if partition == 'cross-family-first':
-        return sight_cases('cross-family')[:5]
-    if partition == 'cross-family-second':
-        return sight_cases('cross-family')[5:]
+    if partition in dict(CI_SIGHT_PARTITIONS):
+        parent, side = partition.rsplit('-', 1)
+        complete = sight_cases(parent)
+        middle = len(complete) // 2
+        return complete[:middle] if side == 'first' else complete[middle:]
     # Preserve existing per-partition order; distribute the four new cases
     # over existing runners without removing checks or raising their limits.
     # Keep base unchanged; append free cases to cross-family and reload exits here.

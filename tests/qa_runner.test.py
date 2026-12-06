@@ -103,27 +103,34 @@ class RunnerTests(unittest.TestCase):
         'No JavaScript or graphics exceptions or external requests',
     )
 
-    SIGHT_COUNTS={'base':56,'cross-family':44,'cross-family-first':22,
-                  'cross-family-second':22,'revolver-reload':48}
+    SIGHT_COUNTS={'base':56,'base-first':40,'base-second':16,
+                  'cross-family':44,'cross-family-first':22,'cross-family-second':22,
+                  'revolver-reload':48,'revolver-reload-first':23,'revolver-reload-second':25}
 
     def sight_report(self, partition='revolver-reload'):
         guards=[{'name':name,'pass':True} for name in self.SIGHT_GUARD_NAMES]
         count=self.SIGHT_COUNTS[partition]
         checks=[{'name':f'continuity {i}','pass':True} for i in range(count)]
-        if partition=='base':
+        if partition in ('base','base-first'):
             checks[:len(guards)]=guards
             guards=[]
         report=dict(partition=partition,checks=checks,guards=guards,
                     comparisonOnly=False,sha256=self.sha,errors=[],requests=[])
-        if partition in ('cross-family-first','cross-family-second'):
+        if partition.endswith(('-first','-second')):
             from tools.qa.sight_contract import sight_cases
-            cases=[]
+            for key in ('switchCases','reloadSwitchCases','crossFamilyCases'):
+                report[key]=[]
             for start,target,phase in sight_cases(partition):
                 case={'from':start,'to':target}
                 if phase is not None:
                     case['reloadPhase']=phase
-                cases.append(case)
-            report['crossFamilyCases']=cases
+                if {start,target}&{'rifle','smg','shotgun'}:
+                    key='crossFamilyCases'
+                else:
+                    key='switchCases' if phase is None else 'reloadSwitchCases'
+                report[key].append(case)
+            report['cases']=[{'name':item+'-'+pose} for item in ('pistol','revolver')
+                             for pose in ('neutral','crouch','up','down')] if partition=='base-first' else []
         return report
 
     def run_sight_report(self, report, partition='revolver-reload', output='run-one'):
@@ -157,6 +164,21 @@ class RunnerTests(unittest.TestCase):
             report=self.sight_report(part)
             report['guards'].pop()
             self.assertEqual(self.run_sight_report(report,part,'incomplete-'+part)['status'],'failed')
+
+    def test_new_halves_require_their_original_poses_and_exchanges(self):
+        from tools.qa.sight_contract import validate_sight_report
+        for part,field in [('base-first','cases'),('base-first','switchCases'),
+                           ('base-first','reloadSwitchCases'),('base-second','crossFamilyCases'),
+                           ('revolver-reload-first','crossFamilyCases'),('revolver-reload-second','crossFamilyCases')]:
+            with self.subTest(part=part,field=field):
+                report=self.sight_report(part)
+                report[field].reverse()
+                with self.assertRaises(ValueError):
+                    validate_sight_report(report,part)
+        report=self.sight_report('base-second')
+        report['cases']=self.sight_report('base-first')['cases']
+        with self.assertRaises(ValueError):
+            validate_sight_report(report,'base-second')
 
     def test_comparison_report_is_not_acceptance_even_with_all_checks_passed(self):
         result=run_suites(self.cfg,[self.suite(self.report_code(comparisonOnly=True))])

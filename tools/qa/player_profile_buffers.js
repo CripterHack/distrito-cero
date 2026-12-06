@@ -108,13 +108,16 @@ async ({preset, outfit, appearance})=>{
  }
  const framebuffer=g.createFramebuffer(),target=g.createTexture();
  const fittedCharts=new Map();
- // Reproduce the optional signed-byte crown volume binding on this private VAO.
- function bindGroomMorph(mesh){
-  if(mesh.groomMorph){
-   g.bindBuffer(g.ARRAY_BUFFER,mesh.groomMorph);g.enableVertexAttribArray(10);
-   g.vertexAttribPointer(10,4,g.BYTE,true,0,0);
-  }else{
-   g.disableVertexAttribArray(10);g.vertexAttrib4f(10,0,0,0,0);
+ // The private VAO must carry the same rest-space deformation as the street
+ // draw, both during transform feedback and when baking tangent-space normals.
+ function bindShapeAttributes(mesh){
+  for(const [location,buffer] of [[10,mesh.groomMorph],[11,mesh.clothRelief]]){
+   if(buffer){
+    g.bindBuffer(g.ARRAY_BUFFER,buffer);g.enableVertexAttribArray(location);
+    g.vertexAttribPointer(location,4,g.BYTE,true,0,0);
+   }else{
+    g.disableVertexAttribArray(location);g.vertexAttrib4f(location,0,0,0,0);
+   }
   }
  }
  window.readProfileBrow=()=>{
@@ -152,7 +155,7 @@ async ({preset, outfit, appearance})=>{
   else g.disableVertexAttribArray(9);
   if(mat===41)g.uniform4fv(u('uDisc'),irisBounds[key]);
   g.uniform3f(u('uEye'),0,1.65,.65);g.uniform1f(u('uTime'),1);
-  bindGroomMorph(mesh);
+  bindShapeAttributes(mesh);
   g.vertexAttrib4f(4,1,1,1,mat);g.vertexAttrib4f(5,...part.color,0);
   g.bindBuffer(g.ARRAY_BUFFER,mesh.vbo);
   for(const [loc,size,offset] of [[0,3,0],[1,3,12],[2,2,24],[7,4,32],[8,4,48]])
@@ -196,7 +199,7 @@ async ({preset, outfit, appearance})=>{
  window.readProfilePart=key=>{
   const part=drawn.find(p=>p.key===key),mesh=r.meshes[key];
   const raw=new Float32Array(mesh.count*16),fitted=new Float32Array(mesh.count*6);
-  bindGroomMorph(mesh);
+  bindShapeAttributes(mesh);
   g.bindBuffer(g.ARRAY_BUFFER,mesh.vbo);g.getBufferSubData(g.ARRAY_BUFFER,0,raw);
   for(const [loc,size,start] of [[0,3,0],[1,3,12],[2,2,24],[7,4,32],[8,4,48]]){
    g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,size,g.FLOAT,false,64,start);
@@ -220,5 +223,14 @@ async ({preset, outfit, appearance})=>{
   for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));
   return btoa(text);
  };
- return {preset,look,...(directionalGroom?{directionalGroom:true}:{}),name:record.name,outfit:D.Appearance.outfits[outfit],drawn,version:D.BuildInfo.version};
+ const relief=D.FittedClothRelief;
+ let fittedRelief;
+ if(outfit===1&&relief){
+  for(const part of drawn.filter(p=>p.material===31||p.material===32))
+   if(!r.meshes[part.key].clothRelief)throw Error('Missing fitted relief stream '+part.name);
+  const {source,sourceSha256,outfitSha256}=relief;
+  fittedRelief={source,sourceSha256,outfitSha256};
+ }
+ return {preset,look,...(directionalGroom?{directionalGroom:true}:{}),...(fittedRelief?{fittedRelief}:{}),
+  name:record.name,outfit:D.Appearance.outfits[outfit],drawn,version:D.BuildInfo.version};
 }

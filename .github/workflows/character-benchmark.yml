@@ -2,10 +2,10 @@ name: Character reference benchmark
 on:
   pull_request:
     branches: [master]
-    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
+    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
   push:
     branches: [master]
-    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
+    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
   workflow_dispatch:
     inputs:
       matrix:
@@ -97,8 +97,8 @@ jobs:
           python-version: '3.12'
       - name: Install wardrobe authoring and browser tools
         run: |
-          mapfile -t packages < <(grep -E '^(numpy|Pillow|playwright)==' requirements-dev.txt)
-          test "${#packages[@]}" = 3
+          mapfile -t packages < <(grep -E '^(numpy|scipy|Pillow|playwright)==' requirements-dev.txt)
+          test "${#packages[@]}" = 4
           python3 -m pip install "${packages[@]}"
           python3 -m playwright install --with-deps chromium
       - name: Rebuild both garment geometry and material maps
@@ -107,10 +107,12 @@ jobs:
           python3 tools/prepare_player_outfit.py artifacts/ci-wardrobe/player-outfit-data.js
           cmp src/player-outfit-data.js artifacts/ci-wardrobe/player-outfit-data.js
           python3 tools/prepare_player_outfit_maps.py --check
+          python3 tools/prepare_fitted_relief.py --check
       - name: Exercise both outfits in the player editor and save library
         run: |
           python3 tests/player_identity_browser.py --out artifacts/ci-wardrobe/identity
           python3 tests/player_tailoring.test.py --output artifacts/ci-wardrobe/tailoring
+          python3 tests/fitted_relief.test.py
       - name: Upload wardrobe frames and measurements
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

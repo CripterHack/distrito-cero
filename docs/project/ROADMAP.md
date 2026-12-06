@@ -45,7 +45,7 @@ La receta de autoría debe permitir editar superficies y pesos, no obligar a man
 
 Definir una base aprobada y un registro de decisiones visuales. Un cambio de proporción posterior necesita el mismo panel de comparación, no una sola captura favorecedora. Assets nuevos requieren licencia y autorización si implican gasto.
 
-**Salida:** especificación 002, matriz de 12 poses, cuatro proporciones y tres luces, evidencia antes/después y coste por LOD.
+La matriz de doce poses, cuatro proporciones y tres luces ya se ejecutó. Las siguientes revisiones se comparan con referencias equivalentes antes y después de cada cambio. La revisión artística del reparto y la medición del coste por nivel de detalle en hardware físico siguen abiertas. [Especificación del personaje](../../specs/002-character-benchmark/spec.md) · [Ejecución de la matriz y alcance de la revisión visual](https://github.com/CripterHack/distrito-cero/issues/5#issuecomment-5768507755).
 
 ## M3. Animación y contactos integrados
 

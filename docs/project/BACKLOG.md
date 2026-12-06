@@ -1,6 +1,6 @@
 # Backlog priorizado
 
-Estado actualizado tras los PRs #8, #9 y #10. Los resultados históricos no se suman como nuevas ejecuciones. Cada capacidad tiene una salida comprobable y las aprobaciones artísticas permanecen separadas.
+Las filas del reparto recogen el trabajo comprobado hasta v0.20.36. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
 
 | ID | Prioridad | Estado | Capacidad / salida | Dependencia |
 | :--- | :--- | :--- | :--- | :--- |
@@ -8,39 +8,39 @@ Estado actualizado tras los PRs #8, #9 y #10. Los resultados históricos no se s
 | DC-002 | P0 | accepted | Guardado HTTP y reapertura nativa; PR #9 | DC-001 |
 | DC-003 | P0 | accepted en alcance #3 | Conflicto entre páginas nativas y recuperación por copia/recarga; cuotas/corrupción conservan sus fixtures | DC-002 |
 | DC-004 | P0 | accepted en alcance #4 | Recuperación WebGL con reanudación explícita; PR #10 | DC-001 |
-| DC-005 | P1 | in-progress | Benchmark implementado; revisión artística y gates restantes pendientes | M0 |
-| DC-006 | P1 | proposed | Receta editable y correctivos de anatomía/topología/UV | DC-005 |
-| DC-007 | P1 | proposed | Materiales de manos/ojos/piel y costuras | DC-006 |
-| DC-008 | P1 | proposed | Peinados, silueta, LOD y overdraw medidos | DC-005 |
+| DC-005 | P1 | in-progress · #5 | Benchmark de cuatro complexiones y doce poses. Faltan la aceptación artística de las proporciones y el coste en hardware de referencia | M0 |
+| DC-006 | P1 | in-progress · #5 | Dos perfiles del jugador y dos niveles de detalle del residente exportables para editar mallas, UV y pesos. Falta revisar la procedencia del conjunto que se apruebe. [Modelos del reparto](ASSETS.md) | DC-005 |
+| DC-007 | P1 | in-progress · #5 | Piel, párpados y cejas contrastados en la calle. Sigue pendiente la mirada fija del residente. [Comparación de rostros](../../qa/cast-faces-v02034/README.md) | DC-006 |
+| DC-008 | P1 | in-progress · #5 | Silueta, volumen y transiciones entre mallas del pelo comprobados en el Mercado. Falta medir en GPU física el coste de las capas superpuestas. [Marcha y distancia](../../qa/groom-motion-v02035/README.md) | DC-005 |
 | DC-009 | P1 | in-progress · #6 | Contactos de falanges e índice, sin deformación de ropa ignorada | DC-006 |
 | DC-010 | P1 | in-progress · #6 | Recarga/cancelación por familia sin saltos | DC-009 |
-| DC-011 | P1 | proposed | Arranque, frenado, giro en sitio y asiento | DC-006 |
-| DC-012 | P1 | proposed | Calle patrón y coherencia de materiales/luz | DC-005 |
+| DC-011 | P1 | in-progress | El residente del Mercado frena sobre el pie de apoyo y gira en la acera. Falta validar el conjunto de transiciones, incluido el asiento. [Último paso](../../specs/007-mercado-braking/README.md) | DC-006 |
+| DC-012 | P1 | in-progress | Comparación de los materiales del jugador y del residente bajo las mismas luces en la calle del Mercado. Se compararon los pliegues de mangas y rodillas al agacharse. Falta la aprobación del conjunto con vehículos y entorno. [Vestuario del Mercado](../../specs/012-pliegues-del-vestuario/README.md) · [Reparto en la calle](../../qa/cast-lighting-v02033/README.md) | DC-005 |
 | DC-013 | P1 | proposed | Streaming por trabajos acotados y memoria | DC-001 |
 | DC-014 | P1 | proposed | Superficie común de terreno, vías, pies y colisiones | DC-013 |
 | DC-015 | P1 | proposed | Tráfico/peatones, cruces y recuperación de bloqueos | DC-014 |
 | DC-016 | P1 | proposed | Percepción policial y escape reproducible | DC-015 |
 | DC-017 | P1 | proposed | Destrucción, sonido, proxy y persistencia | DC-014 |
-| DC-018 | P1 | proposed | Vertical slice de 10–15 minutos sin saltar objetivos | DC-010–017 |
+| DC-018 | P1 | proposed · #7 | Encargo de 10–15 minutos con guardado, reanudación y playtest del recorrido completo | DC-010–017 |
 | DC-019 | P1 | proposed | Audio situacional y señales accesibles | DC-012 |
 | DC-020 | P1 | proposed | Remapeo, gamepad y auditoría táctil/teclado | DC-001 |
 | DC-021 | P1 | blocked | Benchmark de rendimiento en GPU/dispositivos físicos | Hardware identificado disponible |
 | DC-022 | P2 | blocked | Licencia global y política de contribuciones | Decisión del titular |
 | DC-023 | P2 | proposed | Beta, migraciones, sesiones largas y rollback | Gates M1–M8 |
 
-## Interpretación de los cierres
+## Seguimiento de los issues
 
-#2, #3 y #4 están cerrados para sus criterios verificados. No certifican todos los navegadores, cuotas de todo dispositivo o supervivencia al cierre del proceso. #5, #6 y #7 siguen abiertos. La primera unidad de #5 produce una referencia; no sustituye las mejoras visuales ni una aceptación artística.
+- [#5 · Personaje patrón](https://github.com/CripterHack/distrito-cero/issues/5) conserva la revisión de anatomía y materiales, la procedencia del recurso aprobado y el presupuesto por nivel de detalle. Para el siguiente defecto visual, partir de las cámaras y comparativas del [handoff](HANDOFF.md).
+- [#6 · Contactos y animación](https://github.com/CripterHack/distrito-cero/issues/6) sigue las fases de interacción y su continuidad por familia. El caso histórico de la membrana bajo el brazo de apoyo, `neutral--aim--neutral--front`, tiene diagnóstico, correctivo de pesos y capturas en [la revisión de mangas y tórax](GARMENT-BINDING.md).
+- [#7 · Vertical slice](https://github.com/CripterHack/distrito-cero/issues/7) mantiene los criterios del encargo jugable, las decisiones al guardar y reanudar, el playtest y la medición en el equipo de referencia.
 
-## Siguiente defecto acotado
-
-Reproducir `neutral--aim--neutral--front` del benchmark: deformación amplia de chaqueta bajo el brazo de apoyo, aunque el contacto de muñeca pase. Evaluar la superficie y pesos antes de cambiar anclas. El test matemático de contacto no debe esconder el problema visual.
+Los issues #2, #3 y #4 se cerraron para sus criterios de ejecución reproducible de QA, almacenamiento y recuperación gráfica, respectivamente.
 
 ## Prioridad
 
 Primero pérdida de datos/crashes, luego acciones bloqueadas y defectos visibles repetidos, después coste y variedad. No introducir más armas, biomas masivos, multijugador o física completa de pelo/tela antes de esos gates. No mezclar una migración de guardados con remodelado en el mismo PR.
 
-## Avance parcial DC-009/DC-010
+## Registro histórico de DC-009/DC-010
 
 Cuatro perfiles no pulgares y apertura visual de recarga documentados en [FINGER-CONTACTS.md](FINGER-CONTACTS.md). No cierra #6. Próxima regresión: oposición/base del pulgar, preservando las correcciones de falanges, mangas y codos.
 

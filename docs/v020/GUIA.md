@@ -1,3 +1,7 @@
+# v0.20.36 · Vestuario entallado
+
+En **Mis partidas → Importar JSON**, abre la visita de Aurora y pulsa **Jugar**. Acércate al residente del Mercado y observa las mangas y las rodillas de ambos de costado. Pulsa **X** para agacharte y ver el tejido al flexionar la pierna. En **Pausa → Editar personaje → Vestuario** puedes cambiar el corte y los dos tintes. [Partida de Aurora](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json).
+
 # v0.20.35 · Peinados y volumen
 
 Abre una de las visitas de Nómada o Aurora en **Mis partidas**, pulsa **Jugar** y entra en **Pausa → Editar personaje**. Gira la vista del personaje para ver el recorrido del pelo hacia la nuca. En la sección de cabello puedes cambiar el peinado y el volumen. El corte lateral permite ver cómo la parte apurada conserva su ajuste al llevar el volumen al mínimo. [Partidas de visita](../../specs/008-jugador-personalizable/partidas).

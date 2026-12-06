@@ -1,3 +1,9 @@
+# v0.20.36 · Vestuario entallado del jugador
+
+Las mangas y perneras del corte entallado se revisan frente al residente de Higgsfield en la acera del Mercado. La partida de Aurora conserva el aspecto del creador y permite repetir la comparación con ambos personajes en la misma luz. [Especificación del vestuario](../../specs/012-pliegues-del-vestuario/README.md).
+
+## Registro anterior
+
 # Candidata v0.20.35 · Cabello del reparto
 
 La revisión compara la coronilla y los laterales de los dos perfiles jugables con el civil del Mercado en la acera y en Blender. Se conserva la personalización en las visitas antiguas. [Especificación](../../specs/011-coronilla-y-mechones/README.md).

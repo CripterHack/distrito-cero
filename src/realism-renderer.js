@@ -41,6 +41,56 @@
   if(portrait&&(part.name==='eye'||part.name==='iris'||part.name==='pupil'))fitEyes(out,part.name);
   D.SkinRig.validate(out);return out;
  }
+ // Interpolate the two measured radial sections with a periodic cubic B-spline.
+ // Its analytic gradient supplies the normal of the displaced cloth even where
+ // a crease runs diagonally between sparse vertices in the original mesh.
+ function clothSpline(t,weight,slope){
+  const r=1-t,t2=t*t,r2=r*r;
+  weight[0]=r*r2/6;weight[1]=(4-6*t2+3*t*t2)/6;
+  weight[2]=(1+3*t+3*t2-3*t*t2)/6;weight[3]=t*t2/6;
+  slope[0]=-r2/2;slope[1]=-2*t+1.5*t2;slope[2]=.5+t-1.5*t2;slope[3]=t2/2;
+ }
+ function clothRelief(data,name){
+  const {rows,columns,parts}=D.FittedClothRelief,part=parts[name];
+  const fields=part.sides.map(s=>Int8Array.from(atob(s),c=>c.charCodeAt(0)));
+  const packed=new Int8Array(data.length/4);
+  const u=new Float64Array(4),du=new Float64Array(4),v=new Float64Array(4),dv=new Float64Array(4);
+  const vScale=(rows-1)/(part.high-part.low),uScale=columns/(2*Math.PI);
+  const byte=value=>Math.round(127*Math.max(-1,Math.min(1,value)));
+  const sleeve=name==='jacket';
+  for(let i=0;i<data.length;i+=16){
+   const x=data[i],y=data[i+1],z=data[i+2],ax=Math.abs(x);
+   if(y<=part.low||y>=part.high||(sleeve&&ax<=.166))continue;
+   const localX=ax-(part.centreX+part.centreSlope*(y-part.jointY)),radius2=localX*localX+z*z;
+   if(radius2<.0001)continue;
+   const angle=Math.atan2(z,localX)*uScale+columns,level=(y-part.low)*vScale;
+   const col=Math.floor(angle),row=Math.floor(level),field=fields[x<0?0:1];
+   clothSpline(angle-col,u,du);clothSpline(level-row,v,dv);
+   let k=0,angular=0,vertical=0;
+   for(let b=0;b<4;b++){
+    const start=Math.max(0,Math.min(row+b-1,rows-1))*columns;
+    let band=0,arc=0;
+    for(let a=0;a<4;a++){
+     const sample=field[start+(col+a-1)%columns];
+     band+=sample*u[a];arc+=sample*du[a];
+    }
+    k+=v[b]*band;angular+=v[b]*arc;vertical+=dv[b]*band;
+   }
+   // The fitted torso and sleeve touch at the underarm; fade into that seam
+   // through 45 mm of the outer panel. Cuffs and central torso stay pinned.
+   const t=sleeve?Math.min(1,(ax-.166)/.045):1,mask=t*t*(3-2*t),side=Math.sign(x);
+   const scale=.23/127;
+   const thetaSlope=angular*uScale*scale*mask/radius2;
+   const dx=side*(k*scale*6*t*(1-t)/.045-z*thetaSlope);
+   const dy=vertical*vScale*scale*mask+z*part.centreSlope*thetaSlope;
+   const dz=localX*thetaSlope;
+   const at=i/4;
+   packed[at]=byte(k/127*mask);
+   // The largest measured slope is 21.63 / m in the sleeve.
+   packed[at+1]=byte(dx/24);packed[at+2]=byte(dy/24);packed[at+3]=byte(dz/24);
+  }
+  return packed;
+ }
  class RealismRenderer extends Base{
   constructor(...args){
    super(...args);this.heroParts=[];this.heroPalette=D.SkinRig.rest();this.visuals=D.VisualGeometry.build();
@@ -49,8 +99,16 @@
     const key=map[name]||name;if(this.meshes[key])this.deleteMesh(this.meshes[key]);
     const m=this.createMesh(data);m.chunks=[];m.dynamicBuffer=this.gl.createBuffer();this.meshes[key]=m;this.static[key]=[];this.dynamic[key]=[];
    }
+   // Missing optional vertex arrays (including authoring VAOs) are neutral.
+   this.gl.vertexAttrib4f(11,0,0,0,0);
    for(const part of D.HeroAsset.parts){
     const data=decode(part),key='hero_'+part.name,m=this.createSkinMesh(data);
+    if(part.name==='jacket'||part.name==='pants'){
+     const gl=this.gl;
+     m.clothRelief=gl.createBuffer();gl.bindVertexArray(m.vao);
+     gl.bindBuffer(gl.ARRAY_BUFFER,m.clothRelief);gl.bufferData(gl.ARRAY_BUFFER,clothRelief(data,part.name),gl.STATIC_DRAW);
+     gl.enableVertexAttribArray(11);gl.vertexAttribPointer(11,4,gl.BYTE,true,0,0);
+    }
     this.meshes[key]=m;this.static[key]=[];this.dynamic[key]=[];this.heroParts.push({...part,data:undefined,key});
    }
    this.humanTextures={};this.humanTextureStatus={loaded:0,failed:0,bytes:0};this.humanReady=this.loadHumanTextures();
@@ -80,7 +138,7 @@
     g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,this.humanTextures[key]);g.uniform1i(this.uniform(p,name),unit);
    }
   }
-  deleteMesh(m){const g=this.gl;g.deleteVertexArray(m.vao);g.deleteBuffer(m.vbo);if(m.groomMorph)g.deleteBuffer(m.groomMorph);if(m.dynamicBuffer)g.deleteBuffer(m.dynamicBuffer);for(const c of m.chunks||[])g.deleteBuffer(c.buffer);}
+  deleteMesh(m){const g=this.gl;g.deleteVertexArray(m.vao);g.deleteBuffer(m.vbo);if(m.groomMorph)g.deleteBuffer(m.groomMorph);if(m.clothRelief)g.deleteBuffer(m.clothRelief);if(m.dynamicBuffer)g.deleteBuffer(m.dynamicBuffer);for(const c of m.chunks||[])g.deleteBuffer(c.buffer);}
   createSkinMesh(data){
    const g=this.gl,vao=g.createVertexArray(),vbo=g.createBuffer();g.bindVertexArray(vao);g.bindBuffer(g.ARRAY_BUFFER,vbo);g.bufferData(g.ARRAY_BUFFER,data,g.STATIC_DRAW);
    for(const [loc,size,offset] of [[0,3,0],[1,3,12],[2,2,24],[7,4,32],[8,4,48]]){g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,size,g.FLOAT,false,64,offset);g.vertexAttribDivisor(loc,0);}

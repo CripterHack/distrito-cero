@@ -11,7 +11,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 READY = "${{ !cancelled() && steps.checkout.outcome == 'success' && steps.node.outcome == 'success' && steps.python.outcome == 'success' }}"
 NODE = 'node --test tests/*.test.cjs'
-CROSS_FAMILY_JOBS = ('sight-cross-family-first', 'sight-cross-family-second')
+SIGHT_PARENTS = ('sight-base', 'sight-cross-family', 'sight-revolver-reload')
+SIGHT_JOBS = tuple(f'{parent}-{side}' for parent in SIGHT_PARENTS for side in ('first','second'))
 COMMANDS = [
     'python3 tools/refine_thenar.py --check',
     'python3 tests/thenar_contour.test.py',
@@ -103,19 +104,17 @@ class WorkflowTests(unittest.TestCase):
         matrix=re.search(r'^        group: \[(.+)\]$',self.source,re.MULTILINE)
         self.assertIsNotNone(matrix)
         groups=[name.strip() for name in matrix[1].split(',')]
-        self.assertCountEqual(groups,['handoff','sight-base',*CROSS_FAMILY_JOBS,'sight-revolver-reload','graphics'])
+        self.assertCountEqual(groups,['handoff',*SIGHT_JOBS,'graphics'])
         for full in (False,True):
             results={g:selected(g,full) for g in groups}
             self.assertEqual(results['handoff'],['handoff'])
-            self.assertEqual(results['sight-base'],['sight-base'])
-            for group in CROSS_FAMILY_JOBS:
+            for group in SIGHT_JOBS:
                 self.assertEqual(results[group],[group])
-            self.assertEqual(results['sight-revolver-reload'],['sight-revolver-reload'])
             names=[name for g in groups for name in results[g]]
             self.assertEqual(len(names),len(set(names)),'every fixture runs once')
             expected={k for k,v in SUITES.items() if v.origin=='fixture'} if full else {'handoff','longarms','sight-base','sight-cross-family','sight-revolver-reload','thenar','sidearms','thumbs','fingers','handling','optical','recovery'}
-            expected.remove('sight-cross-family')
-            expected.update(CROSS_FAMILY_JOBS)
+            expected.difference_update(SIGHT_PARENTS)
+            expected.update(SIGHT_JOBS)
             self.assertEqual(set(names),expected)
 
     def test_browser_shards_fail_independently_and_keep_their_own_evidence(self):

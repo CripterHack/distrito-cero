@@ -55,6 +55,13 @@ async function validateDirectory(directory, dependency, sourceHtml) {
    }
    assert.equal(material.alphaMode,'MASK');assert.equal(material.alphaCutoff,.5);assert.equal(material.doubleSided,true);
   }
+  if (meta.fittedRelief) {
+   assert.equal(outfit,1);
+   assert.deepEqual(doc.extras.fittedRelief,meta.fittedRelief);
+   assert.match(doc.asset.copyright,/crease relief.*Higgsfield/);
+   assert.match(meta.fittedRelief.sourceSha256,/^[0-9a-f]{64}$/);
+   assert.match(meta.fittedRelief.outfitSha256,/^[0-9a-f]{64}$/);
+  }
   if (outfit === 1) {
    const textures = new Set();
    for (const name of ['jacket','pants']) {

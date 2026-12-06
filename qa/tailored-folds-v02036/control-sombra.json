@@ -1,0 +1,43 @@
+{
+  "html": "63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246",
+  "frames": {
+    "day-con": {
+      "pngSha256": "442887d47f93ef42921510e7178b742f7d9a56f5cf0deef1783eef0ad5fd5778",
+      "registeredState": "3c50ccda7966c0f7ee1e76a1520e4c1b92225b49e956a8158c1a5fc3a978ad1e",
+      "shadows": 1
+    },
+    "day-sin": {
+      "pngSha256": "dc9d35b1ef2d0365fe4cee5f1d30571f5fec0d78b563c901973228554ff2df85",
+      "registeredState": "3c50ccda7966c0f7ee1e76a1520e4c1b92225b49e956a8158c1a5fc3a978ad1e",
+      "shadows": 0
+    },
+    "raking-con": {
+      "pngSha256": "83221c8247c7c798e17d18fbc716bfd414259e35ea3909d47bf6d418d5f06386",
+      "registeredState": "3d5e1516912892d2c5e92824d65652a47c6677648ea7c907d68ae13c43c1cace",
+      "shadows": 1
+    },
+    "raking-sin": {
+      "pngSha256": "c4dfc5e9897986425dc127108e1333dc4a2ba19aebffbbf282b9abbc736b0706",
+      "registeredState": "3d5e1516912892d2c5e92824d65652a47c6677648ea7c907d68ae13c43c1cace",
+      "shadows": 0
+    }
+  },
+  "sample": [
+    140,
+    275,
+    452,
+    452
+  ],
+  "comparison": {
+    "day": {
+      "visibleClothPixels": 47316,
+      "changedPixels": 14072,
+      "maximumChange": 43
+    },
+    "raking": {
+      "visibleClothPixels": 47288,
+      "changedPixels": 0,
+      "maximumChange": 0
+    }
+  }
+}

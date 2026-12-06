@@ -97,7 +97,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [handoff, sight-base, sight-cross-family-first, sight-cross-family-second, sight-revolver-reload, graphics]
+        group: [handoff, sight-base-first, sight-base-second, sight-cross-family-first, sight-cross-family-second, sight-revolver-reload-first, sight-revolver-reload-second, graphics]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:

@@ -1,0 +1,491 @@
+{
+  "version": "0.20.36",
+  "htmlSha256": "a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b",
+  "sourceSaveSha256": "5ebd2669fcbabef3c881f10a26602feaf7bdb933ee1e5a3c334a98364c6399dd",
+  "studioPixels": {
+    "dimensions": [
+      647,
+      532
+    ],
+    "changesInOrder": [
+      {
+        "changedPixelsAbove8": 10115,
+        "boundsXYInclusive": [
+          262,
+          156,
+          386,
+          270
+        ]
+      },
+      {
+        "changedPixelsAbove8": 9726,
+        "boundsXYInclusive": [
+          263,
+          168,
+          384,
+          421
+        ]
+      },
+      {
+        "changedPixelsAbove8": 23110,
+        "boundsXYInclusive": [
+          260,
+          150,
+          388,
+          459
+        ]
+      }
+    ],
+    "identicalRowsFromTop": 148,
+    "returnToFittedIdenticalRgbPixels": 344204,
+    "nativeFrameSha256": {
+      "calle-original": "c13a3b2c72ce9c7fd3450fa8d235f57c886ab870960f0df949f97f3d50e71e4f",
+      "calle-reabierta": "15383962c366dd63b2bcfc159e0aa95bd94be63ff1e4b42503b80631cffd8c15",
+      "chaqueta": "0f24f1d35f883a7f7ad0b4fda6d1dd36db349cc05e3ce2e14b908bc1b7182a46",
+      "entallado-otra-vez": "5d4eccb12f69658f3828d0ea6f209379dc43becc77e7dc0b286c2940454ba31f",
+      "entallado": "5d4eccb12f69658f3828d0ea6f209379dc43becc77e7dc0b286c2940454ba31f",
+      "original": "64473703f6a2260aa3830a25fac8e3f11ee1d90334039b4e744d9a310283dd4a",
+      "urbano": "7727c5a4b0a36d0d1e9201e8000a62b25a68b4f02b794422ae19c9541fa58fd8"
+    }
+  },
+  "catalogueAfterProcessRestart": "identical",
+  "commitRevisionIncrement": 1,
+  "savedProgressWithoutIdentity": "identical",
+  "distanceToMarketResidentMetres": 3.7700389169412705,
+  "frames": [
+    {
+      "name": "Aurora",
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "studio": false,
+      "current": true,
+      "checked": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "expected": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "garments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "expectedGarments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "outfitLoaded": true,
+      "grooms": [
+        "groom_2_0_locks",
+        "groom_2_0_root"
+      ],
+      "bad": [],
+      "morphs": true,
+      "maps": 3,
+      "gl": 0,
+      "mode": "play",
+      "stage": "calle-original"
+    },
+    {
+      "name": "Aurora",
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "studio": true,
+      "current": true,
+      "checked": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "expected": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "garments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "expectedGarments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "outfitLoaded": true,
+      "grooms": [
+        "groom_2_0_locks",
+        "groom_2_0_root"
+      ],
+      "bad": [],
+      "morphs": true,
+      "maps": 3,
+      "gl": 0,
+      "mode": "creator",
+      "stage": "original"
+    },
+    {
+      "name": "Aurora",
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 5,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "studio": true,
+      "current": true,
+      "checked": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "expected": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "garments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "expectedGarments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "outfitLoaded": true,
+      "grooms": [
+        "groom_2_0_locks",
+        "groom_2_0_root"
+      ],
+      "bad": [],
+      "morphs": true,
+      "maps": 3,
+      "gl": 0,
+      "mode": "creator",
+      "stage": "chaqueta"
+    },
+    {
+      "name": "Aurora",
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 5,
+        "pants": 3,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "studio": true,
+      "current": true,
+      "checked": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "expected": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "garments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "expectedGarments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "outfitLoaded": true,
+      "grooms": [
+        "groom_2_0_locks",
+        "groom_2_0_root"
+      ],
+      "bad": [],
+      "morphs": true,
+      "maps": 3,
+      "gl": 0,
+      "mode": "creator",
+      "stage": "entallado"
+    },
+    {
+      "name": "Aurora",
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 5,
+        "hair": 5,
+        "coat": 5,
+        "pants": 3,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "studio": true,
+      "current": true,
+      "checked": [
+        "face",
+        "hair",
+        "iris",
+        "playerOutfit_jacket",
+        "playerOutfit_jeans",
+        "skin"
+      ],
+      "expected": [
+        "face",
+        "hair",
+        "iris",
+        "playerOutfit_jacket",
+        "playerOutfit_jeans",
+        "skin"
+      ],
+      "garments": [
+        "playerOutfit_jacket",
+        "playerOutfit_jeans",
+        "playerOutfit_shirt",
+        "playerOutfit_shoes"
+      ],
+      "expectedGarments": [
+        "playerOutfit_jacket",
+        "playerOutfit_jeans",
+        "playerOutfit_shirt",
+        "playerOutfit_shoes"
+      ],
+      "outfitLoaded": true,
+      "grooms": [
+        "groom_2_0_locks",
+        "groom_2_0_root"
+      ],
+      "bad": [],
+      "morphs": true,
+      "maps": 3,
+      "gl": 0,
+      "mode": "creator",
+      "stage": "urbano"
+    },
+    {
+      "name": "Aurora",
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 5,
+        "pants": 3,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "studio": true,
+      "current": true,
+      "checked": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "expected": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "garments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "expectedGarments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "outfitLoaded": true,
+      "grooms": [
+        "groom_2_0_locks",
+        "groom_2_0_root"
+      ],
+      "bad": [],
+      "morphs": true,
+      "maps": 3,
+      "gl": 0,
+      "mode": "creator",
+      "stage": "entallado-otra-vez"
+    },
+    {
+      "name": "Aurora",
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 5,
+        "pants": 3,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "studio": false,
+      "current": true,
+      "checked": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "expected": [
+        "face",
+        "hair",
+        "iris",
+        "jacket",
+        "pants",
+        "skin"
+      ],
+      "garments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "expectedGarments": [
+        "jacket",
+        "metal",
+        "pants",
+        "rubber",
+        "sole"
+      ],
+      "outfitLoaded": true,
+      "grooms": [
+        "groom_2_0_locks",
+        "groom_2_0_root"
+      ],
+      "bad": [],
+      "morphs": true,
+      "maps": 3,
+      "gl": 0,
+      "mode": "play",
+      "stage": "calle-reabierta"
+    }
+  ],
+  "runtimeErrors": [],
+  "externalRequests": []
+}
