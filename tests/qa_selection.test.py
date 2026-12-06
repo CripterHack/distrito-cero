@@ -58,27 +58,34 @@ class SelectionTests(unittest.TestCase):
             ('tests/sidearm_sight_browser.py','--partition','cross-family'),
             ('tests/sidearm_sight_browser.py','--partition','revolver-reload')])
 
-    def test_explicit_ci_halves_keep_all_local_cross_family_cases_in_order(self):
+    def test_ci_halves_cover_each_public_sight_suite_in_order(self):
         from tools.qa.sight_contract import sight_cases
-        parts=('cross-family-first','cross-family-second')
-        complete=sight_cases('cross-family')
         local_all={s.name for s in select_suites(['all'],'fixture')}
         local_sight={s.name for s in select_suites(['sight'],'fixture')}
-        for index,part in enumerate(parts):
-            with self.subTest(part=part):
-                suite_name='sight-'+part
-                suite,=select_suites([suite_name],'fixture')
-                self.assertEqual(suite.command,('tests/sidearm_sight_browser.py','--partition',part))
-                self.assertEqual(suite.report,'qa/v020/sidearm-sight-'+part+'.json')
-                cases=sight_cases(part)
-                self.assertEqual(cases,complete[index*5:index*5+5])
-                self.assertEqual(suite.expected_checks,sum(4+(phase is not None) for _,_,phase in cases))
-                self.assertEqual(suite.expected_checks,22)
-                self.assertNotIn(suite_name,local_all|local_sight)
-                with self.assertRaises(ValueError):select_suites([suite_name],'http')
-                for overlapping in ('all','sight','sight-cross-family'):
-                    with self.assertRaises(ValueError):select_suites([overlapping,suite_name],'fixture')
-        self.assertEqual(sight_cases(parts[0])+sight_cases(parts[1]),complete)
+        for parent, counts in [('base',(40,16)),('cross-family',(22,22)),('revolver-reload',(23,25))]:
+            complete=sight_cases(parent)
+            combined=()
+            for side, count in zip(('first','second'),counts):
+                part=parent+'-'+side
+                with self.subTest(part=part):
+                    suite_name='sight-'+part
+                    suite,=select_suites([suite_name],'fixture')
+                    self.assertEqual(suite.command,('tests/sidearm_sight_browser.py','--partition',part))
+                    self.assertEqual(suite.report,'qa/v020/sidearm-sight-'+part+'.json')
+                    cases=sight_cases(part)
+                    self.assertEqual(len(cases),len(complete)//2)
+                    self.assertEqual(suite.expected_checks,count)
+                    exchange_checks=sum(3+(phase is not None)+bool({source,target}&{'rifle','smg','shotgun'})
+                                        for source,target,phase in cases)
+                    self.assertEqual(count,exchange_checks+(26 if part=='base-first' else 0))
+                    self.assertFalse(set(cases)&set(combined))
+                    combined+=cases
+                    self.assertNotIn(suite_name,local_all|local_sight)
+                    with self.assertRaises(ValueError):select_suites([suite_name],'http')
+                    for overlapping in ('all','sight','sight-'+parent):
+                        with self.assertRaises(ValueError):select_suites([overlapping,suite_name],'fixture')
+            self.assertEqual(combined,complete)
+            self.assertEqual(sum(counts),select_suites(['sight-'+parent],'fixture')[0].expected_checks)
 
     def test_sight_partitions_reject_native_mode_and_unknown_names(self):
         from tools.qa.run import SUITES

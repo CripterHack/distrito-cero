@@ -209,19 +209,15 @@ todas las imágenes, teclas y umbrales. `all` conserva el orden original y agreg
 los cuatro casos nuevos. La distribución usa la capacidad observada, sin cambiar
 las escenas ni asignarles una preparación más favorable.
 
-GitHub Actions reparte `sight-cross-family` entre dos ejecutores independientes.
-`sight-cross-family-first` ejecuta los primeros cinco intercambios y
-`sight-cross-family-second` los últimos cinco. Cada uno produce 22 comprobaciones
-y 45 PNG, comprueba las cinco guardas y valida que su informe identifique los
-cinco casos en orden. Ambos conservan la resolución de 820 × 680, los 60 pasos
-a 60 Hz, los límites de cada medida y el plazo de 1800 s por productor.
-Para repetir los diez casos en un solo navegador se mantiene
-`python3 -m tools.qa.run --suite sight-cross-family --headed --timeout 1800`.
+GitHub Actions ejecuta cada una de las tres particiones de `sight` en dos trabajos. Los sufijos `-first` y `-second` seleccionan mitades consecutivas de la lista que recorre la suite pública. Cada intercambio conserva su orden, resolución de 820 × 680, 60 pasos a 60 Hz, capturas y límites de aceptación. El plazo por productor sigue siendo de 1.800 s.
 
-El gate estricto de #56 se mantiene: cinco guardas canónicas por partición,
-contadas dentro de base y reportadas separadamente por las demás. La interfaz
-se comprueba después del último equipo de cada partición. HTTP no acepta estas
-suites fixture. Una partición inválida falla antes de lanzar el navegador.
+| Suite pública | Intercambios por mitad | Comprobaciones por mitad |
+| --- | --- | --- |
+| `sight-base` | 4 + 4 | 40 + 16 |
+| `sight-cross-family` | 5 + 5 | 22 + 22 |
+| `sight-revolver-reload` | 5 + 5 | 23 + 25 |
+
+`sight-base-first` incluye las acciones iniciales y las ocho poses de la suite base. Cada trabajo valida las cinco guardas del renderer, la interfaz, las entradas, el almacenamiento y los errores. La primera mitad de base cuenta las guardas dentro de sus 40 comprobaciones. Las demás las registran aparte. Cada productor verifica la interfaz después de su último intercambio. El ejecutor comprueba que el informe corresponde a las poses e intercambios de la mitad solicitada. Las tres suites completas, sus nombres y su selección con `--suite sight` siguen disponibles para trabajar en un solo equipo.
 
 ```sh
 python3 tests/qa_runner.test.py

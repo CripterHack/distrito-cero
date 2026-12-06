@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import argparse,hashlib,json,os,sys,platform
 R=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(R))
-from tools.qa.sight_contract import CI_SIGHT_PARTITIONS,SIGHT_PARTITIONS,SIGHT_GUARDS,sight_cases
+from tools.qa.sight_contract import CI_SIGHT_PARTITIONS,SIGHT_PARTITIONS,SIGHT_GUARDS,runs_base_actions,sight_cases
 from tools.qa.sight_timing import SightTiming
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--partition',choices=['all',*(p for p,_ in SIGHT_PARTITIONS+CI_SIGHT_PARTITIONS)],default='all')
@@ -14,7 +14,7 @@ partition=parser.parse_args().partition
 # Reject invalid selection before optional browser imports or artifact writes.
 from playwright.sync_api import sync_playwright
 from qa_support import launch_options
-base=partition in ('all','base')
+base=runs_base_actions(partition)
 suffix='' if partition=='all' else '-'+partition
 O=Path(os.environ.get('DC_SIGHT_OUTPUT',str(R/('qa/v020/sight'+suffix if os.environ.get('DC_QA_RUN_ID') else 'artifacts/sight'+suffix+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')))))
 O.mkdir(parents=True,exist_ok=False)
@@ -129,7 +129,6 @@ try:
     timing.browser(p.evaluate('DC_SIGHT_TIMING.snapshot()'))
   with timing.section('ui-guards'):
    # Keep the original final UI guards after the last exchange of EACH partition.
-   # Cross-family ends with rifle and this extended shard with SMG; both need final UI guards.
    css.evaluate('(e)=>e.remove()');timing.call('evaluate',p.evaluate,'DC_APP.setMode("play")');timing.call('key',p.keyboard.press,'Tab');timing.call('wait_for_function',p.wait_for_function,'DC_APP.mode==="arsenal"')
    guard(SIGHT_GUARDS['selector'],timing.call('evaluate',p.evaluate,'getComputedStyle(document.getElementById("arsenal")).backgroundColor.startsWith("rgba")&&!DC_APP.sim.equipment.trigger'))
    timing.call('key',p.keyboard.press,'Escape');guard(SIGHT_GUARDS['inputs'],timing.call('evaluate',p.evaluate,'!DC_APP.sim.equipment.trigger&&!DC_APP.sim.equipment.aiming&&DC_APP.sim.equipment.charge===0'))

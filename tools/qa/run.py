@@ -56,7 +56,9 @@ SUITES={
 }
 
 def select_suites(names, origin):
-    if CI_SIGHT_SUITES.keys() & set(names) and {'all', 'sight', 'sight-cross-family'}.intersection(names):
+    selected_halves = CI_SIGHT_SUITES.keys() & set(names)
+    parents = {name.rsplit('-', 1)[0] for name in selected_halves}
+    if selected_halves and (parents | {'all', 'sight'}).intersection(names):
         raise ValueError('Choose the complete sight suite or its CI partitions separately.')
     # Compatibility alias expands to disjoint producers before deduplication.
     names = [part for name in names for part in
