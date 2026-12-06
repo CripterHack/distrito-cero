@@ -1,3 +1,7 @@
+# v0.20.36 · Barrio del Mercado · 2026-12-06
+
+- El corte entallado del jugador incorpora el relieve de mangas y perneras del residente en los hombros, codos y rodillas. Se puede examinar al caminar y al agacharse en la visita de Aurora al Mercado.
+
 # v0.20.35 · Barrio del Mercado · 2026-12-03
 
 - Nómada y Aurora ganan mechones más finos y una coronilla cerrada. El material descompone las puntas y suaviza el reflejo según la dirección del pelo.

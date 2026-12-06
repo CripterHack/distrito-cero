@@ -1,6 +1,6 @@
 # Backlog priorizado
 
-Las filas del reparto recogen el trabajo comprobado hasta v0.20.35. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
+Las filas del reparto recogen el trabajo comprobado hasta v0.20.36. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
 
 | ID | Prioridad | Estado | Capacidad / salida | Dependencia |
 | :--- | :--- | :--- | :--- | :--- |
@@ -15,7 +15,7 @@ Las filas del reparto recogen el trabajo comprobado hasta v0.20.35. La columna d
 | DC-009 | P1 | in-progress · #6 | Contactos de falanges e índice, sin deformación de ropa ignorada | DC-006 |
 | DC-010 | P1 | in-progress · #6 | Recarga/cancelación por familia sin saltos | DC-009 |
 | DC-011 | P1 | in-progress | El residente del Mercado frena sobre el pie de apoyo y gira en la acera. Falta validar el conjunto de transiciones, incluido el asiento. [Último paso](../../specs/007-mercado-braking/README.md) | DC-006 |
-| DC-012 | P1 | in-progress | Comparación de los materiales del jugador y del residente bajo las mismas luces en la calle del Mercado. Falta la aprobación del conjunto con vehículos y entorno. [Reparto en la calle](../../qa/cast-lighting-v02033/README.md) | DC-005 |
+| DC-012 | P1 | in-progress | Comparación de los materiales del jugador y del residente bajo las mismas luces en la calle del Mercado. Se compararon los pliegues de mangas y rodillas al agacharse. Falta la aprobación del conjunto con vehículos y entorno. [Vestuario del Mercado](../../specs/012-pliegues-del-vestuario/README.md) · [Reparto en la calle](../../qa/cast-lighting-v02033/README.md) | DC-005 |
 | DC-013 | P1 | proposed | Streaming por trabajos acotados y memoria | DC-001 |
 | DC-014 | P1 | proposed | Superficie común de terreno, vías, pies y colisiones | DC-013 |
 | DC-015 | P1 | proposed | Tráfico/peatones, cruces y recuperación de bloqueos | DC-014 |
