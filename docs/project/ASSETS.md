@@ -15,25 +15,19 @@ procedencia reproducible. Conserva geometría, rig y grupos LOD originales;
 el exportador vigente lee los mismos mapas embebidos. Las fuentes anatómicas
 y derivados anteriores quedan como historia, sin sobrescrituras.
 
-## Derivado humano con UV reproyectadas
+## Derivado de autoría con UV reproyectadas
 
-[Receta portable y límites](UV-REBAKE.md). Genera cartas nuevas y mapas de
-face mediante las fuentes autorizadas existentes, con huellas y preservación
-de atributos/rig. Cero UV degeneradas en el derivado no cambia aún el canon
-del runtime ni aprueba la costura de color cervical heredada.
+La receta produjo nuevas cartas UV y mapas para la cara, con huellas de las fuentes y conservación del rig. En ese derivado se verificaron cero triángulos con UV degeneradas. El atlas que el juego incorporó posteriormente está documentado en [Atlas facial canónico](NATIVE-FACE-ATLAS.md). [Receta y límites del derivado](UV-REBAKE.md) · [Auditor de cartas colapsadas](../../specs/002-character-benchmark/plan-uv-audit.md).
 
-## Candidatos Higgsfield · 25 noviembre 2026
+## Procedencia de los modelos de Higgsfield
 
-[Dos modelos de autoría y verificación](HIGGSFIELD-ASSETS.md), con
-[prompts/jobs/huellas](../../assets/higgsfield-20261125/manifest.json).
-No sustituyen recursos canónicos ni históricos. Los GLB pesados se entregan
-como artefactos separados; conservar sus hashes al transferirlos.
-El [auditor UV](../../specs/002-character-benchmark/plan-uv-audit.md) ahora
-localiza cartas colapsadas y bloquea su aceptación sin modificar mallas.
+El 25 de noviembre de 2026 se generaron un civil y un sedán para su evaluación. Se conservan los identificadores de los trabajos, sus parámetros, las huellas de los originales y los resultados de inspección. [Manifiesto de generación](../../assets/higgsfield-20261125/manifest.json) · [Registro de autoría](HIGGSFIELD-ASSETS.md).
+
+El civil que aparece en el Mercado deriva de un GLB de autoría con esqueleto y animaciones. El juego incorpora dos mallas del residente y seis acciones. El corte urbano del jugador reutiliza la chaqueta, camiseta, vaqueros y zapatos adaptados al esqueleto del avatar. [GLB de autoría](../../assets/higgsfield-20261125/character-walk.glb) · [Exportar las mallas del residente](../../assets/mercado-20261126/residente-de-calle.md) · [Exportar al jugador con el vestuario de su partida](../../assets/mercado-20261126/jugador-portatil.md).
 
 ## Categorías
 
-**Canónico del runtime:** `src/hero-asset.js`, `src/human-materials.js`, `src/hair-geometry.js`, `src/vehicle-asset.js` y las recetas de `visual-geometry.js` / `equipment-geometry.js`. El build incorpora sus datos o código dentro del HTML.
+**Canónico del runtime:** `src/hero-asset.js`, `src/human-materials.js`, `src/hair-geometry.js`, `src/vehicle-asset.js` y las recetas de `visual-geometry.js` / `equipment-geometry.js`. En el reparto también se incorporan los datos de `src/market-ped-data.js` y `src/player-outfit-data.js`. El build incluye estas mallas dentro del HTML.
 
 **Insumos conservados:** `assets/anatomy-source/`, `assets/hero-v010-baseline.js`, `hero-v012-baseline.js`, `hero-v013-baseline.js`, `hero-v014-baseline.js`. No borrar por considerarlos duplicados sin reconstruir las recetas que los consumen.
 
@@ -61,7 +55,7 @@ No añadir decodificadores de compresión externos al HTML sin una decisión apr
 
 ## Almacenamiento del repositorio
 
-Se conserva íntegra la primera importación, incluidos recursos históricos. Ningún archivo individual del paquete supera 9 MB aproximadamente. No se activó Git LFS ni se contrataron servicios. Para crecimiento posterior, proponer LFS o releases para binarios pesados con una decisión de cuota, coste y reproducibilidad. No versionar secuencias de frames sin comprimir ni nuevas copias del juego completo en cada PR.
+La primera importación se conserva íntegra, con sus recursos históricos. Los modelos de autoría incorporados después se identifican por su procedencia y su huella. No se activó Git LFS ni se contrataron servicios. Para crecimiento posterior, proponer LFS o releases para binarios pesados con una decisión de cuota, coste y reproducibilidad. No versionar secuencias de frames sin comprimir ni nuevas copias del juego completo en cada PR.
 
 Referencias técnicas: [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html), [validador Khronos](https://github.com/KhronosGroup/glTF-Validator), [archivos grandes en GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
 
