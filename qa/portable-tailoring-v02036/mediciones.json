@@ -42,6 +42,9 @@
     "updatedParts": {
       "jacket": {
         "corners": 48078,
+        "triangles": 16026,
+        "alreadyCollapsed": 44,
+        "newlyInvertedOrCollapsed": 0,
         "movedOver1mm": 10795,
         "maxMm": 9.7377,
         "normalTurnedOver5Degrees": 11285,
@@ -60,6 +63,9 @@
       },
       "pants": {
         "corners": 53817,
+        "triangles": 17939,
+        "alreadyCollapsed": 53,
+        "newlyInvertedOrCollapsed": 0,
         "movedOver1mm": 11330,
         "maxMm": 9.9437,
         "normalTurnedOver5Degrees": 11468,

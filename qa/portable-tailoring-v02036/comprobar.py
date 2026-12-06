@@ -85,15 +85,19 @@ def compare(before, after):
             return np.cross(faces[:,1]-faces[:,0],faces[:,2]-faces[:,0])
         old_areas=face_areas(a['POSITION'])
         new_areas=face_areas(p)
-        assert (np.linalg.norm(old_areas,axis=1)>0).all(), name
-        inverted_or_flat=np.sum(old_areas*new_areas,axis=1)<=0
+        old_nonzero=np.linalg.norm(old_areas,axis=1)>0
+        new_nonzero=np.linalg.norm(new_areas,axis=1)>0
+        # The source contains collapsed triangles. glTF preserves their joint
+        # weights because two bind-pose corners can separate in an animation.
+        np.testing.assert_array_equal(old_nonzero,new_nonzero,err_msg=name+' inherited degenerate faces')
+        inverted_or_flat=np.sum(old_areas[old_nonzero]*new_areas[old_nonzero],axis=1)<=0
         assert not inverted_or_flat.any(), name
         distance = 1000*np.linalg.norm(p-a['POSITION'], axis=1)
         angle = np.rad2deg(np.arccos(np.clip(np.sum(n*a['NORMAL'],axis=1),-1,1)))
         regions = {'shoulder':(a['POSITION'][:,1]>1.23) & (abs(a['POSITION'][:,0])>.13),
                    'elbow':(a['POSITION'][:,1]>.96) & (a['POSITION'][:,1]<1.23) & (abs(a['POSITION'][:,0])>.19)
                   } if name=='jacket' else {'knee':(a['POSITION'][:,1]>.34)&(a['POSITION'][:,1]<.61)}
-        parts[name]=dict(corners=len(p),triangles=len(new_areas),invertedOrCollapsed=int(inverted_or_flat.sum()),movedOver1mm=int((distance>1.).sum()),maxMm=round(float(distance.max()),4),
+        parts[name]=dict(corners=len(p),triangles=len(new_areas),alreadyCollapsed=int((~old_nonzero).sum()),newlyInvertedOrCollapsed=int(inverted_or_flat.sum()),movedOver1mm=int((distance>1.).sum()),maxMm=round(float(distance.max()),4),
                          normalTurnedOver5Degrees=int((angle>5).sum()),
                          zones={label:dict(corners=int(zone.sum()),movedOver1mm=int((distance[zone]>1.).sum()),
                                             maxMm=round(float(distance[zone].max()),4)) for label,zone in regions.items()})
