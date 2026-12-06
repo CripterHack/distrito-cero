@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
+from scipy.sparse import diags
+from scipy.sparse.linalg import spsolve
 
 from skinned_glb import read_glb
 
@@ -21,6 +23,24 @@ ORIGINS = ((748, 552), (568, 2320), (2664, 3492))
 EXTENT, SIZE = 256, 512
 PIXELS_PER_METRE = 2000
 LEFT, TOP = -.086, 1.763
+
+# Metric frontal charts in the spare quadrant of the orbital sheet. X increases
+# toward the resident's anatomical left in both eyes, Y points up in bind space.
+GAZE = {
+    'origins': [[312, 312], [312, 412]], 'patchSize': [192, 80],
+    'centerX': .034, 'centerY': 1.716, 'pixelsPerMetre': 4000,
+    'maxShift': .0025,
+}
+# Inner edges of the original lashes, traced against each projected donor eye.
+# Each column gives (x, upper y, lower y) in its chart's top-down pixel space.
+APERTURES = (
+    ((25,44,45), (33,40,46), (45,36,48), (59,31,53), (73,28,57),
+     (87,25,60), (100,24,60), (113,23,58), (127,24,54), (139,27,51),
+     (153,32,47), (164,38,45), (172,42,43)),
+    ((25,46,47), (33,42,49), (45,35,49), (59,30,53), (73,24,57),
+     (87,21,59), (100,21,59), (113,24,57), (126,28,54), (139,32,49),
+     (150,37,46), (161,42,44), (168,44,45)),
+)
 
 
 def smooth(low, high, x):
@@ -70,20 +90,27 @@ def encoded(rgb):
     return np.uint8(np.rint(np.clip(np.where(rgb<=.0031308,12.92*rgb,1.055*np.maximum(rgb,0)**(1/2.4)-.055),0,1)*255))
 
 
-def socket_gain(p, uv, faces, pigment):
-    # Accumulate the donor's low-frequency lighting on a metric frontal projection.
-    # The z-buffer rejects the neck, back of head and interior of the nasal bridge.
-    w, h = 345, 175
-    xy = np.column_stack(((p[:,0]-LEFT)*PIXELS_PER_METRE,(TOP-p[:,1])*PIXELS_PER_METRE))
-    depth, tex = np.full((h,w),-1.), np.zeros((h,w,2))
+def frontal_uv(p, uv, faces, xy, width, height):
+    # Select the nearest face of the donor for every frontal sample. Interior
+    # folds and the back of the head can share these projected coordinates.
+    depth = np.full((height, width), -1.)
+    tex = np.zeros((height, width, 2))
     for ids in faces:
-        patch = pixels(xy[ids],w,h)
+        patch = pixels(xy[ids], width, height)
         if patch is None: continue
         i,j,weights = patch
         z = weights @ p[ids,2]
         take = z > depth[i,j]
         i,j,weights = i[take], j[take], weights[take]
         depth[i,j], tex[i,j] = z[take], weights @ uv[ids]
+    return depth, tex
+
+
+def socket_gain(p, uv, faces, pigment):
+    # Accumulate the donor's low-frequency lighting on a metric frontal projection.
+    w, h = 345, 175
+    xy = np.column_stack(((p[:,0]-LEFT)*PIXELS_PER_METRE,(TOP-p[:,1])*PIXELS_PER_METRE))
+    depth, tex = frontal_uv(p, uv, faces, xy, w, h)
     coords = (tex[:,:,1]*4096-.5,tex[:,:,0]*4096-.5)
     rgb = np.stack([map_coordinates(pigment[:,:,c],coords,order=1) for c in range(3)],axis=-1)
     yy,xx = np.mgrid[:h,:w]
@@ -139,6 +166,57 @@ def tile_patch(origin, p, uv, faces, pigment, gain):
     return rgba
 
 
+def gaze_patch(side, p, uv, faces, sheet):
+    width, height = GAZE['patchSize']
+    center_x = (-1 if side == 0 else 1) * GAZE['centerX']
+    scale = GAZE['pixelsPerMetre']
+    xy = np.column_stack(((p[:,0]-center_x)*scale + width/2-.5,
+                          (GAZE['centerY']-p[:,1])*scale + height/2-.5))
+    _, tex = frontal_uv(p, uv, faces, xy, width, height)
+    # All colours in the aperture come from the same corrected tiles sampled
+    # in the neutral street material, including across the original UV seams.
+    rgb = np.zeros((height, width, 3), dtype=np.uint8)
+    valid = np.zeros((height, width), dtype=bool)
+    for i, origin in enumerate(ORIGINS):
+        x, y = (tex*4096-origin).transpose(2,0,1)
+        use = (x>=0) & (x<EXTENT) & (y>=0) & (y<EXTENT)
+        left, top = i%2*EXTENT, i//2*EXTENT
+        tile = sheet[top:top+EXTENT,left:left+EXTENT]
+        coords = (y[use]-.5, x[use]-.5)
+        valid[use] = map_coordinates(tile[:,:,3], coords, order=1, mode='nearest') == 255
+        for channel in range(3):
+            rgb[:,:,channel][use] = map_coordinates(tile[:,:,channel], coords, order=1, mode='nearest')
+
+    yy, xx = np.mgrid[:height,:width]
+    columns, upper, lower = np.array(APERTURES[side]).T
+    top_lid = np.interp(xx, columns, upper)
+    bottom_lid = np.interp(xx, columns, lower)
+    inside = ((xx>columns[0]) & (xx<columns[-1]) & (yy>top_lid) & (yy<bottom_lid))
+    if not valid[inside].all():
+        raise ValueError('The donor UV charts do not cover the gaze aperture')
+    # The iris moves across horizontal scanlines while the lids hold their
+    # shape. Relax the displacement between its moving core and the fixed
+    # aperture. Looking up one displaced point preserves a single iris edge.
+    radius = ((xx-97)/30)**2 + ((yy-40)/7)**2
+    core = 2*np.maximum(0, 1-radius)**2
+    # Solve the five-point Laplacian on the aperture only. Its perimeter lies
+    # strictly inside the image, so no left/right row boundary is connected.
+    active = np.flatnonzero(inside)
+    laplacian = diags([-1., -1., 4., -1., -1.], [-width, -1, 0, 1, width],
+                      shape=(inside.size, inside.size), format='csr')
+    strength = core.ravel()[active]
+    mask = np.zeros_like(core)
+    mask.flat[active] = spsolve(laplacian[active][:,active] + diags(strength), strength)
+    # Alpha carries the displacement weight above a nonzero base, so neutral
+    # pigment remains readable at the fixed edge after GPU premultiplication.
+    # Leave a full mip-6 cell empty toward both neighbouring neutral tiles.
+    margin = int(np.ceil(GAZE['maxShift'] * scale)) + 2
+    valid_extent = ((xx>=columns[0]-margin) & (xx<=columns[-1]+margin)
+                    & (yy>=upper.min()-3) & (yy<=lower.max()+3))
+    alpha = np.where(valid_extent, 128 + np.rint(mask*127), 0).astype(np.uint8)
+    return np.dstack((rgb * valid_extent[:,:,None], alpha))
+
+
 def bake(source):
     doc,binary = read_glb(source)
     primitive = doc['meshes'][0]['primitives'][0]
@@ -158,9 +236,12 @@ def bake(source):
     for i,origin in enumerate(ORIGINS):
         rgba = tile_patch(origin,p,uv,faces,pigment,gain)
         result.paste(Image.fromarray(rgba),(i%2*EXTENT,i//2*EXTENT))
+    neutral_sheet = np.asarray(result)
+    for side, origin in enumerate(GAZE['origins']):
+        result.paste(Image.fromarray(gaze_patch(side, p, uv, faces, neutral_sheet)), tuple(origin))
     output = io.BytesIO(); result.save(output,'PNG',optimize=True)
     return {'sourceSha256':hashlib.sha256(source.read_bytes()).hexdigest(),'size':SIZE,'extent':EXTENT,'sourceSize':4096,
-            'origins':ORIGINS,'normalSlope':.43,'roughnessFloor':.64,'color':'data:image/png;base64,'+base64.b64encode(output.getvalue()).decode('ascii')}
+            'origins':ORIGINS,'gaze':GAZE,'normalSlope':.43,'roughnessFloor':.64,'color':'data:image/png;base64,'+base64.b64encode(output.getvalue()).decode('ascii')}
 
 
 def module_text(maps):

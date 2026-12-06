@@ -1,0 +1,230 @@
+{
+  "camera": {
+    "width": 540,
+    "height": 160,
+    "widthMetres": 0.135,
+    "eyeLineMetres": 1.716
+  },
+  "lods": [
+    {
+      "level": 0,
+      "unchangedOtherBufferViewsBetweenPoses": 147,
+      "oldSha256": "0a79a6cc5575f8e412e80217ea5c30d8270c080c0863daf51735744f391b32fc",
+      "oldTriangles": 9773,
+      "neutralAtlasIdenticalToV036": false,
+      "poses": {
+        "negativo": {
+          "sha256": "c5de059c5fd78f7b65826fd130a47f128892419fc9430dfdc539bd461c8b4046",
+          "colorTexelsChanged": 1150,
+          "framePixelsChanged": 5731,
+          "maxOutsideEyes": 0,
+          "movingIris": [
+            {
+              "pixels": -7,
+              "correlation": 0.89676
+            },
+            {
+              "pixels": -8,
+              "correlation": 0.91739
+            }
+          ],
+          "rigBones": 49,
+          "clips": 6,
+          "meshTriangles": 9953
+        },
+        "neutro": {
+          "sha256": "7e957083b3b9fa1d9e024439b816cb000537882237e6adf88001f8dcf4eb4bd0",
+          "colorTexelsChanged": 0,
+          "framePixelsChanged": 0,
+          "maxOutsideEyes": 0,
+          "movingIris": [
+            {
+              "pixels": 0,
+              "correlation": 1.0
+            },
+            {
+              "pixels": 0,
+              "correlation": 1.0
+            }
+          ],
+          "rigBones": 49,
+          "clips": 6,
+          "meshTriangles": 9953
+        },
+        "positivo": {
+          "sha256": "1ac896813bba7c5c73734d0cd0a11a8cc131654dfb3c730868df847075052936",
+          "colorTexelsChanged": 1142,
+          "framePixelsChanged": 5714,
+          "maxOutsideEyes": 0,
+          "movingIris": [
+            {
+              "pixels": 9,
+              "correlation": 0.97734
+            },
+            {
+              "pixels": 7,
+              "correlation": 0.94838
+            }
+          ],
+          "rigBones": 49,
+          "clips": 6,
+          "meshTriangles": 9953
+        }
+      },
+      "neutralAperturesAgainstDonor": [
+        {
+          "area": [
+            88,
+            60,
+            92,
+            39
+          ],
+          "v036": {
+            "meanAbsoluteRgb": 9.2216,
+            "correlation": 0.883132
+          },
+          "v037": {
+            "meanAbsoluteRgb": 0.6459,
+            "correlation": 0.999673
+          }
+        },
+        {
+          "area": [
+            360,
+            60,
+            92,
+            39
+          ],
+          "v036": {
+            "meanAbsoluteRgb": 13.6783,
+            "correlation": 0.842484
+          },
+          "v037": {
+            "meanAbsoluteRgb": 0.7826,
+            "correlation": 0.999697
+          }
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "unchangedOtherBufferViewsBetweenPoses": 147,
+      "oldSha256": "84af9dd694127b693c3ca3c95fa254a87c4465f0a7cd85e71eb2a1ebc3103ed4",
+      "oldTriangles": 5331,
+      "neutralAtlasIdenticalToV036": false,
+      "poses": {
+        "negativo": {
+          "sha256": "352ddafdc42d5e0055ae32c6a40c405b2c4795104b63b2253e699c9a3f7c3d1c",
+          "colorTexelsChanged": 1150,
+          "framePixelsChanged": 5731,
+          "maxOutsideEyes": 0,
+          "movingIris": [
+            {
+              "pixels": -7,
+              "correlation": 0.89676
+            },
+            {
+              "pixels": -8,
+              "correlation": 0.91739
+            }
+          ],
+          "rigBones": 49,
+          "clips": 6,
+          "meshTriangles": 5683
+        },
+        "neutro": {
+          "sha256": "d047ca0c61d7b9974636c3fdb6ec26c62b3519ce8a65cc3c937e16adf870b15c",
+          "colorTexelsChanged": 0,
+          "framePixelsChanged": 0,
+          "maxOutsideEyes": 0,
+          "movingIris": [
+            {
+              "pixels": 0,
+              "correlation": 1.0
+            },
+            {
+              "pixels": 0,
+              "correlation": 1.0
+            }
+          ],
+          "rigBones": 49,
+          "clips": 6,
+          "meshTriangles": 5683
+        },
+        "positivo": {
+          "sha256": "7fdacda59b8fce71dd514435ef223cc57afc8047d652e45edf6e1b17b845c476",
+          "colorTexelsChanged": 1142,
+          "framePixelsChanged": 5714,
+          "maxOutsideEyes": 0,
+          "movingIris": [
+            {
+              "pixels": 9,
+              "correlation": 0.97734
+            },
+            {
+              "pixels": 7,
+              "correlation": 0.94838
+            }
+          ],
+          "rigBones": 49,
+          "clips": 6,
+          "meshTriangles": 5683
+        }
+      },
+      "neutralAperturesAgainstDonor": [
+        {
+          "area": [
+            88,
+            60,
+            92,
+            39
+          ],
+          "v036": {
+            "meanAbsoluteRgb": 32.4842,
+            "correlation": 0.27973
+          },
+          "v037": {
+            "meanAbsoluteRgb": 0.6459,
+            "correlation": 0.999673
+          }
+        },
+        {
+          "area": [
+            360,
+            60,
+            92,
+            39
+          ],
+          "v036": {
+            "meanAbsoluteRgb": 76.2827,
+            "correlation": 0.066562
+          },
+          "v037": {
+            "meanAbsoluteRgb": 0.7826,
+            "correlation": 0.999697
+          }
+        }
+      ]
+    }
+  ],
+  "crossLodApertures": {
+    "negativo": {
+      "identicalPixelsPerEye": [
+        3588,
+        3588
+      ]
+    },
+    "neutro": {
+      "identicalPixelsPerEye": [
+        3588,
+        3588
+      ]
+    },
+    "positivo": {
+      "identicalPixelsPerEye": [
+        3588,
+        3588
+      ]
+    }
+  }
+}

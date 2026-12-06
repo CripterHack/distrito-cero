@@ -29,6 +29,8 @@ Conservar la v0.19 como base recuperable, sin volver a etiquetar una misma entre
 
 No confundir la CI básica con una validación integral de producto. Este hito asegura que el siguiente agente puede construir, comprobar y entender lo entregado.
 
+La mirada del residente se revisa en el encuentro jugable con Aurora. La aprobación del reparto requiere además evaluar las proporciones, el movimiento de los párpados y el coste de los niveles de detalle en hardware físico. [Mirada en la calle](../../specs/013-mirada-del-residente/README.md) · [Seguimiento artístico](https://github.com/CripterHack/distrito-cero/issues/5).
+
 ## M1. Fiabilidad antes de otra revisión visual
 
 Crear un lanzador de QA con navegador y directorio de salida configurables. Conservar el modo de fixtures existente, pero añadir origen HTTP local real, almacenamiento persistente y cierre/reapertura del contexto. Probar importación inválida, cuota, conflicto entre pestañas y recuperación de una partida, sin escribir datos de usuarios.

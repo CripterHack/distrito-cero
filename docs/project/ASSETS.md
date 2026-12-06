@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Ojos del residente · v0.20.37
+
+Las referencias de ambos iris proceden de la cara 4K del mismo civil de Higgsfield que se dibuja en el Mercado. El pigmento y las aberturas se reconstruyen a partir de los tres fragmentos UV revisados en v0.20.34. [Original y procedencia](../../assets/higgsfield-20261125/manifest.json) · [Autoría del residente](../../assets/mercado-20261126/residente-de-calle.md).
+
 ## Cabello del jugador · v0.20.35
 
 Las guías, la superficie de la raíz y las puntas se crean a partir de la malla craneal del proyecto y se comparten con los peatones nativos. El corte corto de Nómada y el peinado de Aurora se revisan junto al civil original de Higgsfield/Tripo. [Procedencia y referencia visual](../../specs/011-coronilla-y-mechones/README.md).

@@ -1,0 +1,248 @@
+{
+  "version": "0.20.36",
+  "htmlSha256": "a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b",
+  "saveSha256": "5ebd2669fcbabef3c881f10a26602feaf7bdb933ee1e5a3c334a98364c6399dd",
+  "browser": "Chromium 156.0.8078.79",
+  "quality": "balanced",
+  "canvas": [
+    968,
+    634
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "saveIdentity": {
+    "version": 1,
+    "name": "Aurora",
+    "look": {
+      "version": 1,
+      "outfit": 1,
+      "skin": 5,
+      "hair": 5,
+      "coat": 6,
+      "pants": 2,
+      "eyes": 3,
+      "hairStyle": 2,
+      "build": -0.1,
+      "face": -0.65,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    }
+  },
+  "drawnIdentity": {
+    "name": "Aurora",
+    "look": {
+      "version": 1,
+      "outfit": 1,
+      "skin": 5,
+      "hair": 5,
+      "coat": 6,
+      "pants": 2,
+      "eyes": 3,
+      "hairStyle": 2,
+      "build": -0.1,
+      "face": -0.65,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "studio": false,
+    "current": true,
+    "checked": [
+      "face",
+      "hair",
+      "iris",
+      "jacket",
+      "pants",
+      "skin"
+    ],
+    "expected": [
+      "face",
+      "hair",
+      "iris",
+      "jacket",
+      "pants",
+      "skin"
+    ],
+    "garments": [
+      "jacket",
+      "metal",
+      "pants",
+      "rubber",
+      "sole"
+    ],
+    "expectedGarments": [
+      "jacket",
+      "metal",
+      "pants",
+      "rubber",
+      "sole"
+    ],
+    "outfitLoaded": true,
+    "grooms": [
+      "groom_2_0_locks",
+      "groom_2_0_root"
+    ],
+    "bad": [],
+    "morphs": true,
+    "maps": 3,
+    "gl": 0,
+    "mode": "play"
+  },
+  "samples": {
+    "llegada": {
+      "mode": "play",
+      "time": 1.733333333333332,
+      "player": [
+        155.43024513665554,
+        126.2306064553709
+      ],
+      "resident": [
+        155.5,
+        130
+      ],
+      "residentId": "ped:38",
+      "faceYaw": -0.01545710846465458,
+      "faceAzimuth": -3.107632064001585,
+      "playerRange": 3.7700389169412705,
+      "cameraYaw": -0.35,
+      "projectedHead": [
+        -0.18786356238761662,
+        0.34627232317454193,
+        7.460552335828538
+      ],
+      "inFrame": true,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "gpuGazeM": 0,
+      "actorGazeM": null,
+      "glError": 0,
+      "seed": 1337
+    },
+    "primer-lado": {
+      "mode": "play",
+      "time": 3.683333333333325,
+      "player": [
+        156.76526246599624,
+        133.75749906929587
+      ],
+      "resident": [
+        155.5,
+        130
+      ],
+      "residentId": "ped:38",
+      "faceYaw": -0.0011795416920681704,
+      "faceAzimuth": 0.3259839279266506,
+      "playerRange": 3.9648062201850753,
+      "cameraYaw": -3.1399999999999997,
+      "projectedHead": [
+        -0.17245806013631756,
+        0.3531771632695165,
+        7.627873310893776
+      ],
+      "inFrame": true,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "gpuGazeM": 0,
+      "actorGazeM": null,
+      "glError": 0,
+      "seed": 1337
+    },
+    "pausa": {
+      "mode": "pause",
+      "time": 3.683333333333325,
+      "player": [
+        156.76526246599624,
+        133.75749906929587
+      ],
+      "resident": [
+        155.5,
+        130
+      ],
+      "residentId": "ped:38",
+      "faceYaw": -0.0011795416920681704,
+      "faceAzimuth": 0.3259839279266506,
+      "playerRange": 3.9648062201850753,
+      "cameraYaw": -3.1399999999999997,
+      "projectedHead": [
+        -0.17245806013631756,
+        0.3531771632695165,
+        7.627873310893776
+      ],
+      "inFrame": true,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "gpuGazeM": 0,
+      "actorGazeM": null,
+      "glError": 0,
+      "seed": 1337
+    },
+    "segundo-lado": {
+      "mode": "play",
+      "time": 4.683333333333322,
+      "player": [
+        153.99539726056872,
+        133.76202269329985
+      ],
+      "resident": [
+        155.5,
+        130.74250000000026
+      ],
+      "residentId": "ped:38",
+      "faceYaw": 0.003063675179370251,
+      "faceAzimuth": -0.4653436159337485,
+      "playerRange": 3.373625156838757,
+      "cameraYaw": -3.1399999999999997,
+      "projectedHead": [
+        0.22400778208067812,
+        0.33255395350511097,
+        6.94137736871815
+      ],
+      "inFrame": true,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "gpuGazeM": 0,
+      "actorGazeM": null,
+      "glError": 0,
+      "seed": 1337
+    },
+    "detras": {
+      "mode": "play",
+      "time": 6.783333333333315,
+      "player": [
+        153.9156871995079,
+        131.50508092678967
+      ],
+      "resident": [
+        155.5,
+        133.57750000000127
+      ],
+      "residentId": "ped:38",
+      "faceYaw": -0.0026291523077941015,
+      "faceAzimuth": -2.48626250429307,
+      "playerRange": 2.608633332765331,
+      "cameraYaw": -0.0019999999999997797,
+      "projectedHead": [
+        -0.2724739353630415,
+        0.3117239923646547,
+        6.016812724332581
+      ],
+      "inFrame": true,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "gpuGazeM": 0,
+      "actorGazeM": null,
+      "glError": 0,
+      "seed": 1337
+    }
+  },
+  "streetPngSha256": "b0ed5e5008238a2794a0c5314fb8f1c1a76b9833dab2a0b93072f64ffa3d2075",
+  "runtimeErrors": [],
+  "externalRequests": []
+}

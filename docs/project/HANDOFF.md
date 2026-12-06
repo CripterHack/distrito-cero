@@ -1,3 +1,11 @@
+# Continuación · v0.20.37 · Encuentro en el Mercado
+
+El residente se orienta hacia la posición del jugador cercano con una excursión horizontal limitada de los iris. Para repetir el encuentro, usa la partida de Aurora y pasa por ambos lados del residente. Los parches frontales, su escala y el pigmento proceden de la misma cara 4K. [Visita y criterios](../../specs/013-mirada-del-residente/README.md) · [Autoría editable](../../assets/mercado-20261126/residente-de-calle.md).
+
+La siguiente revisión facial debe estudiar el párpado superior, el borde de las pestañas y la oclusión del iris durante el parpadeo del residente. Conviene mantener las mismas cámaras para cotejar ambos LOD y comprobar el rostro en reposo. También queda la franja longitudinal en la rodilla flexionada de Aurora. El issue #5 conserva la aceptación artística, la revisión global de procedencia y el coste en GPU física. [Rodilla y controles](../../qa/tailored-folds-v02036/README.md) · [Seguimiento del reparto](https://github.com/CripterHack/distrito-cero/issues/5).
+
+## Registro anterior
+
 # Continuación · v0.20.36 · Vestuario del Mercado
 
 La visita de Aurora sitúa el corte entallado junto al civil que sirvió de referencia. Los pliegues de codos y hombros se distinguen en la cámara frontal y en la lateral. El volumen de la parte superior de la manga se redujo tras comparar la primera propuesta con el perfil de v0.20.35. En las cinco posiciones de agachamiento se puede seguir la pierna y observar la rótula a contraluz. [Cámaras de calle y flexión](../../qa/tailored-folds-v02036/README.md) · [Reabrir el aspecto guardado](../../qa/aurora-wardrobe-v02036/README.md).

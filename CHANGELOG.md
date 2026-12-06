@@ -1,3 +1,7 @@
+# v0.20.37 · Barrio del Mercado · 2026-12-06
+
+El residente orienta los iris hacia el jugador cercano. El movimiento usa el pigmento del modelo de Higgsfield y se revisa con Aurora en la acera del Mercado. [Especificación](specs/013-mirada-del-residente/README.md).
+
 # v0.20.36 · Barrio del Mercado · 2026-12-06
 
 - El corte entallado del jugador incorpora el relieve de mangas y perneras del residente en los hombros, codos y rodillas. Se puede examinar al caminar y al agacharse en la visita de Aurora al Mercado.

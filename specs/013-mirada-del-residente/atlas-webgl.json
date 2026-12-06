@@ -1,0 +1,98 @@
+{
+  "browser": "156.0.8078.79",
+  "reference": {
+    "htmlSha256": "a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b",
+    "levels": [
+      {
+        "body": "3313dc8a7bb2294f64d420eb8cf552ee28874895f306b58fc0850b73892cdcaa",
+        "orbitalLeft": "1d1118e8f39dfd7c83027c292803337ceba1686d21b18721daa3afdd101f765c",
+        "orbitalUpperRight": "3b6d6c3d63f1c2c19f14d75ce14f2f49ab8e3e48884240d5d16a062a7e8e9014",
+        "gaze": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+      },
+      {
+        "body": "66a21c65b94efbe8554e6ad5acace7b5e1db989793e9561df5738ed1fd2c290e",
+        "orbitalLeft": "1d637964c10069f0e2312fb4923f142079ea763e17e347a47723ff0083814131",
+        "orbitalUpperRight": "e0c4f349d7feb7418ba7bdf37281ae6ada65b6d876cad1fadeca36583dd77fdc",
+        "gaze": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31"
+      },
+      {
+        "body": "6bfb4bcb32601d45973e74afb7d149b6fcded1626654bcc072594540001ede3d",
+        "orbitalLeft": "0287cd79bc7b29bc7a1ad6ab184b7f9d4107ba910653661bc42c9f3a29214228",
+        "orbitalUpperRight": "919b0668ee5940053d67cbd1d3f9a59a98e84b3bc72a72fb60ffdf37ba275e21",
+        "gaze": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+      },
+      {
+        "body": "b6f4152ad463466c111721dcb20dbc454bc703e363ab776f6db8e797e345609d",
+        "orbitalLeft": "0a169e61da07b9bee488f2ed7e5386b5a1051079870269566da4fc761c9634eb",
+        "orbitalUpperRight": "082b1537ecc14801ff702d24569bbfbd391ec90218ee7f5babeef707a406b9e7",
+        "gaze": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      },
+      {
+        "body": "bf89d0c9c943715e5c31dc2de598f7856e26f245c7502cf16225e20b06de5f18",
+        "orbitalLeft": "c97f37f116ca41f639916459d97dfa9f447d2c30e789275afa807c97b74d73d0",
+        "orbitalUpperRight": "9858f2a54bb684c75b1735f04c3711bd1cbc537c1eeca40099d1d0dfbeea2e4a",
+        "gaze": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      },
+      {
+        "body": "956780fe2f0138b4e7af0051e6ef38ecbc14ac6689ba0eb5893e86388b7ce886",
+        "orbitalLeft": "95e8b1e8c3e5b811cb1abed125001290fd2a51ebb132ba9fd639aa1c30b68a24",
+        "orbitalUpperRight": "ca83fa86d2d6af0875a28770e9e1392e12035fe5f68c5183867124e9e48b84d3",
+        "gaze": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+      },
+      {
+        "body": "79885f1c6c32ee7ccba618c4cc285c0ab826d3791ae80f04eeb704184d9b2308",
+        "orbitalLeft": "a945e94f6e6d10a13dc4d1a79be076f42f13b02c2f05f623ab760278454f10bb",
+        "orbitalUpperRight": "019664fe510418bce94903e28d3c53f145cbe5fa5f1012b463bc38ed532a7163",
+        "gaze": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+      }
+    ]
+  },
+  "candidate": {
+    "htmlSha256": "e87299cfc5bf0effeeb7638abb680c325726017f9b3f04f2a26aed43356df547",
+    "levels": [
+      {
+        "body": "3313dc8a7bb2294f64d420eb8cf552ee28874895f306b58fc0850b73892cdcaa",
+        "orbitalLeft": "1d1118e8f39dfd7c83027c292803337ceba1686d21b18721daa3afdd101f765c",
+        "orbitalUpperRight": "3b6d6c3d63f1c2c19f14d75ce14f2f49ab8e3e48884240d5d16a062a7e8e9014",
+        "gaze": "daea418ff9475ea88e3b929ee69668a8cc86090ea679220855925b001dbe21f3"
+      },
+      {
+        "body": "66a21c65b94efbe8554e6ad5acace7b5e1db989793e9561df5738ed1fd2c290e",
+        "orbitalLeft": "1d637964c10069f0e2312fb4923f142079ea763e17e347a47723ff0083814131",
+        "orbitalUpperRight": "e0c4f349d7feb7418ba7bdf37281ae6ada65b6d876cad1fadeca36583dd77fdc",
+        "gaze": "acf2ca33b9fa144f34e0019eb89140d56376a4de215b94637c56c2c4d7f24d8e"
+      },
+      {
+        "body": "6bfb4bcb32601d45973e74afb7d149b6fcded1626654bcc072594540001ede3d",
+        "orbitalLeft": "0287cd79bc7b29bc7a1ad6ab184b7f9d4107ba910653661bc42c9f3a29214228",
+        "orbitalUpperRight": "919b0668ee5940053d67cbd1d3f9a59a98e84b3bc72a72fb60ffdf37ba275e21",
+        "gaze": "ede2a3359bd330b293fa52bd7acaa489fdfd1af4491e44b78c4b4edcc85e3564"
+      },
+      {
+        "body": "b6f4152ad463466c111721dcb20dbc454bc703e363ab776f6db8e797e345609d",
+        "orbitalLeft": "0a169e61da07b9bee488f2ed7e5386b5a1051079870269566da4fc761c9634eb",
+        "orbitalUpperRight": "082b1537ecc14801ff702d24569bbfbd391ec90218ee7f5babeef707a406b9e7",
+        "gaze": "f976d270e661a25202bc1d5e4be3804a4198bb3dbd349a505353b0363334295e"
+      },
+      {
+        "body": "bf89d0c9c943715e5c31dc2de598f7856e26f245c7502cf16225e20b06de5f18",
+        "orbitalLeft": "c97f37f116ca41f639916459d97dfa9f447d2c30e789275afa807c97b74d73d0",
+        "orbitalUpperRight": "9858f2a54bb684c75b1735f04c3711bd1cbc537c1eeca40099d1d0dfbeea2e4a",
+        "gaze": "1710f854bbdbe247133251b7a59448483dad27fc2c2f6569d2414353109f90fb"
+      },
+      {
+        "body": "956780fe2f0138b4e7af0051e6ef38ecbc14ac6689ba0eb5893e86388b7ce886",
+        "orbitalLeft": "95e8b1e8c3e5b811cb1abed125001290fd2a51ebb132ba9fd639aa1c30b68a24",
+        "orbitalUpperRight": "ca83fa86d2d6af0875a28770e9e1392e12035fe5f68c5183867124e9e48b84d3",
+        "gaze": "820ec49d6f60ed7e52350f38c8f0fc31707861512dc25429bf867b0910389555"
+      },
+      {
+        "body": "79885f1c6c32ee7ccba618c4cc285c0ab826d3791ae80f04eeb704184d9b2308",
+        "orbitalLeft": "a945e94f6e6d10a13dc4d1a79be076f42f13b02c2f05f623ab760278454f10bb",
+        "orbitalUpperRight": "019664fe510418bce94903e28d3c53f145cbe5fa5f1012b463bc38ed532a7163",
+        "gaze": "2944a7b18c43e1bdeec56b248d04d45d1f0ac015f9f8934a2dbd4c31cb9ddf15"
+      }
+    ]
+  },
+  "recoveredMipLevels": 7
+}

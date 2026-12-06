@@ -14,8 +14,9 @@ function uniforms(D,ready,pass){
  const writes=new Map(),units=[];
  const r=Object.create(D.Renderer.prototype);
  Object.assign(r,{sceneProgram:{},basicSceneProgram:{},marketPedLoaded:true,playerOutfitLoaded:ready,
-  marketEyeOrigins:new Float32Array(D.MarketPedEyes.origins.flat()),uniform:(_,name)=>name,marketPedTexture:{},gl:{TEXTURE0:0,TEXTURE_2D:1,activeTexture:unit=>units.push(unit),
-   bindTexture(){},uniform1i:(key,value)=>writes.set(key,value),uniform2fv:(key,v)=>writes.set(key,Array.from(v)),uniform2f:(key,a,b)=>writes.set(key,[a,b])}});
+  marketEyeOrigins:new Float32Array(D.MarketPedEyes.origins.flat()),marketGazeMap:new Float32Array(8),
+  uniform:(_,name)=>name,marketPedTexture:{},gl:{TEXTURE0:0,TEXTURE_2D:1,activeTexture:unit=>units.push(unit),
+   bindTexture(){},uniform1i:(key,value)=>writes.set(key,value),uniform2fv:(key,v)=>writes.set(key,Array.from(v)),uniform4fv:(key,v)=>writes.set(key,v),uniform2f:(key,a,b)=>writes.set(key,[a,b])}});
  r.sceneUniforms(null,null,0,{},pass==='basic'?r.basicSceneProgram:r.sceneProgram);
  return {writes,units};
 }
@@ -25,6 +26,7 @@ test('the resident only reads the shared 1K maps when ready and leaves the stati
  const active=uniforms(D,true), waiting=uniforms(D,false), basic=uniforms(D,true,'basic');
  const uv=active.writes.get('uMarketPedBodyUV');assert.ok(uv && uv[0]>1 && uv[1]>0);
  assert.equal(waiting.writes.get('uMarketPedBodyUV')[0],0);
+ assert.equal(active.writes.get('uMarketGazeMap[0]').length,8);
  assert.equal(basic.writes.size,0);assert.deepEqual(active.units,[11]);assert.deepEqual(waiting.units,[11]);
 });
 

@@ -6,11 +6,27 @@
  // The separate finger-wall chart ends at 19/503; the body starts at 28/503.
  const bodyVScale=503/475,chartSplit=23.5/503;
  const wrap=value=>value-Math.floor(value);
+ function gazeToward(player,x,z,yaw,palette){
+  if(!player)return 0;
+  const dx=player.x-x,dz=player.z-z,range=Math.hypot(dx,dz);
+  if(range<=.3||range>=8)return 0;
+  // The turn clip rotates the skull while the instance stays at its starting yaw.
+  // Column Z of the posed head's skin matrix is its actual local forward axis.
+  const head=4*16,facing=yaw+Math.atan2(palette[head+8],palette[head+10]);
+  const sin=Math.sin(facing),cos=Math.cos(facing);
+  const side=(cos*dx-sin*dz)/range,front=(sin*dx+cos*dz)/range;
+  const attention=D.clamp((front-.20)/.40,0,1)*D.clamp((8-range)/3,0,1);
+  const excursion=Math.sign(side)*D.clamp((Math.abs(side)-.025)/.625,0,1);
+  return D.MarketPedEyes.gaze.maxShift*attention*excursion;
+ }
  class MarketPedRenderer extends D.Renderer{
   constructor(...args){
    super(...args);
    this.marketPedMotion=new WeakMap();
    this.marketEyeOrigins=new Float32Array(D.MarketPedEyes.origins.flat());
+   const gaze=D.MarketPedEyes.gaze;
+   const centers=gaze.origins.flatMap(([x,y])=>[x+gaze.patchSize[0]/2,y+gaze.patchSize[1]/2]);
+   this.marketGazeMap=new Float32Array([...centers,gaze.centerX,gaze.centerY,gaze.pixelsPerMetre,0]);
    for(const [lod] of D.MarketPedAsset.levels.entries()){
     const key='marketPed'+lod,mesh=this.createSkinMesh(D.MarketPedAsset.decodeLevel(lod));
     mesh.crowd=true;mesh.linearCrowd=true;
@@ -28,6 +44,7 @@
    g.bindTexture(g.TEXTURE_2D,this.marketPedLoaded?this.marketPedTexture:this.white);
    g.uniform1i(this.uniform(program,'uMarketPedAtlas'),atlasUnit);
    g.uniform2fv(this.uniform(program,'uMarketEyeOrigins[0]'),this.marketEyeOrigins);
+   g.uniform4fv(this.uniform(program,'uMarketGazeMap[0]'),this.marketGazeMap);
    g.uniform2f(this.uniform(program,'uMarketEyeSurface'),D.MarketPedEyes.normalSlope,D.MarketPedEyes.roughnessFloor);
    g.uniform2f(this.uniform(program,'uMarketPedBodyUV'),this.playerOutfitLoaded?bodyVScale:0,chartSplit);
   }
@@ -55,7 +72,6 @@
    const turn=D.MarketPedAsset.clips.Giro && n.sidewalkRoute?.turn;
    // The turn ends on Reposo's first key in the new facing direction.
    const idleStart=last&&dt>=0?((last.turning&&!turn||finishedBrake)?t:last.idleStart):0;
-   this.marketPedMotion.set(n,{time:t,walk,run,reaction,idleStart,turning:!!turn,braking:!!brake});
    const slot=this.castCursor++,stride=D.SkinRig.paletteStride;
    const palette=this.posePixels.subarray(slot*stride,(slot+1)*stride);
    const walkPhase=wrap((n.phase||0)/(2*Math.PI)),idlePhase=wrap((t-idleStart)/D.MarketPedAsset.clips.Reposo.duration);
@@ -66,7 +82,13 @@
     const entry=D.clamp(turn.progress/.13,0,1);
     D.MarketPedAsset.writePalette(palette,walkPhase,idlePhase,walk,run,turn.progress,entry*entry*(3-2*entry));
    }else D.MarketPedAsset.writePalette(palette,walkPhase,idlePhase,walk,run);
-   this.add(this.dynamic,key,brake?brake.startX:n.x,y,brake?brake.startZ:n.z,1,1,1,[1,1,1],material,0,turn?turn.startYaw:n.yaw,reaction,200+slot);
+   const x=brake?brake.startX:n.x,z=brake?brake.startZ:n.z,yaw=turn?turn.startYaw:n.yaw;
+   const player=this.currentSim.actor?.()??this.currentSim.player;
+   const target=gazeToward(player,x,z,yaw,palette);
+   const gaze=last&&dt>=0?D.lerp(last.gaze,target,blend):target;
+   this.marketPedMotion.set(n,{time:t,walk,run,reaction,idleStart,turning:!!turn,braking:!!brake,gaze});
+   // Material 52 takes all its base pigment from the atlas; its instance red is free.
+   this.add(this.dynamic,key,x,y,z,1,1,1,[1+gaze,1,1],material,0,yaw,reaction,200+slot);
    this.add(this.dynamic,'smoke',n.x,(n.groundY||0)+.003,n.z,.68,.46,1,[.004,.006,.008],37,
             .48*Math.exp(-Math.max(0,n.y||0)*2),n.yaw,0,0,-Math.PI/2);
    this.castStats.actors++;this.castStats.lod[lod]++;this.castStats.triangles+=this.meshes[key].count/3;

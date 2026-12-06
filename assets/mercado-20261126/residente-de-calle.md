@@ -1,6 +1,6 @@
 # Residente editable del Mercado
 
-Los dos GLB contienen las mallas que se dibujan en la acera. El cercano conserva 9.773 triángulos y el lejano, 5.331. Ambos incluyen las 1.062 caras de las paredes entre los dedos, los pesos de las 49 articulaciones y las seis acciones del civil de Higgsfield. El [original de autoría](../higgsfield-20261125/character-walk.glb) conserva sus imágenes 4K y las dos claves adicionales para inspeccionar los índices.
+Los dos GLB contienen las mallas que se dibujan en la acera. El modelo cercano contiene 9.953 triángulos y el lejano, 5.683. Las órbitas de ambos conservan los triángulos del donante alrededor de los párpados. Ambos incluyen las 1.062 caras de las paredes entre los dedos, los pesos de las 49 articulaciones y las seis acciones del civil de Higgsfield. El [original de autoría](../higgsfield-20261125/character-walk.glb) conserva sus imágenes 4K y las dos claves adicionales para inspeccionar los índices.
 
 El exportador recupera las UV del cuerpo y guarda en PNG los mapas de color, normales y rugosidad-metal de 1024 × 1024 que comparte con el jugador urbano. La superficie entre los dedos conserva su muestra de color en un segundo material. Las tangentes siguen MikkTSpace. En glTF, las luces del visor determinan el aspecto de esos materiales.
 
@@ -32,3 +32,18 @@ blender -b --python-exit-code 1 -P tools/qa/assemble_cast_studio.py -- \
 La escena principal conserva el plano general. Las tres escenas de retrato usan cámaras de 85 mm, con la misma escala respecto a los ojos y luz suave oblicua. Las mallas y los esqueletos están enlazados con la escena principal. Añade `--crowns artifacts/coronillas` al comando anterior para crear tres cámaras elevadas de 85 mm. En cada escena de coronilla, la línea de tiempo mueve la cámara alrededor de la cabeza con las luces fijas. [Vistas del reparto en Blender](../../qa/cast-crowns-v02035/README.md).
 
 La piel del residente en el juego tiene una respuesta adicional a la luz lateral y filtra los brillos al alejar la cámara. El GLB entrega el pigmento y los mapas de material en su espacio de color de autoría. La dispersión de la piel y la sombra dinámica del párpado del jugador dependen del renderizador que ilumina la escena.
+
+## Editar la mirada del residente
+
+Los dos GLB abren con la mirada al frente. El exportador escribe `pigmento-orbital.png` y `mirada.json` junto a ellos. La excursión máxima del pigmento es de 2,5 mm en el interior de cada abertura. La lámina RGBA contiene las tres islas del donante 4K y los dos parches frontales de los ojos en el cuarto cuadrante. El JSON identifica el origen y tamaño de cada recorte en texeles desde la esquina superior izquierda, la densidad en texeles por metro, el centro de cada ojo en la pose de enlace y las huellas de procedencia. Dentro de cada parche el alfa guarda el campo que fija las comisuras y el borde de los párpados.
+
+Para examinar una mirada lateral en un visor glTF, exporta el pigmento en esa pose. El valor de `--gaze` recorre de −1 a +1 en el eje X del modelo. El valor 0 es la pose frontal. En el juego, el renderizador mueve ambas pupilas al variar la posición del jugador. En Blender, cada GLB conserva la pose de mirada elegida durante las seis acciones de cuerpo.
+
+```sh
+python3 tools/export_market_resident.py --gaze -1 --output artifacts/residente-negativo
+python3 tools/export_market_resident.py --gaze 1 --output artifacts/residente-positivo
+python3 tests/market_resident_pigment.py artifacts/residente-calle \
+  --negative artifacts/residente-negativo --positive artifacts/residente-positivo
+```
+
+El horneado toma las coordenadas de reposo de cada triángulo de calle, con las UV de color propias de su nivel de detalle. El desplazamiento se atenúa junto a las comisuras antes de muestrear la diferencia de pigmento del parche frontal en sRGB. El PNG de color y el visor filtran texeles de manera distinta al atlas WebGL con mipmaps. El verificador comprueba que todas las posiciones, normales, tangentes, articulaciones, atributos UV, animaciones y mapas ajenos al pigmento sean idénticos entre poses del mismo LOD. También compara cada texel externo a las islas orbitales. [Comparación de los GLB en Blender](../../qa/portable-resident-gaze-v02037/README.md).

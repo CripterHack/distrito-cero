@@ -1,3 +1,15 @@
+# La mirada del residente · v0.20.37
+
+Se comparan el HTML publicado de v0.20.36 (`1058b164`) y el de v0.20.37, SHA-256 `e87299cfc5bf0effeeb7638abb680c325726017f9b3f04f2a26aed43356df547`. La primera candidata desplazaba pigmento sobre la sien del modelo lejano. El control de posición del jugador y la misma cámara permitieron distinguir el fallo en la malla de un cambio en la iluminación. [Primer control](../../qa/market-resident-gaze-v02037/control-inicial.webp) · [Comparación final en la calle](../../qa/market-resident-gaze-v02037/README.md).
+
+La prueba de la primera malla falló al faltar 127 triángulos de las aberturas en el nivel cercano y 129 en el lejano. La geometría recupera los mismos 129 triángulos y sus UV originales en los dos ojos de ambos niveles de detalle. En la versión anterior quedaban dos de esos triángulos en el cercano y ninguno en el lejano. La receta conserva la topología del cuerpo. En el modelo lejano persiste un contacto entre dos caras detrás de la cabeza que ya existía en la malla anterior. [Mediciones de geometría](../../specs/013-mirada-del-residente/topologia.json) · [Pruebas de malla](../../tests/market-ped-asset.test.cjs).
+
+La prueba de recuperación de contexto WebGL reconstruyó la textura del residente. Las huellas coincidieron en sus siete niveles tras volver al juego. [Lecturas de la GPU](../../specs/013-mirada-del-residente/atlas-webgl.json).
+
+La exportación de GitHub Actions regenera la malla, valida los GLB neutros y los cuatro GLB con las miradas laterales horneadas. El cotejo contrasta el pigmento ocular y comprueba que las demás vistas de cada par de archivos son idénticas. La comparación en Blender utiliza el mismo encuadre y el pigmento de la fuente como referencia. [Modelos y comparación](../../qa/portable-resident-gaze-v02037/README.md) · [Visita con la partida de Aurora](../../qa/market-gaze-visit-v02037/README.md).
+
+## Registro anterior
+
 # Pliegues del vestuario · v0.20.36
 
 El HTML de 13.537.085 bytes tiene SHA-256 `a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b`. En el control WebGL se activa y desactiva el relieve para leer las posiciones en reposo de las mismas dos prendas. El percentil 90 de la rodilla alcanza 6,91 mm a la izquierda y 6,31 mm a la derecha. La prueba recorre también los anclajes, las normales y la orientación de todos los triángulos. [Mediciones por zona y procedimiento](../../specs/012-pliegues-del-vestuario/README.md).
