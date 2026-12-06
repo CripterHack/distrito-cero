@@ -140,6 +140,21 @@ def compare(before, after, output):
                                    ('rasante', rake, 'Aurora bajo luz rasante'),
                                    ('calle', wide, 'Aurora y el residente del Mercado')]:
         draw_plate(colors, versions, columns, heading).save(output / (name+'.webp'), lossless=True, method=5)
+    # Each subject was drawn with the same frontal camera offset in metres.
+    # Keep both upper arms at source scale and place the reference beside the revisions.
+    margin, gap, band = 18, 10, 82
+    box = (112, 105, 742, 695)
+    width, height = box[2] - box[0], box[3] - box[1]
+    cast = Image.new('RGB', (2 * margin + 3 * width + 2 * gap, band + height + margin), PAPER)
+    ink = ImageDraw.Draw(cast)
+    label(ink, (margin, 8), 'Chaquetas en la acera del Mercado', 29, True)
+    for i, (who, img) in enumerate([(f'Aurora · v{versions[0]}', colors['frente'][0]),
+                                    (f'Aurora · v{versions[1]}', colors['frente'][1]),
+                                    ('Residente · Higgsfield', colors['residente'][1])]):
+        x = margin + i * (width + gap)
+        label(ink, (x, 50), who, 18, True)
+        cast.paste(img.crop(box), (x, band))
+    cast.save(output / 'reparto.webp', lossless=True, method=5)
     motion = []
     for pose in POSES:
         title = 'Entrada de agacharse · ' + f"{100 * records[pose]['crouch']:.0f} %"
