@@ -8,6 +8,12 @@ Otra prueba perdió y restauró el contexto WebGL de la sesión. Los búferes de
 
 La prueba de autoría coteja las 48.078 esquinas de la chaqueta y las 53.817 del pantalón con los búferes que dibuja el juego. El GLB conserva los 33.965 triángulos de ambas prendas, sus pesos y sus UV. Las 33.868 caras que tenían área mantienen su orientación. Las otras 97 ya tenían área cero en v0.20.35 (44 en la chaqueta y 53 en el pantalón). En Aurora cambian los dos mapas de normales de la ropa. Los cuatro modelos editables pasan el validador de Khronos con cero errores y cero avisos. [Modelos editables y comprobación en Blender](../../qa/portable-tailoring-v02036/README.md) · [Control del exportador](../../tests/player_cloth_export.test.py) · [Integración del Mercado](https://github.com/CripterHack/distrito-cero/pull/78) · [Pruebas y revisión de v0.20.36](https://github.com/CripterHack/distrito-cero/pull/80).
 
+### Tiempo de las pruebas de navegador
+
+En la primera ejecución del PR #80, dos productores de pruebas de juego alcanzaron su límite de 1.800 s. `sight-base` registró 48 de 56 comprobaciones y `sight-revolver-reload` registró 38 de 48. Todas las comprobaciones registradas pasaron. El proceso se detuvo a mitad del siguiente caso en ambas máquinas. [Ejecución original](https://github.com/CripterHack/distrito-cero/actions/runs/47636308181).
+
+La duración de este trabajo incluye el render, las capturas y la interacción con el navegador. En v0.20.35 el mismo grupo base terminó en 1.698 s en Azure y en 1.235 s en AWS. En los primeros 516 dibujos de dos trabajos de la misma región de Azure, el render acumuló 1.222 s en v0.20.35 y 1.448 s en v0.20.36. Se utilizaron máquinas distintas. [PR anterior](https://github.com/CripterHack/distrito-cero/actions/runs/47633668301) · [Push anterior](https://github.com/CripterHack/distrito-cero/actions/runs/47636272204).
+
 ## Registro anterior
 
 # Cabello del reparto · v0.20.35
