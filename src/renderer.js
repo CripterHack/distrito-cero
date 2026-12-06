@@ -305,7 +305,7 @@
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vEyeSocket;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
  flat in int vMaterial;flat in float vSeed;flat in float vDetail;
  uniform sampler2D uPlayerCoatColor;uniform sampler2D uPlayerCoatNormal;uniform sampler2D uPlayerCoatOrm;
- uniform vec2 uMarketPedBodyUV;uniform vec2 uMarketEyeOrigins[3];uniform vec2 uMarketEyeSurface;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
+ uniform vec2 uMarketPedBodyUV;uniform vec2 uMarketEyeOrigins[3];uniform vec4 uMarketGazeMap[2];uniform vec2 uMarketEyeSurface;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
  uniform sampler2D uSkinAlbedo;uniform sampler2D uSkinNormal;uniform sampler2D uSkinRoughness;
  uniform float uStudio;uniform float uDaylight;uniform vec3 uEye;uniform vec3 uSun;uniform vec4 uLights[12];uniform vec3 uHeadPos;uniform vec3 uHeadDir;
  uniform sampler2D uShadow;uniform sampler2D uReflection;uniform sampler2D uSigns;uniform float uTime;uniform float uRain;uniform float uShadowTexel;uniform int uPass;uniform int uShadows;uniform int uLightCount;
@@ -533,6 +533,9 @@
     vec2 sourcePixel=vec2(bodyUV.x,1.-bodyUV.y)*4096.;
     vec2 scale=vec2(1./512.,-1./2048.);
     vec2 dx=dFdx(sourcePixel)*scale,dy=dFdy(sourcePixel)*scale;
+    // Bind-space derivatives stay continuous across the original three UV charts.
+    vec2 frontScale=uMarketGazeMap[1].z*vec2(scale.x,-scale.y);
+    vec2 gx=dFdx(vSurface.xy)*frontScale,gy=dFdy(vSurface.xy)*frontScale;
     float orbitalCoverage=0.;
     // A coarse mip can straddle a neighboring body island in the same UV crop.
     // Gate by the bind-space face so the detail follows the head through both LODs.
@@ -543,6 +546,22 @@
        vec2 tilePixel=local+vec2(i%2,i/2)*256.;
        vec4 detail=textureGrad(uMarketPedAtlas,vec2(0.,1.)+tilePixel*scale,dx,dy);
        pigment=pigment*(1.-detail.a)+detail.rgb;orbitalCoverage=detail.a;
+      }
+     }
+     vec2 eyeCenter=vec2(sign(vSurface.x)*uMarketGazeMap[1].x,uMarketGazeMap[1].y);
+     vec2 localEye=vSurface.xy-eyeCenter;
+     float gaze=vColor.r-1.;
+     if(abs(gaze)>.00001 && orbitalCoverage>.001 && abs(localEye.x)<.022 && abs(localEye.y)<.008){
+      vec2 center=vSurface.x<0.?uMarketGazeMap[0].xy:uMarketGazeMap[0].zw;
+      vec2 eyeUV=vec2(0.,1.)+center*scale+localEye*frontScale;
+      vec4 front=textureGrad(uMarketPedAtlas,eyeUV,gx,gy);
+      // The authored displacement falls to zero along each lid and canthus.
+      // Warping the donor pigment keeps one iris throughout the glance.
+      float travel=clamp((front.a*255.-128.)/127.,0.,1.);
+      if(travel>0.){
+       vec4 moved=textureGrad(uMarketPedAtlas,eyeUV-vec2(gaze*travel*frontScale.x,0.),gx,gy);
+       vec3 delta=moved.rgb/max(moved.a,.001)-front.rgb/front.a;
+       pigment=clamp(pigment+delta,0.,1.);
       }
      }
     }

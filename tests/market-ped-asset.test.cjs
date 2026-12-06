@@ -104,3 +104,32 @@ test('street meshes keep the repaired finger walls, both knee edges and source s
   assert.deepEqual(irregular(edges),irregular(baseline),'no new openings or non-manifold edges');
  }
 });
+
+test('both street meshes retain each donor triangle and UV beneath the moving irises',()=>{
+ const {decodeGlb,accessor}=require('../tools/export_human_tangents.cjs');
+ const {MarketPedAsset:asset,MarketPedData:data}=load();
+ const {document:doc,binary}=decodeGlb(fs.readFileSync(path.join(root,data.source)));
+ const p=doc.meshes[0].primitives[0],pos=accessor(doc,binary,p.attributes.POSITION);
+ const uv=accessor(doc,binary,p.attributes.TEXCOORD_0),indices=accessor(doc,binary,p.indices);
+ const key=corners=>corners.map(corner=>corner.join(',')).sort().join('|');
+ const expected=new Set();
+ for(let k=0;k<indices.a.count;k+=3){
+  const points=[0,1,2].map(c=>{
+   const i=indices.value(k+c);
+   return [pos.value(i,0),pos.value(i,1),pos.value(i,2),uv.value(i,0),Math.fround(1-uv.value(i,1)*475/503)];
+  });
+  const intersects=[-.034,.034].some(x=>
+   points.some(p=>p[0]>=x-.020)&&points.some(p=>p[0]<=x+.020)&&
+   points.some(p=>p[1]>=1.708)&&points.some(p=>p[1]<=1.724)&&points.every(p=>p[2]>.035));
+  if(intersects)expected.add(key(points));
+ }
+ assert.ok(expected.size>100);
+ for(const lod of [0,1]){
+  const mesh=asset.decodeLevel(lod),missing=new Set(expected);
+  for(let k=0;k<mesh.length;k+=48){
+   const corners=[k,k+16,k+32].map(i=>[...mesh.subarray(i,i+3),...mesh.subarray(i+6,i+8)]);
+   missing.delete(key(corners));
+  }
+  assert.equal(missing.size,0,'missing donor triangles with their original UV in LOD '+lod);
+ }
+});

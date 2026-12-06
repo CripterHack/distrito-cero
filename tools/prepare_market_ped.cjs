@@ -89,8 +89,90 @@ function topology(part,order,baseline){
  }
  return {edges,opposed,bad};
 }
-function simplify(opt,part,ratio){
- const lock=part.lock.slice(),target=Math.floor(part.order.length*ratio/3)*3;
+// Use the donor's bind-space eye openings so the same triangles are retained
+// regardless of UV island, pose or distance from the street camera.
+function orbitalFace(part,i,j,k){
+ const positions=part.positions,corners=[i,j,k];
+ const ys=corners.map(v=>positions[v*3+1]);
+ if(Math.min(...ys)>1.727 || Math.max(...ys)<1.705 || corners.some(v=>positions[v*3+2]<=.025))return false;
+ const xs=corners.map(v=>positions[v*3]);
+ return [-.034,.034].some(center=>Math.min(...xs)<=center+.023 && Math.max(...xs)>=center-.023);
+}
+function meshEdges(part,order){
+ const incidentFaces=new Map();
+ for(let start=0;start<order.length;start+=3){
+  for(let e=0;e<3;e++){
+   const a=part.geometricId[order[start+e]],b=part.geometricId[order[start+(e+1)%3]];
+   const key=Math.min(a,b)*part.n+Math.max(a,b);
+   if(!incidentFaces.has(key))incidentFaces.set(key,[]);
+   incidentFaces.get(key).push(start/3);
+  }
+ }
+ return incidentFaces;
+}
+// A shared edge is an unchanged pair of donor positions. Starting inside the
+// openings, extend only across edges absent in the other triangulation.
+function orbitalPatch(part,order,edges,otherEdges){
+ const count=order.length/3;
+ const neighbors=Array.from({length:count},()=>[]);
+ for(const [edge,faces] of edges){
+  if(otherEdges.has(edge))continue;
+  for(const face of faces.slice(1)){
+   neighbors[faces[0]].push(face);
+   neighbors[face].push(faces[0]);
+  }
+ }
+ const selected=new Uint8Array(count),queue=[];
+ for(let start=0;start<order.length;start+=3){
+  if(orbitalFace(part,order[start],order[start+1],order[start+2])){
+   selected[start/3]=1;
+   queue.push(start/3);
+  }
+ }
+ for(let i=0;i<queue.length;i++){
+  for(const adjacent of neighbors[queue[i]]){
+   if(selected[adjacent])continue;
+   selected[adjacent]=1;
+   queue.push(adjacent);
+  }
+ }
+ const boundary=new Set();
+ for(const [edge,faces] of edges){
+  if(faces.some(face=>selected[face]) && faces.some(face=>!selected[face]))boundary.add(edge);
+ }
+ return {selected,boundary};
+}
+function refineEyeOpenings(opt,part,ratio){
+ const coarse=simplify(opt,part,ratio,part.lock.slice());
+ const lock=part.lock.slice();
+ // Anchor the head vertices retained by this LOD and every corner of the donor
+ // eyelid triangles. Locking just the lids would change the whole reduction.
+ for(const vertex of coarse){
+  if(part.positions[vertex*3+1]>1.53)lock[vertex]=1;
+ }
+ for(let k=0;k<part.order.length;k+=3){
+  const i=part.order[k],j=part.order[k+1],l=part.order[k+2];
+  if(orbitalFace(part,i,j,l))lock[i]=lock[j]=lock[l]=1;
+ }
+ const refined=simplify(opt,part,ratio,lock);
+ const coarseEdges=meshEdges(part,coarse),refinedEdges=meshEdges(part,refined);
+ const removed=orbitalPatch(part,coarse,coarseEdges,refinedEdges);
+ const inserted=orbitalPatch(part,refined,refinedEdges,coarseEdges);
+ if(!removed.boundary.size || removed.boundary.size!==inserted.boundary.size ||
+    [...removed.boundary].some(edge=>!inserted.boundary.has(edge))){
+  throw new Error('The two orbital patches do not share the same boundary');
+ }
+ const result=[];
+ for(let k=0;k<coarse.length;k+=3){
+  if(!removed.selected[k/3])result.push(coarse[k],coarse[k+1],coarse[k+2]);
+ }
+ for(let k=0;k<refined.length;k+=3){
+  if(inserted.selected[k/3])result.push(refined[k],refined[k+1],refined[k+2]);
+ }
+ return result;
+}
+function simplify(opt,part,ratio,lock){
+ const target=Math.floor(part.order.length*ratio/3)*3;
  const weights=[.24,.24,.24,.8,.8,...Array(10).fill(.30)];
  const baseline=topology(part,part.order);
  let previousLocked=-1;
@@ -152,7 +234,7 @@ async function prepare(filename,meshopt){
    // The thin repaired interdigital walls carry 1,062 faces. Retain the source
    // connectivity in both levels: collapsing two opposite walls onto the same
    // diagonal makes a four-face edge across the two material primitives.
-   const reduced=part.attr.COLOR_0?part.order:simplify(opt,part,ratio);
+   const reduced=part.attr.COLOR_0?part.order:refineEyeOpenings(opt,part,ratio);
    const packedIds=new Map();
    for(const i of reduced){
     if(!packedIds.has(i)){

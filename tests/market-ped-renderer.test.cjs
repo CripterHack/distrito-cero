@@ -15,6 +15,7 @@ function scene() {
   const palettes = [];
   const ctx = vm.createContext({DC: {}, console});
   vm.runInContext(fs.readFileSync('src/core.js','utf8'),ctx);
+  vm.runInContext(fs.readFileSync('src/market-ped-eyes.js','utf8'),ctx);
   const D = ctx.DC;
   Object.assign(D,{Renderer:StreetCast,SkinRig:{paletteStride:stride},MarketPedAsset:{
     clips:{Marcha:{duration:.7654},Reposo:{duration:4},Carrera:{duration:.52},Giro:{duration:1.4},FrenadaL:{duration:.49},FrenadaR:{duration:.49}},
@@ -26,7 +27,7 @@ function scene() {
     castCursor:1,posePixels:new Float32Array(stride*4),currentSim:{},camera:{eye:[100,2,100]},
     quality:'balanced',currentTime:1,marketPedLoaded:true,marketPedMotion:new WeakMap(),
     meshes:{marketPed0:{count:15},marketPed1:{count:6}}});
-  return {r,palettes};
+  return {r,palettes,D};
 }
 const person=(extra={})=>({personId:'m:1',visualModel:'mercado-higgsfield',x:101,z:99,yaw:1.2,
   groundY:.145,phase:Math.PI/2,moveSpeed:0,speed:1.35,...extra});
@@ -139,4 +140,67 @@ test('a stop uses one fixed draw origin, tracks its shadow, and hands the last k
   n.moveSpeed=.00001;r.currentTime+=.01;r.renderPerson(n);
   assert.equal(r.dynamic.at(-2)[3],n.z);
   assert.equal(palettes.at(-1)[1],0);assert.equal(palettes.at(-1)[2],0);
+});
+
+function gazeScene(){
+  const {r,D}=scene(), n=person({x:0,z:0,yaw:0});
+  // The animated head can point elsewhere even while the instance stands still.
+  let headYaw=0;
+  D.MarketPedAsset.writePalette=out=>{
+    const head=4*16;
+    out[head]=out[head+10]=Math.cos(headYaw);
+    out[head+8]=Math.sin(headYaw);out[head+2]=-out[head+8];
+    out[head+5]=out[head+15]=1;
+  };
+  function draw(x,z,dt=1,actor=n){
+    r.currentSim.actor=()=>({x,z});r.currentTime+=dt;r.castCursor=1;
+    r.renderPerson(actor);
+    return r.dynamic.at(-2)[7][0]-1;
+  }
+  return {draw,r,n,maximum:D.MarketPedEyes.gaze.maxShift,orient:yaw=>{headYaw=yaw;}};
+}
+
+test('the resident tracks the nearby player binocularly in animated head space, independent of the camera',()=>{
+  const {draw,r,orient,maximum}=gazeScene();
+  assert.equal(draw(0,3),0,'forward stays neutral');
+  assert.ok(draw(2,2)>.95*maximum,'looks right');
+  r.camera.eye=[100,1.5,110];
+  assert.ok(draw(-2,2)<-.95*maximum,'far LOD looks left');
+  orient(Math.PI);
+  assert.ok(Math.abs(draw(-2,2))<1e-6,'the player is now behind the animated head');
+  assert.ok(draw(-2,-2)>.95*maximum,'turning the head reverses its local horizontal axis');
+  assert.ok(Math.abs(draw(-10,-10))<1e-6,'out of range returns to rest');
+});
+
+test('gaze shares a stable binocular offset per instance, freezes in pause and resets on backward time',()=>{
+  const {draw,n,r,maximum}=gazeScene();
+  const left=draw(-2,2),other=person({...n,personId:'second',yaw:Math.PI});
+  assert.ok(left<-.95*maximum);
+  assert.equal(draw(2,2,0),left);
+  assert.equal(draw(-2,2,0,other),0);
+  const crossing=draw(2,2,.025);
+  assert.ok(crossing>left&&crossing<.95*maximum,'eye travel is continuous on a changed target');
+  assert.equal(draw(2,2,0),crossing);
+  assert.ok(draw(2,2,-1)>.95*maximum);
+  assert.ok(Math.abs(r.marketPedMotion.get(n).gaze-(r.dynamic.at(-2)[7][0]-1))<1e-12);
+});
+
+test('the six-clip street rig turns the eyes with the skull through the real Giro clip',()=>{
+  const {r,D}=scene(),n=person({x:0,z:0,yaw:0});
+  const ctx=vm.createContext({DC:{},atob});
+  for(const source of ['data','pose','asset'])vm.runInContext(fs.readFileSync('src/market-ped-'+source+'.js','utf8'),ctx);
+  D.MarketPedAsset=ctx.DC.MarketPedAsset;
+  r.currentSim.player={x:2,z:2};
+  n.sidewalkRoute={turn:{startYaw:0,progress:0}};
+  function frame(progress){
+    n.sidewalkRoute.turn.progress=progress;n.yaw=progress*Math.PI;
+    r.currentTime+=1;r.castCursor=1;r.renderPerson(n);
+    const body=r.dynamic.at(-2);
+    assert.equal(body[10],0,'the rotating root is already in the skin palette');
+    return body[7][0]-1;
+  }
+  const maximum=D.MarketPedEyes.gaze.maxShift;
+  assert.ok(frame(0)>.95*maximum);
+  assert.ok(frame(.5)<-.57*maximum,'the head has already turned past the target');
+  assert.ok(Math.abs(frame(1))<1e-6,'the target is behind the head at the last key');
 });

@@ -2,6 +2,8 @@
 import argparse
 import base64
 import io
+import hashlib
+import json
 from pathlib import Path
 import sys
 
@@ -11,7 +13,7 @@ from scipy.ndimage import map_coordinates
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from export_market_resident import image, module_data
+from export_market_resident import gaze_delta, image, module_data
 from skinned_glb import read_glb, rgb_image
 
 
@@ -30,6 +32,44 @@ def embedded_image(doc, raw, texture_info):
     view = doc["bufferViews"][doc["images"][texture["source"]]["bufferView"]]
     start = view.get("byteOffset", 0)
     return rgb_image(raw[start:start + view["byteLength"]])
+
+
+def verify_editable_gaze(sheet, gaze):
+    # Sample the real sheet at level zero as an RGBA8 WebGL texture. Check both
+    # signs on each original eye with an independent four-texel interpolation.
+    rgba = sheet.astype(float)
+    rgba[:, :, :3] = np.rint(rgba[:, :, :3] * rgba[:, :, 3:] / 255)
+    def sample(pixel):
+        xy = pixel - .5
+        x, y = np.floor(xy).astype(int)
+        u, v = xy - [x, y]
+        texel = ((1-u)*(1-v)*rgba[y, x] + u*(1-v)*rgba[y, x+1] +
+                 (1-u)*v*rgba[y+1, x] + u*v*rgba[y+1, x+1])
+        return texel[:3] * 255 / max(texel[3], 1e-8), np.clip((texel[3]-128)/127, 0, 1)
+
+    # Rasterization bakes level-zero sRGB into an 8-bit GLB base-color image.
+    # Compare its unquantized calculation with WebGL's rounded premultiplication.
+    linear = sheet.astype(float)
+    linear[:, :, 3] /= 255
+    linear[:, :, :3] *= linear[:, :, 3:]
+    for eye, side in enumerate((-1, 1)):
+        x, y = np.meshgrid(np.linspace(-.019, .019, 17), np.linspace(-.007, .007, 9))
+        local = np.column_stack((x.ravel(), y.ravel()))
+        samples = np.column_stack((local[:, 0] + side*gaze['centerX'], local[:, 1] + gaze['centerY'],
+                                   np.full(len(local), .09)))
+        uv = np.array(gaze['origins'][eye]) + np.array(gaze['patchSize'])/2 + local*[1,-1]*gaze['pixelsPerMetre']
+        for pose in (-1, 0, 1):
+            difference = gaze_delta(linear, gaze, samples, pose)
+            expected = []
+            for point in uv:
+                neutral, mask = sample(point)
+                shifted, _ = sample(point - [pose*gaze['maxShift']*gaze['pixelsPerMetre']*mask, 0])
+                expected.append(shifted - neutral)
+            np.testing.assert_allclose(difference, expected, rtol=0, atol=2)
+            if pose:
+                assert np.max(np.abs(difference)) > 15
+            else:
+                np.testing.assert_array_equal(difference, 0)
 
 
 def verify_response(doc, raw, material, maps, eyes, sheet):
@@ -89,6 +129,7 @@ def verify(glb, body, eyes, sheet, maps):
 
     donor = uv * source_size
     verified = 0
+    orbital_mask = np.zeros((h, w), dtype=bool)
     for i, origin in enumerate(eyes["origins"]):
         extent = eyes["extent"]
         across = sheet.shape[1] // extent
@@ -119,19 +160,73 @@ def verify(glb, body, eyes, sheet, maps):
         alpha = pixels[:, 3:4] / 255
         expected = np.rint(base * (1 - alpha) + pixels[:, :3] * alpha)
         np.testing.assert_allclose(atlas[dest[:, 1], dest[:, 0]], expected, rtol=0, atol=1)
+        orbital_mask[dest[:, 1], dest[:, 0]] = True
         verified += len(pixels)
     print(f"{glb.name}: {verified} orbital pigment texels, {response_texels} normal/roughness texels, "
           f"original {width}×{height} body pigment unchanged")
+    return orbital_mask
+
+
+def compare_poses(neutral_path, negative_path, positive_path, lod, orbital_mask):
+    # The signed poses may change the PNG compression length. Compare each
+    # addressed buffer view, not file offsets or the entire GLB header.
+    filename = f"lod{lod}/residente-mercado-lod{lod}.glb"
+    neutral_doc, neutral_raw = read_glb(neutral_path / filename)
+    primitive = neutral_doc['meshes'][0]['primitives'][0]
+    material = neutral_doc['materials'][primitive['material']]
+    tex = material['pbrMetallicRoughness']['baseColorTexture']
+    image_index = neutral_doc['textures'][tex['index']]['source']
+    color_view = neutral_doc['images'][image_index]['bufferView']
+    neutral = embedded_image(neutral_doc, neutral_raw, tex)
+    def view_bytes(document, data, index):
+        view = document['bufferViews'][index]
+        offset = view.get('byteOffset', 0)
+        return data[offset:offset + view['byteLength']]
+
+    shifted = []
+    for pose, path in ((-1, negative_path), (1, positive_path)):
+        model = path / filename
+        doc, raw = read_glb(model)
+        assert doc['extras']['gaze']['pose'] == pose
+        for key in ('nodes', 'meshes', 'accessors', 'animations', 'skins', 'materials', 'samplers', 'textures', 'images'):
+            assert doc[key] == neutral_doc[key], (model, key)
+        assert len(doc['bufferViews']) == len(neutral_doc['bufferViews'])
+        for index in range(len(doc['bufferViews'])):
+            if index != color_view:
+                assert view_bytes(doc, raw, index) == view_bytes(neutral_doc, neutral_raw, index), (model, index)
+        color = embedded_image(doc, raw, tex)
+        changed = (color != neutral).any(axis=2)
+        assert changed.any() and not changed[~orbital_mask].any()
+        shifted.append(color)
+        print(f"LOD{lod}, {pose:+d}: {changed.sum()} changed pigment texels, all other views identical")
+    assert not np.array_equal(*shifted)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    output = parser.parse_args().output
+    parser.add_argument("--negative", type=Path, help="Static gaze −1 exported by the same version")
+    parser.add_argument("--positive", type=Path, help="Static gaze +1 exported by the same version")
+    args = parser.parse_args()
+    if (args.negative is None) != (args.positive is None):
+        parser.error("both signed poses are required for comparison")
+    output = args.output
     maps = module_data("player-outfit-materials.js", "DC.PlayerOutfitMaps=Object.freeze(", ");")
     eyes = module_data("market-ped-eyes.js", "DC.MarketPedEyes=Object.freeze(", ");")
     with Image.open(io.BytesIO(base64.b64decode(eyes["color"].split(",", 1)[1]))) as picture:
         sheet = np.asarray(picture.convert("RGBA"))
+    # The fourth quadrant belongs to the two eye-space patches. The edit kit
+    # must contain the exact sheet sampled by the game, including its alpha.
+    source = json.loads((output / "mirada.json").read_text())
+    raw = (output / source["image"]).read_bytes()
+    assert raw == base64.b64decode(eyes["color"].split(",", 1)[1])
+    assert hashlib.sha256(raw).hexdigest() == source["imageSha256"]
+    assert source["donorSha256"] == eyes["sourceSha256"]
+    assert source["gaze"] == eyes["gaze"]
+    assert source["pose"] == 0
+    verify_editable_gaze(sheet, eyes["gaze"])
     body = image(maps["color"])
     for lod in range(2):
-        verify(output / f"lod{lod}/residente-mercado-lod{lod}.glb", body, eyes, sheet, maps)
+        orbital = verify(output / f"lod{lod}/residente-mercado-lod{lod}.glb", body, eyes, sheet, maps)
+        if args.negative is not None:
+            compare_poses(output, args.negative, args.positive, lod, orbital)

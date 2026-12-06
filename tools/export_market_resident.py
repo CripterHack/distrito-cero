@@ -11,7 +11,9 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import map_coordinates
 
+from prepare_market_eyes import pixels as triangle_texels
 from prepare_player_outfit import SOURCE_FORMAT
 from skinned_glb import SkinnedDocument, png, read_glb, rgb_image, write_with_tangents
 
@@ -167,6 +169,78 @@ def make_color_atlas(base, eyes, detail, triangle_uv):
     return ColorAtlas(pixels, scales, np.array(offsets), coverage, source_size)
 
 
+def gaze_delta(sheet, gaze, rest, amount):
+    """Level-zero sRGB difference of the two frontal samples at these bind positions."""
+    x, y, z = rest.T
+    centers = np.sign(x) * gaze["centerX"]
+    local = np.column_stack((x - centers, gaze["centerY"] - y)) * gaze["pixelsPerMetre"]
+    size = np.array(gaze["patchSize"])
+    local += size / 2
+    in_patch = (abs(x - centers) < .022) & (abs(gaze["centerY"] - y) < .008) & (z > .015)
+    delta = np.zeros((len(x), 3))
+    if not in_patch.any():
+        return delta
+    origins = np.asarray(gaze["origins"])[(x[in_patch] > 0).astype(int)]
+    # WebGL uploads this atlas premultiplied. Interpolate encoded RGBA first
+    # and divide by the sampled alpha just as in the street fragment shader.
+    def sample(pos):
+        coords = (origins + np.clip(pos, .5, size - .5) - .5).T[::-1]
+        rgba = np.column_stack([map_coordinates(channel, coords, order=1, mode="nearest", prefilter=False)
+                                for channel in sheet.transpose(2, 0, 1)])
+        return rgba[:, :3] / np.maximum(rgba[:, 3:], 1e-8), rgba[:, 3:]
+
+    neutral, alpha = sample(local[in_patch])
+    aperture = np.clip((alpha * 255 - 128) / 127, 0, 1)
+    moving = local[in_patch].copy()
+    # The field tapers the coordinate offset to zero at both lid margins.
+    moving[:, 0] -= amount * gaze["maxShift"] * gaze["pixelsPerMetre"] * aperture[:, 0]
+    displaced, _ = sample(moving)
+    delta[in_patch] = displaced - neutral
+    return delta
+
+
+def gaze_pigment(atlas, rows, indices, sheet, eyes, amount):
+    """Rasterize the actual LOD's bind positions into its existing colour UV charts."""
+    gaze = eyes["gaze"]
+    pigment = atlas.pixels.copy()
+    h, w = pigment.shape[:2]
+    faces = indices.reshape(-1, 3)
+    points = rows["p"][faces]
+    lo, hi = points.min(axis=1), points.max(axis=1)
+    half_w, half_h = np.array(gaze["patchSize"]) / (2 * gaze["pixelsPerMetre"])
+    limit_x = gaze["centerX"] + half_w
+    eye_triangles = ((hi[:, 0] >= -limit_x) & (lo[:, 0] <= limit_x) &
+                     (hi[:, 1] >= gaze["centerY"] - half_h) & (lo[:, 1] <= gaze["centerY"] + half_h) &
+                     (hi[:, 2] > .015))
+    faces = faces[eye_triangles]
+    uv = source_uv(rows)[faces]
+    charts = chart_ids(uv, atlas.coverage, atlas.source_size)
+    rgba = sheet.astype(float)
+    rgba[:, :, 3] /= 255
+    rgba[:, :, :3] *= rgba[:, :, 3:]
+    for ids, color_uv, chart in zip(faces, uv, charts, strict=True):
+        if not chart:
+            continue
+        texels = color_uv * atlas.scales[chart] + atlas.offsets[chart] - .5
+        samples = triangle_texels(texels, w, h)
+        if samples is None:
+            continue
+        yy, xx, weights = samples
+        # Directly at the level-zero texel centres this is the native
+        # orbitalCoverage gate, before sampling the frontal pigment difference.
+        local = np.column_stack((xx, yy)) - atlas.offsets[chart] - eyes["origins"][chart - 1]
+        inside = ((local >= 0) & (local < eyes["extent"])).all(axis=1)
+        tx, ty = ((chart - 1) % 2) * eyes["extent"], ((chart - 1) // 2) * eyes["extent"]
+        mask = inside.copy()
+        mask[inside] = sheet[ty + local[inside, 1], tx + local[inside, 0], 3] != 0
+        yy, xx, weights = yy[mask], xx[mask], weights[mask]
+        delta = gaze_delta(rgba, gaze, weights @ rows["p"][ids], amount)
+        active = (delta != 0).any(axis=1)
+        yy, xx = yy[active], xx[active]
+        pigment[yy, xx] = np.rint(np.clip(atlas.pixels[yy, xx] + delta[active], 0, 255))
+    return pigment
+
+
 def primitives(doc, rows, indices, color_atlas):
     faces = indices.reshape(-1, 3)
     # Packed V ranges are disjoint: the last swatch texel is at 19/503,
@@ -211,7 +285,9 @@ def primitives(doc, rows, indices, color_atlas):
     return result
 
 
-def export(output, mikk):
+def export(output, mikk, gaze=0.):
+    if not -1 <= gaze <= 1:
+        raise ValueError("Gaze must be a finite value in [-1, 1]")
     data = module_data("market-ped-data.js", "DC.MarketPedData=", ";")
     maps = module_data("player-outfit-materials.js", "DC.PlayerOutfitMaps=Object.freeze(", ");")
     eyes = module_data("market-ped-eyes.js", "DC.MarketPedEyes=Object.freeze(", ");")
@@ -235,6 +311,13 @@ def export(output, mikk):
     with TemporaryDirectory(dir=output.parent) as temp:
         staged = Path(temp) / "modelos"
         staged.mkdir()
+        png_path = staged / "pigmento-orbital.png"
+        png_path.write_bytes(base64.b64decode(eyes["color"].split(",", 1)[1], validate=True))
+        metadata = {"donorSha256":source_hash, "image":png_path.name,
+                    "imageSha256":hashlib.sha256(png_path.read_bytes()).hexdigest(), "pose":gaze,
+                    "size":eyes["size"], "extent":eyes["extent"], "sourceSize":eyes["sourceSize"],
+                    "orbitalOrigins":eyes["origins"], "gaze":eyes["gaze"]}
+        (staged / "mirada.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n")
         for lod, level in enumerate(data["levels"]):
             directory = staged / f"lod{lod}"
             directory.mkdir()
@@ -245,9 +328,14 @@ def export(output, mikk):
             doc.doc.update(accessors=[], bufferViews=[], images=[], textures=[], meshes=[])
             doc.doc["asset"]["generator"] = f"Distrito Cero · residente de calle {version}"
             doc.doc["extras"] = {"source":data["source"], "sourceSha256":source_hash, "lod":lod, "version":version}
+            doc.doc["extras"]["gaze"] = {"pose":gaze, "orbitalSheetSha256":metadata["imageSha256"]}
             doc.doc["samplers"][0].update(wrapS=33071, wrapT=33071)
             doc.copy_rig_accessors(source, binary)
-            color, normal, orm, skin = [doc.texture(k,v) for k,v in zip(names, images, strict=True)]
+            lod_images = images
+            if gaze:
+                posed = gaze_pigment(color_atlas, rows, indices[lod], sheet, eyes, gaze)
+                lod_images = [png(posed), *images[1:]]
+            color, normal, orm, skin = [doc.texture(k,v) for k,v in zip(names, lod_images, strict=True)]
             color["texCoord"] = 1
             doc.doc["materials"] = [
                 {"name":"Residente · Mercado", "normalTexture":normal,
@@ -276,5 +364,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mikk", type=Path, default=Path("artifacts/gltf-tools/node_modules/mikktspace"))
+    parser.add_argument("--gaze", type=float, default=0., help="Static horizontal eye pose from -1 to +1 in bind-space X")
     args = parser.parse_args()
-    export(args.output.resolve(), args.mikk.resolve())
+    export(args.output.resolve(), args.mikk.resolve(), args.gaze)
