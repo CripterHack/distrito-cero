@@ -1,3 +1,15 @@
+# Pliegues del vestuario · v0.20.36
+
+El HTML de 13.537.085 bytes tiene SHA-256 `a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b`. En el control WebGL se activa y desactiva el relieve para leer las posiciones en reposo de las mismas dos prendas. El percentil 90 de la rodilla alcanza 6,91 mm a la izquierda y 6,31 mm a la derecha. La prueba recorre también los anclajes, las normales y la orientación de todos los triángulos. [Mediciones por zona y procedimiento](../../specs/012-pliegues-del-vestuario/README.md).
+
+Con la cámara frontal, en la muestra de codos el contraste de los pliegues pasa de 0,130 a 0,195. De lado pasa de 0,387 a 0,329 al romperse la banda horizontal. El control del centro de la chaqueta conserva sus 7.812 píxeles RGB y el encuadre separado del residente conserva sus 633.888. La luz y la pose son iguales para cada comparación. [Galería y método](../../qa/tailored-folds-v02036/README.md) · [Tintes, cortes y visita guardada](../../qa/aurora-wardrobe-v02036/README.md).
+
+Otra prueba perdió y restauró el contexto WebGL de la sesión. Los búferes de la chaqueta (192.312 bytes) y del pantalón (215.268 bytes) recuperaron sus huellas y el botón de reanudación devolvió el control al juego. [Registro de ambos búferes](../../qa/tailored-folds-v02036/restauracion-webgl.json).
+
+La prueba de autoría coteja las 48.078 esquinas de la chaqueta y las 53.817 del pantalón con los búferes que dibuja el juego. El GLB conserva los 33.965 triángulos de ambas prendas, sus pesos y sus UV. Las 33.868 caras que tenían área mantienen su orientación. Las otras 97 ya tenían área cero en v0.20.35 (44 en la chaqueta y 53 en el pantalón). En Aurora cambian los dos mapas de normales de la ropa. Los cuatro modelos editables pasan el validador de Khronos con cero errores y cero avisos. [Modelos editables y comprobación en Blender](../../qa/portable-tailoring-v02036/README.md) · [Control del exportador](../../tests/player_cloth_export.test.py) · [Integración del Mercado](https://github.com/CripterHack/distrito-cero/pull/78) · [Pruebas y revisión de v0.20.36](https://github.com/CripterHack/distrito-cero/pull/80).
+
+## Registro anterior
+
 # Cabello del reparto · v0.20.35
 
 El HTML de 13.513.814 bytes tiene SHA-256 `63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246`. Los controles comparan el mismo perfil, la misma luz y la misma pose con y sin pelo en la acera del Mercado. En el estudio se importan los GLB y se comprueba la escena editable después de volver a abrirla. [Fotos de calle](../../qa/cast-hair-v02035/README.md) · [Volumen del corte lateral](../../qa/groom-volume-v02035/README.md) · [Movimiento y transiciones](../../qa/groom-motion-v02035/README.md) · [Coronillas en el estudio](../../qa/cast-crowns-v02035/README.md).

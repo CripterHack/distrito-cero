@@ -1,3 +1,13 @@
+# Continuación · v0.20.36 · Vestuario del Mercado
+
+La visita de Aurora sitúa el corte entallado junto al civil que sirvió de referencia. Los pliegues de codos y hombros se distinguen en la cámara frontal y en la lateral. El volumen de la parte superior de la manga se redujo tras comparar la primera propuesta con el perfil de v0.20.35. En las cinco posiciones de agachamiento se puede seguir la pierna y observar la rótula a contraluz. [Cámaras de calle y flexión](../../qa/tailored-folds-v02036/README.md) · [Reabrir el aspecto guardado](../../qa/aurora-wardrobe-v02036/README.md).
+
+En el primer plano extremo sobreviven unas bandas angulosas sobre la rótula flexionada. También aparecen en v0.20.35 al desactivar la sombra proyectada. La misma cámara permite revisar la malla doblada y sus normales. [Comparación y control](../../qa/tailored-folds-v02036/README.md).
+
+La mirada del residente sigue pintada en la textura de la cabeza. Para trabajarla, partir de los dos modelos de calle y comprobar en la misma cámara el iris en reposo y al girar la cabeza. La aceptación artística del reparto y el coste en una GPU física siguen pendientes en el issue #5. [Referencia de los ojos](../../qa/market-resident-eyes-v02034/README.md) · [Issue #5 y registro de integración](https://github.com/CripterHack/distrito-cero/issues/5).
+
+## Registro anterior
+
 # Continuación · v0.20.35 · refs #5
 
 Nómada y Aurora se pueden examinar desde arriba en el estudio y en las capturas de calle. El remolino está cerrado, el pelo sobre la oreja tiene una transición más corta hacia la piel y al contraer el corte lateral se conserva la cobertura de la sien. En el primer plano extremo aún se aprecia algo de punteado sobre la oreja y una implantación frontal densa. [Coronilla y sien](../../specs/011-coronilla-y-mechones/README.md).

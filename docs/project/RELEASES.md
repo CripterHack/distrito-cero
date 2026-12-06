@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Vestuario entallado v0.20.36
+
+El PR #80 continúa la entrega del Mercado con el ajuste del corte entallado, su exportación y la prueba de la visita de Aurora. El HTML de 13.537.085 bytes tiene SHA-256 `a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b`. La comparación del contenido servido en Pages utiliza esta misma huella. El seguimiento del issue reúne los enlaces al PR y a la verificación de la rama principal. [PR #80](https://github.com/CripterHack/distrito-cero/pull/80) · [Seguimiento del reparto](https://github.com/CripterHack/distrito-cero/issues/5).
+
 ## Integración del Barrio del Mercado
 
 La entrega v0.20.35 reúne las revisiones de v0.20.26 a v0.20.35. El PR #79 integró el cabello en la rama del reparto. El PR #78 reúne ese historial para la rama principal. El punto de partida de la integración es `ba9997d` (v0.20.25). El árbol de `a510371` coincide con la entrega del #79 y contiene los commits de los PR #66 a #79. [Integración en master](https://github.com/CripterHack/distrito-cero/pull/78) · [Cabello del reparto](https://github.com/CripterHack/distrito-cero/pull/79).
