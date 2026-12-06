@@ -18,7 +18,7 @@ El PR #80 continúa la entrega del Mercado con el ajuste del corte entallado, su
 
 ## Integración del Barrio del Mercado
 
-La entrega v0.20.35 reúne las revisiones de v0.20.26 a v0.20.35. El PR #79 integró el cabello en la rama del reparto. El PR #78 reúne ese historial para la rama principal. El punto de partida de la integración es `ba9997d` (v0.20.25). El árbol de `a510371` coincide con la entrega del #79 y contiene los commits de los PR #66 a #79. [Integración en master](https://github.com/CripterHack/distrito-cero/pull/78) · [Cabello del reparto](https://github.com/CripterHack/distrito-cero/pull/79).
+La entrega v0.20.35 reúne las revisiones de v0.20.26 a v0.20.35. El PR #79 integró el cabello en la rama del reparto. El PR #78 integró ese historial en la rama principal el 6 de diciembre en `d020492`, después de superar las tres ejecuciones de CI del PR. [Resultado de la integración](https://github.com/CripterHack/distrito-cero/commit/d0204923a27b0be68e4b940008a5c55c0c6437ff). El punto de partida de la integración es `ba9997d` (v0.20.25). El árbol de `a510371` coincide con la entrega del #79 y contiene los commits de los PR #66 a #79. [Integración en master](https://github.com/CripterHack/distrito-cero/pull/78) · [Cabello del reparto](https://github.com/CripterHack/distrito-cero/pull/79).
 
 El HTML de v0.20.35 ocupa 13.513.814 bytes y tiene SHA-256 `63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246`. Para comprobar una publicación, cotejar el HTML servido por Pages y su `build-info.json` con los dos archivos de la revisión en `master`. Las capturas del reparto y las pruebas de restauración de las partidas corresponden a ese contenido. [Evidencia de v0.20.35](../../specs/011-coronilla-y-mechones/README.md).
 
