@@ -1,0 +1,138 @@
+{
+  "nomada-urbano": {
+    "glbSha256": "07b2c16c6a85b4a32dc0d830eb9870fd8ef978f705d57734555f6ff5ec7822f7",
+    "htmlSha256": "a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b",
+    "rigSha256": "164c62ca762b606836e64a500dd532a160fc63051fbe391d1339f2936574c242",
+    "identicalParts": [
+      "skin",
+      "face",
+      "hair",
+      "eye",
+      "iris",
+      "nails",
+      "pupil",
+      "jacket",
+      "shirt",
+      "jeans",
+      "shoes",
+      "root",
+      "locks"
+    ],
+    "updatedParts": {},
+    "changedMaps": {}
+  },
+  "aurora-entallado": {
+    "glbSha256": "7302e5e7628836eeb1f102cd620f73c9e1eaa986722523c8af7e8aa046a12114",
+    "htmlSha256": "a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b",
+    "rigSha256": "164c62ca762b606836e64a500dd532a160fc63051fbe391d1339f2936574c242",
+    "identicalParts": [
+      "skin",
+      "face",
+      "hair",
+      "rubber",
+      "sole",
+      "metal",
+      "eye",
+      "iris",
+      "nails",
+      "pupil",
+      "root",
+      "locks"
+    ],
+    "updatedParts": {
+      "jacket": {
+        "corners": 48078,
+        "movedOver1mm": 10795,
+        "maxMm": 9.7377,
+        "normalTurnedOver5Degrees": 11285,
+        "zones": {
+          "shoulder": {
+            "corners": 12558,
+            "movedOver1mm": 5526,
+            "maxMm": 7.7774
+          },
+          "elbow": {
+            "corners": 8319,
+            "movedOver1mm": 5269,
+            "maxMm": 9.7377
+          }
+        }
+      },
+      "pants": {
+        "corners": 53817,
+        "movedOver1mm": 11330,
+        "maxMm": 9.9437,
+        "normalTurnedOver5Degrees": 11468,
+        "zones": {
+          "knee": {
+            "corners": 11224,
+            "movedOver1mm": 8904,
+            "maxMm": 9.9437
+          }
+        }
+      }
+    },
+    "changedMaps": {
+      "jacket · relieve": {
+        "size": [
+          1024,
+          1024
+        ],
+        "changedTexels": 31044,
+        "changedOver2Levels": 350
+      },
+      "pants · relieve": {
+        "size": [
+          1024,
+          1024
+        ],
+        "changedTexels": 43198,
+        "changedOver2Levels": 579
+      }
+    }
+  },
+  "nativeArrays": {
+    "jacket": {
+      "corners": 48078,
+      "maximumNativeErrorMm": 0,
+      "normalsEqual": true,
+      "noAttributeMaxErrorMm": 8.7468,
+      "noAttributeOver1mm": 10891,
+      "matchesNativeChart": [
+        "baseColor",
+        "roughness",
+        "tangentNormal"
+      ]
+    },
+    "pants": {
+      "corners": 53817,
+      "maximumNativeErrorMm": 0,
+      "normalsEqual": true,
+      "noAttributeMaxErrorMm": 9.5153,
+      "noAttributeOver1mm": 11351,
+      "matchesNativeChart": [
+        "baseColor",
+        "roughness",
+        "tangentNormal"
+      ]
+    },
+    "independentDyes": {
+      "coat": {
+        "original": 6,
+        "replacement": 0,
+        "changedTexels": {
+          "jacket": 1048576,
+          "pants": 0
+        }
+      },
+      "pants": {
+        "original": 2,
+        "replacement": 0,
+        "changedTexels": {
+          "jacket": 0,
+          "pants": 1048576
+        }
+      }
+    }
+  }
+}

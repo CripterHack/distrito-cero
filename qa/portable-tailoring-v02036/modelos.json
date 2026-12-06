@@ -1,0 +1,57 @@
+{
+  "nomada-urbano.glb": {
+    "geometryAndTexturesSha256": "4b224d932b3ee313e1f35527ee447f3a2aa3a6a2ee23472bfb256d9f201ad969",
+    "meshObjects": 13,
+    "vertices": 36256,
+    "triangles": 54903,
+    "bones": 49,
+    "actions": [
+      "Carry procedural",
+      "Crouch procedural",
+      "HandGrip procedural",
+      "HandRelaxed procedural",
+      "Idle procedural",
+      "NeckNod procedural",
+      "NeckTurn procedural",
+      "Reach procedural",
+      "Run procedural",
+      "Seated procedural",
+      "Walk procedural"
+    ]
+  },
+  "residente-mercado-lod0.glb": {
+    "geometryAndTexturesSha256": "5c757511b0475ed1608a04279fc5d5e50e977d8ceafd2c19f3f9ccccdc8e4879",
+    "meshObjects": 1,
+    "vertices": 7123,
+    "triangles": 9773,
+    "bones": 49,
+    "actions": [
+      "Carrera",
+      "FrenadaL",
+      "FrenadaR",
+      "Giro",
+      "Marcha",
+      "Reposo"
+    ]
+  },
+  "aurora-entallado.glb": {
+    "geometryAndTexturesSha256": "acb8230aff3b59ddc0019b8884a4e7ffe241f632a42a71653e482bac4d26b8b7",
+    "meshObjects": 14,
+    "vertices": 58612,
+    "triangles": 89237,
+    "bones": 49,
+    "actions": [
+      "Carry procedural",
+      "Crouch procedural",
+      "HandGrip procedural",
+      "HandRelaxed procedural",
+      "Idle procedural",
+      "NeckNod procedural",
+      "NeckTurn procedural",
+      "Reach procedural",
+      "Run procedural",
+      "Seated procedural",
+      "Walk procedural"
+    ]
+  }
+}
