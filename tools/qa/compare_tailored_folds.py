@@ -163,7 +163,9 @@ def compare(before, after, output):
                    duration=[700, 350, 350, 350, 850], loop=0)
     out = dict(versions=versions, htmlSha256=[r['htmlSha256'] for r in reports], saveSha256=reports[0]['saveSha256'],
                environment=reports[0]['environment'], chromium=reports[0]['chromium'],
-               residentControl={'box': control_box, 'pixels': int(ref_delta.size), 'changed': int(ref_delta.sum())},
+               residentControl={'box': control_box, 'pixels': int(ref_delta.size), 'changed': int(ref_delta.sum()),
+                                'framePixels': int(ref[0].shape[0] * ref[0].shape[1]),
+                                'frameChanged': int(np.count_nonzero(np.any(ref[0] != ref[1], axis=2)))},
                measurements=measures, frames=records)
     (output / 'mediciones.json').write_text(json.dumps(out, ensure_ascii=False, indent=2)+'\n')
 
