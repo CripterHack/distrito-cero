@@ -1,3 +1,9 @@
+# v0.20.37 · Mirada del residente del Mercado
+
+La revisión sigue al civil de Higgsfield cuando Aurora se acerca por un lado y por el otro. Se comprueban en el juego los dos niveles de detalle del rostro y la continuidad de la partida. En la cámara frontal, las dos mallas presentan los mismos píxeles en los dos ojos en las tres fijaciones. Al pasar por detrás, el residente vuelve a mirar al frente. [Escenas y criterios de revisión](../../specs/013-mirada-del-residente/README.md).
+
+## Registro anterior
+
 # v0.20.36 · Vestuario entallado del jugador
 
 Las mangas y perneras del corte entallado se revisan frente al residente de Higgsfield en la acera del Mercado. La partida de Aurora conserva el aspecto del creador y permite repetir la comparación con ambos personajes en la misma luz. [Especificación del vestuario](../../specs/012-pliegues-del-vestuario/README.md).

@@ -1,0 +1,161 @@
+{
+  "sourceSha256": "d4eb91068346abf0406584ed826756864fe2ac8f63dc1c05f30ef6658f7c9c0d",
+  "v36ModuleSha256": "645ecd39df721708bff7c0a4c1e0306778134b66f0f2d881fba7507826b34e2e",
+  "v37ModuleSha256": "3d563b61f50f586b35cdd0e62d8bf0db17e3a874628b47793fd177e7a51bf415",
+  "reconstructedSha256": "3d563b61f50f586b35cdd0e62d8bf0db17e3a874628b47793fd177e7a51bf415",
+  "levels": {
+    "0": {
+      "v36": 9773,
+      "v37": 9953,
+      "replaced": 55,
+      "inserted": 235,
+      "oldBoundsMetres": [
+        [
+          -0.07830449938774109,
+          1.6674342155456543,
+          0.023718679323792458
+        ],
+        [
+          0.07223637402057648,
+          1.7940471172332764,
+          0.1538258045911789
+        ]
+      ],
+      "newBoundsMetres": [
+        [
+          -0.07830449938774109,
+          1.6674342155456543,
+          0.023718679323792458
+        ],
+        [
+          0.07223637402057648,
+          1.7940471172332764,
+          0.1538258045911789
+        ]
+      ],
+      "unchangedTrianglesWithOriginalCornerData": 9718
+    },
+    "1": {
+      "v36": 5331,
+      "v37": 5683,
+      "replaced": 23,
+      "inserted": 375,
+      "oldBoundsMetres": [
+        [
+          -0.09273497015237808,
+          1.525578498840332,
+          -0.08411531150341034
+        ],
+        [
+          0.0811665877699852,
+          1.8429412841796875,
+          0.15214033424854279
+        ]
+      ],
+      "newBoundsMetres": [
+        [
+          -0.09952329099178314,
+          1.525578498840332,
+          -0.08411531150341034
+        ],
+        [
+          0.0811665877699852,
+          1.8429412841796875,
+          0.15214033424854279
+        ]
+      ],
+      "unchangedTrianglesWithOriginalCornerData": 5308
+    }
+  },
+  "sameSourcePoseAtlas": true,
+  "outfitReconstructedSha256": "cb993469e30f8d6056353550f5852b1a5b1373181d4daab6a29180b0d09377e7",
+  "faceTriangles": {
+    "expected": 129,
+    "v36": [
+      2,
+      0
+    ],
+    "v37": [
+      129,
+      129
+    ],
+    "byRestX": [
+      51,
+      78
+    ]
+  },
+  "isolatedAtlas": {
+    "control": "0.20.36 program. Only choice of complete resident atlas changes after drawing.",
+    "browser": "156.0.8078.79",
+    "old": "2c2d80faaecf98c47e7dfa236814e844914fb9f24fa7bf2a9414d8508288a45c",
+    "new": "801914d149cd9e91dc028a4bf21490c38320631e81db865d666ce27781bce218",
+    "frames": [
+      {
+        "pose": 0,
+        "view": "near",
+        "changed": 0,
+        "peak": 0,
+        "face_changed": 0,
+        "face_peak": 0,
+        "outside_head_peak": 0,
+        "old": "4997098e344d2bf3f89f13d63483be9629ea55396c724845810323b66186374c",
+        "new": "4997098e344d2bf3f89f13d63483be9629ea55396c724845810323b66186374c"
+      },
+      {
+        "pose": 0,
+        "view": "far",
+        "changed": 0,
+        "peak": 0,
+        "face_changed": 0,
+        "face_peak": 0,
+        "outside_head_peak": 0,
+        "old": "0c23800f536794ceb12f136f75d259441520c052c20f6732b391063f8965f850",
+        "new": "0c23800f536794ceb12f136f75d259441520c052c20f6732b391063f8965f850"
+      },
+      {
+        "pose": 1,
+        "view": "near",
+        "changed": 0,
+        "peak": 0,
+        "face_changed": 0,
+        "face_peak": 0,
+        "outside_head_peak": 0,
+        "old": "fc50cea316fce0b0ea5f995fd76187b60f224fd922a3ce0d539e0d416995a0a5",
+        "new": "fc50cea316fce0b0ea5f995fd76187b60f224fd922a3ce0d539e0d416995a0a5"
+      },
+      {
+        "pose": 1,
+        "view": "far",
+        "changed": 0,
+        "peak": 0,
+        "face_changed": 0,
+        "face_peak": 0,
+        "outside_head_peak": 0,
+        "old": "f3298d5c17c58c2315485c2ba213467c5b21189c99a93eb2e248c40a78b94f7c",
+        "new": "f3298d5c17c58c2315485c2ba213467c5b21189c99a93eb2e248c40a78b94f7c"
+      },
+      {
+        "pose": 2,
+        "view": "near",
+        "changed": 0,
+        "peak": 0,
+        "face_changed": 0,
+        "face_peak": 0,
+        "outside_head_peak": 0,
+        "old": "34a3beebfa34f347f5c33a93919c9e2339d1def23b8074f2fee0db5c322879cf",
+        "new": "34a3beebfa34f347f5c33a93919c9e2339d1def23b8074f2fee0db5c322879cf"
+      },
+      {
+        "pose": 2,
+        "view": "far",
+        "changed": 0,
+        "peak": 0,
+        "face_changed": 0,
+        "face_peak": 0,
+        "outside_head_peak": 0,
+        "old": "e90af95ac0081bc361657a56d9f7869a844d0c0ea200d9888a8d877c3cf32b84",
+        "new": "e90af95ac0081bc361657a56d9f7869a844d0c0ea200d9888a8d877c3cf32b84"
+      }
+    ]
+  }
+}

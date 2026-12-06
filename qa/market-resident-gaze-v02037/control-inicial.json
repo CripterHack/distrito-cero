@@ -1,0 +1,39 @@
+{
+  "testedHtmlSha256": "e59ba564c8c1208964132b0b90144ebba029d8f492797ad7052b737e4afa51d4",
+  "nativeImageSha256": {
+    "v36": "e99fb0a889eb3bfceb96b49d2cf5800d657563ec8624f92e53e35c4c4c1ecca6",
+    "neutralControl": "e99fb0a889eb3bfceb96b49d2cf5800d657563ec8624f92e53e35c4c4c1ecca6",
+    "trial": "c281b6211a96ae73ab9ff49f1a717e3fb9f3c6be4ef580db89c435f5f62b9946"
+  },
+  "coarseRegionsMeasuredOnOldLOD1": [
+    [
+      274,
+      407,
+      385,
+      469
+    ],
+    [
+      468,
+      395,
+      566,
+      452
+    ]
+  ],
+  "targetBodyYawDegrees": 45,
+  "delta": {
+    "changed": 4965,
+    "maxRgb8": 120,
+    "outsideRegions": 1195,
+    "maxOutsideRgb8": 111,
+    "bounds": [
+      237,
+      405,
+      608,
+      445
+    ],
+    "perRegion": [
+      1771,
+      1999
+    ]
+  }
+}

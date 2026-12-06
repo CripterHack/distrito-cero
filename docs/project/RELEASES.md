@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Mirada del residente v0.20.37
+
+La distribución de 13.580.760 bytes incluye el rostro corregido en ambos niveles de detalle y el atlas ocular del residente. El SHA-256 del HTML es `e87299cfc5bf0effeeb7638abb680c325726017f9b3f04f2a26aed43356df547`. La verificación pública coteja tanto el HTML como `build-info.json` con la revisión de `master`. La integración y las ejecuciones finales se registran en el seguimiento del reparto. [Criterios y modelos](../../specs/013-mirada-del-residente/README.md) · [Issue #5](https://github.com/CripterHack/distrito-cero/issues/5).
+
 ## Vestuario entallado v0.20.36
 
 El PR #80 continúa la entrega del Mercado con el ajuste del corte entallado, su exportación y la prueba de la visita de Aurora. El HTML de 13.537.085 bytes tiene SHA-256 `a6481a7358482ce4a3374e95aee6bc36a8d1b30cd6f469fa5b23f0dbf087e88b`. La comparación del contenido servido en Pages utiliza esta misma huella. El seguimiento del issue reúne los enlaces al PR y a la verificación de la rama principal. [PR #80](https://github.com/CripterHack/distrito-cero/pull/80) · [Seguimiento del reparto](https://github.com/CripterHack/distrito-cero/issues/5).

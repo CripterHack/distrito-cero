@@ -1,3 +1,7 @@
+# v0.20.37 · Cruzarse con el residente
+
+Desde **Mis partidas → Importar JSON**, abre la visita de Aurora y pulsa **Jugar**. Acércate de frente al residente del Mercado y pasa de un lado al otro para observar hacia dónde mira. [Partida de visita](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json).
+
 # v0.20.36 · Vestuario entallado
 
 En **Mis partidas → Importar JSON**, abre la visita de Aurora y pulsa **Jugar**. Acércate al residente del Mercado y observa las mangas y las rodillas de ambos de costado. Pulsa **X** para agacharte y ver el tejido al flexionar la pierna. En **Pausa → Editar personaje → Vestuario** puedes cambiar el corte y los dos tintes. [Partida de Aurora](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json).
