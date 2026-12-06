@@ -8,9 +8,10 @@
  const pants=palette([['Índigo',[.045,.062,.094],'#3a4b61'],['Carbón',[.022,.029,.036],'#29333e'],['Tierra',[.115,.085,.060],'#665747'],['Piedra',[.24,.245,.23],'#89918a']]);
  const eyes=palette([['Ámbar',[.16,.094,.025],'#a78347'],['Café',[.085,.045,.021],'#6c4c35'],['Gris',[.12,.17,.18],'#829ea4'],['Verde',[.095,.14,.067],'#779b63']]);
  const hairstyles=Object.freeze(['Corto clásico','Rapado','Peinado hacia atrás','Sin cabello','Corto texturizado','Degradado alto','Media melena','Flequillo lateral','Undercut asimétrico','Recogido corto','Melena recta']);
- const baseline={version:1,skin:1,hair:1,coat:0,pants:0,eyes:1,hairStyle:0,build:0,face:0,neck:0,neckLength:0,hairVolume:0,browMatch:true};
+ const outfits=Object.freeze(['Urbano','Entallado']);
+ const baseline={version:1,outfit:0,skin:1,hair:1,coat:0,pants:0,eyes:1,hairStyle:0,build:0,face:0,neck:0,neckLength:0,hairVolume:0,browMatch:true};
  function defaults(){return {...baseline};}
- function valid(q){return !!q&&q.version===1&&[[skin,'skin'],[hair,'hair'],[coats,'coat'],[pants,'pants'],[eyes,'eyes'],[hairstyles,'hairStyle']].every(([p,k])=>Number.isInteger(q[k])&&q[k]>=0&&q[k]<p.length)&&['build','face'].every(k=>Number.isFinite(q[k])&&Math.abs(q[k])<=1)&&['neck','neckLength','hairVolume'].every(k=>q[k]===undefined||(Number.isFinite(q[k])&&Math.abs(q[k])<=1))&&(q.browMatch===undefined||typeof q.browMatch==='boolean');}
+ function valid(q){return !!q&&q.version===1&&(q.outfit===undefined||(Number.isInteger(q.outfit)&&q.outfit>=0&&q.outfit<outfits.length))&&[[skin,'skin'],[hair,'hair'],[coats,'coat'],[pants,'pants'],[eyes,'eyes'],[hairstyles,'hairStyle']].every(([p,k])=>Number.isInteger(q[k])&&q[k]>=0&&q[k]<p.length)&&['build','face'].every(k=>Number.isFinite(q[k])&&Math.abs(q[k])<=1)&&['neck','neckLength','hairVolume'].every(k=>q[k]===undefined||(Number.isFinite(q[k])&&Math.abs(q[k])<=1))&&(q.browMatch===undefined||typeof q.browMatch==='boolean');}
  function copy(q){if(!valid(q))throw new Error('La apariencia no es válida o pertenece a otra versión.');return Object.fromEntries(Object.keys(baseline).map(k=>[k,q[k]??baseline[k]]));}
  function name(value,fallback='Alex'){return typeof value==='string'?(value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f]/g,'').trim().replace(/\s+/g,' ').slice(0,32)||fallback):fallback;}
  const presets=Object.freeze([
@@ -40,7 +41,7 @@
   if(player)return copy(sim?.appearance||n.appearance||defaults());
   const v=Math.abs(n.variant||0),look={...baseline,skin:v%skin.length,hair:v%hair.length,coat:v%coats.length,pants:v%pants.length,eyes:v%eyes.length,hairStyle:v%hairstyles.length,hairVolume:Math.sin(v*3.11)*.5,neckLength:Math.sin(v*1.87)*.5,build:Math.sin(v*2.4)*.65,face:Math.sin(v*1.73)*.7,neck:Math.sin(v*2.73)*.45};return look;
  }
- D.Appearance=Object.freeze({skin,hair,coats,pants,eyes,hairstyles,presets,default:defaults,copy,valid,name,actorLook,shapePoint});
+ D.Appearance=Object.freeze({skin,hair,coats,pants,eyes,hairstyles,outfits,presets,default:defaults,copy,valid,name,actorLook,shapePoint});
  const Base=D.Simulation;
  class IdentitySimulation extends Base{
   constructor(world){super(world);this.appearance=defaults();this.characterName='Alex';}

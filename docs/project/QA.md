@@ -1,3 +1,51 @@
+# Cabello del reparto · v0.20.35
+
+El HTML de 13.513.814 bytes tiene SHA-256 `63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246`. Los controles comparan el mismo perfil, la misma luz y la misma pose con y sin pelo en la acera del Mercado. En el estudio se importan los GLB y se comprueba la escena editable después de volver a abrirla. [Fotos de calle](../../qa/cast-hair-v02035/README.md) · [Volumen del corte lateral](../../qa/groom-volume-v02035/README.md) · [Movimiento y transiciones](../../qa/groom-motion-v02035/README.md) · [Coronillas en el estudio](../../qa/cast-crowns-v02035/README.md).
+
+El bloque de lógica de CI completó 805 pruebas. La referencia de personaje completó 222 comprobaciones y ejercitó cuatro perfiles en quince fotogramas de WebGL. También se importaron las dos visitas originales del Mercado en un navegador local, se cerró el proceso y cada visita volvió a abrirse junto al residente con sus catorce campos de aspecto. Los cuatro GLB pasaron el validador de Khronos con cero errores y cero avisos. [Partidas del Mercado](../../specs/008-jugador-personalizable/README.md).
+
+[Pruebas del juego y recuperación WebGL](https://github.com/CripterHack/distrito-cero/actions/runs/47082591964) · [Referencias del personaje y partidas guardadas](https://github.com/CripterHack/distrito-cero/actions/runs/47082591831) · [Exportación](https://github.com/CripterHack/distrito-cero/actions/runs/47082593013).
+
+## Registro anterior
+
+# Rostros de la calle y del estudio · v0.20.34
+
+La galería sitúa al residente y al jugador en la misma acera con la cámara y las luces registradas para cada toma. Una segunda inspección usa los GLB en Blender. Se miden por separado la cobertura de la pupila y la fidelidad de la piel al original. [Fotos y criterios de comparación](../../specs/010-rostros-del-mercado/README.md) · [Pupilas en el renderizador](../../qa/player-pupil-v02034/README.md) · [Piel y normales](../../qa/player-skin-source/README.md).
+
+El HTML de entrega tiene 13.505.320 bytes y SHA-256 `a7bb0a34aaac6556e9c5264a758a9d1fe0da1265e1da723972a5839abf34be35`. Pasaron 798 pruebas de Node, 222 comprobaciones de referencia de personaje y la importación y exportación de cuatro perfiles en quince fotogramas de WebGL. Se verificaron los cuatro GLB con Khronos. [Pruebas del juego](https://github.com/CripterHack/distrito-cero/actions/runs/46933508373) · [Referencia de personaje y partidas](https://github.com/CripterHack/distrito-cero/actions/runs/46933508687) · [Exportación](https://github.com/CripterHack/distrito-cero/actions/runs/46933508649).
+
+Durante cinco poses de marcha a dos distancias se activó y desactivó el material de las cuencas. A 3,37 m se distinguen entre 202 y 229 píxeles de detalle por toma y a 24,35 m, entre 7 y 12. El cambio máximo fuera del rectángulo de la cabeza fue cero en todos los fotogramas. [Controles de la cabeza durante la marcha](../../qa/market-resident-eyes-v02034/marcha.json).
+
+## Registro anterior
+
+# Consistencia del reparto · v0.20.33
+
+La revisión compara el mismo rostro en dos cámaras y dos luces, separando la contribución de iris y esclerótica mediante un segundo render de control. El residente se compara con sus mapas originales de 4K y el peatón nativo con el plano real de la acera durante quince muestras de marcha. [Párpado y mirada](../../qa/player-eye-contact/README.md) · [Materiales del residente](../../qa/market-resident-material-v02033/README.md) · [Apoyo del reparto](../../qa/native-crowd-ground/README.md).
+
+# Jugador personalizable · v0.20.32
+
+La prueba `tests/player_identity_browser.py` recorre el creador, la edición, la cancelación, el catálogo, la exportación y la reimportación mediante los controles de la versión jugable. La regresión verifica también una apariencia de versión 1 sin el campo de corte. `tests/player_tailoring.test.py` compara la respuesta de los tintes y el relieve de las prendas entalladas desde una cámara fija. El benchmark cervical mantiene el corte entallado para comparar la misma prenda entre versiones.
+
+La geometría de iris, pupilas, párpados y cejas tiene regresiones independientes. Las mediciones del parpadeo separan el material ocular de la piel para determinar en qué fotograma se oculta la córnea. [Galería del parpadeo](../../qa/player-eye-fit/README.md) · [Criterios jugables](../../specs/008-jugador-personalizable/README.md).
+
+El HTML de v0.20.32 se comparó con v0.20.31 usando 40 vistas comunes dentro de 91 capturas. En el plano frontal compartido permanecieron idénticos los píxeles del residente en su máscara. En primer plano, el escote de la camiseta del jugador todavía muestra facetas radiales. [Cartas de rostro, calle y marcha](../../qa/player-fidelity/README.md).
+
+# Frenada del residente · v0.20.31
+
+Los apoyos se comparan en el renderer de producción siguiendo por separado un vértice de talón y otro de puntera en las dos mallas de calle. La maniobra comprende los últimos centímetros de marcha, la llegada y la preparación de la media vuelta. [Especificación y evidencia](../../specs/007-mercado-braking/README.md).
+
+# Media vuelta del Mercado · v0.20.30
+
+La [especificación del giro](../../specs/006-mercado-turn/README.md) identifica los dos extremos de la acera, las fases de apoyo y la reacción al claxon. La comparación usa el calzado deformado en coordenadas de mundo.
+
+# Personaje y parada del Mercado · v0.20.29
+
+La [ficha del modelo de calle](../../assets/higgsfield-20261125/peaton-mercado.md) reproduce ambas mallas y las compara con el GLB. La [revisión de rodillas](../../qa/higgsfield-knee/README.md) evalúa las superficies al reproducir los ciclos. La [especificación de calle](../../specs/005-mercado-character/README.md) describe la ruta y los criterios en WebGL2.
+
+# Escote de la chaqueta en LOD1 y LOD2 · v0.20.27
+
+La ejecución de CI reutiliza las 42 capturas de `render_collar_lod.py` y añade `verify_neckline_detail.py`. La referencia externa v0.20.25 exige integridad de las 42 geometrías de cara y las doce imágenes y chaquetas LOD0. En los dos niveles reducidos se verifica la geometría compartida de la prenda y se cotejan todas las anclas contra su cobertura en la fuente. Las regresiones de buffers conservan los hashes de las demás partes en los tres niveles. Consultar los resultados, los límites y los comandos de reproducción en la [galería del escote](../../qa/neckline-detail-v02027/README.md) y la [comparación a distancia de juego](NECKLINE-DETAIL.md).
+
 # Cobertura de chaqueta en LOD2 · v0.20.25
 
 [Contrato y presupuesto](COLLAR-LOD.md). El productor
@@ -127,7 +175,7 @@ retorno/reselección, movimiento, prioridades, longitudes y partidas. La cohorte
 de culata se conserva para cada ruta, no equivale a toda la malla ni CCD.
 [Plan actual](../../specs/003-weapon-contact/plan-shotgun-revolver-handoff.md).
 
-## Sight vigente: 148 checks en los tres jobs existentes
+## Los tres productores locales de sight conservan 148 comprobaciones
 
 | Selección | Checks | Contenido |
 | :--- | ---: | :--- |
@@ -142,6 +190,15 @@ su orden relativo dentro de cada partición, 61 estados/caso y resolución 820×
 todas las imágenes, teclas y umbrales. `all` conserva el orden original y agrega
 los cuatro casos nuevos. La distribución usa la capacidad observada, sin cambiar
 las escenas ni asignarles una preparación más favorable.
+
+GitHub Actions reparte `sight-cross-family` entre dos ejecutores independientes.
+`sight-cross-family-first` ejecuta los primeros cinco intercambios y
+`sight-cross-family-second` los últimos cinco. Cada uno produce 22 comprobaciones
+y 45 PNG, comprueba las cinco guardas y valida que su informe identifique los
+cinco casos en orden. Ambos conservan la resolución de 820 × 680, los 60 pasos
+a 60 Hz, los límites de cada medida y el plazo de 1800 s por productor.
+Para repetir los diez casos en un solo navegador se mantiene
+`python3 -m tools.qa.run --suite sight-cross-family --headed --timeout 1800`.
 
 El gate estricto de #56 se mantiene: cinco guardas canónicas por partición,
 contadas dentro de base y reportadas separadamente por las demás. La interfaz

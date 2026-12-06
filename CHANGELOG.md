@@ -1,3 +1,63 @@
+# v0.20.35 · Barrio del Mercado · 2026-12-03
+
+- Nómada y Aurora ganan mechones más finos y una coronilla cerrada. El material descompone las puntas y suaviza el reflejo según la dirección del pelo.
+- El control de volumen mide el pelo que hay sobre el cráneo para que los laterales cortos conserven su implantación al comprimir el corte.
+
+# v0.20.34 · Barrio del Mercado · 2026-12-02
+
+- El jugador recupera detalle de la piel Aksel en párpados, mejillas, nariz y labios. Las cejas siguen el relieve de la frente y dejan piel visible entre los pelos.
+- La pupila se contrae de día y se abre de noche. Un limbo más fino deja ver mejor el color elegido para el iris.
+- El residente del Mercado recupera el detalle de ambas cuencas y de los iris del original de Higgsfield en sus dos mallas de calle.
+- En los GLB del jugador, la línea de nacimiento del pelo y las cejas conservan su cobertura. La raíz y las mechas tienen rugosidad propia. El estudio de Blender incorpora primeros planos a la misma escala para Nómada, el residente y Aurora.
+
+# v0.20.33 · Barrio del Mercado · 2026-12-02
+
+- La luz sobre los ojos del jugador sigue el borde del párpado superior al mirar y parpadear.
+- El residente usa los mapas de 1024 × 1024 del mismo civil de Higgsfield que viste al jugador urbano. Se pueden exportar sus dos mallas de calle con las seis animaciones.
+- En el corte urbano, el ribete de la camiseta pasa por debajo de las solapas de la chaqueta y mantiene su propio color al teñirla. El vaquero se estira menos en la cadera al sentarse.
+- La exportación editable del corte entallado lleva el color, la rugosidad y el relieve del tejido que se ve en el juego. Blender puede iluminar por separado los paneles, las costuras y los pliegues de Aurora.
+- El GLB de Aurora conserva los matices cálidos en las partes más claras del rostro. El exportador comprueba el pigmento del perfil antes de convertirlo a la textura de color.
+- El calzado y la sombra de los peatones nativos toman la altura de la acera al caminar.
+
+# v0.20.32 · Barrio del Mercado · 2026-12-02
+
+- Dos cortes en el creador y en la edición durante la partida. Urbano adapta la chaqueta, la camiseta, los vaqueros y los zapatos del residente a la complexión del jugador. Entallado añade costuras, paneles y pliegues a las prendas originales.
+- Los iris siguen la curvatura del ojo, los párpados se encuentran al parpadear y las cejas siguen el relieve de la frente. Los once peinados comparten el tratamiento de raíz y puntas.
+- Cada partida guarda el corte y los dos tintes. Al importar una apariencia anterior se aplica Urbano con los colores, rasgos y peinado guardados.
+
+# v0.20.31 · Barrio del Mercado · 2026-11-26
+
+- El residente desacelera en el último paso y coloca los dos pies para la media vuelta. El GLB y ambas mallas del juego incluyen las frenadas con apoyo izquierdo y derecho.
+- El sedán conserva la posición y la orientación de sus cuatro ejes al pasar a la malla lejana. La dirección, la rodadura y la inclinación de la carrocería siguen siendo visibles a partir de 66 m.
+- La luz de las vitrinas de esquina alcanza las baldas y la mercancía al anochecer.
+
+# v0.20.30 · Barrio del Mercado · 2026-11-26
+
+- El residente da media vuelta en cinco pasos al llegar a la marquesina y a la esquina. El claxon puede acelerar la maniobra en curso.
+- El modelo de Higgsfield incorpora la acción `Giro` en el GLB y en las dos mallas del juego. Dura 1,4 s al paso normal.
+
+# v0.20.29 · Barrio del Mercado · 2026-11-26
+
+- Un residente recorre los 19 m de acera entre la parada del Mercado y la esquina. Espera en ambos extremos y corre al oír un claxon cercano.
+- El personaje 3D de Higgsfield tiene dos mallas de juego y tres animaciones con transiciones. El GLB de autoría incluye la corrección del pantalón en las rodillas.
+- Las marquesinas tienen un difusor bajo la cubierta. Su luz aumenta al anochecer y cae con la distancia hasta los cuatro metros.
+- Los zapatos y la sombra del jugador siguen la altura de la acera y del bordillo. El equipo en mano se eleva con el cuerpo.
+
+# v0.20.28 · Barrio del Mercado · 2026-11-26
+
+- Taller del Mercado y marquesinas con malla Higgsfield, mapas de material integrados y dos niveles de detalle.
+- Vitrinas de esquina con producto y profundidad interior, visibles desde dos aceras.
+- Ruedas del sedán con radios bifurcados, disco y pinza. La palma sigue el tirador al entrar.
+- Dos animaciones corporales en el GLB de autoría del personaje Higgsfield.
+
+# v0.20.27 · Coherencia · 2026-11-26
+
+La chaqueta conserva los vértices fuente del escote y de su unión con el torso en los niveles de detalle intermedio y lejano. Ambos niveles comparten una sola malla de 3.965 triángulos.
+
+# v0.20.26 · Coherencia · 2026-11-26
+
+El tirador se mantiene unido al panel de la puerta al abrirse o cerrarse, incluso con daño lateral o con la suspensión inclinada.
+
 # v0.20.25 · Coherencia · 2026-11-25
 
 La chaqueta en LOD2 comparte la malla intermedia existente para conservar su

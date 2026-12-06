@@ -19,10 +19,11 @@
    $('librarySaveCopy').onclick=()=>this.saveCopy();$('librarySaveCurrent').onclick=()=>{this.save(true);this.paintLibrary();};
    $('exportRawCatalogue').onclick=()=>{try{this.download(new Blob([this.getStore().raw()||''],{type:'application/json'}),'distrito-cero-catalogo-recuperacion.json');}catch(e){this.libraryMessage(e.message,true);}};
    $('characterName').oninput=()=>this.previewChanged();$('newSaveName').oninput=()=>this.creatorMessage('Tu apariencia y progreso se guardarán juntos.');
-   for(const [id,key]of[['characterBuild','build'],['characterFace','face'],['characterNeck','neck'],['characterNeckLength','neckLength'],['characterHairVolume','hairVolume']])$(id).oninput=e=>{if(!this.creator)return;this.creator.look[key]=Number(e.target.value)/100;this.creator.preset=-1;this.previewChanged();};
-   for(const [i,name] of A.hairstyles.entries()){const o=document.createElement('option');o.value=i;o.textContent=name;$('characterHairStyle').append(o);}
-   $('characterHairStyle').onchange=e=>{this.creator.look.hairStyle=Number(e.target.value);this.creator.preset=-1;this.previewChanged();};
-   $('characterBrowMatch').onchange=e=>{if(this.creator){this.creator.look.browMatch=e.target.checked;this.previewChanged();}};
+   for(const [id,key]of[['characterBuild','build'],['characterFace','face'],['characterNeck','neck'],['characterNeckLength','neckLength'],['characterHairVolume','hairVolume']])$(id).oninput=e=>this.setLookValue(key,Number(e.target.value)/100);
+   for(const [id,options] of [['characterHairStyle',A.hairstyles],['characterOutfit',A.outfits]])for(const [i,name] of options.entries()){const o=document.createElement('option');o.value=i;o.textContent=name;$(id).append(o);}
+   $('characterOutfit').onchange=e=>this.setLookValue('outfit',Number(e.target.value));
+   $('characterHairStyle').onchange=e=>this.setLookValue('hairStyle',Number(e.target.value));
+   $('characterBrowMatch').onchange=e=>this.setLookValue('browMatch',e.target.checked);
    $('characterPose').onchange=()=>this.previewChanged();
    $('characterTempo').onchange=()=>{};
    $('characterFocus').onchange=e=>this.focusCreator(e.target.value);
@@ -31,7 +32,7 @@
    $('librarySearch').oninput=()=>this.paintLibrary();$('librarySort').onchange=()=>this.paintLibrary();$('previewLeft').onclick=()=>{this.creator.yaw-=Math.PI/6;};$('previewRight').onclick=()=>{this.creator.yaw+=Math.PI/6;};
    $('previewFrame').onclick=()=>this.focusCreator(this.creator.faceFrame?'full':'face');
    $('previewMotion').onclick=()=>{this.creator.animate=!this.creator.animate;this.syncPreviewMotion();};
-   $('randomAppearance').onclick=()=>{const c=this.creator,r=()=>Math.random();for(const [key,p]of[['skin',A.skin],['hair',A.hair],['coat',A.coats],['pants',A.pants],['eyes',A.eyes],['hairStyle',A.hairstyles]])c.look[key]=Math.floor(r()*p.length);c.look.build=Math.round((r()*2-1)*100)/100;c.look.face=Math.round((r()*2-1)*100)/100;c.preset=-1;this.syncCreator();};
+   $('randomAppearance').onclick=()=>{const c=this.creator,r=()=>Math.random();for(const [key,p]of[['skin',A.skin],['hair',A.hair],['coat',A.coats],['pants',A.pants],['eyes',A.eyes],['hairStyle',A.hairstyles],['outfit',A.outfits]])c.look[key]=Math.floor(r()*p.length);c.look.build=Math.round((r()*2-1)*100)/100;c.look.face=Math.round((r()*2-1)*100)/100;c.preset=-1;this.syncCreator();};
    $('resetAppearance').onclick=()=>{this.choosePreset(this.creator.preset>=0?this.creator.preset:0);};
    $('mainMenu').onclick=()=>{if(this.started&&!this.detached&&!this.save(false)){this.openLibrary('pause');return;}this.setMode('menu');this.refreshContinue();};
    $('exploreHorizon').onclick=()=>{if(!this.started){this.openCreator(true,false,true);return;}this.openMap();};
@@ -126,7 +127,7 @@
   }
   buildCreatorChoices(){
    for(const [i,p]of A.presets.entries()){const b=document.createElement('button');b.type='button';b.className='preset-choice';b.dataset.preset=i;b.setAttribute('aria-pressed','false');const strong=document.createElement('strong');strong.textContent=p.name;const small=document.createElement('small');small.textContent=p.tag;const dot=document.createElement('i');dot.style.background=A.coats[p.look.coat].hex;b.append(strong,small,dot);b.onclick=()=>this.choosePreset(i);$('presetChoices').append(b);}
-   for(const [key,p]of[['skin',A.skin],['hair',A.hair],['coat',A.coats],['pants',A.pants],['eyes',A.eyes]])for(const[i,c]of p.entries()){const b=document.createElement('button');b.type='button';b.className='swatch';b.dataset.key=key;b.dataset.value=i;b.title=c.name;b.setAttribute('aria-label',c.name);b.setAttribute('aria-pressed','false');const fill=document.createElement('i');fill.style.background=c.hex;b.append(fill);b.onclick=()=>{this.creator.look[key]=i;this.previewChanged();};$(key+'Choices').append(b);}
+   for(const [key,p]of[['skin',A.skin],['hair',A.hair],['coat',A.coats],['pants',A.pants],['eyes',A.eyes]])for(const[i,c]of p.entries()){const b=document.createElement('button');b.type='button';b.className='swatch';b.dataset.key=key;b.dataset.value=i;b.title=c.name;b.setAttribute('aria-label',c.name);b.setAttribute('aria-pressed','false');const fill=document.createElement('i');fill.style.background=c.hex;b.append(fill);b.onclick=()=>this.setLookValue(key,i);$(key+'Choices').append(b);}
   }
   bindCreatorInput(){
    const view=$('creatorViewport');view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;this.creator.pointer={id:e.pointerId,x:e.clientX};view.setPointerCapture(e.pointerId);});view.addEventListener('pointermove',e=>{const p=this.creator?.pointer;if(!p||e.pointerId!==p.id)return;this.creator.yaw-=(e.clientX-p.x)*.009;p.x=e.clientX;});const end=()=>{if(this.creator)this.creator.pointer=null;};view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);view.addEventListener('lostpointercapture',end);
@@ -142,8 +143,13 @@
    $('characterName').value=edit?this.sim.characterName:'Alex';$('newSaveName').value='Mi primera noche';$('saveNameLabel').hidden=edit;$('newSaveName').required=!edit;$('characterPose').value='idle';$('characterTempo').value='1';$('previewFrame').textContent='Ver rostro';$('commitCreator').textContent=edit?'Aplicar cambios ↗':free?'Comenzar exploración ↗':'Comenzar historia ↗';$('creatorMode').textContent=edit?'EDITANDO ESTA SESIÓN':(free?'EXPLORACIÓN LIBRE':'HISTORIA · CAPÍTULO 01')+' · SEMILLA '+seed;$('playVolatile').hidden=true;
    this.creator.initialLook=A.copy(this.creator.look);this.creator.initialName=$('characterName').value;$('characterFocus').value='full';$('characterLight').value='neutral';this.setMode('creator');this.syncCreator();this.lightCreator('neutral');this.creatorMessage(edit?'Cancelar conserva tu apariencia anterior. Aplicar actualiza sólo esta partida.':'Crea otra historia sin borrar las anteriores.');this.fitCreator();$('closeCreator').focus();
   }
+  setLookValue(key,value){
+   const c=this.creator;if(!c)return;
+   if(c.look[key]!==value){c.look[key]=value;c.preset=-1;}
+   this.previewChanged();
+  }
   choosePreset(i){this.creator.preset=i;this.creator.look=A.copy(A.presets[i].look);this.syncCreator();}
-  syncCreator(){const c=this.creator;$('characterBuild').value=Math.round(c.look.build*100);$('characterFace').value=Math.round(c.look.face*100);$('characterHairStyle').value=c.look.hairStyle;$('characterNeck').value=Math.round((c.look.neck||0)*100);$('characterNeckLength').value=Math.round((c.look.neckLength||0)*100);$('characterHairVolume').value=Math.round((c.look.hairVolume||0)*100);$('characterBrowMatch').checked=c.look.browMatch;this.syncPreviewMotion();this.previewChanged();}
+  syncCreator(){const c=this.creator;$('characterBuild').value=Math.round(c.look.build*100);$('characterFace').value=Math.round(c.look.face*100);$('characterHairStyle').value=c.look.hairStyle;$('characterOutfit').value=c.look.outfit;$('characterNeck').value=Math.round((c.look.neck||0)*100);$('characterNeckLength').value=Math.round((c.look.neckLength||0)*100);$('characterHairVolume').value=Math.round((c.look.hairVolume||0)*100);$('characterBrowMatch').checked=c.look.browMatch;this.syncPreviewMotion();this.previewChanged();}
   syncPreviewMotion(){const a=!!this.creator?.animate;$('previewMotion').setAttribute('aria-pressed',String(a));$('previewMotion').textContent=a?'Pausar pose':'Animar pose';}
   previewChanged(){const c=this.creator;if(!c)return;c.comparing=false;$('compareAppearance').setAttribute('aria-pressed','false');$('compareAppearance').textContent='Comparar con el inicio';$('comparisonHint').textContent='Mostrando tus cambios. Comparar no modifica la partida.';c.preview.setIdentity($('characterName').value,c.look);$('previewName').textContent=c.preview.characterName;$('previewPreset').textContent=c.preset>=0?A.presets[c.preset].name:'A medida';$('buildValue').textContent=c.look.build<-.28?'Ligera':c.look.build>.28?'Amplia':'Equilibrada';$('neckValue').textContent=(c.look.neck||0)<-.28?'Fino':(c.look.neck||0)>.28?'Robusto':'Neutro';$('faceValue').textContent=c.look.face<-.28?'Estrecho':c.look.face>.28?'Ancho':'Neutro';
    $('neckLengthValue').textContent=c.look.neckLength<-.28?'Compacta':c.look.neckLength>.28?'Extendida':'Integrada';

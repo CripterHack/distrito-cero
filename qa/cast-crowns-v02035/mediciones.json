@@ -1,0 +1,285 @@
+{
+  "cropXYXY": [
+    125,
+    185,
+    355,
+    285
+  ],
+  "cameraAndLights": {
+    "Nómada": {
+      "orbitOffsetsFromHead": [
+        [
+          0.36,
+          -0.582,
+          0.555
+        ],
+        [
+          0.56,
+          0.338,
+          0.555
+        ],
+        [
+          -0.36,
+          0.538,
+          0.555
+        ],
+        [
+          -0.56,
+          -0.382,
+          0.555
+        ],
+        [
+          0.36,
+          -0.582,
+          0.555
+        ]
+      ],
+      "rotationAtStart": [
+        0.966158,
+        -0.0,
+        0.571338
+      ],
+      "lensMm": 85.0,
+      "sensorHeightMm": 32.0,
+      "lights": [
+        [
+          [
+            -0.85,
+            -1.12,
+            0.67
+          ],
+          40.0,
+          0.800000011920929
+        ],
+        [
+          [
+            0.6,
+            0.52,
+            0.7
+          ],
+          19.0,
+          0.6200000047683716
+        ],
+        [
+          [
+            0.96,
+            -0.87,
+            0.14
+          ],
+          12.0,
+          0.9599999785423279
+        ]
+      ],
+      "firstFrame": 1,
+      "lastFrame": 120,
+      "fps": 24,
+      "samples": 48,
+      "resolution": [
+        500,
+        620
+      ]
+    },
+    "Residente": {
+      "orbitOffsetsFromHead": [
+        [
+          0.36,
+          -0.582,
+          0.604
+        ],
+        [
+          0.56,
+          0.338,
+          0.604
+        ],
+        [
+          -0.36,
+          0.538,
+          0.604
+        ],
+        [
+          -0.56,
+          -0.382,
+          0.604
+        ],
+        [
+          0.36,
+          -0.582,
+          0.604
+        ]
+      ],
+      "rotationAtStart": [
+        0.966158,
+        -0.0,
+        0.571338
+      ],
+      "lensMm": 85.0,
+      "sensorHeightMm": 32.0,
+      "lights": [
+        [
+          [
+            -0.85,
+            -1.12,
+            0.719
+          ],
+          40.0,
+          0.800000011920929
+        ],
+        [
+          [
+            0.6,
+            0.52,
+            0.749
+          ],
+          19.0,
+          0.6200000047683716
+        ],
+        [
+          [
+            0.96,
+            -0.87,
+            0.189
+          ],
+          12.0,
+          0.9599999785423279
+        ]
+      ],
+      "firstFrame": 1,
+      "lastFrame": 120,
+      "fps": 24,
+      "samples": 48,
+      "resolution": [
+        500,
+        620
+      ]
+    },
+    "Aurora": {
+      "orbitOffsetsFromHead": [
+        [
+          0.36,
+          -0.582,
+          0.555
+        ],
+        [
+          0.56,
+          0.338,
+          0.555
+        ],
+        [
+          -0.36,
+          0.538,
+          0.555
+        ],
+        [
+          -0.56,
+          -0.382,
+          0.555
+        ],
+        [
+          0.36,
+          -0.582,
+          0.555
+        ]
+      ],
+      "rotationAtStart": [
+        0.966158,
+        0.0,
+        0.571338
+      ],
+      "lensMm": 85.0,
+      "sensorHeightMm": 32.0,
+      "lights": [
+        [
+          [
+            -0.85,
+            -1.12,
+            0.67
+          ],
+          40.0,
+          0.800000011920929
+        ],
+        [
+          [
+            0.6,
+            0.52,
+            0.7
+          ],
+          19.0,
+          0.6200000047683716
+        ],
+        [
+          [
+            0.96,
+            -0.87,
+            0.14
+          ],
+          12.0,
+          0.9599999785423279
+        ]
+      ],
+      "firstFrame": 1,
+      "lastFrame": 120,
+      "fps": 24,
+      "samples": 48,
+      "resolution": [
+        500,
+        620
+      ]
+    }
+  },
+  "actors": {
+    "Nómada": {
+      "before": {
+        "meanLinearY": 0.08297,
+        "contrastSigma1to4": 0.21835,
+        "contrastSigma4to12": 0.16411,
+        "glb": "357e93e6a15cb55514b98f92b6cdefc0f24308a139c5429be56b51b195878497",
+        "rgb": "e212e5fc680c7fc78d0c1b2e8de238f9bbd5fab34ee549cb7f1f929b6242df4d"
+      },
+      "after": {
+        "meanLinearY": 0.10282,
+        "contrastSigma1to4": 0.13888,
+        "contrastSigma4to12": 0.09443,
+        "glb": "b72515b11cc805a6df4c58091e6e37e509892126d0815050164215035558750e",
+        "rgb": "63e1a18929f2863eb582f35cc7a1ac31c75550d9a5352d6a38effff65a2904a5"
+      },
+      "changedPixels": 119237,
+      "pixelsOver8": 75345
+    },
+    "Residente": {
+      "before": {
+        "meanLinearY": 0.11731,
+        "contrastSigma1to4": 0.05915,
+        "contrastSigma4to12": 0.0686,
+        "glb": "2041e7628dcdf77820f456d601b6c05b34f67c72d9f2157a40b7c5b500baafc1",
+        "rgb": "cd90516a6f1bb702fd99045eb6d6a92b7b779137b085105544edd9b91786a729"
+      },
+      "after": {
+        "meanLinearY": 0.11731,
+        "contrastSigma1to4": 0.05915,
+        "contrastSigma4to12": 0.0686,
+        "glb": "37e62d7c9ee1dfcfc8d641ec439a0330a7f2f79394ba87d79ed4d8e3a366841d",
+        "rgb": "cd90516a6f1bb702fd99045eb6d6a92b7b779137b085105544edd9b91786a729"
+      },
+      "changedPixels": 0,
+      "pixelsOver8": 0
+    },
+    "Aurora": {
+      "before": {
+        "meanLinearY": 0.17025,
+        "contrastSigma1to4": 0.10435,
+        "contrastSigma4to12": 0.10182,
+        "glb": "c6fb0aa87e1cbd6489aa0195cd6c3e3a9f344ae1cc9fb6a768f75274b67b222c",
+        "rgb": "b1a0a8158eb525239b26a8da9fa07729c2048de45026a56be233edada420966d"
+      },
+      "after": {
+        "meanLinearY": 0.18322,
+        "contrastSigma1to4": 0.1177,
+        "contrastSigma4to12": 0.08221,
+        "glb": "8f9ec19b2aab364262d9bbadac100d487d48b223d526e1e7e77ec0bbce1e8f52",
+        "rgb": "632a076abb6eda2fc0c510ff87787d118495581f400ca9f093dddfe2d3cfdfa8"
+      },
+      "changedPixels": 133790,
+      "pixelsOver8": 89638
+    }
+  }
+}

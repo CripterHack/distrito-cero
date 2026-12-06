@@ -1,0 +1,142 @@
+{
+  "geometryBaseCommit": "137c91384c513a59a00978e4e269db519ca826fd",
+  "candidateCommit": "f547b36fb3e918739bc6dd71e6c6ad923a98a83d",
+  "geometryApertureSampleSpacingM": 0.001,
+  "baselineLeftPupilOffsetM": 0.00379,
+  "adjustedApertureErrorM": {
+    "xNegative": 0.000118,
+    "xPositive": 0.000131
+  },
+  "surfaceOmission": {
+    "difference": "luminance from RGB difference > 5 in frame crop (140,232)-(396,362)",
+    "baselineHtmlSha256": "ed3324c77cf501ba91bad3079a0f787068dd2e6f655191cb0c2106a0fae5b268",
+    "finalHtmlSha256": "3295144c0d1e7aa80f63c919c0d5a00aae7b9a8b9c83b43c9143a09916d727ce",
+    "baselinePixels": {
+      "hero_hair": 21,
+      "hero_eye": 430,
+      "hero_iris": 62,
+      "hero_pupil": 180
+    },
+    "finalPixels": {
+      "hero_hair": 21,
+      "hero_eye": 415,
+      "hero_iris": 326,
+      "hero_pupil": 221
+    }
+  },
+  "blinkSurfaceOmission": {
+    "difference": "maximum RGB difference > 5 in frame crop (168,274)-(377,348)",
+    "eyePixelsByTimeMs": {
+      "0": 800,
+      "48": 359,
+      "85": 0,
+      "120": 322,
+      "170": 814
+    }
+  },
+  "portraitComparison": {
+    "baselineHtmlSha256": "ed3324c77cf501ba91bad3079a0f787068dd2e6f655191cb0c2106a0fae5b268",
+    "openPoseHtmlSha256": "9961ce7b72a861b21fcab68b363950bee7407a54fb6261bad98e9a0b96969936",
+    "camera": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "dimensions": [
+        540,
+        522
+      ],
+      "seed": 1337,
+      "mark": [
+        155.5,
+        130
+      ],
+      "groundY": 0.145,
+      "lookIds": [
+        "nomada",
+        "nacar",
+        "aurora",
+        "asfalto"
+      ]
+    },
+    "frames": {
+      "nomada-0.png": {
+        "pixelsChangedOver5": 1890,
+        "exactEquality": false
+      },
+      "nomada-35.png": {
+        "pixelsChangedOver5": 1479,
+        "exactEquality": false
+      },
+      "nomada-85.png": {
+        "pixelsChangedOver5": 413,
+        "exactEquality": false
+      },
+      "nacar-0.png": {
+        "pixelsChangedOver5": 1956,
+        "exactEquality": false
+      },
+      "nacar-35.png": {
+        "pixelsChangedOver5": 1166,
+        "exactEquality": false
+      },
+      "nacar-85.png": {
+        "pixelsChangedOver5": 278,
+        "exactEquality": false
+      },
+      "aurora-0.png": {
+        "pixelsChangedOver5": 1846,
+        "exactEquality": false
+      },
+      "aurora-35.png": {
+        "pixelsChangedOver5": 1443,
+        "exactEquality": false
+      },
+      "aurora-85.png": {
+        "pixelsChangedOver5": 355,
+        "exactEquality": false
+      },
+      "asfalto-0.png": {
+        "pixelsChangedOver5": 1945,
+        "exactEquality": false
+      },
+      "asfalto-35.png": {
+        "pixelsChangedOver5": 1585,
+        "exactEquality": false
+      },
+      "asfalto-85.png": {
+        "pixelsChangedOver5": 469,
+        "exactEquality": false
+      },
+      "residente-0.png": {
+        "pixelsChangedOver5": 0,
+        "exactEquality": true
+      },
+      "residente-35.png": {
+        "pixelsChangedOver5": 0,
+        "exactEquality": true
+      },
+      "residente-85.png": {
+        "pixelsChangedOver5": 0,
+        "exactEquality": true
+      }
+    }
+  },
+  "fullFrameOmission": {
+    "difference": "maximum RGB difference > 5 over the entire framebuffer",
+    "htmlSha256": "3295144c0d1e7aa80f63c919c0d5a00aae7b9a8b9c83b43c9143a09916d727ce",
+    "visibleEyePixelsByTimeMs": {
+      "0": 800,
+      "29": 600,
+      "48": 359,
+      "66": 157,
+      "85": 0,
+      "105": 160,
+      "120": 322,
+      "145": 652,
+      "170": 814
+    },
+    "surfacePixels": {
+      "hero_eye": 449,
+      "hero_iris": 346,
+      "hero_pupil": 230
+    }
+  }
+}

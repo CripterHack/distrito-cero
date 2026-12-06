@@ -14,6 +14,38 @@
   if(!c.suspension)c.suspension={pitch:0,roll:0,kick:0};
   if(!Number.isFinite(c.steerAngle))c.steerAngle=0;return c;
  };
+ // The door is rendered in body space, then its own yaw is applied to
+ // the handle. Share the exact shader order with boarding animation.
+ D.vehicleBodyFrame=function(c,time){
+  const body=c.suspension||{},pitch=(body.pitch||0)+Math.sin(time*20)*(body.kick||0),roll=body.roll||0;
+  const cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
+  const co=Math.cos(c.yaw),si=Math.sin(c.yaw);
+  function place(x,y,z,originX,originY,originZ,cy,sy){
+   const py=y*cp-z*sp,pz=y*sp+z*cp,rx=x*cr-py*sr;
+   return [originX+rx*cy+pz*sy,originY+x*sr+py*cr,originZ-rx*sy+pz*cy];
+  }
+  const point=(x,y,z)=>place(x,y-.6,z,c.x,.6,c.z,co,si);
+  function door(side,opening){
+   const angle=-side*opening*1.12,yaw=c.yaw+angle,cy=Math.cos(yaw),sy=Math.sin(yaw);
+   const x=side*.944-.85*Math.sin(angle),z=.78-.85*Math.cos(angle);
+   const damage=c.damage?.[side<0?'left':'right']||0,panel=point(x-side*damage*.12,.81,z);
+   const handle=place(side*.023,.15,-.48,...panel,cy,sy);
+   return {x,z,yaw,angle,panel,handle};
+  }
+  const direction=(x,y,z,yaw)=>place(x,y,z,0,0,0,Math.cos(yaw),Math.sin(yaw));
+  function wheel(side,front){
+   const steer=front>0?(c.steerAngle||0):0,cs=side*Math.cos(steer),ss=side*Math.sin(steer);
+   // Body tilt × steering, expressed in the shader's yaw-roll-pitch order.
+   const yaw=c.yaw+Math.atan2(cp*ss,cr*cs-sr*sp*ss);
+   const axleRoll=Math.asin(D.clamp(sr*cs+cr*sp*ss,-1,1));
+   const axlePitch=Math.atan2(cr*sp*cs-sr*ss,cr*cp);
+   const pivot=point(side*.92,.365,front>0?1.36:-1.39);
+   const rx=Math.cos(yaw)*Math.cos(axleRoll),ry=Math.sin(axleRoll),rz=-Math.sin(yaw)*Math.cos(axleRoll);
+   return {yaw,pitch:axlePitch,roll:axleRoll,spin:side*(c.wheel||0),
+    point:offset=>[pivot[0]+rx*offset,pivot[1]+ry*offset,pivot[2]+rz*offset]};
+  }
+  return {point,direction,door,wheel,pitch,roll};
+ };
  D.damageVehicle=function(c,amount,x,z){
   D.ensureVehicle(c);if(!Number.isFinite(amount)||amount<=0)return null;
   const dx=x-c.x,dz=z-c.z,u=dx*Math.cos(c.yaw)-dz*Math.sin(c.yaw),v=dx*Math.sin(c.yaw)+dz*Math.cos(c.yaw);

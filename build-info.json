@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.20.25",
-  "name": "Coherencia",
+  "version": "0.20.35",
+  "name": "Barrio del Mercado",
   "channel": "prototype",
-  "date": "2026-11-25",
-  "label": "v0.20.25",
+  "date": "2026-12-03",
+  "label": "v0.20.35",
   "product": "Distrito Cero",
-  "sourceSha256": "2473fa894a6359a0bd56895018c3da7de15ea65c9e411200cf6481eca63d4984",
-  "htmlSha256": "81c9f68654e0e14eddb9cfa73f6408038120d87943bb438c7d713adf64859003",
-  "htmlBytes": 9806323
+  "sourceSha256": "e9303d92d4d03a26216b870ade6cff8efa884ef4b6b5d226f810e4e129c9cf50",
+  "htmlSha256": "63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246",
+  "htmlBytes": 13513814
 }

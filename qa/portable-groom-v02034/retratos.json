@@ -1,0 +1,26 @@
+{
+  "nomada": {
+    "nativeCrop": [
+      75,
+      35,
+      425,
+      228
+    ],
+    "pixels": 67550,
+    "changedOver3": 8892,
+    "beforePngSha256": "1ac48e4ffc992fde0ac4f44b3ad52cd1ab7fd968667b8623e59290ff8f49655b",
+    "afterPngSha256": "09dbb6d733519803c35b60b2b12d83bdea30301e2c03c8857447b4d53442ea9a"
+  },
+  "aurora": {
+    "nativeCrop": [
+      75,
+      35,
+      425,
+      228
+    ],
+    "pixels": 67550,
+    "changedOver3": 16266,
+    "beforePngSha256": "9869baec3ddff408e3fbf4ddb45f19a61120e25bfd9446336061f823d600343f",
+    "afterPngSha256": "8b3026618cd9f46d0d9fe29b06c7b09402c842e2fa395ca8c6b9d436fe8a7293"
+  }
+}

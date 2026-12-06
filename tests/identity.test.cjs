@@ -31,3 +31,30 @@ test('bulk quota rejection cannot evict saved slots',()=>{const b=store();for(le
 test('volume morph keeps fingertip bones, soles, and height unchanged',()=>{for(const build of[-1,0,1])for(const mat of[22,41,34])for(const p of[[.24,.73,.03],[-.12,.015,.16]])a.deepEqual(DC.Appearance.shapePoint(p,mat,build,1),p);for(const mat of[31,32,40])for(const p of[[.15,1.1,.14],[-.1,1.6,.06],[.13,.45,.1]])a.equal(DC.Appearance.shapePoint(p,mat,1,1)[1],p[1]);});
 test('shape controls produce finite bounded changes distinct from material tint',()=>{const A=DC.Appearance;for(let i=0;i<100;i++){const p=[Math.sin(i)*.3,(i%20)*.1,Math.cos(i)*.18];for(const mat of[31,32,40]){const q=A.shapePoint(p,mat,1,1);a.ok(q.every(Number.isFinite));a.ok(Math.hypot(...q.map((v,j)=>v-p[j]))<.12);}}a.notDeepEqual(A.shapePoint([.12,1.1,.1],31,-1,0),A.shapePoint([.12,1.1,.1],31,1,0));});
 test('actor profile does not replace saved player identity with NPC tint',()=>{const s=new DC.Simulation(new DC.World());s.setIdentity('Yo',DC.Appearance.presets[2].look);a.deepEqual(DC.Appearance.actorLook({variant:923,skin:[0,0,0]},true,s),s.appearance);a.notDeepEqual(DC.Appearance.actorLook({variant:1}),DC.Appearance.actorLook({variant:3}));});
+
+test('older v1 looks gain the urban cut without replacing their colors, shape or progress',()=>{
+ const look={...DC.Appearance.presets[2].look,coat:5,pants:3,neckLength:.82,hairStyle:8};
+ delete look.outfit;
+ const saved=state();saved.cash=735;saved.identity={version:1,name:'Alba',look};
+ const imported=store().create('Histórica',saved).data;
+ a.equal(imported.identity.version,1);
+ a.equal(imported.cash,735);
+ a.deepEqual(imported.identity.look,{...look,outfit:0});
+ a.equal(DC.Appearance.default().outfit,0);
+ a.equal(Object.hasOwn(look,'outfit'),false);
+});
+
+test('both outfit cuts survive a v1 round trip and malformed values cannot change a slot',()=>{
+ const b=store(),saved=state();
+ for(const outfit of [0,1]){
+  saved.identity.look.outfit=outfit;
+  a.equal(b.create('Corte '+outfit,saved).data.identity.look.outfit,outfit);
+ }
+ const raw=b.raw();
+ for(const outfit of [-1,2,.5,'0',null,true]){
+  a.equal(DC.Appearance.valid({...DC.Appearance.default(),outfit}),false);
+  saved.identity.look.outfit=outfit;
+  a.throws(()=>b.create('Inválida',saved));
+  a.equal(b.raw(),raw);
+ }
+});

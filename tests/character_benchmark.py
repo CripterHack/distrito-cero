@@ -56,7 +56,7 @@ def main():
                     page.set_content(raw.replace('<script>','<script>'+FIX,1),timeout=120000)
                     page.wait_for_function("!!window.DC_APP || (document.getElementById('error') && !document.getElementById('error').hidden)",timeout=120000,polling=50)
                     if not page.evaluate('!!window.DC_APP'):raise RuntimeError('Game boot failed: '+page.locator('#errorText').inner_text())
-                    page.evaluate('DC_APP.renderer.humanReady')
+                    page.evaluate('Promise.all([DC_APP.renderer.humanReady, DC_APP.renderer.playerOutfitReady])')
                     page.evaluate('()=>{DC_APP.stopFrame?.();window.qaStopFrames();window.requestAnimationFrame=()=>0;}');page.wait_for_timeout(100)
                     page.add_script_tag(content=script)
                     data['environments'].append({'browser':browser.version,**page.evaluate('DCCharacterBenchmark.init()')})

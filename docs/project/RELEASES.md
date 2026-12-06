@@ -12,6 +12,12 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Integración del Barrio del Mercado
+
+La entrega v0.20.35 reúne las revisiones de v0.20.26 a v0.20.35. El PR #79 integró el cabello en la rama del reparto. El PR #78 reúne ese historial para la rama principal. El punto de partida de la integración es `ba9997d` (v0.20.25). El árbol de `a510371` coincide con la entrega del #79 y contiene los commits de los PR #66 a #79. [Integración en master](https://github.com/CripterHack/distrito-cero/pull/78) · [Cabello del reparto](https://github.com/CripterHack/distrito-cero/pull/79).
+
+El HTML de v0.20.35 ocupa 13.513.814 bytes y tiene SHA-256 `63435dad94d36f9d26e546bd30638c9dde45ab66651a9e00546e554a25943246`. Para comprobar una publicación, cotejar el HTML servido por Pages y su `build-info.json` con los dos archivos de la revisión en `master`. Las capturas del reparto y las pruebas de restauración de las partidas corresponden a ese contenido. [Evidencia de v0.20.35](../../specs/011-coronilla-y-mechones/README.md).
+
 ## Checkouts con distintas políticas de saltos de línea
 
 La revisión previa a publicar v0.20 reprodujo otro caso: al clonar con `core.autocrlf=true`, Git convertía fuentes y HTML a CRLF. Aunque el código fuese equivalente, las huellas dejaban de coincidir y `build.py --check` fallaba. `.editorconfig` no controla el checkout de Git.

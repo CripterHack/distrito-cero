@@ -41,13 +41,19 @@ test('mirrored tangent bases split vertices without changing any triangle attrib
 test('consistent shared corners remain indexed instead of duplicating every triangle',()=>{
  const {doc,bin}=fixture(),out=call(doc,bin,generated),p=out.document.meshes[0].primitives[0];assert.equal(out.document.accessors[p.attributes.POSITION].count,3);
 });
+test('directional hair on UV0 gets Mikk tangents even without a normal map',()=>{
+ const {doc,bin}=fixture();
+ doc.materials[0]={extensions:{KHR_materials_anisotropy:{anisotropyStrength:.6,anisotropyTexture:{index:0}}}};
+ const primitive=call(doc,bin,generated).document.meshes[0].primitives[0];
+ assert.ok(Number.isInteger(primitive.attributes.TANGENT));
+});
 test('meshes without normal maps are preserved verbatim',()=>{
  const {doc,bin}=fixture();doc.materials=[{}];const out=call(doc,bin,()=>assert.fail('unneeded generation'));
  assert.deepEqual(out.document,doc);assert.deepEqual(out.binary,bin);
 });
 test('nonfinite, unnormalized, nonorthogonal and wrong-handed generator output is refused',()=>{
- for(const kind of ['nan','length','norm','dot','w']){const {doc,bin}=fixture(),before=structuredClone(doc);
-  assert.throws(()=>call(doc,bin,p=>{const t=generated(p);if(kind==='length')return t.slice(4);if(kind==='nan')t[0]=NaN;if(kind==='norm')t[0]=2;if(kind==='dot'){t[0]=0;t[2]=1;}if(kind==='w')t[3]=0;return t;}),/tangent/i);
+ for(const kind of ['nan','length','zero','norm','dot','w']){const {doc,bin}=fixture(),before=structuredClone(doc);
+  assert.throws(()=>call(doc,bin,p=>{const t=generated(p);if(kind==='length')return t.slice(4);if(kind==='nan')t[0]=NaN;if(kind==='zero')t[0]=t[1]=t[2]=0;if(kind==='norm')t[0]=2;if(kind==='dot'){t[0]=0;t[2]=1;}if(kind==='w')t[3]=0;return t;}),/tangent/i);
   assert.deepEqual(doc,before);
  }
 });
@@ -79,4 +85,22 @@ test('normal vectors must be unit length even on a collapsed UV chart',()=>{
 });
 test('a nondegenerate triangle cannot contain mixed tangent handedness',()=>{
  const {doc,bin}=fixture();assert.throws(()=>call(doc,bin,p=>{const t=generated(p);t[3]=-1;return t;}),/handedness/i);
+});
+
+test('zero-angle Mikk corner on a narrow native denim triangle uses the UV derivative',()=>{
+ const {doc,bin}=fixture();
+ const positions=[[.12748156,.9025,.09558605],[.12747596,.9148,.09497624],[.12747398,.915,.09497426]];
+ const normal=[.20325015,.028641535,.97870791];
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+  bin.writeFloatLE(positions[i][j],doc.bufferViews[0].byteOffset+12*i+4*j);
+  bin.writeFloatLE(normal[j],doc.bufferViews[1].byteOffset+12*i+4*j);
+ }
+ const data=call(doc,bin,(pos,norm)=>{
+  const t=generated(pos);
+  for(let i=0;i<t.length;i+=4){t[i]=normal[2];t[i+1]=0;t[i+2]=-normal[0];const q=Math.hypot(t[i],t[i+2]);t[i]/=q;t[i+2]/=q;}
+  t[0]=t[1]=t[2]=0;return t;
+ });
+ assert.equal(data.report.primitives[0].narrowAngleCorners,1);
+ const p=data.document.meshes[0].primitives[0],t=rows(data.document,data.binary,p.attributes.TANGENT)[0];
+ assert.ok(t[1]>.99);assert.ok(Math.abs(t.slice(0,3).reduce((s,x,i)=>s+x*normal[i],0))<1e-5);
 });

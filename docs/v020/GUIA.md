@@ -1,4 +1,48 @@
-# Parche vigente del árbol: v0.20.25 · Coherencia
+# v0.20.35 · Peinados y volumen
+
+Abre una de las visitas de Nómada o Aurora en **Mis partidas**, pulsa **Jugar** y entra en **Pausa → Editar personaje**. Gira la vista del personaje para ver el recorrido del pelo hacia la nuca. En la sección de cabello puedes cambiar el peinado y el volumen. El corte lateral permite ver cómo la parte apurada conserva su ajuste al llevar el volumen al mínimo. [Partidas de visita](../../specs/008-jugador-personalizable/partidas).
+
+# v0.20.34 · Mirada y piel en la calle
+
+Acércate al residente en la visita del Mercado y compara cuál de sus ojos recibe luz cuando cambias de lado. En **Pausa → Editar personaje** puedes alternar el tono de piel y el iris. Vuelve a la calle y usa **Luz · noche a día** para ver el diámetro de la pupila y la sombra bajo la ceja. [Partidas de visita de Nómada y Aurora](../../specs/008-jugador-personalizable/README.md).
+
+# v0.20.33 · Rostros y calzado en la acera
+
+En **Mis partidas → Importar JSON**, puedes abrir las visitas de [Nómada](../../specs/008-jugador-personalizable/partidas/nomada-urbano.json) y [Aurora](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json). Selecciona **Jugar** en la tarjeta de la visita. El residente está a pocos pasos. Acércate para observar la mirada, el cuello y el tejido de la chaqueta. En Pausa, **Luz · noche a día** permite comparar los materiales de ambos. Al seguir a otro peatón por la acera, fíjate en los zapatos y su sombra al dar cada paso.
+
+# v0.20.32 · El vestuario del jugador
+
+En una nueva historia, abre **Vestuario → Corte**. Elige **Urbano** para llevar la chaqueta abierta con camiseta, vaqueros y zapatos del Mercado, o **Entallado** para una silueta más ceñida. Las muestras de **Chaqueta** y **Pantalón** cambian cada tinte por separado. Durante una partida puedes volver al creador desde **Pausa → Editar personaje**. Las partidas antiguas se abren con el corte urbano y sus colores originales.
+
+Para comparar ambos personajes bajo la misma luz, camina hasta la marquesina al oeste del Taller del Mercado y acompaña al residente hasta la esquina.
+
+# v0.20.31 · El último paso
+
+Ve a la marquesina del Taller del Mercado y acompaña al hombre de chaqueta hasta la esquina de esa acera. Al llegar desacelera, planta un zapato y reúne el otro bajo el cuerpo antes de girar. El mismo movimiento se puede observar de regreso en la marquesina. Desde un coche cercano puedes tocar el claxon con **Q** durante el último paso.
+
+# v0.20.30 · La vuelta en la esquina
+
+Desde el Taller del Mercado (168, 96), acércate a la marquesina con banco. Sigue al hombre de chaqueta hasta el final de los 19 m de acera. Al llegar, apoya un zapato mientras recoloca el otro y vuelve hacia la parada. También puedes tocar el claxon con **Q** desde un coche cercano durante la media vuelta para verle terminar el giro y salir corriendo.
+
+# v0.20.29 · El residente del Mercado
+
+Desde el marcador del Taller del Mercado (168, 96), ve a la marquesina del banco (154,5; 130). El residente de chaqueta recorre esa misma acera hasta la esquina y espera un momento antes de girar. Para verlo correr, acércate en un coche y pulsa Q para tocar el claxon. Cuando se calma, recupera el paso. En Pausa, baja «Luz · noche a día» para ver el difusor que ilumina el banco y la acera bajo la cubierta.
+
+# v0.20.28 · Barrio del Mercado
+
+El taller de persiana turquesa se encuentra junto al marcador de la campaña. Hay marquesinas con banco en las aceras del centro y del Mercado. Al entrar en un sedán, la mano llega al tirador y lo acompaña al abrir la puerta. Se aprecia el giro de los radios y la pinza fija de freno al maniobrar cerca de la cámara.
+
+# Parche vigente del árbol: v0.20.27 · Coherencia
+
+Los personajes a media y larga distancia conservan el borde original del escote y el apoyo de la chaqueta en el cuello al cambiar de nivel de detalle.
+
+# v0.20.26 · Coherencia
+
+Los tiradores acompañan el panel durante la apertura y el cierre de las puertas de los vehículos cercanos.
+
+## Notas anteriores
+
+# v0.20.25 · Coherencia
 
 La chaqueta conserva más detalle en los personajes lejanos para evitar los
 parches adicionales de piel que aparecían junto al cuello. Inicio y Pausa

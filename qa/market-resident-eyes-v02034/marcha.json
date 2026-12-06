@@ -1,0 +1,300 @@
+{
+  "htmlSha256": "a7bb0a34aaac6556e9c5264a758a9d1fe0da1265e1da723972a5839abf34be35",
+  "samples": [
+    {
+      "step": 0,
+      "lod": 0,
+      "draws": 1,
+      "rangeM": 3.368,
+      "pos": [
+        155.5,
+        130.40500000000014
+      ],
+      "phase": 5.1155949441813,
+      "time": 8.066666666666647,
+      "camera": [
+        158.05,
+        1.36,
+        132.60500000000013
+      ],
+      "bounds": [
+        318,
+        0,
+        455,
+        112
+      ],
+      "peakRgb8": 19,
+      "changedAbove2": 213,
+      "peakOutsideHead": 0,
+      "poseSha256": "0f4cac89ce9a833bac5285c61a53445e69d5f2faa0d7afd26ac2421e59b0f009",
+      "frame": "4997098e344d2bf3f89f13d63483be9629ea55396c724845810323b66186374c",
+      "control": "5d994eca2ea7fdc1b159a156aa0f74d00712fd66871edd1ea7ebd47c47f82cf3"
+    },
+    {
+      "step": 0,
+      "lod": 1,
+      "draws": 1,
+      "rangeM": 24.353,
+      "pos": [
+        155.5,
+        130.40500000000014
+      ],
+      "phase": 5.1155949441813,
+      "time": 8.066666666666647,
+      "camera": [
+        161.1,
+        1.65,
+        154.10500000000013
+      ],
+      "bounds": [
+        378,
+        225,
+        396,
+        245
+      ],
+      "peakRgb8": 6,
+      "changedAbove2": 7,
+      "peakOutsideHead": 0,
+      "poseSha256": "0f4cac89ce9a833bac5285c61a53445e69d5f2faa0d7afd26ac2421e59b0f009",
+      "frame": "f42542aa61fc9a728c7ac213051921f1f14ee756565e9bcf6ad408ad8cef0af1",
+      "control": "5e496162ec83faa617c7fca39460df37755682ed0aab91b980dd2a0de0b94f47"
+    },
+    {
+      "step": 1,
+      "lod": 0,
+      "draws": 1,
+      "rangeM": 3.368,
+      "pos": [
+        155.5,
+        130.5625000000002
+      ],
+      "phase": 6.073309464628489,
+      "time": 8.18333333333332,
+      "camera": [
+        158.05,
+        1.36,
+        132.7625000000002
+      ],
+      "bounds": [
+        318,
+        0,
+        455,
+        112
+      ],
+      "peakRgb8": 33,
+      "changedAbove2": 217,
+      "peakOutsideHead": 0,
+      "poseSha256": "5f5fa306df3bd325bd6de1ee89ad6f0c3f3600431677bba1ae14f0011fd3dc39",
+      "frame": "44162317bd3026047bdc4deb5111f24d0d340414638e9122141d5e230f869e1b",
+      "control": "ea26ce36b9361743785f260b30a595c090fa8bd2754a0b291b046d248c8c0f79"
+    },
+    {
+      "step": 1,
+      "lod": 1,
+      "draws": 1,
+      "rangeM": 24.353,
+      "pos": [
+        155.5,
+        130.5625000000002
+      ],
+      "phase": 6.073309464628489,
+      "time": 8.18333333333332,
+      "camera": [
+        161.1,
+        1.65,
+        154.2625000000002
+      ],
+      "bounds": [
+        378,
+        225,
+        396,
+        245
+      ],
+      "peakRgb8": 22,
+      "changedAbove2": 10,
+      "peakOutsideHead": 0,
+      "poseSha256": "5f5fa306df3bd325bd6de1ee89ad6f0c3f3600431677bba1ae14f0011fd3dc39",
+      "frame": "9c72b760746f7c6519c9c46195e0b7c34b03929320a01781be2af82a15fb4537",
+      "control": "08e9f7081a68e5e7c9baa603d3c339da0530fd68f866538c4cd32597dbde5b41"
+    },
+    {
+      "step": 2,
+      "lod": 0,
+      "draws": 1,
+      "rangeM": 3.368,
+      "pos": [
+        155.5,
+        130.72000000000025
+      ],
+      "phase": 7.031023985075677,
+      "time": 8.299999999999992,
+      "camera": [
+        158.05,
+        1.36,
+        132.92000000000024
+      ],
+      "bounds": [
+        318,
+        0,
+        455,
+        112
+      ],
+      "peakRgb8": 26,
+      "changedAbove2": 213,
+      "peakOutsideHead": 0,
+      "poseSha256": "55087fd85e77d82ab418f4ff31c225c52731568ea4f1e983d034a1eec0178447",
+      "frame": "b732efb736f62bf0c704bc65d907d5d026b94ab2a9f5ac21028208d025e57c02",
+      "control": "fbc2e4478bc741a217f87f29edef7364b4a9d0308cff3540a50876076561a0f5"
+    },
+    {
+      "step": 2,
+      "lod": 1,
+      "draws": 1,
+      "rangeM": 24.353,
+      "pos": [
+        155.5,
+        130.72000000000025
+      ],
+      "phase": 7.031023985075677,
+      "time": 8.299999999999992,
+      "camera": [
+        161.1,
+        1.65,
+        154.42000000000024
+      ],
+      "bounds": [
+        378,
+        225,
+        396,
+        245
+      ],
+      "peakRgb8": 11,
+      "changedAbove2": 10,
+      "peakOutsideHead": 0,
+      "poseSha256": "55087fd85e77d82ab418f4ff31c225c52731568ea4f1e983d034a1eec0178447",
+      "frame": "0a520733a8af060fb851efa98498c8110fedfef237bb27d3d0089b6ff71bd8ab",
+      "control": "82028dcb00ba9dc8ff936386abacde4b69474ffc3536835af67360b95a8e028c"
+    },
+    {
+      "step": 3,
+      "lod": 0,
+      "draws": 1,
+      "rangeM": 3.368,
+      "pos": [
+        155.5,
+        130.8775000000003
+      ],
+      "phase": 7.988738505522866,
+      "time": 8.416666666666664,
+      "camera": [
+        158.05,
+        1.36,
+        133.0775000000003
+      ],
+      "bounds": [
+        318,
+        0,
+        455,
+        112
+      ],
+      "peakRgb8": 18,
+      "changedAbove2": 202,
+      "peakOutsideHead": 0,
+      "poseSha256": "480d53d14b631853a20743e58ac590c64b22ca73bda0524fcc59d0073a92418b",
+      "frame": "4c7f6d9b5fbf6d446db6c323c40a9dfa7e4e42d41d3be7a78a5ca0a510f543a0",
+      "control": "2bc0645cf559500888d79c39d02ea61e4dbc22b55894e9fbd2ba51acec950cea"
+    },
+    {
+      "step": 3,
+      "lod": 1,
+      "draws": 1,
+      "rangeM": 24.353,
+      "pos": [
+        155.5,
+        130.8775000000003
+      ],
+      "phase": 7.988738505522866,
+      "time": 8.416666666666664,
+      "camera": [
+        161.1,
+        1.65,
+        154.5775000000003
+      ],
+      "bounds": [
+        378,
+        225,
+        396,
+        245
+      ],
+      "peakRgb8": 12,
+      "changedAbove2": 10,
+      "peakOutsideHead": 0,
+      "poseSha256": "480d53d14b631853a20743e58ac590c64b22ca73bda0524fcc59d0073a92418b",
+      "frame": "9f49cce55b9d3e4188d08cf48bd0689eeff917e05858343b580ec5385762ffd4",
+      "control": "2a274769bbcb3ddf515c4f8fc53d327dff36416f376aa5eb03362e5defa24217"
+    },
+    {
+      "step": 4,
+      "lod": 0,
+      "draws": 1,
+      "rangeM": 3.368,
+      "pos": [
+        155.5,
+        131.03500000000037
+      ],
+      "phase": 8.946453025970055,
+      "time": 8.533333333333337,
+      "camera": [
+        158.05,
+        1.36,
+        133.23500000000035
+      ],
+      "bounds": [
+        318,
+        0,
+        455,
+        112
+      ],
+      "peakRgb8": 41,
+      "changedAbove2": 229,
+      "peakOutsideHead": 0,
+      "poseSha256": "2133d49d24fa82abf03ac5effcd541b93cd74a3d0b77cf0a3521fbbf42db59d7",
+      "frame": "9533ac539f9d18f17b0873acb014b028440fef362a9fd18892c64d3bbc2e915c",
+      "control": "2d84f751db2afa890cf6783cc6df8cc56c3d8eb0b451affb1d7783b510b3ef87"
+    },
+    {
+      "step": 4,
+      "lod": 1,
+      "draws": 1,
+      "rangeM": 24.353,
+      "pos": [
+        155.5,
+        131.03500000000037
+      ],
+      "phase": 8.946453025970055,
+      "time": 8.533333333333337,
+      "camera": [
+        161.1,
+        1.65,
+        154.73500000000035
+      ],
+      "bounds": [
+        378,
+        225,
+        396,
+        245
+      ],
+      "peakRgb8": 16,
+      "changedAbove2": 12,
+      "peakOutsideHead": 0,
+      "poseSha256": "2133d49d24fa82abf03ac5effcd541b93cd74a3d0b77cf0a3521fbbf42db59d7",
+      "frame": "4068a9e3fba802207733c7bd0a662705f9058152ca3f885760f3be92141e88cd",
+      "control": "c82008d540225aa46ba974d658101ebbdc99cef38727cd676f89141ff0747535"
+    }
+  ],
+  "actor": "ped:38",
+  "seed": 1337,
+  "browser": "156.0.8078.79",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "maxMip": 6
+}

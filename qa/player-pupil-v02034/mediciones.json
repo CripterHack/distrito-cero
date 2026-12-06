@@ -1,0 +1,544 @@
+{
+  "antes": {
+    "htmlSha256": "ae3886c4f679b57aca5b7aafe5770b2d075b4dd2c1d595073a3bb7e5554ee2b2",
+    "luz": {
+      "sol": 0.9,
+      "medio": 0.5,
+      "noche": 0.06
+    },
+    "perfiles": {
+      "ebano-gris": [
+        4,
+        2
+      ],
+      "trigo-cafe": [
+        1,
+        1
+      ],
+      "marfil-verde": [
+        5,
+        3
+      ]
+    },
+    "poses": {
+      "frente": [
+        0,
+        1000,
+        0.22
+      ],
+      "tres-cuartos": [
+        35,
+        1000,
+        0.44
+      ],
+      "cerrado": [
+        0,
+        85,
+        0.22
+      ]
+    },
+    "pixeles": {
+      "ebano-gris-sol-frente": {
+        "pupila": [
+          247,
+          244
+        ],
+        "iris": [
+          926,
+          925
+        ],
+        "limbo": [
+          130,
+          131
+        ],
+        "esclerotica": [
+          974,
+          969
+        ]
+      },
+      "ebano-gris-sol-tres-cuartos": {
+        "pupila": [
+          40,
+          48
+        ],
+        "iris": [
+          141,
+          188
+        ],
+        "limbo": [
+          18,
+          22
+        ],
+        "esclerotica": [
+          79,
+          193
+        ]
+      },
+      "ebano-gris-sol-cerrado": {
+        "pupila": [
+          0,
+          0
+        ],
+        "iris": [
+          0,
+          0
+        ],
+        "limbo": [
+          0,
+          0
+        ],
+        "esclerotica": [
+          0,
+          0
+        ]
+      },
+      "ebano-gris-medio-frente": {
+        "pupila": [
+          247,
+          244
+        ],
+        "iris": [
+          926,
+          925
+        ],
+        "limbo": [
+          130,
+          131
+        ],
+        "esclerotica": [
+          974,
+          969
+        ]
+      },
+      "ebano-gris-medio-tres-cuartos": {
+        "pupila": [
+          40,
+          48
+        ],
+        "iris": [
+          141,
+          188
+        ],
+        "limbo": [
+          18,
+          22
+        ],
+        "esclerotica": [
+          79,
+          193
+        ]
+      },
+      "ebano-gris-medio-cerrado": {
+        "pupila": [
+          0,
+          0
+        ],
+        "iris": [
+          0,
+          0
+        ],
+        "limbo": [
+          0,
+          0
+        ],
+        "esclerotica": [
+          0,
+          0
+        ]
+      },
+      "ebano-gris-noche-frente": {
+        "pupila": [
+          247,
+          244
+        ],
+        "iris": [
+          926,
+          925
+        ],
+        "limbo": [
+          130,
+          131
+        ],
+        "esclerotica": [
+          974,
+          969
+        ]
+      },
+      "ebano-gris-noche-tres-cuartos": {
+        "pupila": [
+          40,
+          48
+        ],
+        "iris": [
+          141,
+          188
+        ],
+        "limbo": [
+          18,
+          22
+        ],
+        "esclerotica": [
+          79,
+          193
+        ]
+      },
+      "ebano-gris-noche-cerrado": {
+        "pupila": [
+          0,
+          0
+        ],
+        "iris": [
+          0,
+          0
+        ],
+        "limbo": [
+          0,
+          0
+        ],
+        "esclerotica": [
+          0,
+          0
+        ]
+      }
+    },
+    "pngSha256": {
+      "id-ebano-gris-sol-frente.png": "aacbf22bb570c71e42d772131c3b7ad54c194280f878dd515ebad86af7bac76d",
+      "id-ebano-gris-sol-tres-cuartos.png": "3359c7825c5c7d9502db02375c3015ec5842e0dcc30bfa1bbf5b3c19c221e77c",
+      "id-ebano-gris-sol-cerrado.png": "2d63749d039585e0b100108bb1504341312833605f503c9475891591e8a8891e",
+      "ebano-gris-sol-frente.png": "f3f5699f0b721ca6c57b2c48415dcc6640b7b5f2f720ec6a1344c8e15fdd46d6",
+      "trigo-cafe-sol-frente.png": "892aebfc16163f5678170be1a87642d209c4bb6d854228a90a8c379e48ec1b18",
+      "marfil-verde-sol-frente.png": "4173be311f6b3be2eec0b72e146c45b18acd563e6c3b75f13151030848e42846",
+      "id-ebano-gris-medio-frente.png": "aacbf22bb570c71e42d772131c3b7ad54c194280f878dd515ebad86af7bac76d",
+      "id-ebano-gris-medio-tres-cuartos.png": "3359c7825c5c7d9502db02375c3015ec5842e0dcc30bfa1bbf5b3c19c221e77c",
+      "id-ebano-gris-medio-cerrado.png": "2d63749d039585e0b100108bb1504341312833605f503c9475891591e8a8891e",
+      "ebano-gris-medio-frente.png": "fad5ace3f36734ee27cc6a32fe287bd1df0f12b864db7064e95d1878db25bce8",
+      "trigo-cafe-medio-frente.png": "52e9ba387330a71226f39e941cda3936ef36cc9faea3b60a4482550b0584afab",
+      "marfil-verde-medio-frente.png": "72904d9d5767b52eacd6884aedff7270f7b99337d3f56af419527595bad9e1f3",
+      "id-ebano-gris-noche-frente.png": "aacbf22bb570c71e42d772131c3b7ad54c194280f878dd515ebad86af7bac76d",
+      "id-ebano-gris-noche-tres-cuartos.png": "3359c7825c5c7d9502db02375c3015ec5842e0dcc30bfa1bbf5b3c19c221e77c",
+      "id-ebano-gris-noche-cerrado.png": "2d63749d039585e0b100108bb1504341312833605f503c9475891591e8a8891e",
+      "ebano-gris-noche-frente.png": "ed134da029d80a5910ba93f2fc3dc366ddc22b37f4594331f7280db6806b1d6c",
+      "trigo-cafe-noche-frente.png": "6738e230c939dc50cb0148b62698d271a23aa5a9a3516b06cd9c9ee8f86be1af",
+      "marfil-verde-noche-frente.png": "bbba726d85d56c4e4dfe39b7bd2586f7b80e07d016528591fd093f2f7121a440"
+    },
+    "camara": {
+      "dimensions": [
+        516,
+        492
+      ],
+      "player": [
+        156.62,
+        149
+      ],
+      "resident": [
+        155.5,
+        149
+      ],
+      "targetGround": 0.135,
+      "distance": 0.63,
+      "eyeLift": 0.012,
+      "playerHeight": 1.655,
+      "residentHeight": 1.695,
+      "targetZOffset": 0.018,
+      "sunDirection": [
+        -0.5199565489178251,
+        0.7563004347895638,
+        0.3970577282645209
+      ],
+      "seed": 1337
+    }
+  },
+  "despues": {
+    "htmlSha256": "538d83e998e52621714c1f36d1874ec37c17e58a2b69b59b0edad8aab3b66b1e",
+    "luz": {
+      "sol": 0.9,
+      "medio": 0.5,
+      "noche": 0.06
+    },
+    "perfiles": {
+      "ebano-gris": [
+        4,
+        2
+      ],
+      "trigo-cafe": [
+        1,
+        1
+      ],
+      "marfil-verde": [
+        5,
+        3
+      ]
+    },
+    "poses": {
+      "frente": [
+        0,
+        1000,
+        0.22
+      ],
+      "tres-cuartos": [
+        35,
+        1000,
+        0.44
+      ],
+      "cerrado": [
+        0,
+        85,
+        0.22
+      ]
+    },
+    "pixeles": {
+      "ebano-gris-sol-frente": {
+        "pupila": [
+          108,
+          107
+        ],
+        "iris": [
+          1065,
+          1062
+        ],
+        "limbo": [
+          61,
+          60
+        ],
+        "esclerotica": [
+          1042,
+          1040
+        ]
+      },
+      "ebano-gris-sol-tres-cuartos": {
+        "pupila": [
+          18,
+          24
+        ],
+        "iris": [
+          163,
+          212
+        ],
+        "limbo": [
+          7,
+          8
+        ],
+        "esclerotica": [
+          90,
+          207
+        ]
+      },
+      "ebano-gris-sol-cerrado": {
+        "pupila": [
+          0,
+          0
+        ],
+        "iris": [
+          0,
+          0
+        ],
+        "limbo": [
+          0,
+          0
+        ],
+        "esclerotica": [
+          0,
+          0
+        ]
+      },
+      "ebano-gris-medio-frente": {
+        "pupila": [
+          247,
+          244
+        ],
+        "iris": [
+          926,
+          925
+        ],
+        "limbo": [
+          61,
+          60
+        ],
+        "esclerotica": [
+          1042,
+          1040
+        ]
+      },
+      "ebano-gris-medio-tres-cuartos": {
+        "pupila": [
+          40,
+          48
+        ],
+        "iris": [
+          141,
+          188
+        ],
+        "limbo": [
+          7,
+          8
+        ],
+        "esclerotica": [
+          90,
+          207
+        ]
+      },
+      "ebano-gris-medio-cerrado": {
+        "pupila": [
+          0,
+          0
+        ],
+        "iris": [
+          0,
+          0
+        ],
+        "limbo": [
+          0,
+          0
+        ],
+        "esclerotica": [
+          0,
+          0
+        ]
+      },
+      "ebano-gris-noche-frente": {
+        "pupila": [
+          442,
+          442
+        ],
+        "iris": [
+          731,
+          727
+        ],
+        "limbo": [
+          61,
+          60
+        ],
+        "esclerotica": [
+          1042,
+          1040
+        ]
+      },
+      "ebano-gris-noche-tres-cuartos": {
+        "pupila": [
+          72,
+          89
+        ],
+        "iris": [
+          109,
+          147
+        ],
+        "limbo": [
+          7,
+          8
+        ],
+        "esclerotica": [
+          90,
+          207
+        ]
+      },
+      "ebano-gris-noche-cerrado": {
+        "pupila": [
+          0,
+          0
+        ],
+        "iris": [
+          0,
+          0
+        ],
+        "limbo": [
+          0,
+          0
+        ],
+        "esclerotica": [
+          0,
+          0
+        ]
+      }
+    },
+    "pngSha256": {
+      "id-ebano-gris-sol-frente.png": "eb640a023e05ba73c5a0183c15de006973658aa52797bfd9d511db91b17af32e",
+      "id-ebano-gris-sol-tres-cuartos.png": "8f3eb554b6800d6cff301d6c641c2fd5fb50aea2e38883237d96f18799ca3973",
+      "id-ebano-gris-sol-cerrado.png": "2d63749d039585e0b100108bb1504341312833605f503c9475891591e8a8891e",
+      "ebano-gris-sol-frente.png": "5d13bc3b703a20db286df0da881d73542f6483cb16659841d6a44e0709de25fd",
+      "trigo-cafe-sol-frente.png": "1c9f40659c8317ccc2315e9f8fc03f16d1438dc752d847225bcb2c799738a80b",
+      "marfil-verde-sol-frente.png": "ca141b11a8080ffa81b1f174b0befc320294be481290a66bb7a14a5ff3d9715c",
+      "id-ebano-gris-medio-frente.png": "607fc444ad879f1946fa6cff736e9eac12d9e0e6c9a181eae5537dd8c24a50ed",
+      "id-ebano-gris-medio-tres-cuartos.png": "6ac8dc883972fd4c1b126654866b88b7a313b08bc2d3ca3581c2c6e5ea068bf6",
+      "id-ebano-gris-medio-cerrado.png": "2d63749d039585e0b100108bb1504341312833605f503c9475891591e8a8891e",
+      "ebano-gris-medio-frente.png": "bf2e9b6d06bc0b53f08d3c62e47e214674d099cc8313c17f05cfd87585435a68",
+      "trigo-cafe-medio-frente.png": "9fddac366c9ee5cecd0c9d0b9d1e3593774ce01696881d6210c36da8dd1432ab",
+      "marfil-verde-medio-frente.png": "f50b8d72aac5970be97407f4a318cce742f9177bc0dd26c2d617a7092a635ab4",
+      "id-ebano-gris-noche-frente.png": "4f1c4d2f51cfacdb6b5a847368137733fa8c90af47afa876c693af2e28510ba9",
+      "id-ebano-gris-noche-tres-cuartos.png": "0eed004b4a6dc830e512a285d1935394d970b84cd851b09443d2b5a08909c89d",
+      "id-ebano-gris-noche-cerrado.png": "2d63749d039585e0b100108bb1504341312833605f503c9475891591e8a8891e",
+      "ebano-gris-noche-frente.png": "282c99ab316f88232824bb02c0d3d891685a1abfbe77350613fff06cda873789",
+      "trigo-cafe-noche-frente.png": "dc39d1dcb47e1364d8f353f7b42dca8f4c143b4ff84d4374a0849a8b4c5073be",
+      "marfil-verde-noche-frente.png": "ee7af8182d917b115672c8364525612256a10f40519e16248e7f3dc6415170e6"
+    },
+    "camara": {
+      "dimensions": [
+        516,
+        492
+      ],
+      "player": [
+        156.62,
+        149
+      ],
+      "resident": [
+        155.5,
+        149
+      ],
+      "targetGround": 0.135,
+      "distance": 0.63,
+      "eyeLift": 0.012,
+      "playerHeight": 1.655,
+      "residentHeight": 1.695,
+      "targetZOffset": 0.018,
+      "sunDirection": [
+        -0.5199565489178251,
+        0.7563004347895638,
+        0.3970577282645209
+      ],
+      "seed": 1337
+    }
+  },
+  "recorteNativo": [
+    65,
+    375,
+    184,
+    430
+  ],
+  "diferenciasRGB": {
+    "ebano-gris-sol-frente": {
+      "masDe4Niveles": 843,
+      "fueraDeLosOjos": 0
+    },
+    "ebano-gris-medio-frente": {
+      "masDe4Niveles": 399,
+      "fueraDeLosOjos": 0
+    },
+    "ebano-gris-noche-frente": {
+      "masDe4Niveles": 984,
+      "fueraDeLosOjos": 0
+    },
+    "trigo-cafe-sol-frente": {
+      "masDe4Niveles": 803,
+      "fueraDeLosOjos": 0
+    },
+    "trigo-cafe-medio-frente": {
+      "masDe4Niveles": 396,
+      "fueraDeLosOjos": 0
+    },
+    "trigo-cafe-noche-frente": {
+      "masDe4Niveles": 921,
+      "fueraDeLosOjos": 0
+    },
+    "marfil-verde-sol-frente": {
+      "masDe4Niveles": 823,
+      "fueraDeLosOjos": 0
+    },
+    "marfil-verde-medio-frente": {
+      "masDe4Niveles": 399,
+      "fueraDeLosOjos": 0
+    },
+    "marfil-verde-noche-frente": {
+      "masDe4Niveles": 972,
+      "fueraDeLosOjos": 0
+    }
+  }
+}

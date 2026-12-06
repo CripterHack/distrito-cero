@@ -1,0 +1,78 @@
+{
+  "cara": {
+    "triangles": 165,
+    "linearRgbMAE": {
+      "atlas504": 0.020778,
+      "shared1024": 0.00649
+    },
+    "roughnessMAE": {
+      "atlas504": 0.008494,
+      "shared1024": 0.002591
+    },
+    "metalMAE": {
+      "atlas504": 0.007033,
+      "shared1024": 0.002772
+    },
+    "normalAngleDeg": {
+      "atlas504": 7.874938,
+      "shared1024": 2.104182
+    }
+  },
+  "chaqueta": {
+    "triangles": 832,
+    "linearRgbMAE": {
+      "atlas504": 0.00685,
+      "shared1024": 0.002254
+    },
+    "roughnessMAE": {
+      "atlas504": 0.008781,
+      "shared1024": 0.002811
+    },
+    "metalMAE": {
+      "atlas504": 0.006868,
+      "shared1024": 0.002785
+    },
+    "normalAngleDeg": {
+      "atlas504": 1.512818,
+      "shared1024": 0.307523
+    }
+  },
+  "vaquero": {
+    "triangles": 827,
+    "linearRgbMAE": {
+      "atlas504": 0.005833,
+      "shared1024": 0.002589
+    },
+    "roughnessMAE": {
+      "atlas504": 0.005089,
+      "shared1024": 0.00237
+    },
+    "metalMAE": {
+      "atlas504": 0.00545,
+      "shared1024": 0.002393
+    },
+    "normalAngleDeg": {
+      "atlas504": 0.912734,
+      "shared1024": 0.165079
+    }
+  },
+  "calzado": {
+    "triangles": 1012,
+    "linearRgbMAE": {
+      "atlas504": 0.006351,
+      "shared1024": 0.002194
+    },
+    "roughnessMAE": {
+      "atlas504": 0.006967,
+      "shared1024": 0.002604
+    },
+    "metalMAE": {
+      "atlas504": 0.006601,
+      "shared1024": 0.002703
+    },
+    "normalAngleDeg": {
+      "atlas504": 2.957409,
+      "shared1024": 0.454941
+    }
+  }
+}

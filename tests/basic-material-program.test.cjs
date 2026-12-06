@@ -38,7 +38,8 @@ test('basic classification accepts only complete immutable material-ID batches i
  const r=Object.create(Base.prototype);assert.equal(typeof r.basicMaterialBatch,'function','basic batch proof is missing');
  for(let material=0;material<=25;material++)assert.equal(r.basicMaterialBatch(packed(material)),true);
  const input=new Float32Array(packed(0,6,9,25)),before=Array.from(input);assert.equal(r.basicMaterialBatch(input),true);assert.deepEqual(Array.from(input),before);
- for(const material of [-1,26,30,49,50,NaN,Infinity,2.5,'2',null])assert.equal(r.basicMaterialBatch(packed(0,material)),false,String(material));
+ assert.equal(r.basicMaterialBatch(packed(0,ctx.DC.ShopDisplay.material)),true);
+ for(const material of [-1,26,30,49,50,52,54,NaN,Infinity,2.5,'2',null])assert.equal(r.basicMaterialBatch(packed(0,material)),false,String(material));
  for(const input of [null,undefined,[],[0],packed(0).slice(1),{length:16}])assert.equal(r.basicMaterialBatch(input),false);
 });
 test('legacy static uploads record proof without reordering or dropping instance bytes',()=>{
@@ -58,6 +59,26 @@ test('draw traversal specializes proven static batches and preserves order, dyna
  const {r,calls,state,scene,basic}=renderer();r.meshes={one:mesh('one',[batch('basic',2,true),batch('mixed',3,false)],4),skin:mesh('skin',[batch('skin',1,true)],0,{skinned:true,crowd:true}),glass:mesh('glass',[batch('glass',1,true)],0,{transparent:true})};
  r.drawMeshes(true);assert.deepEqual(calls.map(c=>[c.buffer,c.count,c.program,c.skinned]),[['basic',2,basic,0],['mixed',3,scene,0],['one-dynamic',4,scene,0],['skin',1,scene,2],['glass',1,basic,0]]);assert.equal(state.program,scene);
 });
+test('brow fibres blend over opaque skin before glass and remain in the shadow pass',()=>{
+ const {r,calls,state,scene,shadow}=renderer();r.browTexture={};
+ r.meshes={brow:mesh('brow',[],1,{crowd:true,browOverlay:true}),glass:mesh('glass',[],1,{transparent:true}),face:mesh('face',[],1,{crowd:true})};
+ for(const [program,glass,expected] of [[scene,true,['face','brow','glass']],[scene,false,['face','brow']],[shadow,false,['brow','face']]]){
+  calls.length=0;state.program=program;r.drawMeshes(glass);
+  assert.deepEqual(calls.map(draw=>draw.vao),expected);
+ }
+});
+test('both scene and shadow traversals draw the native resident with its linear palette',()=>{
+ const {r,calls,scene,state}=renderer(),shadow={name:'shadow'};
+ r.meshes={marketPed0:mesh('resident',[],1,{skinned:true,crowd:true,linearCrowd:true}),
+           nativeCivilian:mesh('civilian',[],1,{skinned:true,crowd:true})};
+ r.crowdTexture={};
+ for(const [program,transparent] of [[scene,true],[shadow,false]]){
+  state.program=program;calls.length=0;r.drawMeshes(transparent);
+  assert.deepEqual(calls.map(draw=>[draw.vao,draw.skinned,draw.program]),[['resident',3,program],['civilian',2,program]]);
+  assert.equal(state.uniforms.get(program).uCrowdBones,3);
+ }
+});
+
 test('unknown metadata, hidden batches, empty batches and an absent specialized program fail safe',()=>{
  const {r,calls,scene}=renderer();r.meshes={one:mesh('one',[batch('missing',1),batch('truthy',1,'yes'),batch('empty',0,true),batch('hidden',1,true)])};r.visibleChunk=b=>b.buffer!=='hidden';
  r.drawMeshes();assert.deepEqual(calls.map(c=>[c.buffer,c.program]),[['missing',scene],['truthy',scene]]);

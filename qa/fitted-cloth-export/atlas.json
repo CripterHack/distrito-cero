@@ -1,0 +1,24 @@
+{
+  "jacket": {
+    "atlasSize": 1024,
+    "strictCoveredTexels": 553528,
+    "strictMultiplyCoveredTexels": 0,
+    "nonzeroUVAreaFaces": 15982,
+    "positiveSignedAreaFaces": 9248,
+    "negativeSignedAreaFaces": 6734,
+    "collapsedSourceFaces": 44,
+    "edgeConnectedIslands": 408,
+    "nearestDistinctIslandOccupiedTexelCentersPxWithin15": 9.0
+  },
+  "pants": {
+    "atlasSize": 1024,
+    "strictCoveredTexels": 478441,
+    "strictMultiplyCoveredTexels": 0,
+    "nonzeroUVAreaFaces": 17886,
+    "positiveSignedAreaFaces": 14026,
+    "negativeSignedAreaFaces": 3860,
+    "collapsedSourceFaces": 53,
+    "edgeConnectedIslands": 527,
+    "nearestDistinctIslandOccupiedTexelCentersPxWithin15": 9.0
+  }
+}
