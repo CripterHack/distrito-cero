@@ -17,24 +17,26 @@ from qa_support import launch_options
 
 # The private exporter has already configured its program and bind-pose uniforms
 # before feedback starts. Draw with the production VAO as the independent control.
-CONTROL = """([key, mode]) => {
+CONTROL = """([key, mode, location=10]) => {
  const r=DC_APP.renderer, gl=r.gl, mesh=r.meshes[key];
- if(!mesh.groomMorph)throw Error('Missing runtime groom morph');
  const begin=gl.beginTransformFeedback, end=gl.endTransformFeedback;
  let restore=null;
  gl.beginTransformFeedback=function(primitive){
   const previous=gl.getParameter(gl.VERTEX_ARRAY_BINDING);
   if(mode==='native'){
    gl.bindVertexArray(mesh.vao);
+   if(!gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_ENABLED)){
+    gl.bindVertexArray(previous);throw Error('Missing shape attribute at '+location);
+   }
    const enabled=[3,4,5,6].filter(loc=>gl.getVertexAttrib(loc,gl.VERTEX_ATTRIB_ARRAY_ENABLED));
    // Use exactly the same constant actor placement, scale and material as the export.
    for(const loc of enabled)gl.disableVertexAttribArray(loc);
    restore=()=>{for(const loc of enabled)gl.enableVertexAttribArray(loc);gl.bindVertexArray(previous);};
   }else{
-   const wasEnabled=gl.getVertexAttrib(10,gl.VERTEX_ATTRIB_ARRAY_ENABLED);
-   const constant=gl.getVertexAttrib(10,gl.CURRENT_VERTEX_ATTRIB);
-   gl.disableVertexAttribArray(10);gl.vertexAttrib4f(10,0,0,0,0);
-   restore=()=>{gl.vertexAttrib4fv(10,constant);if(wasEnabled)gl.enableVertexAttribArray(10);};
+   const wasEnabled=gl.getVertexAttrib(location,gl.VERTEX_ATTRIB_ARRAY_ENABLED);
+   const constant=gl.getVertexAttrib(location,gl.CURRENT_VERTEX_ATTRIB);
+   gl.disableVertexAttribArray(location);gl.vertexAttrib4f(location,0,0,0,0);
+   restore=()=>{gl.vertexAttrib4fv(location,constant);if(wasEnabled)gl.enableVertexAttribArray(location);};
   }
   return begin.call(gl,primitive);
  };

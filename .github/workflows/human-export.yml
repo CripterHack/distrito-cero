@@ -58,6 +58,7 @@ jobs:
           python3 -m pip install "$(grep '^playwright==' requirements-dev.txt)"
           python3 -m playwright install --with-deps chromium
           python3 tests/player_profile_export.test.py
+          python3 tests/player_cloth_export.test.py
           neutral=$(python3 -c 'import json; print(json.load(open("artifacts/human-export/source-manifest.json"))["file"])')
           python3 tools/export_player_profiles.py --neutral "artifacts/human-export/$neutral" --output artifacts/playable-profiles
           node tools/qa/validate_player_profiles.cjs artifacts/playable-profiles artifacts/gltf-tools/node_modules/gltf-validator index.html
