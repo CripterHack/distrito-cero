@@ -2,10 +2,10 @@ name: Character reference benchmark
 on:
   pull_request:
     branches: [master]
-    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
+    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'qa/market-resident-blink-v02038/*.py', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
   push:
     branches: [master]
-    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
+    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'qa/market-resident-blink-v02038/*.py', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
   workflow_dispatch:
     inputs:
       matrix:
@@ -42,8 +42,8 @@ jobs:
           python3 build.py --check
       - name: Install development browser
         run: |
-          mapfile -t packages < <(grep -E '^(numpy|playwright)==' requirements-dev.txt)
-          test "${#packages[@]}" = 2
+          mapfile -t packages < <(grep -E '^(numpy|scipy|Pillow|playwright)==' requirements-dev.txt)
+          test "${#packages[@]}" = 4
           python3 -m pip install "${packages[@]}"
           python3 -m playwright install --with-deps chromium
           python3 tests/lod_seam_qa.test.py
@@ -67,6 +67,10 @@ jobs:
           python3 tools/qa/verify_neckline_detail.py --candidate artifacts/ci-characters/collar-lod/report.json --output artifacts/ci-characters/neckline-detail-v2.json
           echo '### Character reference generated' >> "$GITHUB_STEP_SUMMARY"
           echo 'Read report.html and art-review.json in the artifact. Numerical checks do not approve anatomy or claim FPS.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify eye occlusion in the resident's street shader
+        run: |
+          python3 qa/market-resident-blink-v02038/captura.py --html index.html \
+            --out artifacts/ci-characters/resident-blink --smoke
       - name: Show failure diagnostics
         if: failure()
         run: |

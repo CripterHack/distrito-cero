@@ -1,0 +1,662 @@
+{
+  "version": "0.20.38",
+  "htmlSha256": "52da1a1b6793c61f8cfa9fbd5e75a6fd69048e042a70dc7bac24dacc8e9fd505",
+  "saveSha256": "5ebd2669fcbabef3c881f10a26602feaf7bdb933ee1e5a3c334a98364c6399dd",
+  "browser": "Chromium 156.0.8078.79",
+  "canvas": [
+    968,
+    634
+  ],
+  "quality": "balanced",
+  "seed": 1337,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "storage": "native, fresh browser context",
+  "identity": {
+    "version": 1,
+    "name": "Aurora",
+    "look": {
+      "version": 1,
+      "outfit": 1,
+      "skin": 5,
+      "hair": 5,
+      "coat": 6,
+      "pants": 2,
+      "eyes": 3,
+      "hairStyle": 2,
+      "build": -0.1,
+      "face": -0.65,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    }
+  },
+  "drawnIdentity": {
+    "name": "Aurora",
+    "look": {
+      "version": 1,
+      "outfit": 1,
+      "skin": 5,
+      "hair": 5,
+      "coat": 6,
+      "pants": 2,
+      "eyes": 3,
+      "hairStyle": 2,
+      "build": -0.1,
+      "face": -0.65,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "studio": false,
+    "current": true,
+    "checked": [
+      "face",
+      "hair",
+      "iris",
+      "jacket",
+      "pants",
+      "skin"
+    ],
+    "expected": [
+      "face",
+      "hair",
+      "iris",
+      "jacket",
+      "pants",
+      "skin"
+    ],
+    "garments": [
+      "jacket",
+      "metal",
+      "pants",
+      "rubber",
+      "sole"
+    ],
+    "expectedGarments": [
+      "jacket",
+      "metal",
+      "pants",
+      "rubber",
+      "sole"
+    ],
+    "outfitLoaded": true,
+    "grooms": [
+      "groom_2_0_locks",
+      "groom_2_0_root"
+    ],
+    "bad": [],
+    "morphs": true,
+    "maps": 3,
+    "gl": 0,
+    "mode": "play"
+  },
+  "route": {
+    "llegada": {
+      "time": 1.733333333333332,
+      "mode": "play",
+      "closure": 0,
+      "gpuGazeM": 0,
+      "faceYaw": -0.01545710846465458,
+      "faceAzimuth": -3.107632064001585,
+      "player": [
+        155.43024513665554,
+        126.2306064553709
+      ],
+      "resident": [
+        155.5,
+        130
+      ],
+      "projectedHead": [
+        -0.18786356238761662,
+        0.34627232317454193,
+        7.460552335828538
+      ],
+      "cameraYaw": -0.35,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    "primer-lado": {
+      "time": 3.683333333333325,
+      "mode": "play",
+      "closure": 0,
+      "gpuGazeM": 0.001138925552368164,
+      "faceYaw": -0.0011795416920681704,
+      "faceAzimuth": 0.3259839279266506,
+      "player": [
+        156.76526246599624,
+        133.75749906929587
+      ],
+      "resident": [
+        155.5,
+        130
+      ],
+      "projectedHead": [
+        -0.17245806013631756,
+        0.3531771632695165,
+        7.627873310893776
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    "segundo-lado": {
+      "time": 4.683333333333322,
+      "mode": "play",
+      "closure": 0,
+      "gpuGazeM": -0.0016321539878845215,
+      "faceYaw": 0.003063675179370251,
+      "faceAzimuth": -0.4653436159337485,
+      "player": [
+        153.99539726056872,
+        133.76202269329985
+      ],
+      "resident": [
+        155.5,
+        130.74250000000026
+      ],
+      "projectedHead": [
+        0.22400778208067812,
+        0.33255395350511097,
+        6.94137736871815
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    "pausa": {
+      "time": 6.549999999999982,
+      "mode": "pause",
+      "closure": 0.4632294178009033,
+      "gpuGazeM": -0.00218355655670166,
+      "faceYaw": -0.0019009064217166075,
+      "faceAzimuth": -0.6162056169321761,
+      "player": [
+        153.9325972746481,
+        135.46683604991105
+      ],
+      "resident": [
+        155.5,
+        133.26250000000115
+      ],
+      "projectedHead": [
+        0.26094537760382347,
+        0.3102501511768784,
+        6.213000323813247
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    "detras": {
+      "time": 8.800000000000017,
+      "mode": "play",
+      "closure": 0,
+      "gpuGazeM": 0,
+      "faceYaw": -0.00047778996215785036,
+      "faceAzimuth": -2.82243080726752,
+      "player": [
+        153.91799899696872,
+        131.50503437645742
+      ],
+      "resident": [
+        155.5,
+        136.30000000000223
+      ],
+      "projectedHead": [
+        -0.19113577947884877,
+        0.37859712144582336,
+        8.594777922581187
+      ],
+      "cameraYaw": -0.0019999999999997797,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    }
+  },
+  "blink": [
+    {
+      "time": 6.499999999999982,
+      "mode": "play",
+      "closure": 0,
+      "gpuGazeM": -0.002170383930206299,
+      "faceYaw": -0.00035475339829618853,
+      "faceAzimuth": -0.6035793209113406,
+      "player": [
+        153.93259727443456,
+        135.46683582216937
+      ],
+      "resident": [
+        155.5,
+        133.19500000000113
+      ],
+      "projectedHead": [
+        0.25830124405625465,
+        0.3124478353059922,
+        6.277020552525144
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.516666666666649,
+      "mode": "play",
+      "closure": 0.010711133480072021,
+      "gpuGazeM": -0.00217282772064209,
+      "faceYaw": -0.0008892170131305151,
+      "faceAzimuth": -0.6077054569356377,
+      "player": [
+        153.93259727451786,
+        135.46683591102638
+      ],
+      "resident": [
+        155.5,
+        133.21750000000114
+      ],
+      "projectedHead": [
+        0.25917672916499584,
+        0.31172149962934276,
+        6.255678003897273
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.5333333333333155,
+      "mode": "play",
+      "closure": 0.17542409896850586,
+      "gpuGazeM": -0.0021773576736450195,
+      "faceYaw": -0.0014076112904669836,
+      "faceAzimuth": -0.6119108529020781,
+      "player": [
+        153.93259727458837,
+        135.46683598624222
+      ],
+      "resident": [
+        155.5,
+        133.24000000000115
+      ],
+      "projectedHead": [
+        0.26005786445135654,
+        0.31098850613466544,
+        6.234343227729042
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.549999999999982,
+      "mode": "play",
+      "closure": 0.4632294178009033,
+      "gpuGazeM": -0.00218355655670166,
+      "faceYaw": -0.0019009064217166075,
+      "faceAzimuth": -0.6162056169321761,
+      "player": [
+        153.9325972746481,
+        135.46683604991105
+      ],
+      "resident": [
+        155.5,
+        133.26250000000115
+      ],
+      "projectedHead": [
+        0.26094537760382347,
+        0.3102501511768784,
+        6.213000323813247
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.566666666666649,
+      "mode": "play",
+      "closure": 0.77579765021801,
+      "gpuGazeM": -0.002191305160522461,
+      "faceYaw": -0.0023604607532942785,
+      "faceAzimuth": -0.6205994868019548,
+      "player": [
+        153.93259727469862,
+        135.46683610380555
+      ],
+      "resident": [
+        155.5,
+        133.28500000000116
+      ],
+      "projectedHead": [
+        0.2618386638477462,
+        0.3095075403102358,
+        6.1916651759611625
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.583333333333315,
+      "mode": "play",
+      "closure": 1,
+      "gpuGazeM": -0.0022002458572387695,
+      "faceYaw": -0.002773035713869527,
+      "faceAzimuth": -0.6251068150664953,
+      "player": [
+        153.9325972747414,
+        135.46683614942626
+      ],
+      "resident": [
+        155.5,
+        133.30750000000117
+      ],
+      "projectedHead": [
+        0.26273845980107463,
+        0.30875890422977387,
+        6.1703219891677605
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.599999999999982,
+      "mode": "play",
+      "closure": 1,
+      "gpuGazeM": -0.0022103190422058105,
+      "faceYaw": -0.0031304565202623035,
+      "faceAzimuth": -0.6297369083855388,
+      "player": [
+        153.9325972747776,
+        135.46683618804335
+      ],
+      "resident": [
+        155.5,
+        133.33000000000118
+      ],
+      "projectedHead": [
+        0.26364415942980696,
+        0.3080065130182227,
+        6.148986561120296
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.6166666666666485,
+      "mode": "play",
+      "closure": 0.9351652786135674,
+      "gpuGazeM": -0.002221345901489258,
+      "faceYaw": -0.0034298884855990374,
+      "faceAzimuth": -0.6344937512243674,
+      "player": [
+        153.93259727480824,
+        135.466836220732
+      ],
+      "resident": [
+        155.5,
+        133.35250000000119
+      ],
+      "projectedHead": [
+        0.2645568171794621,
+        0.3072470164914692,
+        6.127635817293822
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.633333333333315,
+      "mode": "play",
+      "closure": 0.6552444100379944,
+      "gpuGazeM": -0.0022332072257995605,
+      "faceYaw": -0.003666309039902231,
+      "faceAzimuth": -0.6393835338176906,
+      "player": [
+        153.9325972748342,
+        135.46683624840236
+      ],
+      "resident": [
+        155.5,
+        133.3750000000012
+      ],
+      "projectedHead": [
+        0.26547519106909634,
+        0.30648337927314884,
+        6.106300219983126
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.649999999999982,
+      "mode": "play",
+      "closure": 0.34072762727737427,
+      "gpuGazeM": -0.0022458434104919434,
+      "faceYaw": -0.0038357135642579014,
+      "faceAzimuth": -0.6444114462931835,
+      "player": [
+        153.93259727485616,
+        135.4668362718248
+      ],
+      "resident": [
+        155.5,
+        133.3975000000012
+      ],
+      "projectedHead": [
+        0.2664003197714064,
+        0.3057147192592393,
+        6.084957202720716
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.666666666666648,
+      "mode": "play",
+      "closure": 0.08994424343109131,
+      "gpuGazeM": -0.002259194850921631,
+      "faceYaw": -0.0039351729684621636,
+      "faceAzimuth": -0.6495816210223475,
+      "player": [
+        153.93259727487475,
+        135.46683629165148
+      ],
+      "resident": [
+        155.5,
+        133.4200000000012
+      ],
+      "projectedHead": [
+        0.26733163547353916,
+        0.3049402629740282,
+        6.063621455590479
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.683333333333315,
+      "mode": "play",
+      "closure": 0,
+      "gpuGazeM": -0.0022731423377990723,
+      "faceYaw": -0.003962871722737585,
+      "faceAzimuth": -0.6548970944856775,
+      "player": [
+        153.9325972748905,
+        135.46683630843438
+      ],
+      "resident": [
+        155.5,
+        133.44250000000122
+      ],
+      "projectedHead": [
+        0.26826984662339476,
+        0.30416004870356367,
+        6.042278364576632
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    },
+    {
+      "time": 6.6999999999999815,
+      "mode": "play",
+      "closure": 0,
+      "gpuGazeM": -0.002287745475769043,
+      "faceYaw": -0.003918130595593585,
+      "faceAzimuth": -0.6603597843974632,
+      "player": [
+        153.93259727490383,
+        135.4668363226408
+      ],
+      "resident": [
+        155.5,
+        133.46500000000123
+      ],
+      "projectedHead": [
+        0.26921506833342046,
+        0.30337593305466687,
+        6.020927245042984
+      ],
+      "cameraYaw": -3.1399999999999997,
+      "lod": 0,
+      "instances": 1,
+      "material": 52,
+      "residentId": "ped:38",
+      "inFrame": true
+    }
+  ],
+  "origin": "localhost",
+  "browserFaviconErrors": [],
+  "runtimeErrors": [],
+  "externalRequests": [],
+  "frameComparison": {
+    "abierto": {
+      "changedPixels": 39,
+      "maxRgbDifference": 4,
+      "headProjectionPx": [
+        609,
+        218
+      ],
+      "headRadiusPx": 20,
+      "headChangedPixels": 0,
+      "headMaxRgbDifference": 0,
+      "otherChangedPixels": 39,
+      "otherMaxRgbDifference": 4,
+      "changedBounds": [
+        454,
+        171,
+        639,
+        175
+      ]
+    },
+    "cierre": {
+      "changedPixels": 13,
+      "maxRgbDifference": 41,
+      "headProjectionPx": [
+        610,
+        219
+      ],
+      "headRadiusPx": 20,
+      "headChangedPixels": 13,
+      "headMaxRgbDifference": 41,
+      "otherChangedPixels": 0,
+      "otherMaxRgbDifference": 0,
+      "changedBounds": [
+        608,
+        222,
+        615,
+        224
+      ]
+    },
+    "cerrado": {
+      "changedPixels": 18,
+      "maxRgbDifference": 13,
+      "headProjectionPx": [
+        612,
+        219
+      ],
+      "headRadiusPx": 20,
+      "headChangedPixels": 18,
+      "headMaxRgbDifference": 13,
+      "otherChangedPixels": 0,
+      "otherMaxRgbDifference": 0,
+      "changedBounds": [
+        608,
+        221,
+        617,
+        223
+      ]
+    },
+    "reabierto": {
+      "changedPixels": 0,
+      "maxRgbDifference": 0,
+      "headProjectionPx": [
+        614,
+        221
+      ],
+      "headRadiusPx": 20,
+      "headChangedPixels": 0,
+      "headMaxRgbDifference": 0,
+      "otherChangedPixels": 0,
+      "otherMaxRgbDifference": 0,
+      "changedBounds": null
+    }
+  }
+}

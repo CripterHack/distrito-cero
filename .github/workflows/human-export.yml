@@ -2,10 +2,10 @@ name: Current human authoring export
 on:
   pull_request:
     branches: [master]
-    paths: ['tools/export_current_human.py', 'tools/export_player_profiles.py', 'tools/data/fitted-cloth-uv.npz', 'tools/prepare_fitted_cloth_uv.py', 'tools/skinned_glb.py', 'tools/export_market_resident.py', 'tests/market_resident_export.cjs', 'tests/market_resident_pigment.py', 'tools/qa/player_profile_buffers.js', 'tools/qa/validate_player_profiles.cjs', 'tests/player_profile_export.test.py', 'tests/player_cloth_export.test.py', 'tools/qa/check_export_groom_volume.py', 'tools/prepare_native_face_atlas.py', 'tests/native_face_atlas.test.py', 'tests/player_skin_source.test.py', 'tools/recover_player_skin_uv.py', 'tools/reproject_player_skin.py', 'tools/qa/player_skin_reference.py', 'qa/player-skin-source/referencia.json', 'assets/native-face-atlas/**', 'assets/native-face-uv-source.json', 'tools/export_traits_glb.py', 'tools/export_human_tangents.cjs', 'tools/qa/validate_glb.cjs', 'tests/current_human_export.test.py', 'tests/glb-validation-contract.test.cjs', 'tests/human-tangents.test.cjs', 'tests/human-tangents-integration.cjs', '.github/workflows/human-export.yml', 'src/**', 'assets/anatomy-source/**', 'version.json', 'requirements-dev.txt', 'tools/prepare_market_eyes.py', 'tools/prepare_market_ped.cjs', 'tools/prepare_market_ped_pose.cjs', 'tools/market_ped_atlas.py', 'assets/higgsfield-20261125/character-walk.glb', 'tests/market_resident_eyes.test.py']
+    paths: ['tools/export_current_human.py', 'tools/export_player_profiles.py', 'tools/data/fitted-cloth-uv.npz', 'tools/prepare_fitted_cloth_uv.py', 'tools/skinned_glb.py', 'tools/export_market_resident.py', 'tests/market_resident_export.cjs', 'tests/market_resident_pigment.py', 'tests/market_resident_blink.py', 'tools/qa/player_profile_buffers.js', 'tools/qa/validate_player_profiles.cjs', 'tests/player_profile_export.test.py', 'tests/player_cloth_export.test.py', 'tools/qa/check_export_groom_volume.py', 'tools/prepare_native_face_atlas.py', 'tests/native_face_atlas.test.py', 'tests/player_skin_source.test.py', 'tools/recover_player_skin_uv.py', 'tools/reproject_player_skin.py', 'tools/qa/player_skin_reference.py', 'qa/player-skin-source/referencia.json', 'assets/native-face-atlas/**', 'assets/native-face-uv-source.json', 'tools/export_traits_glb.py', 'tools/export_human_tangents.cjs', 'tools/qa/validate_glb.cjs', 'tests/current_human_export.test.py', 'tests/glb-validation-contract.test.cjs', 'tests/human-tangents.test.cjs', 'tests/human-tangents-integration.cjs', '.github/workflows/human-export.yml', 'src/**', 'assets/anatomy-source/**', 'version.json', 'requirements-dev.txt', 'tools/prepare_market_eyes.py', 'tools/prepare_market_ped.cjs', 'tools/prepare_market_ped_pose.cjs', 'tools/market_ped_atlas.py', 'assets/higgsfield-20261125/character-walk.glb', 'tests/market_resident_eyes.test.py']
   push:
     branches: [master]
-    paths: ['tools/export_current_human.py', 'tools/export_player_profiles.py', 'tools/data/fitted-cloth-uv.npz', 'tools/prepare_fitted_cloth_uv.py', 'tools/skinned_glb.py', 'tools/export_market_resident.py', 'tests/market_resident_export.cjs', 'tests/market_resident_pigment.py', 'tools/qa/player_profile_buffers.js', 'tools/qa/validate_player_profiles.cjs', 'tests/player_profile_export.test.py', 'tests/player_cloth_export.test.py', 'tools/qa/check_export_groom_volume.py', 'tools/prepare_native_face_atlas.py', 'tests/native_face_atlas.test.py', 'tests/player_skin_source.test.py', 'tools/recover_player_skin_uv.py', 'tools/reproject_player_skin.py', 'tools/qa/player_skin_reference.py', 'qa/player-skin-source/referencia.json', 'assets/native-face-atlas/**', 'assets/native-face-uv-source.json', 'tools/export_traits_glb.py', 'tools/export_human_tangents.cjs', 'tools/qa/validate_glb.cjs', 'tests/current_human_export.test.py', 'tests/glb-validation-contract.test.cjs', 'tests/human-tangents.test.cjs', 'tests/human-tangents-integration.cjs', '.github/workflows/human-export.yml', 'src/**', 'assets/anatomy-source/**', 'version.json', 'requirements-dev.txt', 'tools/prepare_market_eyes.py', 'tools/prepare_market_ped.cjs', 'tools/prepare_market_ped_pose.cjs', 'tools/market_ped_atlas.py', 'assets/higgsfield-20261125/character-walk.glb', 'tests/market_resident_eyes.test.py']
+    paths: ['tools/export_current_human.py', 'tools/export_player_profiles.py', 'tools/data/fitted-cloth-uv.npz', 'tools/prepare_fitted_cloth_uv.py', 'tools/skinned_glb.py', 'tools/export_market_resident.py', 'tests/market_resident_export.cjs', 'tests/market_resident_pigment.py', 'tests/market_resident_blink.py', 'tools/qa/player_profile_buffers.js', 'tools/qa/validate_player_profiles.cjs', 'tests/player_profile_export.test.py', 'tests/player_cloth_export.test.py', 'tools/qa/check_export_groom_volume.py', 'tools/prepare_native_face_atlas.py', 'tests/native_face_atlas.test.py', 'tests/player_skin_source.test.py', 'tools/recover_player_skin_uv.py', 'tools/reproject_player_skin.py', 'tools/qa/player_skin_reference.py', 'qa/player-skin-source/referencia.json', 'assets/native-face-atlas/**', 'assets/native-face-uv-source.json', 'tools/export_traits_glb.py', 'tools/export_human_tangents.cjs', 'tools/qa/validate_glb.cjs', 'tests/current_human_export.test.py', 'tests/glb-validation-contract.test.cjs', 'tests/human-tangents.test.cjs', 'tests/human-tangents-integration.cjs', '.github/workflows/human-export.yml', 'src/**', 'assets/anatomy-source/**', 'version.json', 'requirements-dev.txt', 'tools/prepare_market_eyes.py', 'tools/prepare_market_ped.cjs', 'tools/prepare_market_ped_pose.cjs', 'tools/market_ped_atlas.py', 'assets/higgsfield-20261125/character-walk.glb', 'tests/market_resident_eyes.test.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -70,31 +70,48 @@ jobs:
           python3 tools/export_market_resident.py --output artifacts/playable-profiles/resident
           node tests/market_resident_export.cjs artifacts/playable-profiles/resident
           python3 tests/market_resident_pigment.py artifacts/playable-profiles/resident
-          for lod in lod0 lod1; do
-            node tools/qa/validate_glb.cjs "artifacts/playable-profiles/resident/$lod" artifacts/gltf-tools/node_modules/gltf-validator
-          done
       - name: Bake and compare both gaze directions on the two resident meshes
         run: |
           python3 tools/export_market_resident.py --gaze=-1 --output artifacts/resident-gaze/negativo
           python3 tools/export_market_resident.py --gaze=1 --output artifacts/resident-gaze/positivo
           python3 tests/market_resident_pigment.py artifacts/playable-profiles/resident \
             --negative artifacts/resident-gaze/negativo --positive artifacts/resident-gaze/positivo
-          for pose in negativo positivo; do
+      - name: Bake half-closed and closed eyelids on both street meshes
+        run: |
+          python3 tools/export_market_resident.py --blink=.5 --output artifacts/resident-blink/medio
+          python3 tools/export_market_resident.py --blink=1 --output artifacts/resident-blink/cerrado
+          python3 tools/export_market_resident.py --blink=1 --gaze=-1 --output artifacts/resident-blink/cerrado-negativo
+          python3 tools/export_market_resident.py --blink=1 --gaze=1 --output artifacts/resident-blink/cerrado-positivo
+          python3 tests/market_resident_blink.py artifacts/playable-profiles/resident \
+            artifacts/resident-blink/{medio,cerrado} artifacts/resident-gaze/{negativo,positivo} \
+            artifacts/resident-blink/{cerrado-negativo,cerrado-positivo}
+      - name: Validate every resident pose and require complete, warning-free reports
+        run: |
+          poses=(artifacts/playable-profiles/resident artifacts/resident-gaze/{negativo,positivo}
+                 artifacts/resident-blink/{medio,cerrado,cerrado-negativo,cerrado-positivo})
+          for pose in "${poses[@]}"; do
             for lod in lod0 lod1; do
-              node tools/qa/validate_glb.cjs "artifacts/resident-gaze/$pose/$lod" artifacts/gltf-tools/node_modules/gltf-validator
+              node tools/qa/validate_glb.cjs "$pose/$lod" artifacts/gltf-tools/node_modules/gltf-validator
             done
           done
-          python3 - <<'PYTHON'
+          python3 - "${poses[@]}" <<'PYTHON'
           import json
+          import sys
           from pathlib import Path
-          models = [Path('artifacts/playable-profiles/resident'), Path('artifacts/resident-gaze/negativo'), Path('artifacts/resident-gaze/positivo')]
-          for model in models:
+          for model in map(Path, sys.argv[1:]):
               for lod in ('lod0', 'lod1'):
                   report = model / lod / 'validator-report.json'
                   issues = json.loads(report.read_text())['report']['issues']
                   if issues['numErrors'] or issues['numWarnings'] or issues['truncated']:
                       raise SystemExit(f'{report}: incomplete or nonzero diagnostic report')
           PYTHON
+      - name: Upload half-closed and closed resident models with validation reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resident-blink-${{ github.sha }}-${{ github.run_attempt }}
+          path: artifacts/resident-blink/
+          retention-days: 14
+          if-no-files-found: error
       - name: Upload the resident's baked gaze poses and validation reports
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
