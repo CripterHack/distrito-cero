@@ -1,0 +1,127 @@
+{
+  "gameCommit": "195c0db16dad551060eb9e57693226b256e13773",
+  "htmlSha256": "52da1a1b6793c61f8cfa9fbd5e75a6fd69048e042a70dc7bac24dacc8e9fd505",
+  "version": "0.20.38",
+  "publicUrl": "https://cripterhack.github.io/distrito-cero/",
+  "saveSha256": "5ebd2669fcbabef3c881f10a26602feaf7bdb933ee1e5a3c334a98364c6399dd",
+  "browser": "Chromium 156.0.8078.79",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "quality": "balanced",
+  "canvas": [
+    968,
+    634
+  ],
+  "seed": 1337,
+  "imageDigest": "SHA-256 of decoded RGB8, row-major, top to bottom",
+  "originalWholeFrameComparison": {
+    "abierto": {
+      "localRgbSha256": "a085c9393df6ddb905adf283b0e701e165820c1005d4cab582975e3d15f1d423",
+      "publicRgbSha256": "e222a779223a85de62075c6e08445a77dae4dca86a61bd3910b9c6bf22bbce3f",
+      "differentPixels": 39,
+      "maxChannelDifference": 4,
+      "pixelBoundsInclusive": [
+        454,
+        171,
+        639,
+        175
+      ]
+    },
+    "cierre": {
+      "localRgbSha256": "07bcf0c2ddeaf8849f4da1b0a2aa6c57989411962a96e812d78b5969110bcf51",
+      "publicRgbSha256": "07bcf0c2ddeaf8849f4da1b0a2aa6c57989411962a96e812d78b5969110bcf51",
+      "differentPixels": 0,
+      "maxChannelDifference": 0,
+      "pixelBoundsInclusive": null
+    },
+    "cerrado": {
+      "localRgbSha256": "b4b62b1ac4138867bab6fb806982f75da7eeedc5dd924661e585a284e7a0ef8e",
+      "publicRgbSha256": "b4b62b1ac4138867bab6fb806982f75da7eeedc5dd924661e585a284e7a0ef8e",
+      "differentPixels": 0,
+      "maxChannelDifference": 0,
+      "pixelBoundsInclusive": null
+    },
+    "reabierto": {
+      "localRgbSha256": "3a8c46348a07744875983137984466c6f3e23297c148a07a661657aca0924a24",
+      "publicRgbSha256": "3a8c46348a07744875983137984466c6f3e23297c148a07a661657aca0924a24",
+      "differentPixels": 0,
+      "maxChannelDifference": 0,
+      "pixelBoundsInclusive": null
+    }
+  },
+  "frozenOpenDrawsOnPages": [
+    {
+      "frame": 12,
+      "phaseMod3": 0,
+      "time": 6.499999999999982,
+      "rgbSha256": "e222a779223a85de62075c6e08445a77dae4dca86a61bd3910b9c6bf22bbce3f"
+    },
+    {
+      "frame": 13,
+      "phaseMod3": 1,
+      "time": 6.499999999999982,
+      "rgbSha256": "a085c9393df6ddb905adf283b0e701e165820c1005d4cab582975e3d15f1d423"
+    },
+    {
+      "frame": 14,
+      "phaseMod3": 2,
+      "time": 6.499999999999982,
+      "rgbSha256": "a085c9393df6ddb905adf283b0e701e165820c1005d4cab582975e3d15f1d423"
+    }
+  ],
+  "synchronizedLocalAndPublic": {
+    "identicalBlinkSamples": 13,
+    "identicalRouteSamples": 5,
+    "identicalAppearanceFields": 14,
+    "comparedRgbPixels": 2454848,
+    "frames": {
+      "abierto": {
+        "time": 6.499999999999982,
+        "localDraw": 16,
+        "publicDraw": 16,
+        "localDrawsAtSameTime": 1,
+        "publicDrawsAtSameTime": 2,
+        "differentPixels": 0,
+        "rgbSha256": "a085c9393df6ddb905adf283b0e701e165820c1005d4cab582975e3d15f1d423"
+      },
+      "cierre": {
+        "time": 6.549999999999982,
+        "localDraw": 22,
+        "publicDraw": 22,
+        "localDrawsAtSameTime": 3,
+        "publicDrawsAtSameTime": 3,
+        "differentPixels": 0,
+        "rgbSha256": "07bcf0c2ddeaf8849f4da1b0a2aa6c57989411962a96e812d78b5969110bcf51"
+      },
+      "cerrado": {
+        "time": 6.599999999999982,
+        "localDraw": 28,
+        "publicDraw": 28,
+        "localDrawsAtSameTime": 2,
+        "publicDrawsAtSameTime": 2,
+        "differentPixels": 0,
+        "rgbSha256": "b4b62b1ac4138867bab6fb806982f75da7eeedc5dd924661e585a284e7a0ef8e"
+      },
+      "reabierto": {
+        "time": 6.6999999999999815,
+        "localDraw": 37,
+        "publicDraw": 37,
+        "localDrawsAtSameTime": 3,
+        "publicDrawsAtSameTime": 3,
+        "differentPixels": 0,
+        "rgbSha256": "3a8c46348a07744875983137984466c6f3e23297c148a07a661657aca0924a24"
+      }
+    },
+    "runtimeErrors": [],
+    "externalRequests": [],
+    "browserFaviconErrors": [
+      {
+        "url": "https://cripterhack.github.io/favicon.ico",
+        "message": "Failed to load resource: the server responded with a status of 404 ()"
+      },
+      {
+        "url": "https://cripterhack.github.io/favicon.ico",
+        "message": "Failed to load resource: the server responded with a status of 404 ()"
+      }
+    ]
+  }
+}
