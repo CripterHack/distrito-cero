@@ -1,0 +1,196 @@
+{
+  "camera": {
+    "eyeLineMetres": 1.716,
+    "widthMetres": 0.135,
+    "widthPx": 540,
+    "heightPx": 160
+  },
+  "candidate": "first donor-strip bake, 13 upper texels and 8 lower texels with two lash texels reserved",
+  "measure": "Mean sRGB luminance of 19 columns, centres x=134 and x=406, median of scan rows. Dark band rows have sRGB luminance below 20/255.",
+  "levels": [
+    {
+      "abierto": {
+        "glbSha256": "cf80e809895eee3d1c1b698c9fc45d19afd84ec1d60491296e5e3f7b3605052d",
+        "framePngSha256": "b4a96c9ac76ce54fdee9f5552468be82512c1c79cd8955129dc4cae093b269f9",
+        "eyes": [
+          {
+            "skinReference": 64.01,
+            "lashReference": 9.6,
+            "unfoldedLid": 38.68,
+            "darkRunsYInclusive": [
+              [
+                53,
+                66
+              ]
+            ],
+            "maxDarkWidthPx": 14
+          },
+          {
+            "skinReference": 78.29,
+            "lashReference": 9.58,
+            "unfoldedLid": 13.18,
+            "darkRunsYInclusive": [
+              [
+                56,
+                76
+              ]
+            ],
+            "maxDarkWidthPx": 21
+          }
+        ]
+      },
+      "medio": {
+        "glbSha256": "2bc06ff0254769e4f5a0d9aacee2b3fc3d03345bed5ab9fda610d437261a39cb",
+        "framePngSha256": "7e8f875ce8f9b7079b6f1b14d564eb7e0f1f3e4242f4fd9b6e36016a02d793be",
+        "eyes": [
+          {
+            "skinReference": 64.01,
+            "lashReference": 15.59,
+            "unfoldedLid": 9.98,
+            "darkRunsYInclusive": [
+              [
+                56,
+                79
+              ]
+            ],
+            "maxDarkWidthPx": 24
+          },
+          {
+            "skinReference": 78.29,
+            "lashReference": 26.95,
+            "unfoldedLid": 15.26,
+            "darkRunsYInclusive": [
+              [
+                66,
+                77
+              ]
+            ],
+            "maxDarkWidthPx": 12
+          }
+        ]
+      },
+      "cerrado": {
+        "glbSha256": "837af75d03eb3463c7696fed0d3b40b4cbe84310d4492c54f8bb3548a9f00bc3",
+        "framePngSha256": "f343c8f703714fc8a242a53af8b6bb461a5ce40b85f960f923bc640a82b37a02",
+        "eyes": [
+          {
+            "skinReference": 64.01,
+            "lashReference": 18.16,
+            "unfoldedLid": 11.99,
+            "darkRunsYInclusive": [
+              [
+                58,
+                93
+              ]
+            ],
+            "maxDarkWidthPx": 36
+          },
+          {
+            "skinReference": 78.29,
+            "lashReference": 30.51,
+            "unfoldedLid": 23.57,
+            "darkRunsYInclusive": [
+              [
+                77,
+                92
+              ]
+            ],
+            "maxDarkWidthPx": 16
+          }
+        ]
+      }
+    },
+    {
+      "abierto": {
+        "glbSha256": "7ed2e401c82bce9a297d9c29d280b6458fd967fbf62898b5d38cf3082c015d2b",
+        "framePngSha256": "217a71bdb95c9460ff1e13e727cb1b52d9743999701f590947b0ca4459dd4379",
+        "eyes": [
+          {
+            "skinReference": 64.01,
+            "lashReference": 9.6,
+            "unfoldedLid": 38.68,
+            "darkRunsYInclusive": [
+              [
+                53,
+                66
+              ]
+            ],
+            "maxDarkWidthPx": 14
+          },
+          {
+            "skinReference": 78.29,
+            "lashReference": 9.58,
+            "unfoldedLid": 13.18,
+            "darkRunsYInclusive": [
+              [
+                56,
+                76
+              ]
+            ],
+            "maxDarkWidthPx": 21
+          }
+        ]
+      },
+      "medio": {
+        "glbSha256": "70fc6f47e05eb0361b7a2825e516e8db190d6e3b53d3198a24facb4998061315",
+        "framePngSha256": "3d69f6209746daf39f5828e8be1423ca4e076f80820d137f552ab9c914dbf98b",
+        "eyes": [
+          {
+            "skinReference": 64.01,
+            "lashReference": 15.59,
+            "unfoldedLid": 9.98,
+            "darkRunsYInclusive": [
+              [
+                56,
+                79
+              ]
+            ],
+            "maxDarkWidthPx": 24
+          },
+          {
+            "skinReference": 78.29,
+            "lashReference": 26.95,
+            "unfoldedLid": 15.26,
+            "darkRunsYInclusive": [
+              [
+                66,
+                77
+              ]
+            ],
+            "maxDarkWidthPx": 12
+          }
+        ]
+      },
+      "cerrado": {
+        "glbSha256": "fa8a5a547e4d74440e2bdc8ed7448c3ef6b59cf313a230d8593a6adf7f998565",
+        "framePngSha256": "42f9e0e13dae05a5c1adafe7be3382fe999c82b89e54cc02f6ef87ace8875eff",
+        "eyes": [
+          {
+            "skinReference": 64.01,
+            "lashReference": 18.16,
+            "unfoldedLid": 11.99,
+            "darkRunsYInclusive": [
+              [
+                58,
+                93
+              ]
+            ],
+            "maxDarkWidthPx": 36
+          },
+          {
+            "skinReference": 78.29,
+            "lashReference": 30.51,
+            "unfoldedLid": 23.57,
+            "darkRunsYInclusive": [
+              [
+                77,
+                92
+              ]
+            ],
+            "maxDarkWidthPx": 16
+          }
+        ]
+      }
+    }
+  ]
+}

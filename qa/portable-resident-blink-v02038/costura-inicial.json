@@ -1,0 +1,54 @@
+{
+  "cameraWidthM": 0.135,
+  "imageSize": [
+    540,
+    160
+  ],
+  "cropXYXY": [
+    385,
+    48,
+    475,
+    86
+  ],
+  "testColumnsInclusive": [
+    405,
+    453
+  ],
+  "model": "second candidate with healthy lid pigment, before chart padding was baked",
+  "levels": [
+    {
+      "lod": 0,
+      "glbSha256": "b96db1c1794f8db1a0f588335e05175bb822b168b03f08e395a8a08b5ab4c1da",
+      "framePngSha256": "264545b2d7d3f9eac97bb056157c8c11055997515c7d5836dc54f44d4af6ed47",
+      "darkLine": {
+        "peakDeficit": 45.23,
+        "medianDeficit": 7.49,
+        "columnsAbove10": 23,
+        "samples": 49
+      },
+      "beforeUvBaking": {
+        "peakDeficit": 0.77,
+        "medianDeficit": 0.0,
+        "columnsAbove10": 0,
+        "samples": 49
+      }
+    },
+    {
+      "lod": 1,
+      "glbSha256": "b12240856f741b8234b4f437d1afd03155a8f824097ac1c72e887ed4a4529b8f",
+      "framePngSha256": "3528ba7cb5cead215a93fe7be84208b9bc5bda7a5555804b4b1bfcd6d1ce323e",
+      "darkLine": {
+        "peakDeficit": 45.23,
+        "medianDeficit": 7.49,
+        "columnsAbove10": 23,
+        "samples": 49
+      },
+      "beforeUvBaking": {
+        "peakDeficit": 0.77,
+        "medianDeficit": 0.0,
+        "columnsAbove10": 0,
+        "samples": 49
+      }
+    }
+  ]
+}
