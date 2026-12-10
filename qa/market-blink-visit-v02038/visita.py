@@ -40,10 +40,33 @@ def digest(data):
 
 
 def capture(page, path):
-    # Preserve the production canvas before the browser clears its drawing buffer.
-    data = page.evaluate("""() => {const a=DC_APP,r=a.renderer;
-      r.render(a.sim);r.gl.finish();return r.canvas.toDataURL('image/png').split(',')[1];}""")
-    path.write_bytes(base64.b64decode(data))
+    # The street renderer refreshes its shadow map on frame % 3 == 1.
+    sample = page.evaluate("""() => {
+      const a=DC_APP,r=a.renderer,time=a.sim.time;
+      if(r.quality!=='balanced') throw Error('Expected the balanced street shadow pass');
+      function residentPalette(){
+        const name=['marketPed0','marketPed1'].find(k=>r.meshes[k].dynamicCount===1);
+        const stride=DC.SkinRig.paletteStride,start=(r.dynamic[name][15]-200)*stride;
+        return r.posePixels.subarray(start,start+stride);
+      }
+      const pose=residentPalette().slice();
+      for(let draws=1;draws<=3;draws++){
+        const previous=r.frame,lastLightVP=r.lightVP;
+        r.render(a.sim);
+        if(r.frame!==previous+1 || a.sim.time!==time) throw Error('Expected a single draw at fixed simulation time');
+        if(r.frame%3===1){
+          if(r.lightVP===lastLightVP) throw Error('Shadow matrix did not refresh on the selected draw');
+          const captured=residentPalette();
+          if(!pose.length || pose.length!==captured.length || !pose.every((v,i)=>v===captured[i]))
+            throw Error('Resident pose changed during shadow refresh');
+          r.gl.finish();
+          return {time,frame:r.frame,draws,png:r.canvas.toDataURL('image/png').split(',')[1]};
+        }
+      }
+      throw Error('Street shadow did not refresh within three draws');
+    }""")
+    path.write_bytes(base64.b64decode(sample.pop('png')))
+    return sample
 
 
 def check_blink(samples):
@@ -60,6 +83,7 @@ def visit(html, out, reference, public_url):
     identity = json.loads(VISIT.read_bytes())['data']['identity']
     assert digest(VISIT.read_bytes()) == VISIT_SHA and len(identity['look']) == 14
     errors, external, route, blink, drawn, favicon_errors = [], [], {}, [], [], []
+    shadow_frames = {}
     with TemporaryDirectory() as tmp, sync_playwright() as pw:
         site = Path(tmp)
         (site / 'index.html').write_bytes(raw)
@@ -112,8 +136,10 @@ def visit(html, out, reference, public_url):
                     walk(page, [], 1)
                 blink.append(read())
                 if tick in SHOTS:
-                    capture(page, out / (SHOTS[tick] + '.png'))
-                    print(SHOTS[tick], blink[-1]['time'], blink[-1]['closure'], flush=True)
+                    name = SHOTS[tick]
+                    shadow_frames[name] = capture(page, out / (name + '.png'))
+                    assert shadow_frames[name]['frame'] % 3 == 1 and read() == blink[-1]
+                    print(name, blink[-1]['time'], blink[-1]['closure'], flush=True)
                 if tick == 3:
                     pause(page)
                     page.keyboard.down('d')
@@ -149,7 +175,7 @@ def visit(html, out, reference, public_url):
     return {'version': version, 'htmlSha256': digest(raw), 'saveSha256': VISIT_SHA, 'browser': 'Chromium '+engine,
             'canvas': environment['resolution'], 'quality': environment['quality'], 'seed': environment['seed'],
             'renderer': environment['renderer'], 'storage': 'native, fresh browser context',
-            'identity': identity, 'drawnIdentity': drawn[0], 'route': route, 'blink': blink,
+            'identity': identity, 'drawnIdentity': drawn[0], 'route': route, 'blink': blink, 'shadowFrames': shadow_frames,
             'origin': public_url or 'localhost', 'browserFaviconErrors': favicon_errors,
             'runtimeErrors': errors, 'externalRequests': external}
 
@@ -212,17 +238,23 @@ if __name__ == '__main__':
     parser.add_argument('--compare', type=Path, help='Directory containing the previous version’s visit.')
     parser.add_argument('--url', help='Play a published page and require the same document bytes as --html.')
     args = parser.parse_args()
+    if args.compare and args.compare.resolve() == args.out.resolve():
+        parser.error('--compare and --out must refer to different directories')
     result = visit(args.html, args.out, args.reference, args.url)
+    previous = None
     if args.compare:
         with (args.compare/'visita.json').open() as file:
             previous = json.load(file)
+        result['frameComparison'] = compare_images(args.out, args.compare, result)
+    # Keep the observed samples and image differences when a comparison fails.
+    (args.out/'visita.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+    if previous is not None:
         assert result['identity'] == previous['identity'] and result['drawnIdentity'] == previous['drawnIdentity']
         stages = [*result['route'].values(), *result['blink']]
         old_stages = [*previous['route'].values(), *previous['blink']]
         assert len(stages) == len(old_stages)
         for current, old in zip(stages, old_stages, strict=True):
             assert current == {**old, 'closure': current['closure']}, (current, old)
-        result['frameComparison'] = compare_images(args.out, args.compare, result)
         if result['htmlSha256'] == previous['htmlSha256']:
             assert stages == old_stages
             assert all(s['changedPixels'] == 0 for s in result['frameComparison'].values())
@@ -231,4 +263,3 @@ if __name__ == '__main__':
             assert all(differences[s]['headChangedPixels'] == 0 for s in ('abierto', 'reabierto'))
             assert all(differences[s]['headChangedPixels'] > 0 for s in ('cierre', 'cerrado'))
             street_sheet(args.out, args.compare, result, previous['version'])
-    (args.out/'visita.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')

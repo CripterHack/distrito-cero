@@ -17,9 +17,17 @@ Las trece lecturas de v0.20.37 permanecieron en cero. En v0.20.38, los párpados
 
 El encuadre de calle mide 968 × 634 y el rostro del residente ocupa unos 15 píxeles de ancho. En los dos fotogramas de cierre, todos los cambios de color quedaron en la línea de los ojos. En el primer cuadro abierto hubo 39 píxeles distintos de fondo por encima de las cabezas, con una diferencia máxima de 4/255. Tras la reapertura coincidió la imagen completa. La tabla usa una ventana de 41 × 41 píxeles centrada en la proyección de la cabeza. Se usaron Chromium 156 con SwiftShader, la calidad equilibrada y la semilla 1337. [Ojos en primer plano y ambos niveles de detalle](../market-resident-blink-v02038/README.md).
 
+## Sombras en la comparación de calle
+
+La tabla, la lámina y los dos informes anteriores documentan las capturas originales del PR #82. En su primera repetición pública, los ojos, el cuerpo y las lecturas de toda la partida coincidieron con la copia local. La comparación del cuadro abierto señaló 39 píxeles junto a los coches del fondo. En ese mismo instante, dibujar otra vez la escena sin avanzar la simulación cambió exactamente esos 39 píxeles. El resultado anterior y el posterior al refresco de la sombra reproducen las dos imágenes originales. [Captura original](https://github.com/CripterHack/distrito-cero/blob/ce2612f421cdf7e010dcf4a6a496781d3a50d6ac/qa/market-blink-visit-v02038/visita.py) · [Renderizador de la calle](../../src/renderer.js).
+
+La calidad equilibrada actualiza el mapa de sombras cada tres dibujos. La herramienta captura ahora el primero que lo actualiza, con un máximo de tres dibujos al mismo tiempo de simulación. Comprueba la matriz de la luz, la paleta de la pose del residente, la cámara y el estado de la mirada. El informe incluye el contador de dibujo de cada imagen. Las diferencias de imagen se guardan antes de exigir la coincidencia píxel a píxel entre dos copias de la misma versión.
+
+En la repetición sincronizada del juego publicado y de la copia local coincidieron los 2.454.848 píxeles RGB de los cuatro cuadros. Las huellas del dibujo abierto obtenido en Pages a 6,500 s permiten comprobar el estado de la sombra antes y después de su actualización. [Mediciones de la visita y huellas por fotograma](fase-sombra.json).
+
 ## Reproducción
 
-Desde la raíz, con Chromium y las dependencias de QA del repositorio, ejecutar los dos recorridos en directorios de salida nuevos.
+Desde la raíz, con Chromium y las dependencias de QA del repositorio, ejecutar los dos recorridos en directorios de salida nuevos. La herramienta protege el directorio de referencia también cuando se alcanza a través de un enlace simbólico.
 
 ```sh
 mkdir -p artifacts/visita-parpado

@@ -12,6 +12,8 @@ Con la cámara a 50° y luz rasante de 12°, cambian 5.173 píxeles entre la ape
 
 En la visita jugada de Aurora a 968 × 634, el cierre parcial del 46,32 % afectó a 13 píxeles de los ojos y el cierre completo a 18. En esos dos fotogramas, las zonas ajenas a los ojos coincidieron con la referencia de v0.20.37. La animación se comprueba a escala óptica en la secuencia frontal. [Recorrido jugable y lectura de la pausa](../../qa/market-blink-visit-v02038/README.md).
 
+Al repetir la visita desde Pages apareció una diferencia de 39 píxeles sobre el asfalto y los coches del fondo. A los 6,500 segundos, volver a dibujar la misma escena hasta que se actualizara el mapa de sombras reprodujo esos 39 píxeles, con un cambio máximo de 4 sobre 255 por canal. Para comparar dos ejecuciones del mismo HTML, la prueba toma cada imagen con la sombra actualizada y el reloj de la simulación detenido en el instante de la muestra. [Reproducción y controles de los fotogramas](../../qa/market-blink-visit-v02038/README.md).
+
 ## En los modelos editables
 
 En el primer ensayo de Blender, la sombra de la pestaña se extendía sobre el párpado superior al cerrarlo. La franja oscura del ojo izquierdo de la imagen pasó de 14 a 36 píxeles entre apertura y cierre. En los dos ojos, la zona desplegada dio luminancias de 12,0 y 23,6 sobre 255. Con las muestras de piel próximas a cada ojo, subieron a 77,1 y 81,2 en el mismo encuadre. [Primer ensayo en Blender](../../qa/portable-resident-blink-v02038/control-inicial.webp) · [Lecturas por ojo](../../qa/portable-resident-blink-v02038/control-inicial.json).
