@@ -1,6 +1,6 @@
 # Recursos de Distrito Cero
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.37**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.38**.
 
 El Taller del Mercado y la marquesina tienen originales 4K, procedencia y métricas en [mercado-20261126](mercado-20261126/).
 
@@ -8,7 +8,7 @@ El [escaparate modular «La Esquina»](mercado-20261126/escaparate-esquina.glb) 
 
 El [civil del Mercado](higgsfield-20261125/character-walk.glb) tiene un rig de 49 huesos y seis animaciones. Las dos frenadas permiten examinar el último paso con el apoyo izquierdo o derecho antes de la media vuelta. Sus dos mallas de juego, los materiales y las poses se reconstruyen desde ese GLB. [Modelo, recorrido y validación](../specs/007-mercado-braking/README.md).
 
-El pigmento de sus ojos se conserva en la lámina orbital y en las referencias frontales que usa la mirada en la calle. [Mirada del residente](../specs/013-mirada-del-residente/README.md).
+El pigmento de los iris, la piel de los párpados y el borde de las pestañas proceden de la cara del mismo civil. Se pueden comparar en el personaje de calle al cambiar la dirección de su mirada y al parpadear. [Mirada](../specs/013-mirada-del-residente/README.md) · [Parpadeo](../specs/014-parpadeo-del-residente/README.md).
 
 El corte urbano del jugador deriva de las prendas del mismo civil. El juego usa cuatro mallas ajustadas al esqueleto nativo y tres mapas de 1024 × 1024 para color, normales y propiedades del material. El rostro, las manos y el cabello vienen del creador. [Receta de los mapas](../tools/prepare_player_outfit_maps.py) · [Identidad y vestuario](../specs/008-jugador-personalizable/README.md).
 

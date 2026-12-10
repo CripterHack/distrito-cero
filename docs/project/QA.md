@@ -1,3 +1,31 @@
+# Parpadeo del residente · v0.20.38
+
+En v0.20.37 la mirada seguía a Aurora y el borde del párpado permanecía en su sitio. La nueva prueba de autoría falló al buscar el contorno de cierre en el atlas de esa versión. El exportador anterior también rechazó la opción `--blink`. La comprobación de autoría contrasta el trazado de los dos bordes con las aberturas del donante. [Prueba del atlas](../../tests/market_resident_eyes.test.py) · [Criterios para repetir las tomas](../../specs/014-parpadeo-del-residente/README.md).
+
+## En la calle
+
+La cámara óptica está a 0,84 m de la cara y captura 852 × 744 píxeles. En el control de v0.20.37, las tres fijaciones produjeron una diferencia de cero píxeles entre las muestras de apertura y cierre en ambos niveles de detalle.
+
+En la malla cercana de la candidata, cambiar entre fijaciones opuestas con los ojos abiertos modifica 1.949 y 2.271 píxeles en las dos ventanas oculares del retrato frontal. Al cubrirse los iris, las dos fijaciones producen la misma imagen en todo el fotograma. [Comparación frontal en el juego](../../qa/market-resident-blink-v02038/README.md).
+
+Con la cámara a 50° y luz rasante de 12°, cambian 5.173 píxeles entre la apertura y el cierre del ojo. Las tres fijaciones con los párpados cerrados coinciden en todo el fotograma. En la franja de piel que cubre el ojo, la luminancia subió de 1,93 en el primer ensayo a 30,26 sobre 255 bajo la misma luz. [Foto de perfil y mediciones en WebGL](../../qa/market-resident-blink-v02038/oblicua/README.md).
+
+En la visita jugada de Aurora a 968 × 634, el cierre parcial del 46,32 % afectó a 13 píxeles de los ojos y el cierre completo a 18. En esos dos fotogramas, las zonas ajenas a los ojos coincidieron con la referencia de v0.20.37. La animación se comprueba a escala óptica en la secuencia frontal. [Recorrido jugable y lectura de la pausa](../../qa/market-blink-visit-v02038/README.md).
+
+## En los modelos editables
+
+En el primer ensayo de Blender, la sombra de la pestaña se extendía sobre el párpado superior al cerrarlo. La franja oscura del ojo izquierdo de la imagen pasó de 14 a 36 píxeles entre apertura y cierre. En los dos ojos, la zona desplegada dio luminancias de 12,0 y 23,6 sobre 255. Con las muestras de piel próximas a cada ojo, subieron a 77,1 y 81,2 en el mismo encuadre. [Primer ensayo en Blender](../../qa/portable-resident-blink-v02038/control-inicial.webp) · [Lecturas por ojo](../../qa/portable-resident-blink-v02038/control-inicial.json).
+
+En la segunda exportación, el filtrado de la textura dejó ver una diagonal fina sobre el párpado derecho cerrado. Con tres texeles de relleno en el borde libre de la isla UV, la mayor caída de luminancia en la costura bajó de 45,23 a 1,79 sobre 255 en Blender. Ninguna de las 49 columnas de control de los dos modelos superó los 10 niveles. Al alternar el lado de la mirada con el ojo cerrado, el pigmento de ambas ventanas oculares produjo la misma imagen. [Comprobación del GLB y cámaras](../../qa/portable-resident-blink-v02038/README.md) · [Prueba de los texeles en el límite UV](../../tests/market_resident_blink.py).
+
+En las tres direcciones de mirada con los ojos abiertos, los 148 segmentos binarios de cada GLB coincidieron con los de su equivalente de v0.20.37 en ambos niveles de detalle. La información de autoría añade la pose y el contorno del parpadeo. [Receta de exportación](../../assets/mercado-20261126/residente-de-calle.md).
+
+## Recuperación de la textura
+
+En Chromium se compararon los siete niveles del atlas WebGL con los de la entrega anterior. Cambió la zona que contiene las muestras de los párpados. El cuerpo y las dos regiones orbitales de control conservaron sus huellas en todos los niveles. Al perder y recuperar el contexto gráfico, se reconstruyeron las cuatro zonas de la textura con las huellas de la candidata. [Lecturas directas del atlas](../../specs/014-parpadeo-del-residente/atlas-webgl.json).
+
+## Registro anterior
+
 # La mirada del residente · v0.20.37
 
 Se comparan el HTML publicado de v0.20.36 (`1058b164`) y el de v0.20.37, SHA-256 `e87299cfc5bf0effeeb7638abb680c325726017f9b3f04f2a26aed43356df547`. La primera candidata desplazaba pigmento sobre la sien del modelo lejano. El control de posición del jugador y la misma cámara permitieron distinguir el fallo en la malla de un cambio en la iluminación. [Primer control](../../qa/market-resident-gaze-v02037/control-inicial.webp) · [Comparación final en la calle](../../qa/market-resident-gaze-v02037/README.md).

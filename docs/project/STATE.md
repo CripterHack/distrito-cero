@@ -1,3 +1,9 @@
+# v0.20.38 · Parpadeo del residente del Mercado
+
+Los párpados del civil se cierran durante su recorrido por la acera. En la visita de Aurora se comprobó el gesto al cruzarse ambos en la acera. En primer plano se distingue el recorrido de la pestaña y, con los párpados cerrados, el iris queda oculto aunque cambie la dirección de la mirada. [Visita en el juego](../../qa/market-blink-visit-v02038/README.md) · [Criterios y referencia del modelo](../../specs/014-parpadeo-del-residente/README.md).
+
+## Registro anterior
+
 # v0.20.37 · Mirada del residente del Mercado
 
 La revisión sigue al civil de Higgsfield cuando Aurora se acerca por un lado y por el otro. Se comprueban en el juego los dos niveles de detalle del rostro y la continuidad de la partida. En la cámara frontal, las dos mallas presentan los mismos píxeles en los dos ojos en las tres fijaciones. Al pasar por detrás, el residente vuelve a mirar al frente. [Escenas y criterios de revisión](../../specs/013-mirada-del-residente/README.md).

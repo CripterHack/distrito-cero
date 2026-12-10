@@ -1,3 +1,15 @@
+# Continuación · v0.20.38 · Párpados del residente
+
+Para repetir el encuentro, importa la visita de Aurora, pasa por delante del residente y observa un ciclo de cierre y apertura. Para examinar el recorrido del borde de las pestañas, usa las posiciones de cámara de la revisión ocular y compara los dos niveles de detalle. [Criterios y referencia](../../specs/014-parpadeo-del-residente/README.md) · [Modelos editables](../../assets/mercado-20261126/residente-de-calle.md).
+
+En el primer plano frontal, el ojo derecho de la imagen conserva un gradiente vertical de pigmento. Al mirar de tres cuartos también se distingue la cresta junto al lagrimal. El cierre desplaza el pigmento sobre la malla, con la silueta y las normales en reposo. Para juzgar cuánto volumen necesita el párpado, comparar el perfil y la vista de tres cuartos con luz rasante en apertura y cierre. [Cierre con luz rasante](../../qa/market-resident-blink-v02038/oblicua/rasante.webp) · [Cámara y secuencia de la calle](../../qa/market-resident-blink-v02038/README.md).
+
+En el retrato de estudio a 85 mm, la malla lejana presenta facetas en la sien y la mejilla, y una arista vertical en el centro de la cara. El recorte de 500 × 275 píxeles con los ojos abiertos coincide con el de v0.20.37 en cada nivel de detalle. Al revisar las normales o la simplificación facial, repetir ese encuadre ampliado y la distancia en la que el juego selecciona normalmente la malla lejana. [Estudio de Blender](../../qa/portable-resident-blink-v02038/README.md) · [Comparación del retrato abierto](../../qa/portable-resident-blink-v02038/retrato-abierto.json).
+
+La rodilla flexionada de Aurora conserva una banda longitudinal que se aprecia en el corte entallado. La secuencia de cinco flexiones ya registra la vista de perfil y el control con la sombra desactivada. Es la referencia para revisar la malla y las normales de la prenda en esa pose. En el issue #5 siguen pendientes la aceptación artística del reparto, la revisión de procedencia y la medición de tiempos de fotograma en una GPU física. [Comparación de la rodilla](../../qa/tailored-folds-v02036/README.md) · [Seguimiento del reparto](https://github.com/CripterHack/distrito-cero/issues/5).
+
+## Registro anterior
+
 # Continuación · v0.20.37 · Encuentro en el Mercado
 
 El residente se orienta hacia la posición del jugador cercano con una excursión horizontal limitada de los iris. Para repetir el encuentro, usa la partida de Aurora y pasa por ambos lados del residente. Los parches frontales, su escala y el pigmento proceden de la misma cara 4K. [Visita y criterios](../../specs/013-mirada-del-residente/README.md) · [Autoría editable](../../assets/mercado-20261126/residente-de-calle.md).
