@@ -1,0 +1,21 @@
+{
+  "portraitLensMm": 85,
+  "cropXYXY": [
+    0,
+    130,
+    500,
+    405
+  ],
+  "levels": [
+    {
+      "lod": 0,
+      "identicalPixels": 137500,
+      "rgbSha256": "a01130e638c59c42924a7a80cf5ce39c4b2780efc50e8ace2faf6c86d3d0dd0e"
+    },
+    {
+      "lod": 1,
+      "identicalPixels": 137500,
+      "rgbSha256": "e7cec2109f7014fe8f349f02e850d474fa9e0037af79030c853762372b995f90"
+    }
+  ]
+}

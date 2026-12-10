@@ -29,8 +29,6 @@ Conservar la v0.19 como base recuperable, sin volver a etiquetar una misma entre
 
 No confundir la CI básica con una validación integral de producto. Este hito asegura que el siguiente agente puede construir, comprobar y entender lo entregado.
 
-La mirada del residente se revisa en el encuentro jugable con Aurora. La aprobación del reparto requiere además evaluar las proporciones, el movimiento de los párpados y el coste de los niveles de detalle en hardware físico. [Mirada en la calle](../../specs/013-mirada-del-residente/README.md) · [Seguimiento artístico](https://github.com/CripterHack/distrito-cero/issues/5).
-
 ## M1. Fiabilidad antes de otra revisión visual
 
 Crear un lanzador de QA con navegador y directorio de salida configurables. Conservar el modo de fixtures existente, pero añadir origen HTTP local real, almacenamiento persistente y cierre/reapertura del contexto. Probar importación inválida, cuota, conflicto entre pestañas y recuperación de una partida, sin escribir datos de usuarios.
@@ -48,6 +46,8 @@ La receta de autoría debe permitir editar superficies y pesos, no obligar a man
 Definir una base aprobada y un registro de decisiones visuales. Un cambio de proporción posterior necesita el mismo panel de comparación, no una sola captura favorecedora. Assets nuevos requieren licencia y autorización si implican gasto.
 
 La matriz de doce poses, cuatro proporciones y tres luces ya se ejecutó. Las siguientes revisiones se comparan con referencias equivalentes antes y después de cada cambio. La revisión artística del reparto y la medición del coste por nivel de detalle en hardware físico siguen abiertas. [Especificación del personaje](../../specs/002-character-benchmark/spec.md) · [Ejecución de la matriz y alcance de la revisión visual](https://github.com/CripterHack/distrito-cero/issues/5#issuecomment-5768507755).
+
+La visita de Aurora al Mercado permite comparar los párpados del residente en reposo y durante el parpadeo. Para la revisión de vestuario queda la banda sobre la rodilla flexionada de Aurora. [Parpadeo en la calle](../../specs/014-parpadeo-del-residente/README.md) · [Cámara de la rodilla](../../qa/tailored-folds-v02036/README.md).
 
 ## M3. Animación y contactos integrados
 

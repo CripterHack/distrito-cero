@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Párpados del residente · v0.20.38
+
+El punto de partida es el GLB con rig del civil de Higgsfield/Tripo que se usa en el Mercado. Cada ojo se reconstruye con la textura de su propio lado de la cara, incluidas las pestañas y la piel que cubre el iris. [GLB original](../../assets/higgsfield-20261125/character-walk.glb) · [Receta del atlas](../../tools/prepare_market_eyes.py) · [Criterios del parpadeo](../../specs/014-parpadeo-del-residente/README.md).
+
 ## Ojos del residente · v0.20.37
 
 Las referencias de ambos iris proceden de la cara 4K del mismo civil de Higgsfield que se dibuja en el Mercado. El pigmento y las aberturas se reconstruyen a partir de los tres fragmentos UV revisados en v0.20.34. [Original y procedencia](../../assets/higgsfield-20261125/manifest.json) · [Autoría del residente](../../assets/mercado-20261126/residente-de-calle.md).

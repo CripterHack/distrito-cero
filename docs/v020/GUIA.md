@@ -1,3 +1,7 @@
+# v0.20.38 · Ver parpadear al residente
+
+En **Mis partidas → Importar JSON**, abre la visita de Aurora y pulsa **Jugar**. Pasa junto al residente de la marquesina, colócate delante de él y espera unos segundos. El gesto dura una fracción de segundo. En el primer plano se aprecia cómo el borde del párpado cubre el iris y lo descubre otra vez. [Partida del Mercado](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json) · [Primer plano del residente](../../qa/market-resident-blink-v02038/README.md).
+
 # v0.20.37 · Cruzarse con el residente
 
 Desde **Mis partidas → Importar JSON**, abre la visita de Aurora y pulsa **Jugar**. Acércate de frente al residente del Mercado y pasa de un lado al otro para observar hacia dónde mira. [Partida de visita](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json).

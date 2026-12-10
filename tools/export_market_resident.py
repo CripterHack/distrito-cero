@@ -11,9 +11,9 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import map_coordinates
+from scipy.ndimage import distance_transform_edt, map_coordinates
 
-from prepare_market_eyes import pixels as triangle_texels
+from prepare_market_eyes import pixels as triangle_texels, smooth
 from prepare_player_outfit import SOURCE_FORMAT
 from skinned_glb import SkinnedDocument, png, read_glb, rgb_image, write_with_tangents
 
@@ -169,41 +169,106 @@ def make_color_atlas(base, eyes, detail, triangle_uv):
     return ColorAtlas(pixels, scales, np.array(offsets), coverage, source_size)
 
 
+def frontal_coordinates(rest, gaze):
+    x, y = rest[:, :2].T
+    local = np.column_stack((x - np.sign(x) * gaze["centerX"], gaze["centerY"] - y))
+    pixel = local * gaze["pixelsPerMetre"] + np.array(gaze["patchSize"]) / 2
+    origins = np.asarray(gaze["origins"])[(x > 0).astype(int)]
+    return local, pixel, origins
+
+
+def frontal_sample(sheet, origins, pixel):
+    # Coordinates address texel centres. GL uploads the sheet premultiplied.
+    coords = (origins + pixel - .5).T[::-1]
+    rgba = np.column_stack([map_coordinates(channel, coords, order=1, mode="nearest", prefilter=False)
+                            for channel in sheet.transpose(2, 0, 1)])
+    return rgba[:, :3] / np.maximum(rgba[:, 3:], 1e-8), rgba[:, 3:]
+
+
 def gaze_delta(sheet, gaze, rest, amount):
     """Level-zero sRGB difference of the two frontal samples at these bind positions."""
-    x, y, z = rest.T
-    centers = np.sign(x) * gaze["centerX"]
-    local = np.column_stack((x - centers, gaze["centerY"] - y)) * gaze["pixelsPerMetre"]
-    size = np.array(gaze["patchSize"])
-    local += size / 2
-    in_patch = (abs(x - centers) < .022) & (abs(gaze["centerY"] - y) < .008) & (z > .015)
-    delta = np.zeros((len(x), 3))
-    if not in_patch.any():
+    local, pixel, origins = frontal_coordinates(rest, gaze)
+    in_patch = (abs(local[:, 0]) < .022) & (abs(local[:, 1]) < .008) & (rest[:, 2] > .015)
+    delta = np.zeros((len(rest), 3))
+    if not in_patch.any() or not amount:
         return delta
-    origins = np.asarray(gaze["origins"])[(x[in_patch] > 0).astype(int)]
-    # WebGL uploads this atlas premultiplied. Interpolate encoded RGBA first
-    # and divide by the sampled alpha just as in the street fragment shader.
-    def sample(pos):
-        coords = (origins + np.clip(pos, .5, size - .5) - .5).T[::-1]
-        rgba = np.column_stack([map_coordinates(channel, coords, order=1, mode="nearest", prefilter=False)
-                                for channel in sheet.transpose(2, 0, 1)])
-        return rgba[:, :3] / np.maximum(rgba[:, 3:], 1e-8), rgba[:, 3:]
-
-    neutral, alpha = sample(local[in_patch])
+    pixel, origins = pixel[in_patch], origins[in_patch]
+    neutral, alpha = frontal_sample(sheet, origins, pixel)
     aperture = np.clip((alpha * 255 - 128) / 127, 0, 1)
-    moving = local[in_patch].copy()
+    moving = pixel.copy()
     # The field tapers the coordinate offset to zero at both lid margins.
     moving[:, 0] -= amount * gaze["maxShift"] * gaze["pixelsPerMetre"] * aperture[:, 0]
-    displaced, _ = sample(moving)
+    displaced, _ = frontal_sample(sheet, origins, moving)
     delta[in_patch] = displaced - neutral
     return delta
 
 
-def gaze_pigment(atlas, rows, indices, sheet, eyes, amount):
+def lid_pigment(base, sheet, eyes, rest, closure):
+    """Bake the native moving lash and donor skin at level-zero texel centres."""
+    gaze, blink = eyes["gaze"], eyes["blink"]
+    local, pixel, origins = frontal_coordinates(rest, gaze)
+    trace_at = pixel.copy()
+    trace_at[:, 1] = blink["contourRow"] + .5
+    contour, valid = frontal_sample(sheet, origins, trace_at)
+    upper, lower = contour[:, :2].T / 4
+    travel = closure * (lower - upper)
+    active = ((valid[:, 0] >= .99) & (travel > 0) & (abs(local[:, 0]) < .022)
+              & (abs(local[:, 1]) < .010) & (rest[:, 2] > .015))
+    if not active.any():
+        return base
+    pixel, origins = pixel[active], origins[active]
+    y = pixel[:, 1] - .5
+    travel = travel[active]
+    # Within the AA transition the two coverages are complementary when the
+    # rims meet, fully masking the iris at every horizontal gaze direction.
+    margin = base[active].copy()
+    for edge, direction, share, depth in ((upper[active], 1, blink["upperShare"], blink["upperDepth"]),
+                                          (lower[active], -1, 1-blink["upperShare"], blink["lowerDepth"])):
+        motion = travel * share
+        gap = direction * (edge - y) + motion
+        weight = smooth(-.5, .5, gap) * (1-smooth(depth+motion-1, depth+motion, gap)) * smooth(0, 1, travel)
+        # Reserve the last two texels for the moving lash. Stretch only skin.
+        gap = np.maximum(gap, 0)
+        source_gap = np.minimum(gap, 2) + np.maximum(0, gap-2) * (depth-2) / (depth+motion-2)
+        skin_at = pixel.copy()
+        skin_at[:, 1] = edge - direction*source_gap + .5
+        skin, _ = frontal_sample(sheet, origins, skin_at)
+        if direction == 1:
+            # The donor's fixed socket shadow must not unfold along with the
+            # upper lid. Keep the moving lash and the anchored crease intact.
+            skin_at[:, 1] = blink["upperSkinRow"] + np.clip(source_gap, 0, depth) + .5
+            exposed, _ = frontal_sample(sheet, origins, skin_at)
+            reveal = (smooth(0, 6, motion) * smooth(1, 3.5, gap)
+                      * (1-smooth(depth+motion-6, depth+motion, gap)))
+            skin += reveal[:, None] * (exposed - skin)
+        margin += weight[:, None] * (skin - base[active])
+    result = base.copy()
+    result[active] = margin
+    return result
+
+
+def extend_lid_edges(pigment, atlas, covered, eyes, sheet):
+    """Extrude changed eyelid pigment into three texels of actual orbital UV gutter."""
+    # The donor splits the visible upper lid between disconnected UV islands.
+    # Bilinear/mip filtering can reach beyond each triangle's rasterized edge.
+    distance, nearest = distance_transform_edt(~covered, return_indices=True)
+    for chart, (origin, patch) in enumerate(orbital_patches(eyes, sheet), start=1):
+        y, x = np.nonzero(patch[:, :, 3])
+        ox, oy = atlas.offsets[chart] + origin
+        y, x = y+oy, x+ox
+        gutter = (distance[y, x] > 0) & (distance[y, x] <= 3)
+        y, x = y[gutter], x[gutter]
+        sy, sx = nearest[:, y, x]
+        changed = np.any(pigment[sy, sx] != atlas.pixels[sy, sx], axis=1)
+        pigment[y[changed], x[changed]] = pigment[sy[changed], sx[changed]]
+
+
+def posed_pigment(atlas, rows, indices, sheet, eyes, gaze_amount, blink):
     """Rasterize the actual LOD's bind positions into its existing colour UV charts."""
     gaze = eyes["gaze"]
     pigment = atlas.pixels.copy()
     h, w = pigment.shape[:2]
+    covered = np.zeros((h, w), dtype=bool) if blink else None
     faces = indices.reshape(-1, 3)
     points = rows["p"][faces]
     lo, hi = points.min(axis=1), points.max(axis=1)
@@ -212,20 +277,24 @@ def gaze_pigment(atlas, rows, indices, sheet, eyes, amount):
     eye_triangles = ((hi[:, 0] >= -limit_x) & (lo[:, 0] <= limit_x) &
                      (hi[:, 1] >= gaze["centerY"] - half_h) & (lo[:, 1] <= gaze["centerY"] + half_h) &
                      (hi[:, 2] > .015))
-    faces = faces[eye_triangles]
+    # For a blink also rasterize every occupied texel of the orbital charts,
+    # including adjoining faces, so only genuine UV padding can be extended.
     uv = source_uv(rows)[faces]
     charts = chart_ids(uv, atlas.coverage, atlas.source_size)
     rgba = sheet.astype(float)
     rgba[:, :, 3] /= 255
     rgba[:, :, :3] *= rgba[:, :, 3:]
-    for ids, color_uv, chart in zip(faces, uv, charts, strict=True):
-        if not chart:
-            continue
+    relevant = (charts != 0) & (eye_triangles | bool(blink))
+    for ids, color_uv, chart, is_eye in zip(faces[relevant], uv[relevant], charts[relevant], eye_triangles[relevant], strict=True):
         texels = color_uv * atlas.scales[chart] + atlas.offsets[chart] - .5
         samples = triangle_texels(texels, w, h)
         if samples is None:
             continue
         yy, xx, weights = samples
+        if covered is not None:
+            covered[yy, xx] = True
+        if not is_eye:
+            continue
         # Directly at the level-zero texel centres this is the native
         # orbitalCoverage gate, before sampling the frontal pigment difference.
         local = np.column_stack((xx, yy)) - atlas.offsets[chart] - eyes["origins"][chart - 1]
@@ -234,10 +303,15 @@ def gaze_pigment(atlas, rows, indices, sheet, eyes, amount):
         mask = inside.copy()
         mask[inside] = sheet[ty + local[inside, 1], tx + local[inside, 0], 3] != 0
         yy, xx, weights = yy[mask], xx[mask], weights[mask]
-        delta = gaze_delta(rgba, gaze, weights @ rows["p"][ids], amount)
-        active = (delta != 0).any(axis=1)
-        yy, xx = yy[active], xx[active]
-        pigment[yy, xx] = np.rint(np.clip(atlas.pixels[yy, xx] + delta[active], 0, 255))
+        rest = weights @ rows["p"][ids]
+        base = atlas.pixels[yy, xx].astype(float)
+        posed = np.clip(base + gaze_delta(rgba, gaze, rest, gaze_amount), 0, 255)
+        if blink:
+            posed = lid_pigment(posed, rgba, eyes, rest, blink)
+        changed = (posed != base).any(axis=1)
+        pigment[yy[changed], xx[changed]] = np.rint(np.clip(posed[changed], 0, 255)).astype(np.uint8)
+    if covered is not None:
+        extend_lid_edges(pigment, atlas, covered, eyes, sheet)
     return pigment
 
 
@@ -285,9 +359,11 @@ def primitives(doc, rows, indices, color_atlas):
     return result
 
 
-def export(output, mikk, gaze=0.):
+def export(output, mikk, gaze=0., blink=0.):
     if not -1 <= gaze <= 1:
         raise ValueError("Gaze must be a finite value in [-1, 1]")
+    if not 0 <= blink <= 1:
+        raise ValueError("Blink must be a finite value in [0, 1]")
     data = module_data("market-ped-data.js", "DC.MarketPedData=", ";")
     maps = module_data("player-outfit-materials.js", "DC.PlayerOutfitMaps=Object.freeze(", ");")
     eyes = module_data("market-ped-eyes.js", "DC.MarketPedEyes=Object.freeze(", ");")
@@ -316,7 +392,8 @@ def export(output, mikk, gaze=0.):
         metadata = {"donorSha256":source_hash, "image":png_path.name,
                     "imageSha256":hashlib.sha256(png_path.read_bytes()).hexdigest(), "pose":gaze,
                     "size":eyes["size"], "extent":eyes["extent"], "sourceSize":eyes["sourceSize"],
-                    "orbitalOrigins":eyes["origins"], "gaze":eyes["gaze"]}
+                    "orbitalOrigins":eyes["origins"], "gaze":eyes["gaze"],
+                    "blink":eyes["blink"], "blinkPose":blink}
         (staged / "mirada.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n")
         for lod, level in enumerate(data["levels"]):
             directory = staged / f"lod{lod}"
@@ -329,11 +406,12 @@ def export(output, mikk, gaze=0.):
             doc.doc["asset"]["generator"] = f"Distrito Cero · residente de calle {version}"
             doc.doc["extras"] = {"source":data["source"], "sourceSha256":source_hash, "lod":lod, "version":version}
             doc.doc["extras"]["gaze"] = {"pose":gaze, "orbitalSheetSha256":metadata["imageSha256"]}
+            doc.doc["extras"]["blink"] = {"pose":blink}
             doc.doc["samplers"][0].update(wrapS=33071, wrapT=33071)
             doc.copy_rig_accessors(source, binary)
             lod_images = images
-            if gaze:
-                posed = gaze_pigment(color_atlas, rows, indices[lod], sheet, eyes, gaze)
+            if gaze or blink:
+                posed = posed_pigment(color_atlas, rows, indices[lod], sheet, eyes, gaze, blink)
                 lod_images = [png(posed), *images[1:]]
             color, normal, orm, skin = [doc.texture(k,v) for k,v in zip(names, lod_images, strict=True)]
             color["texCoord"] = 1
@@ -365,5 +443,6 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mikk", type=Path, default=Path("artifacts/gltf-tools/node_modules/mikktspace"))
     parser.add_argument("--gaze", type=float, default=0., help="Static horizontal eye pose from -1 to +1 in bind-space X")
+    parser.add_argument("--blink", type=float, default=0., help="Static lid closure from 0 (open) to 1 (closed)")
     args = parser.parse_args()
-    export(args.output.resolve(), args.mikk.resolve(), args.gaze)
+    export(args.output.resolve(), args.mikk.resolve(), args.gaze, args.blink)

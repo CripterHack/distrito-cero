@@ -31,6 +31,10 @@ GAZE = {
     'centerX': .034, 'centerY': 1.716, 'pixelsPerMetre': 4000,
     'maxShift': .0025,
 }
+# Store the lash traces near the foot of each existing frontal chart, with a
+# transparent row on both sides to keep their lookup separate from skin pigment.
+BLINK = {'contourRow': 78, 'upperSkinRow': 81, 'upperDepth': 13, 'lowerDepth': 8, 'upperShare': .85}
+
 # Inner edges of the original lashes, traced against each projected donor eye.
 # Each column gives (x, upper y, lower y) in its chart's top-down pixel space.
 APERTURES = (
@@ -170,13 +174,16 @@ def gaze_patch(side, p, uv, faces, sheet):
     width, height = GAZE['patchSize']
     center_x = (-1 if side == 0 else 1) * GAZE['centerX']
     scale = GAZE['pixelsPerMetre']
+    # Reproject a little beyond the eye opening to recover healthy skin on
+    # the brow ridge and lower lid of this same eye, outside its baked shadow.
+    border = 32
     xy = np.column_stack(((p[:,0]-center_x)*scale + width/2-.5,
-                          (GAZE['centerY']-p[:,1])*scale + height/2-.5))
-    _, tex = frontal_uv(p, uv, faces, xy, width, height)
+                          (GAZE['centerY']-p[:,1])*scale + height/2-.5+border))
+    _, tex = frontal_uv(p, uv, faces, xy, width, height+2*border)
     # All colours in the aperture come from the same corrected tiles sampled
     # in the neutral street material, including across the original UV seams.
-    rgb = np.zeros((height, width, 3), dtype=np.uint8)
-    valid = np.zeros((height, width), dtype=bool)
+    rgb = np.zeros((*tex.shape[:2], 3), dtype=np.uint8)
+    valid = np.zeros(tex.shape[:2], dtype=bool)
     for i, origin in enumerate(ORIGINS):
         x, y = (tex*4096-origin).transpose(2,0,1)
         use = (x>=0) & (x<EXTENT) & (y>=0) & (y<EXTENT)
@@ -187,8 +194,10 @@ def gaze_patch(side, p, uv, faces, sheet):
         for channel in range(3):
             rgb[:,:,channel][use] = map_coordinates(tile[:,:,channel], coords, order=1, mode='nearest')
 
-    yy, xx = np.mgrid[:height,:width]
     columns, upper, lower = np.array(APERTURES[side]).T
+    donor = rgb
+    rgb, valid = donor[border:border+height], valid[border:border+height]
+    yy, xx = np.mgrid[:height,:width]
     top_lid = np.interp(xx, columns, upper)
     bottom_lid = np.interp(xx, columns, lower)
     inside = ((xx>columns[0]) & (xx<columns[-1]) & (yy>top_lid) & (yy<bottom_lid))
@@ -213,8 +222,41 @@ def gaze_patch(side, p, uv, faces, sheet):
     margin = int(np.ceil(GAZE['maxShift'] * scale)) + 2
     valid_extent = ((xx>=columns[0]-margin) & (xx<=columns[-1]+margin)
                     & (yy>=upper.min()-3) & (yy<=lower.max()+3))
+    # The lid needs the donor skin immediately outside both lashes. These
+    # samples carry the fixed alpha base, so they never acquire iris travel.
+    lid_skin = ((xx >= columns[0]-1) & (xx <= columns[-1]+1)
+                & (yy >= np.floor(top_lid) - BLINK['upperDepth'] - 1)
+                & (yy <= np.ceil(bottom_lid) + BLINK['lowerDepth'] + 1))
+    if not valid[lid_skin].all():
+        raise ValueError('The donor UV charts do not cover the moving lid skin')
+    valid_extent |= lid_skin
     alpha = np.where(valid_extent, 128 + np.rint(mask*127), 0).astype(np.uint8)
-    return np.dstack((rgb * valid_extent[:,:,None], alpha))
+    patch = np.dstack((rgb * valid_extent[:,:,None], alpha))
+    # One horizontal bilinear lookup reconstructs both traced margins without
+    # interpolating through another UV island. RG encode quarter-pixel Y.
+    x = np.arange(columns[0], columns[-1]+1)
+    curve = np.column_stack((np.interp(x, columns, upper), np.interp(x, columns, lower)))
+    patch[BLINK['contourRow'],x,:2] = np.rint(curve * 4).astype(np.uint8)
+    patch[BLINK['contourRow'],x,3] = 255
+    # The original lash border carries photographic shadow well beyond the
+    # lashes. Unfolding this dark strip would cover the whole moving lid in
+    # that shadow. Author its exposed skin from the same eye on both sides.
+    skin_row, depth = BLINK['upperSkinRow'], BLINK['upperDepth']
+    skin_chart = np.zeros((skin_row+depth+2, width, 4), dtype=np.uint8)
+    skin_chart[:height] = patch
+    gap, col = np.mgrid[:depth+2,columns[0]:columns[-1]+1]
+    v = np.minimum(gap / depth, 1)
+    upper_y = border + np.interp(col, columns, upper) - (20 + 6*v)
+    lower_y = border + np.interp(col, columns, lower) + (8 + 11*v)
+    upper_mix = .40 + .20*v
+    skin = np.empty((*col.shape, 3), np.uint8)
+    for i, channel in enumerate(donor.transpose(2,0,1)):
+        supra = map_coordinates(channel, (upper_y, col), order=1)
+        infra = map_coordinates(channel, (lower_y, col), order=1)
+        skin[:,:,i] = np.rint(supra*upper_mix + infra*(1-upper_mix))
+    skin_chart[skin_row+gap,col,:3] = skin
+    skin_chart[skin_row+gap,col,3] = 255
+    return skin_chart
 
 
 def bake(source):
@@ -241,7 +283,7 @@ def bake(source):
         result.paste(Image.fromarray(gaze_patch(side, p, uv, faces, neutral_sheet)), tuple(origin))
     output = io.BytesIO(); result.save(output,'PNG',optimize=True)
     return {'sourceSha256':hashlib.sha256(source.read_bytes()).hexdigest(),'size':SIZE,'extent':EXTENT,'sourceSize':4096,
-            'origins':ORIGINS,'gaze':GAZE,'normalSlope':.43,'roughnessFloor':.64,'color':'data:image/png;base64,'+base64.b64encode(output.getvalue()).decode('ascii')}
+            'origins':ORIGINS,'gaze':GAZE,'blink':BLINK,'normalSlope':.43,'roughnessFloor':.64,'color':'data:image/png;base64,'+base64.b64encode(output.getvalue()).decode('ascii')}
 
 
 def module_text(maps):

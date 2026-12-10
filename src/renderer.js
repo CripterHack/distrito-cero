@@ -305,7 +305,7 @@
  flat in vec4 vTraits;flat in vec4 vLook;in vec3 vSurface;in vec3 vEyeSocket;in vec3 vWorld;in vec3 vNormal;in vec3 vLocal;in vec3 vFace;in vec2 vUV;in vec4 vColor;in vec4 vShadow;in vec4 vReflection;
  flat in int vMaterial;flat in float vSeed;flat in float vDetail;
  uniform sampler2D uPlayerCoatColor;uniform sampler2D uPlayerCoatNormal;uniform sampler2D uPlayerCoatOrm;
- uniform vec2 uMarketPedBodyUV;uniform vec2 uMarketEyeOrigins[3];uniform vec4 uMarketGazeMap[2];uniform vec2 uMarketEyeSurface;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
+ uniform vec2 uMarketPedBodyUV;uniform vec2 uMarketEyeOrigins[3];uniform vec4 uMarketGazeMap[2];uniform vec4 uMarketBlinkMap;uniform float uMarketLidSkinOffset;uniform vec2 uMarketEyeSurface;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
  uniform sampler2D uSkinAlbedo;uniform sampler2D uSkinNormal;uniform sampler2D uSkinRoughness;
  uniform float uStudio;uniform float uDaylight;uniform vec3 uEye;uniform vec3 uSun;uniform vec4 uLights[12];uniform vec3 uHeadPos;uniform vec3 uHeadDir;
  uniform sampler2D uShadow;uniform sampler2D uReflection;uniform sampler2D uSigns;uniform float uTime;uniform float uRain;uniform float uShadowTexel;uniform int uPass;uniform int uShadows;uniform int uLightCount;
@@ -499,6 +499,51 @@
  float socketVisibility(float coverage,float lightHeight){
   return 1.-coverage*clamp(.53+.95*lightHeight,.14,.96);
  }
+ // Work in the frontal donor chart attached to the bind-space face. Lashes
+ // advance with the lid margin; only the skin behind them unfolds.
+ float lidSourceGap(float gap,float depth,float travel){
+  const float lash=2.;
+  return min(gap,lash)+max(0.,gap-lash)*(depth-lash)/(depth+travel-lash);
+ }
+ vec3 residentLids(vec3 pigment,vec2 eyeUV,float y,float row,vec2 gx,vec2 gy,float closure){
+  const float atlasHeight=2048.;
+  vec4 contour=textureLod(uMarketPedAtlas,vec2(eyeUV.x,1.-row/atlasHeight),0.);
+  if(contour.a<.99)return pigment;
+  vec2 edges=contour.rg*(255./4.);
+  float travel=closure*(edges.y-edges.x);
+  if(travel<=0.)return pigment;
+  vec2 movement=travel*vec2(uMarketBlinkMap.w,1.-uMarketBlinkMap.w);
+  vec2 rim=edges+movement*vec2(1.,-1.);
+  vec2 gap=vec2(rim.x-y,y-rim.y);
+  vec2 depth=uMarketBlinkMap.yz;
+  float aa=clamp((abs(gx.y)+abs(gy.y))*atlasHeight*.5,.5,5.);
+  vec2 weight=smoothstep(vec2(-aa),vec2(aa),gap);
+  weight*=1.-smoothstep(depth+movement-1.,depth+movement,gap);
+  weight*=smoothstep(0.,1.,travel);
+  vec3 result=pigment*(1.-weight.x-weight.y);
+  if(weight.x>0.){
+   float sourceGap=lidSourceGap(max(0.,gap.x),depth.x,movement.x);
+   float sourceY=edges.x-sourceGap;
+   vec4 skin=textureGrad(uMarketPedAtlas,eyeUV+vec2(0.,(y-sourceY)/atlasHeight),gx,gy);
+   vec3 upper=skin.rgb/max(skin.a,.001);
+   // The original open-eye photograph holds a dark shadow beneath the fold.
+   // The uncovered lid carries the same donor's exposed periorbital skin.
+   float unfold=smoothstep(0.,6.,movement.x)*smoothstep(1.,3.5,gap.x)*
+                (1.-smoothstep(depth.x+movement.x-6.,depth.x+movement.x,gap.x));
+   if(unfold>0.){
+    float skinRow=row+uMarketLidSkinOffset+clamp(sourceGap,0.,depth.x);
+    vec4 exposed=textureLod(uMarketPedAtlas,vec2(eyeUV.x,1.-skinRow/atlasHeight),0.);
+    upper=mix(upper,exposed.rgb/max(exposed.a,.001),unfold);
+   }
+   result+=weight.x*upper;
+  }
+  if(weight.y>0.){
+   float sourceY=edges.y+lidSourceGap(max(0.,gap.y),depth.y,movement.y);
+   vec4 skin=textureGrad(uMarketPedAtlas,eyeUV+vec2(0.,(y-sourceY)/atlasHeight),gx,gy);
+   result+=weight.y*skin.rgb/max(skin.a,.001);
+  }
+  return result;
+ }
  void main(){
   if(uPass==1&&vWorld.y<.025)discard;
   bool groom=detailMaterial(42)||(detailMaterial(33)&&(vSurface.y>1.706||vSurface.z<.04));
@@ -550,18 +595,23 @@
      }
      vec2 eyeCenter=vec2(sign(vSurface.x)*uMarketGazeMap[1].x,uMarketGazeMap[1].y);
      vec2 localEye=vSurface.xy-eyeCenter;
-     float gaze=vColor.r-1.;
-     if(abs(gaze)>.00001 && orbitalCoverage>.001 && abs(localEye.x)<.022 && abs(localEye.y)<.008){
+     float gaze=vColor.r-1.,closure=1.-vColor.g;
+     if((abs(gaze)>.00001 || closure>.00001) && orbitalCoverage>.001 && abs(localEye.x)<.022 && abs(localEye.y)<.010){
       vec2 center=vSurface.x<0.?uMarketGazeMap[0].xy:uMarketGazeMap[0].zw;
       vec2 eyeUV=vec2(0.,1.)+center*scale+localEye*frontScale;
-      vec4 front=textureGrad(uMarketPedAtlas,eyeUV,gx,gy);
-      // The authored displacement falls to zero along each lid and canthus.
-      // Warping the donor pigment keeps one iris throughout the glance.
-      float travel=clamp((front.a*255.-128.)/127.,0.,1.);
-      if(travel>0.){
-       vec4 moved=textureGrad(uMarketPedAtlas,eyeUV-vec2(gaze*travel*frontScale.x,0.),gx,gy);
-       vec3 delta=moved.rgb/max(moved.a,.001)-front.rgb/front.a;
-       pigment=clamp(pigment+delta,0.,1.);
+      if(abs(gaze)>.00001 && abs(localEye.y)<.008){
+       vec4 front=textureGrad(uMarketPedAtlas,eyeUV,gx,gy);
+       // The authored displacement falls to zero along each lid and canthus.
+       float travel=clamp((front.a*255.-128.)/127.,0.,1.);
+       if(travel>0.){
+        vec4 moved=textureGrad(uMarketPedAtlas,eyeUV-vec2(gaze*travel*frontScale.x,0.),gx,gy);
+        vec3 delta=moved.rgb/max(moved.a,.001)-front.rgb/front.a;
+        pigment=clamp(pigment+delta,0.,1.);
+       }
+      }
+      if(closure>.00001){
+       float y=uMarketGazeMap[1].w-localEye.y*uMarketGazeMap[1].z;
+       pigment=residentLids(pigment,eyeUV,y,center.y+uMarketBlinkMap.x,gx,gy,closure);
       }
      }
     }

@@ -15,9 +15,10 @@ function scene() {
   const palettes = [];
   const ctx = vm.createContext({DC: {}, console});
   vm.runInContext(fs.readFileSync('src/core.js','utf8'),ctx);
+  vm.runInContext(fs.readFileSync('src/skin-rig.js','utf8'),ctx);
   vm.runInContext(fs.readFileSync('src/market-ped-eyes.js','utf8'),ctx);
   const D = ctx.DC;
-  Object.assign(D,{Renderer:StreetCast,SkinRig:{paletteStride:stride},MarketPedAsset:{
+  Object.assign(D,{Renderer:StreetCast,MarketPedAsset:{
     clips:{Marcha:{duration:.7654},Reposo:{duration:4},Carrera:{duration:.52},Giro:{duration:1.4},FrenadaL:{duration:.49},FrenadaR:{duration:.49}},
     writePalette(out,...phase) { out.fill(3);palettes.push(phase); }
   }});
@@ -183,6 +184,31 @@ test('gaze shares a stable binocular offset per instance, freezes in pause and r
   assert.equal(draw(2,2,0),crossing);
   assert.ok(draw(2,2,-1)>.95*maximum);
   assert.ok(Math.abs(r.marketPedMotion.get(n).gaze-(r.dynamic.at(-2)[7][0]-1))<1e-12);
+});
+
+test('the same resident blinks between open, partial and full contact at both street LODs',()=>{
+  const {draw,r,n}=gazeScene(), second=person({...n,personId:'ped:39'});
+  n.personId='ped:38';
+  function frame(actor,time,distance=3){
+    r.currentTime=time;r.camera.eye=[0,1.7,distance];draw(2,2,0,actor);
+    const body=r.dynamic.at(-2);
+    assert.equal(body[0],distance<16?'marketPed0':'marketPed1');
+    return 1-body[7][1];
+  }
+  const samples=Array.from({length:600},(_,i)=>frame(n,i/120));
+  assert.ok(samples.every(value=>value>=0&&value<=1));
+  const peak=samples.indexOf(1),partial=samples.findIndex(value=>value>.2&&value<.8);
+  assert.ok(peak>0,'both lids must meet during a natural blink');
+  assert.ok(partial<peak&&partial>0,'closure takes multiple frames');
+  assert.ok(samples.slice(peak+1,peak+18).some(value=>value>.2&&value<.8),'release takes multiple frames');
+  assert.equal(samples[peak+24],0);
+  for(const distance of [3,24]){
+    assert.equal(frame(n,partial/120,distance),samples[partial],'time seek and LOD retain the same closure');
+    assert.equal(frame(n,partial/120,distance),samples[partial],'repeated draw while paused');
+    assert.equal(frame(n,peak/120,distance),1);
+    assert.equal(frame({...n},peak/120,distance),1,'the same saved identity has the same phase after restore');
+    assert.equal(frame(second,peak/120,distance),0,'a neighbouring resident has an independent phase');
+  }
 });
 
 test('the six-clip street rig turns the eyes with the skull through the real Giro clip',()=>{

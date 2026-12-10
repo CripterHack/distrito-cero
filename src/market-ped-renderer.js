@@ -6,6 +6,12 @@
  // The separate finger-wall chart ends at 19/503; the body starts at 28/503.
  const bodyVScale=503/475,chartSplit=23.5/503;
  const wrap=value=>value-Math.floor(value);
+ function blinkSeed(n){
+  const id=String(n.personId??n.id??n.variant??0);
+  let hash=0;
+  for(let i=0;i<id.length;i++)hash=(Math.imul(hash,31)+id.charCodeAt(i))|0;
+  return D.rng(hash)();
+ }
  function gazeToward(player,x,z,yaw,palette){
   if(!player)return 0;
   const dx=player.x-x,dz=player.z-z,range=Math.hypot(dx,dz);
@@ -26,7 +32,10 @@
    this.marketEyeOrigins=new Float32Array(D.MarketPedEyes.origins.flat());
    const gaze=D.MarketPedEyes.gaze;
    const centers=gaze.origins.flatMap(([x,y])=>[x+gaze.patchSize[0]/2,y+gaze.patchSize[1]/2]);
-   this.marketGazeMap=new Float32Array([...centers,gaze.centerX,gaze.centerY,gaze.pixelsPerMetre,0]);
+   this.marketGazeMap=new Float32Array([...centers,gaze.centerX,gaze.centerY,gaze.pixelsPerMetre,gaze.patchSize[1]/2-.5]);
+   const blink=D.MarketPedEyes.blink;
+   this.marketBlinkMap=new Float32Array([blink.contourRow+.5-gaze.patchSize[1]/2,blink.upperDepth,blink.lowerDepth,blink.upperShare]);
+   this.marketLidSkinOffset=blink.upperSkinRow-blink.contourRow;
    for(const [lod] of D.MarketPedAsset.levels.entries()){
     const key='marketPed'+lod,mesh=this.createSkinMesh(D.MarketPedAsset.decodeLevel(lod));
     mesh.crowd=true;mesh.linearCrowd=true;
@@ -45,6 +54,8 @@
    g.uniform1i(this.uniform(program,'uMarketPedAtlas'),atlasUnit);
    g.uniform2fv(this.uniform(program,'uMarketEyeOrigins[0]'),this.marketEyeOrigins);
    g.uniform4fv(this.uniform(program,'uMarketGazeMap[0]'),this.marketGazeMap);
+   g.uniform4fv(this.uniform(program,'uMarketBlinkMap'),this.marketBlinkMap);
+   g.uniform1f(this.uniform(program,'uMarketLidSkinOffset'),this.marketLidSkinOffset);
    g.uniform2f(this.uniform(program,'uMarketEyeSurface'),D.MarketPedEyes.normalSlope,D.MarketPedEyes.roughnessFloor);
    g.uniform2f(this.uniform(program,'uMarketPedBodyUV'),this.playerOutfitLoaded?bodyVScale:0,chartSplit);
   }
@@ -86,9 +97,13 @@
    const player=this.currentSim.actor?.()??this.currentSim.player;
    const target=gazeToward(player,x,z,yaw,palette);
    const gaze=last&&dt>=0?D.lerp(last.gaze,target,blend):target;
-   this.marketPedMotion.set(n,{time:t,walk,run,reaction,idleStart,turning:!!turn,braking:!!brake,gaze});
-   // Material 52 takes all its base pigment from the atlas; its instance red is free.
-   this.add(this.dynamic,key,x,y,z,1,1,1,[1+gaze,1,1],material,0,yaw,reaction,200+slot);
+   const seed=last?.blinkSeed??blinkSeed(n);
+   // Use the cast's simulation-time eyelid cycle. Lashes remain in contact for
+   // the top of the stroke, including when the peak falls between two frames.
+   const closure=Math.min(1,D.SkinRig.blink(t,seed)/.92);
+   this.marketPedMotion.set(n,{time:t,walk,run,reaction,idleStart,turning:!!turn,braking:!!brake,gaze,blinkSeed:seed});
+   // Material 52 carries gaze and lid opening in its unused pigment multipliers.
+   this.add(this.dynamic,key,x,y,z,1,1,1,[1+gaze,1-closure,1],material,0,yaw,reaction,200+slot);
    this.add(this.dynamic,'smoke',n.x,(n.groundY||0)+.003,n.z,.68,.46,1,[.004,.006,.008],37,
             .48*Math.exp(-Math.max(0,n.y||0)*2),n.yaw,0,0,-Math.PI/2);
    this.castStats.actors++;this.castStats.lod[lod]++;this.castStats.triangles+=this.meshes[key].count/3;

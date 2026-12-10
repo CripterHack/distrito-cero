@@ -47,3 +47,14 @@ python3 tests/market_resident_pigment.py artifacts/residente-calle \
 ```
 
 El horneado toma las coordenadas de reposo de cada triángulo de calle, con las UV de color propias de su nivel de detalle. El desplazamiento se atenúa junto a las comisuras antes de muestrear la diferencia de pigmento del parche frontal en sRGB. El PNG de color y el visor filtran texeles de manera distinta al atlas WebGL con mipmaps. El verificador comprueba que todas las posiciones, normales, tangentes, articulaciones, atributos UV, animaciones y mapas ajenos al pigmento sean idénticos entre poses del mismo LOD. También compara cada texel externo a las islas orbitales. [Comparación de los GLB en Blender](../../qa/portable-resident-gaze-v02037/README.md).
+
+## Editar el parpadeo
+
+En el juego, el cierre avanza con el tiempo de simulación de cada residente. Para examinar uno de esos instantes en Blender, `--blink` admite cualquier valor entre 0 y 1. En 0 los ojos están abiertos, en 0.5 están a medio cerrar y en 1 los párpados se tocan. Se puede combinar con `--gaze` para observar cómo el párpado cubre el iris al mirar de lado. Cada llamada escribe ambos niveles de detalle. Las seis acciones del cuerpo pueden reproducirse con la pose ocular elegida.
+
+```sh
+python3 tools/export_market_resident.py --blink 0.5 --output artifacts/residente-entrecerrado
+python3 tools/export_market_resident.py --blink 1 --output artifacts/residente-cerrado
+```
+
+La imagen `pigmento-orbital.png` conserva la piel y las pestañas del donante y codifica los bordes superior e inferior por separado para cada ojo. El archivo `mirada.json` describe el contorno en `blink`, indica la fila de la piel expuesta en `blink.upperSkinRow` y registra la pose de la exportación en `blinkPose`. El cierre modifica el pigmento del material. La forma de la órbita en el perfil viene de la malla original. Al hornear una pose de cierre, el exportador prolonga tres texeles el color del párpado sobre el espacio libre junto al contorno UV. Así el filtro del visor sigue muestreando piel al atravesar una costura. Para revisar una edición, reconstruye el modelo y contrasta apertura, medio cierre y contacto desde la misma cámara. [Criterios del parpadeo](../../specs/014-parpadeo-del-residente/README.md).

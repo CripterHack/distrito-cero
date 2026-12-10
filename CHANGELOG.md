@@ -1,3 +1,7 @@
+# v0.20.38 · Barrio del Mercado · 2026-12-10
+
+El residente del Mercado parpadea al caminar y al detenerse. El borde del párpado cubre el iris y vuelve a dejar visible la dirección de la mirada. [Parpadeo en la calle](specs/014-parpadeo-del-residente/README.md).
+
 # v0.20.37 · Barrio del Mercado · 2026-12-06
 
 El residente orienta los iris hacia el jugador cercano. El movimiento usa el pigmento del modelo de Higgsfield y se revisa con Aurora en la acera del Mercado. [Especificación](specs/013-mirada-del-residente/README.md).

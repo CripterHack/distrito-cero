@@ -21,7 +21,7 @@ def accessor(doc, raw, idx):
     acc = doc["accessors"][idx]
     view = doc["bufferViews"][acc["bufferView"]]
     dtype = np.dtype({5123: "<u2", 5125: "<u4", 5126: "<f4"}[acc["componentType"]])
-    n = {"SCALAR": 1, "VEC2": 2}[acc["type"]]
+    n = {"SCALAR": 1, "VEC2": 2, "VEC3": 3}[acc["type"]]
     return np.ndarray((acc["count"], n), dtype, buffer=raw,
                       offset=view.get("byteOffset", 0) + acc.get("byteOffset", 0),
                       strides=(view.get("byteStride", n * dtype.itemsize), dtype.itemsize))

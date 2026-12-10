@@ -1,0 +1,326 @@
+{
+  "camera": {
+    "width": 540,
+    "height": 160,
+    "widthMetres": 0.135,
+    "eyeLineMetres": 1.716
+  },
+  "eyeRectanglesXYXY": [
+    [
+      88,
+      60,
+      180,
+      99
+    ],
+    [
+      360,
+      60,
+      452,
+      99
+    ]
+  ],
+  "levels": [
+    {
+      "lod": 0,
+      "openFrameIdenticalToV037": true,
+      "v037GlbSha256": "7e957083b3b9fa1d9e024439b816cb000537882237e6adf88001f8dcf4eb4bd0",
+      "poses": {
+        "abierto": {
+          "sha256": "98490f1d96d6d323a4ced08e0c76cfca06a44b4cfebeefddbcd96f78adb1bbd7",
+          "maxChannelOutsideEyes": 0,
+          "lidBands": [
+            {
+              "skinReference": 64.01,
+              "lashReference": 9.6,
+              "unfoldedLid": 38.68,
+              "darkRunsYInclusive": [
+                [
+                  53,
+                  66
+                ]
+              ],
+              "maxDarkWidthPx": 14
+            },
+            {
+              "skinReference": 78.29,
+              "lashReference": 9.58,
+              "unfoldedLid": 13.18,
+              "darkRunsYInclusive": [
+                [
+                  56,
+                  76
+                ]
+              ],
+              "maxDarkWidthPx": 21
+            }
+          ],
+          "changedPixelsPerEye": [
+            0,
+            0
+          ],
+          "totalAbsoluteRgbPerEye": [
+            0,
+            0
+          ]
+        },
+        "medio": {
+          "sha256": "1c61c988eed0e485f5beba9f073db3ae42edc115f0626fd1f22e12f2b841b224",
+          "maxChannelOutsideEyes": 0,
+          "lidBands": [
+            {
+              "skinReference": 64.01,
+              "lashReference": 75.87,
+              "unfoldedLid": 76.66,
+              "darkRunsYInclusive": [],
+              "maxDarkWidthPx": 0
+            },
+            {
+              "skinReference": 78.29,
+              "lashReference": 81.13,
+              "unfoldedLid": 81.07,
+              "darkRunsYInclusive": [
+                [
+                  77,
+                  77
+                ]
+              ],
+              "maxDarkWidthPx": 1
+            }
+          ],
+          "changedPixelsPerEye": [
+            2591,
+            2566
+          ],
+          "totalAbsoluteRgbPerEye": [
+            255154,
+            295121
+          ]
+        },
+        "cerrado": {
+          "sha256": "e3236a91d2227033359f83427cb5948f4c20e28f2364387027f968a36c2d0976",
+          "maxChannelOutsideEyes": 0,
+          "lidBands": [
+            {
+              "skinReference": 64.01,
+              "lashReference": 74.76,
+              "unfoldedLid": 77.09,
+              "darkRunsYInclusive": [],
+              "maxDarkWidthPx": 0
+            },
+            {
+              "skinReference": 78.29,
+              "lashReference": 80.24,
+              "unfoldedLid": 81.16,
+              "darkRunsYInclusive": [],
+              "maxDarkWidthPx": 0
+            }
+          ],
+          "changedPixelsPerEye": [
+            3585,
+            3580
+          ],
+          "totalAbsoluteRgbPerEye": [
+            418345,
+            486716
+          ]
+        }
+      },
+      "closedLidUvSeam": {
+        "peakDeficit": 1.79,
+        "medianDeficit": 0.21,
+        "columnsAbove10": 0,
+        "samples": 49
+      },
+      "closedLidBeforeUvBaking": {
+        "peakDeficit": 0.77,
+        "medianDeficit": 0.0,
+        "columnsAbove10": 0,
+        "samples": 49
+      },
+      "gazeResponse": {
+        "abierto": [
+          {
+            "pixels": 2771,
+            "totalAbsoluteRgb": 118434,
+            "maxChannel": 88
+          },
+          {
+            "pixels": 2831,
+            "totalAbsoluteRgb": 191700,
+            "maxChannel": 151
+          }
+        ],
+        "cerrado": [
+          {
+            "pixels": 0,
+            "totalAbsoluteRgb": 0,
+            "maxChannel": 0
+          },
+          {
+            "pixels": 0,
+            "totalAbsoluteRgb": 0,
+            "maxChannel": 0
+          }
+        ]
+      }
+    },
+    {
+      "lod": 1,
+      "openFrameIdenticalToV037": true,
+      "v037GlbSha256": "d047ca0c61d7b9974636c3fdb6ec26c62b3519ce8a65cc3c937e16adf870b15c",
+      "poses": {
+        "abierto": {
+          "sha256": "f96aab6dd2c5399256e50fd043e1d08a592c1c5062ab7c246b8b50d13d74ca3b",
+          "maxChannelOutsideEyes": 0,
+          "lidBands": [
+            {
+              "skinReference": 64.01,
+              "lashReference": 9.6,
+              "unfoldedLid": 38.68,
+              "darkRunsYInclusive": [
+                [
+                  53,
+                  66
+                ]
+              ],
+              "maxDarkWidthPx": 14
+            },
+            {
+              "skinReference": 78.29,
+              "lashReference": 9.58,
+              "unfoldedLid": 13.18,
+              "darkRunsYInclusive": [
+                [
+                  56,
+                  76
+                ]
+              ],
+              "maxDarkWidthPx": 21
+            }
+          ],
+          "changedPixelsPerEye": [
+            0,
+            0
+          ],
+          "totalAbsoluteRgbPerEye": [
+            0,
+            0
+          ]
+        },
+        "medio": {
+          "sha256": "67b280e8160972c465afbc0aa45ab26fbd89a100426e4f192eabf07793e74d08",
+          "maxChannelOutsideEyes": 0,
+          "lidBands": [
+            {
+              "skinReference": 64.01,
+              "lashReference": 75.87,
+              "unfoldedLid": 76.66,
+              "darkRunsYInclusive": [],
+              "maxDarkWidthPx": 0
+            },
+            {
+              "skinReference": 78.29,
+              "lashReference": 81.13,
+              "unfoldedLid": 81.07,
+              "darkRunsYInclusive": [
+                [
+                  77,
+                  77
+                ]
+              ],
+              "maxDarkWidthPx": 1
+            }
+          ],
+          "changedPixelsPerEye": [
+            2591,
+            2566
+          ],
+          "totalAbsoluteRgbPerEye": [
+            255154,
+            295121
+          ]
+        },
+        "cerrado": {
+          "sha256": "dbeb1e9fc5c9f2b00a2aae23c931d5e6adf0980a5770c3c63cbb016d1f1f81bc",
+          "maxChannelOutsideEyes": 0,
+          "lidBands": [
+            {
+              "skinReference": 64.01,
+              "lashReference": 74.76,
+              "unfoldedLid": 77.09,
+              "darkRunsYInclusive": [],
+              "maxDarkWidthPx": 0
+            },
+            {
+              "skinReference": 78.29,
+              "lashReference": 80.24,
+              "unfoldedLid": 81.16,
+              "darkRunsYInclusive": [],
+              "maxDarkWidthPx": 0
+            }
+          ],
+          "changedPixelsPerEye": [
+            3585,
+            3580
+          ],
+          "totalAbsoluteRgbPerEye": [
+            418345,
+            486716
+          ]
+        }
+      },
+      "closedLidUvSeam": {
+        "peakDeficit": 1.79,
+        "medianDeficit": 0.21,
+        "columnsAbove10": 0,
+        "samples": 49
+      },
+      "closedLidBeforeUvBaking": {
+        "peakDeficit": 0.77,
+        "medianDeficit": 0.0,
+        "columnsAbove10": 0,
+        "samples": 49
+      },
+      "gazeResponse": {
+        "abierto": [
+          {
+            "pixels": 2771,
+            "totalAbsoluteRgb": 118434,
+            "maxChannel": 88
+          },
+          {
+            "pixels": 2831,
+            "totalAbsoluteRgb": 191700,
+            "maxChannel": 151
+          }
+        ],
+        "cerrado": [
+          {
+            "pixels": 0,
+            "totalAbsoluteRgb": 0,
+            "maxChannel": 0
+          },
+          {
+            "pixels": 0,
+            "totalAbsoluteRgb": 0,
+            "maxChannel": 0
+          }
+        ]
+      }
+    }
+  ],
+  "crossLodApertures": {
+    "abierto": [
+      3588,
+      3588
+    ],
+    "medio": [
+      3588,
+      3588
+    ],
+    "cerrado": [
+      3588,
+      3588
+    ]
+  }
+}

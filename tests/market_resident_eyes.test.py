@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from prepare_market_eyes import SOURCE, bake, module_text
+from prepare_market_eyes import APERTURES, SOURCE, bake, module_text
 
 
 class MarketEyes(unittest.TestCase):
@@ -52,6 +52,34 @@ class MarketEyes(unittest.TestCase):
         self.assertTrue(np.all(rgb(2783,3597)>np.array([86,76,64])+35))
         self.assertTrue(np.all(rgb(2761,3607)>np.array([106,68,45])+18))
 
+    def test_authored_lids_follow_the_original_lash_trace(self):
+        blink, gaze = self.maps['blink'], self.maps['gaze']
+        for origin, trace in zip(gaze['origins'], APERTURES):
+            ox, oy = origin
+            cols, upper, lower = np.array(trace).T
+            curve = self.rgba[oy + blink['contourRow'], ox:ox + gaze['patchSize'][0]]
+            for edges, channel in ((upper, 0), (lower, 1)):
+                np.testing.assert_array_equal(curve[cols, channel], edges * 4)
+            np.testing.assert_array_equal(curve[cols, 3], 255)
+            self.assertFalse(curve[:cols[0]].any() or curve[cols[-1]+1:].any())
+            # The exposed upper lid uses the skin on either side of this donor
+            # eye. Stretching the original cast shadow over it hid the lash.
+            skin_y = oy + blink['upperSkinRow']
+            skin = self.rgba[skin_y:skin_y+blink['upperDepth']+1, ox+cols[0]:ox+cols[-1]+1]
+            np.testing.assert_array_equal(skin[:,:,3], 255)
+            centre = gaze['patchSize'][0]//2
+            lash_y = oy + round(np.interp(centre, cols, upper))
+            lash = self.rgba[lash_y, ox+centre, :3]
+            luma = np.array([.2126,.7152,.0722])
+            self.assertGreater((skin[:,centre-cols[0],:3] @ luma).min(), lash @ luma)
+            self.assertGreater(np.ptp(skin[:,:,:3] @ luma), 15)
+            for x, u, l in trace:
+                column = self.rgba[oy:oy+gaze['patchSize'][1], ox+x]
+                self.assertTrue(np.all(column[u-blink['upperDepth']:l+blink['lowerDepth']+1, 3] >= 128))
+                self.assertGreater(np.ptp(column[u-blink['upperDepth']:u+1, :3]), 6)
+        self.assertGreater(blink['upperShare'], .5)
+        self.assertLess(blink['upperShare'], 1)
+
     def test_front_charts_preserve_each_iris_and_stop_at_the_lids(self):
         gaze, rgba = self.maps['gaze'], self.rgba
         self.assertEqual(len(gaze['origins']), 2)
@@ -65,15 +93,19 @@ class MarketEyes(unittest.TestCase):
         self.assertFalse(rgba[256:320,256:].any())
         self.assertFalse(rgba[256:,256:320].any())
         self.assertFalse(rgba[-4:,256:].any())
-        for (left, top), (iris, border) in zip(gaze['origins'], reference):
+        weights_sha = ('0ec74746d4c3e41e270d44ba307f0869ae54fbed758e227c4f5f33127ebb8c37',
+                       'd9827eb66f672be571d3a2c81a1fb18554120d4beac8936e3fa18dd66350c97e')
+        for (left, top), (iris, border), digest in zip(gaze['origins'], reference, weights_sha):
             patch = rgba[top:top+height,left:left+width]
             np.testing.assert_array_equal(patch[38,96,:3], iris)
             np.testing.assert_array_equal(patch[41,124,:3], border)
-            alpha = patch[:,:,3]
+            alpha = patch[:self.maps['blink']['contourRow'],:,3]
             self.assertTrue(np.all((alpha == 0) | (alpha >= 128)))
             self.assertGreater(np.count_nonzero(alpha == 255), 100)
             self.assertTrue(np.any((alpha > 128) & (alpha < 255)))
-            self.assertFalse(alpha[:18].any() or alpha[64:].any())
+            # Skin outside the old gaze support now supplies the moving lids;
+            # the entire displacement field is byte-identical to v0.20.37.
+            self.assertEqual(hashlib.sha256(np.maximum(alpha,128).tobytes()).hexdigest(), digest)
             self.assertEqual(alpha[45,26], 128)  # anchored corner, sampleable pigment
             self.assertEqual(alpha[45,168], 128)
             gain = np.clip((alpha.astype(float)-128)/127, 0, 1)

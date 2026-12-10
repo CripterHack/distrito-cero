@@ -1,0 +1,122 @@
+{
+  "cameraAzimuthDegrees": -50,
+  "rakingLightElevationDegrees": 12,
+  "imageSize": [
+    852,
+    744
+  ],
+  "columnsExclusive": [
+    653,
+    667
+  ],
+  "rowsExclusive": {
+    "supraorbitalSkin": [
+      383,
+      395
+    ],
+    "openLash": [
+      403,
+      411
+    ],
+    "unfoldedLid": [
+      415,
+      426
+    ]
+  },
+  "originalLidStrip": {
+    "htmlSha256": "05149a5b84cbca48954c8ac9ba2a99cd33d348c488c8e89d6ad1a7247aae8cb9",
+    "pngSha256": {
+      "open": "ebd775a904fdf83bc5465d0c1dd0e2c57aaa95cb937be2293d1b9a45eac3a1ef",
+      "half": "a52d2820cc0f928c3903482d143d0dc06e2721cd97fc18e079f662e54836e5e3",
+      "closed": "bf54b1873708ed457e6d42dd2937a0fe4ca1bb31b4ecf886ebb360b9ddb664ae",
+      "left": "bf54b1873708ed457e6d42dd2937a0fe4ca1bb31b4ecf886ebb360b9ddb664ae",
+      "right": "bf54b1873708ed457e6d42dd2937a0fe4ca1bb31b4ecf886ebb360b9ddb664ae"
+    },
+    "medianLuminance": {
+      "open": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 2.0,
+        "unfoldedLid": 1.93
+      },
+      "half": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 2.0,
+        "unfoldedLid": 1.93
+      },
+      "closed": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 2.11,
+        "unfoldedLid": 1.93
+      },
+      "left": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 2.11,
+        "unfoldedLid": 1.93
+      },
+      "right": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 2.11,
+        "unfoldedLid": 1.93
+      }
+    },
+    "openToClosed": {
+      "changedPixels": 4537,
+      "maxRGB": 97,
+      "boundsXYXYExclusive": [
+        593,
+        392,
+        836,
+        453
+      ]
+    },
+    "oppositeClosedGazesMaxRGB": 0
+  },
+  "exposedDonorSkin": {
+    "htmlSha256": "52da1a1b6793c61f8cfa9fbd5e75a6fd69048e042a70dc7bac24dacc8e9fd505",
+    "pngSha256": {
+      "open": "ebd775a904fdf83bc5465d0c1dd0e2c57aaa95cb937be2293d1b9a45eac3a1ef",
+      "half": "df364622e9b879d8737232824262cf81c6301db746c59ffd144f8cabe3df8d3e",
+      "closed": "fd87aaa709a2814d39a9ae8e66589c41e11bc4f8a19c3b857ed8f15b8606f46c",
+      "left": "fd87aaa709a2814d39a9ae8e66589c41e11bc4f8a19c3b857ed8f15b8606f46c",
+      "right": "fd87aaa709a2814d39a9ae8e66589c41e11bc4f8a19c3b857ed8f15b8606f46c"
+    },
+    "medianLuminance": {
+      "open": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 2.0,
+        "unfoldedLid": 1.93
+      },
+      "half": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 5.11,
+        "unfoldedLid": 25.99
+      },
+      "closed": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 5.11,
+        "unfoldedLid": 30.26
+      },
+      "left": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 5.11,
+        "unfoldedLid": 30.26
+      },
+      "right": {
+        "supraorbitalSkin": 34.91,
+        "openLash": 5.11,
+        "unfoldedLid": 30.26
+      }
+    },
+    "openToClosed": {
+      "changedPixels": 5173,
+      "maxRGB": 96,
+      "boundsXYXYExclusive": [
+        593,
+        392,
+        836,
+        453
+      ]
+    },
+    "oppositeClosedGazesMaxRGB": 0
+  }
+}

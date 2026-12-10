@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Parpadeo del residente v0.20.38
+
+El HTML de 13.594.527 bytes tiene SHA-256 `52da1a1b6793c61f8cfa9fbd5e75a6fd69048e042a70dc7bac24dacc8e9fd505`. La versión incorpora el ciclo de parpadeo del residente y el pigmento de sus párpados en la textura orbital. La descarga reúne seis GLB editables con ojos abiertos, entrecerrados y cerrados en los dos niveles de detalle. La exportación de control comprueba también las fijaciones laterales, hasta catorce GLB. La comprobación de la entrega coteja el HTML y el manifiesto con la rama publicada. [Criterios y reproducción](../../specs/014-parpadeo-del-residente/README.md) · [Seguimiento de integración](https://github.com/CripterHack/distrito-cero/issues/5).
+
 ## Mirada del residente v0.20.37
 
 La distribución de 13.580.760 bytes incluye el rostro corregido en ambos niveles de detalle y el atlas ocular del residente. El SHA-256 del HTML es `e87299cfc5bf0effeeb7638abb680c325726017f9b3f04f2a26aed43356df547`. La verificación pública coteja tanto el HTML como `build-info.json` con la revisión de `master`. La integración y las ejecuciones finales se registran en el seguimiento del reparto. [Criterios y modelos](../../specs/013-mirada-del-residente/README.md) · [Issue #5](https://github.com/CripterHack/distrito-cero/issues/5).
