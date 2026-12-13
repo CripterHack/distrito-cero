@@ -1,3 +1,7 @@
+# v0.20.41 · Barrio del Mercado · 2026-12-13
+
+Los dos pantalones reparten mejor el giro de la cadera en carrera y al sentarse. Se ajustó el bajo de la chaqueta entallada junto con el cierre y se dio más espacio a las mangas de la cazadora urbana. El vaquero ya no muestra un reflejo gris intenso en la cara interna del muslo al levantar la pierna. Se conservan las opciones del creador y las partidas. [Antes y después](qa/garment-motion-v02041/README.md) · [Pruebas y límites](specs/017-ajuste-prendas/README.md).
+
 # v0.20.40 · Barrio del Mercado · 2026-12-13
 
 El control **Contorno del rostro** modifica los pómulos, la nariz y la mandíbula sin arrastrar los párpados ni el pelo. El jugador y el residente comparten la respuesta de la piel a la luz. Los cortes Degradado alto y Undercut asimétrico respetan mejor la frente. En complexiones anchas se corrigió el cruce central de los vaqueros al caminar. Se mantienen las opciones y las partidas. [Pruebas y límites](specs/016-coherencia-jugador/README.md).

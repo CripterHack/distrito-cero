@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Cadera y cintura del vestuario v0.20.41
+
+Cambian los pesos de los vaqueros, las mangas y el costado urbanos, el bajo del entallado y el ajuste del cierre. Se mantiene el canal de prototipo y el esquema de partidas. Reproducir las poses de carrera y asiento en los dos cortes antes de comparar la versión publicada. [Ajuste de las prendas](../../specs/017-ajuste-prendas/README.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md).
+
 ## Contorno del jugador y luz del reparto v0.20.40
 
 La entrega del 13 de diciembre de 2026 ocupa 13.597.452 bytes, 4.800 más que la anterior. SHA-256 del HTML `bff802cfcf3815670ba8c6d5545ba14a4ff3e784523a025b98d650f527811964`. Se conservan el esquema de guardado y los trece controles de aspecto. Los modelos editables de Nómada y Aurora se regeneran con el juego de esta versión. [Comparación y criterios](../../specs/016-coherencia-jugador/README.md) · [Guía del creador](../v020/GUIA.md).

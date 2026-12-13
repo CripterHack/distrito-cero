@@ -1,7 +1,7 @@
 """Exercise the character sliders on the live player VAOs in a private WebGL2 page.
 
 The neutral bone palette isolates bind-space fitting. The measurements describe
-the sampled shapes. Artist review remains separate.
+the sampled shapes. Separate posed draws check the actual trouser weights.
 """
 import argparse
 import hashlib
@@ -258,6 +258,43 @@ PROBE = r"""async () => {
   }
   report.seams.push(seam);
  }
+ // A CPU-only fit would leave the original weights on the live mesh.
+ // Check the actual uploads, including the zipper hardware and the UV flip.
+ const urbanPart=name=>r.playerOutfitParts.find(p=>p.name===name);
+ for(const part of [body('jacket'),body('pants'),body('metal'),urbanPart('jeans'),urbanPart('jacket')]){
+  const {name,material,key}=part, actual=source(r.meshes[key]);
+  const urban=material>=54;
+  const src=(urban?D.PlayerOutfitData:D.HeroAsset).parts.find(p=>p.name===name);
+  const expected=urban?D.PlayerOutfitData.decode(src):D.Realism.decode(src);
+  if(name==='pants'||name==='jeans')D.GarmentFit.jeans(expected,urban);
+  if(urban){
+   if(name==='jacket')D.JacketFit.apply(expected);
+   for(let i=7;i<expected.length;i+=16)expected[i]=1-expected[i];
+  }else D.GarmentFit.hem(expected,name);
+  check(expected.length===actual.length&&actual.every((x,i)=>x===expected[i]),'Incorrect VBO '+key);
+ }
+ report.maxBendErrorMm=0;
+ for(const actor of [{seated:true,seatBlend:1},{moveSpeed:6.1,walk:Math.PI/2}]){
+  const rig=D.SkinRig.pose({...actor,neckDrop:D.CharacterFit.drop()},1.25);
+  D.DualQuaternion.pack(rig.matrices,palette,0);
+  g.activeTexture(g.TEXTURE0+8);
+  g.texSubImage2D(g.TEXTURE_2D,0,0,0,palette.length/4,1,g.RGBA,g.FLOAT,palette);
+  g.activeTexture(g.TEXTURE0+9);
+  for(const part of [body('pants'),urbanPart('jeans')]){
+   const src=source(r.meshes[part.key]);
+   for(const build of [-1,0,1]){
+    const out=draw(part,{...neutral,build});
+    for(let i=0;i<src.length;i+=16){
+     if(src[i+1]<=.67||src[i+1]>1.025)continue;
+     const p=A.shapePoint(src.subarray(i,i+3),part.material,build);
+     const q=D.DualQuaternion.transform(palette,p,src.subarray(i+8,i+12),src.subarray(i+12,i+16));
+     const k=i/16*6;
+     report.maxBendErrorMm=Math.max(report.maxBendErrorMm,
+        1000*Math.hypot(q[0]-out[k],q[1]-out[k+1],q[2]-out[k+2]));
+    }
+   }
+  }
+ }
  return report;
 }"""
 
@@ -279,6 +316,7 @@ def run(html):
 def verify(r):
     assert r['faceDraws'] == 5**4 + 16 + 201 + 201 and r['rigidDraws'] == 4 * 5**2
     # A 5 μm tolerance is 1/20 of the asset's 0.1 mm position increment.
+    assert r['maxBendErrorMm'] < .005, r['maxBendErrorMm']
     assert r['maxNormalError'] < 1e-5, r['maxNormalError']
     assert r['maxCpuDeltaMm'] < .005, r['maxCpuDeltaMm']
     assert r['flipped'] == 0 and r['minAreaRatio'] > 0

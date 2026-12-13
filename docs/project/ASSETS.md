@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Prendas en movimiento · v0.20.41
+
+`src/garment-fit.js` aplica el reparto del giro de cadera y ajusta el bajo del entallado. `src/jacket-fit.js` ajusta la cazadora derivada del residente de Higgsfield/Tripo. Se reutilizan los originales, los mapas y el esqueleto. Los GLB del jugador se exportan desde los búferes resultantes. [Procedencia y reproducción](../../assets/mercado-20261126/jugador-portatil.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md).
+
 ## Jugador y residente · v0.20.40
 
 El contorno del jugador se calcula en la malla HM08 de MakeHuman, con la piel Aksel de Mindfront. Los dos GLB del jugador se generan a partir de los mismos búferes que usa el creador. La referencia de escala, ropa urbana y luz es el residente de Higgsfield/Tripo. La luz que recibe en la calle se calcula en WebGL. Se conservan los originales, los mapas, las UV y las 49 articulaciones. [Procedencia y reproducción](../../assets/mercado-20261126/jugador-portatil.md) · [Vistas de estudio](../../qa/player-studio-v02040/README.md).

@@ -1,3 +1,9 @@
+# Ajuste de las prendas · v0.20.41
+
+La prueba de costura central en Blender incluye las dos posturas que fallaban, 16 fases de carrera y diez pasos hacia el asiento. Pasan las 384 muestras directas de los dos cortes y el barrido de 12.864 casos en los 201 niveles de complexión. En Node se comprueban la posición de la cinturilla, el cierre, las uniones y el cruce de manga con costado en el urbano. En WebGL se leen los cinco búferes modificados y se compara la deformación de cadera con la referencia de CPU. Las capturas representan posturas preparadas con cámara controlada.
+
+[Ajuste de las prendas](../../specs/017-ajuste-prendas/README.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md).
+
 # Coherencia del jugador y el residente · v0.20.40
 
 [Retratos y extremos en WebGL](../../qa/player-range-v02040/README.md) · [Contactos y GLB en Blender](../../qa/player-studio-v02040/README.md) · [Medidas, alcance y comandos](../../specs/016-coherencia-jugador/README.md).

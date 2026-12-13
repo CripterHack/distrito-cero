@@ -1,3 +1,11 @@
+# v0.20.41 · Ajuste del vestuario del jugador
+
+En las pruebas de carrera y asiento, la costura central de ambos pantalones sigue el giro de la cadera sin cruzarse. La chaqueta entallada se apoya sobre la cinturilla y la cazadora urbana deja más espacio a los brazos. Al sentarse todavía se solapan la manga y el costado en algunas complexiones. [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto. Se mantiene la personalización de las partidas.
+
+[Ajuste de las prendas](../../specs/017-ajuste-prendas/README.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md)
+
+## Registro anterior
+
 # v0.20.40 · El jugador y el residente del Mercado
 
 La prioridad de [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) es que las proporciones, el pelo, el vestuario y la luz se mantengan coherentes al combinar los controles. El rostro del jugador se ajusta por zonas y conserva los puntos de apoyo del pelo y los ojos. La piel de ambos personajes usa el mismo cálculo de luz directa. Las identidades, prendas y tonos siguen disponibles en las partidas existentes.
