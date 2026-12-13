@@ -48,7 +48,7 @@ El control de Blender busca intersecciones entre triángulos de la cabeza que no
 
 El ensayo de la superficie en reposo usa los valores −1, −0,5, 0, 0,5 y 1 en cuatro controles. Se combina la forma de la cara con la complexión, el grosor del cuello y su longitud. Para cada combinación se comprueba que cada triángulo conserva área positiva y que su normal geométrica sigue en el mismo hemisferio que la de partida.
 
-En las 625 combinaciones de v0.20.40, los 9.672 triángulos conservan entre el 26,1 % y el 206,7 % de su área original. El coseno mínimo entre las normales de partida y las ajustadas es 0,662. No se detectaron cruces ni inversiones.
+En las 625 combinaciones de v0.20.40, los 9.672 triángulos conservan entre el 26,1 % y el 221,4 % de su área original. El coseno mínimo entre las normales de partida y las ajustadas es 0,657. No se detectaron cruces ni inversiones.
 
 Para medir el efecto de los huesos se repiten las [cinco poses de cuello](../../tests/crowd-seam-continuity.test.cjs) con la cabeza de máxima resolución. Se combinan el reposo, los giros y las inclinaciones con Nómada, Aurora, el perfil neutro y las 16 configuraciones extremas de esos cuatro controles. Se evalúa la pose del juego en CPU con cuaterniones duales en el instante de un segundo. Se comprueban además los dos límites de entrada de cada eje por separado, con giro, flexión o inclinación lateral.
 

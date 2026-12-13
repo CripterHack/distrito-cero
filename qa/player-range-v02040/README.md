@@ -29,10 +29,10 @@ Para cada píxel se resta el mínimo al máximo de cada canal RGB en las nueve m
 | Ojo izquierdo de la imagen | 188 | 0 |
 | Ojo derecho de la imagen | 133 | 0 |
 | Nacimiento del pelo | 0 | 0 |
-| Nariz | 1.087 | 2.164 |
-| Boca y mandíbula | 12.711 | 20.547 |
+| Nariz | 1.087 | 2.163 |
+| Boca y mandíbula | 12.711 | 19.986 |
 
-En v0.20.40 los recortes de ambos ojos y del nacimiento del pelo coinciden píxel a píxel en las nueve posiciones. El cambio de cara sigue siendo visible en los ocho pasos sucesivos. En el recorte de 320 × 288 varían entre 682 y 4.054 píxeles por paso por encima del umbral. La variación es menor cerca de los topes del control.
+En v0.20.40 los recortes de ambos ojos y del nacimiento del pelo coinciden píxel a píxel en las nueve posiciones. El cambio de cara sigue siendo visible en los ocho pasos sucesivos. En el recorte de 320 × 288, entre 724 y 4.137 píxeles superan el umbral en cada paso. La variación es menor cerca de los topes del control.
 
 Al comparar solo los extremos de la secuencia, el recuento conjunto de los ojos baja de 273 a 0. Esta comparación figura en `details` del registro. La tabla usa `spread` para detectar también los cambios que se deshacen antes de llegar al otro extremo.
 

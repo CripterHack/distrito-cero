@@ -311,61 +311,61 @@
     },
     {
       "version": "0.20.40",
-      "htmlSha256": "ba4ab9f472c41a832b5ddc77fa83f60d17b1bf64ddb15de1a1b99ba149dd9a7e",
+      "htmlSha256": "bff802cfcf3815670ba8c6d5545ba14a4ff3e784523a025b98d650f527811964",
       "eyeToCheek": {
         "nomada": {
-          "left": 0.23271,
-          "right": 0.33425
+          "left": 0.23276,
+          "right": 0.33426
         },
         "residente": {
           "left": 0.1677,
           "right": 0.14976
         },
         "aurora": {
-          "left": 0.26561,
+          "left": 0.26572,
           "right": 0.3246
         }
       },
       "stepDifferences": [
         {
-          "meanRgb": 0.43322,
-          "maxRgb": 47,
-          "pixelsOver8": 682
+          "meanRgb": 0.43645,
+          "maxRgb": 54,
+          "pixelsOver8": 724
         },
         {
-          "meanRgb": 0.771,
-          "maxRgb": 76,
-          "pixelsOver8": 2062
+          "meanRgb": 0.77607,
+          "maxRgb": 73,
+          "pixelsOver8": 2153
         },
         {
-          "meanRgb": 0.99541,
-          "maxRgb": 97,
-          "pixelsOver8": 3256
+          "meanRgb": 0.99465,
+          "maxRgb": 98,
+          "pixelsOver8": 3443
         },
         {
-          "meanRgb": 1.1299,
-          "maxRgb": 96,
-          "pixelsOver8": 4001
+          "meanRgb": 1.1001,
+          "maxRgb": 88,
+          "pixelsOver8": 4136
         },
         {
-          "meanRgb": 1.19511,
-          "maxRgb": 105,
-          "pixelsOver8": 4054
+          "meanRgb": 1.15347,
+          "maxRgb": 99,
+          "pixelsOver8": 4137
         },
         {
-          "meanRgb": 1.17228,
-          "maxRgb": 109,
-          "pixelsOver8": 3401
+          "meanRgb": 1.11658,
+          "maxRgb": 108,
+          "pixelsOver8": 3416
         },
         {
-          "meanRgb": 0.9568,
-          "maxRgb": 105,
-          "pixelsOver8": 2124
+          "meanRgb": 0.91569,
+          "maxRgb": 101,
+          "pixelsOver8": 2115
         },
         {
-          "meanRgb": 0.53158,
-          "maxRgb": 83,
-          "pixelsOver8": 906
+          "meanRgb": 0.52371,
+          "maxRgb": 86,
+          "pixelsOver8": 921
         }
       ],
       "fringe": {
@@ -405,9 +405,9 @@
         }
       },
       "fullRange": {
-        "meanRgb": 5.25153,
-        "maxRgb": 125,
-        "pixelsOver8": 24410
+        "meanRgb": 4.95714,
+        "maxRgb": 120,
+        "pixelsOver8": 23739
       },
       "spread": {
         "leftEye": {
@@ -423,12 +423,12 @@
           "pixelsOver8": 0
         },
         "mouthAndJaw": {
-          "maxRgb": 117,
-          "pixelsOver8": 20547
+          "maxRgb": 116,
+          "pixelsOver8": 19986
         },
         "nose": {
           "maxRgb": 89,
-          "pixelsOver8": 2164
+          "pixelsOver8": 2163
         }
       },
       "details": {
@@ -448,12 +448,12 @@
           "pixelsOver8": 0
         },
         "mouthAndJaw": {
-          "meanRgb": 10.95436,
-          "maxRgb": 117,
-          "pixelsOver8": 18539
+          "meanRgb": 10.15114,
+          "maxRgb": 116,
+          "pixelsOver8": 17847
         },
         "nose": {
-          "meanRgb": 8.04083,
+          "meanRgb": 8.03978,
           "maxRgb": 89,
           "pixelsOver8": 2024
         }
@@ -500,12 +500,12 @@
       ],
       "pngSha256": [
         "3d8bcf6e3f24feaa0b914ef8a9d0e5f569d918bfcf7f5d7fe0ea75ea83a05130",
-        "74deb690061dc9c7a3f361ec66537fafdbd450a453462c21dbbfb26f5196c87f"
+        "102a4946b5b175aa0ec7e869b3a65d9423b4f6086dc21b50fd1b887e7232a19a"
       ],
       "change": {
-        "meanRgb": 7.57789,
+        "meanRgb": 7.55947,
         "maxRgb": 183,
-        "pixelsOver8": 91612
+        "pixelsOver8": 91530
       }
     },
     "nomada-threeQuarter": {
@@ -547,12 +547,12 @@
       ],
       "pngSha256": [
         "caacf0cdf161cd738b64afc11d68c58189301ccee7e35f13edebefdc7124587a",
-        "d738c04d4c198e89c85115774445c9dfeb94e8a35f7f5734f75face90470c554"
+        "68e1c2e467eff88aed20e8b45d44db093d0562d5f6090233a56522c7c7ff93e1"
       ],
       "change": {
-        "meanRgb": 7.07663,
-        "maxRgb": 138,
-        "pixelsOver8": 98338
+        "meanRgb": 7.10255,
+        "maxRgb": 157,
+        "pixelsOver8": 98326
       }
     },
     "nomada-profile": {
@@ -594,12 +594,12 @@
       ],
       "pngSha256": [
         "8aaa79515a04d9167c4f6773a88cccace5dbe5d58cbbfb0ae23d14058304e794",
-        "e1d3ba1113d9a5c21a5cb89d7a9fcada3b5a566679dabe263721190917570b1b"
+        "0f8148e8f3e81f955e50f51ad9c095dcc571d75133306147e8f9e566caf49d32"
       ],
       "change": {
-        "meanRgb": 6.57325,
+        "meanRgb": 6.59076,
         "maxRgb": 104,
-        "pixelsOver8": 91591
+        "pixelsOver8": 91592
       }
     },
     "aurora-front": {
@@ -641,12 +641,12 @@
       ],
       "pngSha256": [
         "63502e5b0e69a232cbf05f76740e5af61b0d36bf4ba115d968e483cb525b6e22",
-        "e2512833dd70554a4f4bfe8afdd01b22c4ec9db7c1858b686f560f1f86e5d3cb"
+        "efe2c727a3caa5a008e76f49ba2032b56b7925191151814b88be6b52d73fec1a"
       ],
       "change": {
-        "meanRgb": 7.90014,
+        "meanRgb": 7.89431,
         "maxRgb": 123,
-        "pixelsOver8": 93387
+        "pixelsOver8": 93342
       }
     },
     "aurora-threeQuarter": {
@@ -688,12 +688,12 @@
       ],
       "pngSha256": [
         "5fae56f38523c9d8a6aeb01607712ecc0c7d40b890088499797b7f120dae3725",
-        "2b7a4ad756f81d11b861ffe3f4667fa968b6ab5318bb2c9f2293b3873ac570f2"
+        "62cc25d7564bfde23205a3c2dc3601e676d4fa98d774e1d4ab947e3c9f7ce8fc"
       ],
       "change": {
-        "meanRgb": 8.25226,
-        "maxRgb": 178,
-        "pixelsOver8": 100308
+        "meanRgb": 8.28272,
+        "maxRgb": 180,
+        "pixelsOver8": 100305
       }
     },
     "aurora-profile": {
@@ -735,12 +735,12 @@
       ],
       "pngSha256": [
         "9d0d36a1ba3f2228b4134f123dcdf70f7ac603d41da4d3546cd77b04f5f1a2ab",
-        "4627bd8e03640d541de460528a7b88d779f7d8da50866475d54684fbf8aa50fd"
+        "de9b5429ccf5da82b4c4688e95fa64ead4145bd8f3cb6e928548e4d2d97392d3"
       ],
       "change": {
-        "meanRgb": 8.38713,
+        "meanRgb": 8.40165,
         "maxRgb": 189,
-        "pixelsOver8": 100608
+        "pixelsOver8": 100609
       }
     },
     "residente-front": {
@@ -923,12 +923,12 @@
       ],
       "pngSha256": [
         "889697f778480f66b2932d3d193dcc98f175abb08d127f6aa27f829a29230449",
-        "653cc8d13c8f02f1af6a3fd885bddb465cb0be7baaebb5e100aaea2eddb21c8b"
+        "809481c69404494aad9b99d25554ab72f3255a795a44a5da2fdfc570422ccf58"
       ],
       "change": {
-        "meanRgb": 7.71779,
+        "meanRgb": 7.71071,
         "maxRgb": 182,
-        "pixelsOver8": 90647
+        "pixelsOver8": 90586
       }
     },
     "forma-1": {
@@ -970,12 +970,12 @@
       ],
       "pngSha256": [
         "3fdee29a29710803b0ec745cdac52bcd48476cb192a316c5f1124a1f421b9172",
-        "352fb2f20ca81f4c92fb76675b2a5bb37926376881859387fc8c2e84b782ed96"
+        "48b61a4eadbc93a3b28decd500eab7a670ebba971a8084d9a9ced6b2b4dcad8e"
       ],
       "change": {
-        "meanRgb": 7.67269,
+        "meanRgb": 7.66515,
         "maxRgb": 181,
-        "pixelsOver8": 90865
+        "pixelsOver8": 90803
       }
     },
     "forma-2": {
@@ -1017,12 +1017,12 @@
       ],
       "pngSha256": [
         "deb40ff3922f332ea35f0bc99db5bdeaa3eb575e16ca916a1137b9c7c4ab2f20",
-        "0abab9d9b7d866319fa63b0520348151fc4ba15f6e87119870a9173aac2a150c"
+        "f4ef7adf939437534546d445d0885116710d9650b9023855d3fa4f2818c95c2f"
       ],
       "change": {
-        "meanRgb": 7.61702,
+        "meanRgb": 7.60583,
         "maxRgb": 181,
-        "pixelsOver8": 91177
+        "pixelsOver8": 91106
       }
     },
     "forma-3": {
@@ -1064,12 +1064,12 @@
       ],
       "pngSha256": [
         "e203d8ac29bc2af6a08bf254df2f7fe54c6ae46b4078b052f993d03140764591",
-        "e2e81df245370a231326f7ce6274c83225e3a6c0b7c64207a39359aee56e7e02"
+        "d942b1fe23200a03710e041d6af4e030106a593e5e055c161afd62da63c10064"
       ],
       "change": {
-        "meanRgb": 7.57976,
+        "meanRgb": 7.56141,
         "maxRgb": 183,
-        "pixelsOver8": 91601
+        "pixelsOver8": 91520
       }
     },
     "forma-4": {
@@ -1111,12 +1111,12 @@
       ],
       "pngSha256": [
         "581b5fd078786752451b938f2c72cb8bebe188aa94ed79c926717dcbdde77f42",
-        "5d4ef027dec0ed54b3fe4ed7eb1fde6418255bcc689663a1f484eb2f26d36514"
+        "059faeb90d52396a15861ca8c4c6d56caf277c8608fad5a354d3e16f242efc16"
       ],
       "change": {
-        "meanRgb": 7.53743,
+        "meanRgb": 7.50945,
         "maxRgb": 182,
-        "pixelsOver8": 91931
+        "pixelsOver8": 91847
       }
     },
     "forma-5": {
@@ -1158,12 +1158,12 @@
       ],
       "pngSha256": [
         "05345b552cb0242fec60ec8807385e96d9cf58bcaef062c7cf2026647f14d8e6",
-        "2ff3681e4821e3c97012af38198acb16396fa11f97c68d4b1e97eb44a6acedb0"
+        "6c5ff5e8475d39547be875c56f12ab3845917ddeb33c8e6580d0eb096ce8f0dd"
       ],
       "change": {
-        "meanRgb": 7.53186,
+        "meanRgb": 7.50516,
         "maxRgb": 183,
-        "pixelsOver8": 92297
+        "pixelsOver8": 92246
       }
     },
     "forma-6": {
@@ -1205,12 +1205,12 @@
       ],
       "pngSha256": [
         "0d1a8609483b3b46cfd966c0a3e9824f4a0953c65a2553aa35e8fd0897570434",
-        "bdcc66e6e608badcb142b24c7de3b072ad1ec4068a3bfd05e9cf1e1d2cd9fb88"
+        "796a115256b4255a3f64ddc0f1ebf73750ba6ae9a5d07dca2eb81ae5abab0431"
       ],
       "change": {
-        "meanRgb": 7.53177,
+        "meanRgb": 7.51136,
         "maxRgb": 181,
-        "pixelsOver8": 92447
+        "pixelsOver8": 92407
       }
     },
     "forma-7": {
@@ -1252,12 +1252,12 @@
       ],
       "pngSha256": [
         "4bc54fff475bda58dd077e3175a146286b00aa549a8e30119ef3c85f5c802615",
-        "a4c8f18f3e8665c6368b8822f8b25b0b21efffb88ee256fe7d7860e2e77882ce"
+        "c22185e657db187e1af07e664fcc27365ce9cbb968a27365bffb6d4b066f898d"
       ],
       "change": {
-        "meanRgb": 7.54697,
+        "meanRgb": 7.53132,
         "maxRgb": 182,
-        "pixelsOver8": 92791
+        "pixelsOver8": 92753
       }
     },
     "forma-8": {
@@ -1299,12 +1299,12 @@
       ],
       "pngSha256": [
         "f9ca3e3e68cc1404c7aac7b130f209de867f55b9bcc13ed6e1719da9a0e55331",
-        "0a772340997c42e41458bd57eb13bfcf68fe5b7d80c74b8e764cc5df87e05296"
+        "f3d149ca47ba4b8f933a9d04f6a6cf8d496e7d329a506aeaae1129ef82e7eb94"
       ],
       "change": {
-        "meanRgb": 7.56711,
+        "meanRgb": 7.55665,
         "maxRgb": 181,
-        "pixelsOver8": 93185
+        "pixelsOver8": 93184
       }
     },
     "ebano-0-front": {
@@ -1346,12 +1346,12 @@
       ],
       "pngSha256": [
         "daa185497f27c1f935886aabca374718e39976981839f8c54968badbbad6ca2c",
-        "bfe94987f39310ee165bba1b27c2cc0d4f738f404beb0c73566d2576fd7815b3"
+        "ee98c9b8d26e5c4f3ef03cb644d502a7464fb479158e80684afede3020442bb4"
       ],
       "change": {
-        "meanRgb": 2.33648,
+        "meanRgb": 2.34067,
         "maxRgb": 195,
-        "pixelsOver8": 45228
+        "pixelsOver8": 45241
       }
     },
     "ebano-0-profile": {
@@ -1393,12 +1393,12 @@
       ],
       "pngSha256": [
         "254b5c7a55c7aa7ed0f3855022c87de10cdd3f717195000b770f4156e4400ca1",
-        "826e1a0c721c4bedc7121cec680e55f91858673cf8638ade5ed02b5def615527"
+        "3346bbd52bbba6d58a2328bc5fe621d2133ff505b5fd4a7c39538f30308cef0b"
       ],
       "change": {
-        "meanRgb": 0.92533,
+        "meanRgb": 0.93397,
         "maxRgb": 124,
-        "pixelsOver8": 9436
+        "pixelsOver8": 9462
       }
     },
     "ebano-0-rasante": {
@@ -1440,12 +1440,12 @@
       ],
       "pngSha256": [
         "7482b622aca2019b23a6f8b3180f3eec055341774bae5d402345bf5da9287560",
-        "349125327759a915875a4de73bbd1754e769e6a30db12b4ee002c4f12d164d48"
+        "dfaaaaa67795d3dab7a616a3cf1f0cb82d2c463e17714c0d5ce32cc108c1d17b"
       ],
       "change": {
-        "meanRgb": 2.85787,
+        "meanRgb": 2.8793,
         "maxRgb": 125,
-        "pixelsOver8": 75017
+        "pixelsOver8": 74547
       }
     },
     "ebano-0-noche": {
@@ -1487,12 +1487,12 @@
       ],
       "pngSha256": [
         "99ab089dbeb5b81f4b831169ad083ee8613125a671bfdc3b78aa0684cb6fc2af",
-        "edd75949353f14ba9efd744eb22475bc3ec89903c553da4500417e081966ceb6"
+        "a6e30879737c88dbfcb026e0c4eb96b92bb38f62b4a97cea353a8a9ef567e98d"
       ],
       "change": {
-        "meanRgb": 2.14757,
+        "meanRgb": 2.15012,
         "maxRgb": 192,
-        "pixelsOver8": 41021
+        "pixelsOver8": 41014
       }
     },
     "ebano-2-front": {
@@ -1534,12 +1534,12 @@
       ],
       "pngSha256": [
         "53bc12755dd508000de8b17790b1b682ddfd108615cca71795f8282b3d1c0778",
-        "4145eb0ee177b045a004be82c14f5e2d28278edba64784b03dd2ced66b9d94c9"
+        "7b539b838da2cfe579658071d29a646be721b205524ab18e51958fc981ae8716"
       ],
       "change": {
-        "meanRgb": 2.41207,
+        "meanRgb": 2.45373,
         "maxRgb": 195,
-        "pixelsOver8": 46752
+        "pixelsOver8": 46530
       }
     },
     "ebano-2-profile": {
@@ -1581,12 +1581,12 @@
       ],
       "pngSha256": [
         "1070f85f37bd748f2ca6d62077ebf6116691ebd9dd0b2284f9502abf242bf460",
-        "e0a16c2b6c1150bd4875f0b0d495d279d69c89f953d952849ccc7afdf7d887c8"
+        "63e36a4cd5e534f4733a5fb0d33060e9233c460181aca2c6e149f9c688941ade"
       ],
       "change": {
-        "meanRgb": 1.05472,
+        "meanRgb": 1.04333,
         "maxRgb": 130,
-        "pixelsOver8": 12568
+        "pixelsOver8": 12419
       }
     },
     "ebano-2-rasante": {
@@ -1628,12 +1628,12 @@
       ],
       "pngSha256": [
         "9dd382b0059624ba4fa2db4a9e9ecfeefc2f64a4e3a4c1f9d1dee9ac8c7edf86",
-        "6aa57489e76fcaf183ec7c5a77a45ff3619fb408dfea05da31795fd0dfe7985f"
+        "345ba5ee854692f33322953df46603931fe5670ab3f2bfa0dc65efaa17ce5136"
       ],
       "change": {
-        "meanRgb": 2.7781,
-        "maxRgb": 127,
-        "pixelsOver8": 71101
+        "meanRgb": 2.75374,
+        "maxRgb": 125,
+        "pixelsOver8": 70962
       }
     },
     "ebano-2-noche": {
@@ -1675,12 +1675,12 @@
       ],
       "pngSha256": [
         "0b619a954016436554aa0677811be8a1737d1f8e8ea0456c6607c1a821bbb2ff",
-        "7196f5ef0ba7f6ee9c083372a310194a292623afd703f9597588e54220beba8c"
+        "7d8220a0e39b4c8064d054e3a1f7419f9d40ecffd3817e80d1bd3efe4a5034e8"
       ],
       "change": {
-        "meanRgb": 2.18726,
+        "meanRgb": 2.22428,
         "maxRgb": 190,
-        "pixelsOver8": 41376
+        "pixelsOver8": 41281
       }
     },
     "marfil-0-front": {
@@ -1722,12 +1722,12 @@
       ],
       "pngSha256": [
         "664f0c42d487067a4c3249df2bf6538c3ec1a643f47c0f6dfefc125c0f1c5fee",
-        "0cf24055040242ddf9c41cfe7d0a0c4a54031a821f038e3913de3ef0503d44e9"
+        "896360b0e1543d1dcb7716bcb30fc5a8bb35226304bff72a4493d220b3c89ba6"
       ],
       "change": {
-        "meanRgb": 7.98555,
+        "meanRgb": 7.9809,
         "maxRgb": 201,
-        "pixelsOver8": 94157
+        "pixelsOver8": 94104
       }
     },
     "marfil-0-profile": {
@@ -1769,12 +1769,12 @@
       ],
       "pngSha256": [
         "60c0e1a56dd3fecf503ee291866c38f9f90ac015728e880070b4b02131bd243e",
-        "9bf2ce8faf04f3acee44816883d867be2c2945398a201d37a9ddf98022c4d651"
+        "6d1708c2cc124773779482c8a659f186ca84c1e3739df42a705d57df04f02111"
       ],
       "change": {
-        "meanRgb": 7.7506,
+        "meanRgb": 7.76343,
         "maxRgb": 201,
-        "pixelsOver8": 89005
+        "pixelsOver8": 89007
       }
     },
     "marfil-0-rasante": {
@@ -1816,12 +1816,12 @@
       ],
       "pngSha256": [
         "cc3afa813057a02a845a10216a15f523b983ed348f6b65a3b74e061f50df1483",
-        "086eaf2910eeb32ee43c897148504c74e013e9e340670f42c05e05dbcf885d1e"
+        "c9d1ab4171040d43dfc6cbe1f7986e003b6f0ea5e98d637eb3e31b19ff8d94ec"
       ],
       "change": {
-        "meanRgb": 6.8377,
+        "meanRgb": 6.83181,
         "maxRgb": 176,
-        "pixelsOver8": 100371
+        "pixelsOver8": 100359
       }
     },
     "marfil-0-noche": {
@@ -1863,12 +1863,12 @@
       ],
       "pngSha256": [
         "7edb46e0c48e497cd41361923a77ba362ae317e01a832fc516e207ebfe748480",
-        "dc7620349374c9b18bbaea5776ea204f16759d70a8c7e4d2173b99ddfcd5ff68"
+        "8878332efae9c94e0bd0042ba6f00e38e273376b3e18a7e4ba62ff9fee690024"
       ],
       "change": {
-        "meanRgb": 8.14998,
+        "meanRgb": 8.14784,
         "maxRgb": 192,
-        "pixelsOver8": 93614
+        "pixelsOver8": 93564
       }
     },
     "marfil-2-front": {
@@ -1910,12 +1910,12 @@
       ],
       "pngSha256": [
         "b33f49698df01df323986f90039e2c22dd1869489336b242703d0728a0dd6690",
-        "2cc5ed3b3906b385c8779caadc524f9639731b9866d9dd1e3e3155256fe8e1cb"
+        "7c879a7da050eab2df96f8a183b5791a5bab936ffefdcdea505ffea209745c4e"
       ],
       "change": {
-        "meanRgb": 7.76524,
+        "meanRgb": 7.75432,
         "maxRgb": 170,
-        "pixelsOver8": 94658
+        "pixelsOver8": 94668
       }
     },
     "marfil-2-profile": {
@@ -1957,12 +1957,12 @@
       ],
       "pngSha256": [
         "32d72891973b96986306b74e921ace945f41653cf33eac5f6bc0fbc96ad4a10b",
-        "8a9501399ae8a5c981b78c9f902df5a3eaa8c79c75bf9dc5e467b3c7d7e34976"
+        "d3494e18cfcb33f96b47ff88b588d125ede97832663af32b606fec78b04901b1"
       ],
       "change": {
-        "meanRgb": 7.85629,
+        "meanRgb": 7.88643,
         "maxRgb": 195,
-        "pixelsOver8": 97232
+        "pixelsOver8": 97246
       }
     },
     "marfil-2-rasante": {
@@ -2004,12 +2004,12 @@
       ],
       "pngSha256": [
         "73c6083e162aa5b426ae849cccd547fe6ccf26a08615fa61f41ca8389b7a3ecb",
-        "476bcd9062f1dba26e4e3174c3b8786bb03d28d2a716a6908d58ef6982b3e351"
+        "8bd0b83b73414b6943024be56f16059b9ca0041c60a05fd58eafa537e83f3966"
       ],
       "change": {
-        "meanRgb": 6.99947,
+        "meanRgb": 6.96344,
         "maxRgb": 180,
-        "pixelsOver8": 100668
+        "pixelsOver8": 100534
       }
     },
     "marfil-2-noche": {
@@ -2051,12 +2051,12 @@
       ],
       "pngSha256": [
         "e3ba42db44d3de36757911ecca65dcae0a58c28fa665ebf3e0421bf51c2a8457",
-        "b1fd1c01475dc3b2de651c880ba1e50a76673ca52d79bede37b2ee648e8381a9"
+        "21e362c30327c57e56ec25a1471150cb68d21a796de39eed761d2d4d77a2fb95"
       ],
       "change": {
-        "meanRgb": 7.88806,
+        "meanRgb": 7.87721,
         "maxRgb": 154,
-        "pixelsOver8": 93630
+        "pixelsOver8": 93675
       }
     },
     "nomada-calle": {
@@ -2098,10 +2098,10 @@
       ],
       "pngSha256": [
         "925c00d9a6890b7274b2a913a4426ca6ecdf715e3dc7e7ef70ca196745d1702c",
-        "26d1eb56dd94360ed17f31707e0e098da0b0f19b7ee9d2216895d851223fa484"
+        "599392a62720973609988c9f7a168d8e4f5049de8ec5a06d5021974f56892c16"
       ],
       "change": {
-        "meanRgb": 0.21207,
+        "meanRgb": 0.21184,
         "maxRgb": 131,
         "pixelsOver8": 4849
       }
@@ -2145,12 +2145,12 @@
       ],
       "pngSha256": [
         "529886a66e3e6334fe83d0180a54d3728aaa6f8e2c8839bf4f4bcde052f610bd",
-        "c3e74115b1d8999ea6ffd8fcca20c74ebd9e83802973972136e640cc852e9461"
+        "208569fc4ff385b1381b8cbfe0527ff0501837d5dfbb9ded7fd0dcd369463cea"
       ],
       "change": {
-        "meanRgb": 0.19009,
+        "meanRgb": 0.18984,
         "maxRgb": 90,
-        "pixelsOver8": 4267
+        "pixelsOver8": 4266
       }
     }
   }

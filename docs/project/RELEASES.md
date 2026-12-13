@@ -14,7 +14,7 @@ Para soporte, solicita la versión y el identificador que muestra Pausa. Recarga
 
 ## Contorno del jugador y luz del reparto v0.20.40
 
-La entrega del 13 de diciembre de 2026 ocupa 13.597.452 bytes, 4.800 más que la anterior. SHA-256 del HTML `ba4ab9f472c41a832b5ddc77fa83f60d17b1bf64ddb15de1a1b99ba149dd9a7e`. Se conservan el esquema de guardado y los trece controles de aspecto. Los modelos editables de Nómada y Aurora se regeneran con el juego de esta versión. [Comparación y criterios](../../specs/016-coherencia-jugador/README.md) · [Guía del creador](../v020/GUIA.md).
+La entrega del 13 de diciembre de 2026 ocupa 13.597.452 bytes, 4.800 más que la anterior. SHA-256 del HTML `bff802cfcf3815670ba8c6d5545ba14a4ff3e784523a025b98d650f527811964`. Se conservan el esquema de guardado y los trece controles de aspecto. Los modelos editables de Nómada y Aurora se regeneran con el juego de esta versión. [Comparación y criterios](../../specs/016-coherencia-jugador/README.md) · [Guía del creador](../v020/GUIA.md).
 
 ## Rostro del residente a distancia v0.20.39
 

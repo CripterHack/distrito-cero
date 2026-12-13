@@ -117,9 +117,9 @@
       }
     },
     "despues/nomada-urbano": {
-      "glbSha256": "96a99f7b2660f8ad368eb3123fa1fb50c7c35db8c5344ddc79c68daea18cfdb8",
+      "glbSha256": "9c2ad7a9de0d93911b402b1ac321ea6585d76dfde5044d7155a67e3fb9752e36",
       "glbBytes": 11479356,
-      "htmlSha256": "ba4ab9f472c41a832b5ddc77fa83f60d17b1bf64ddb15de1a1b99ba149dd9a7e",
+      "htmlSha256": "bff802cfcf3815670ba8c6d5545ba14a4ff3e784523a025b98d650f527811964",
       "appearance": {
         "version": 1,
         "outfit": 0,
@@ -144,20 +144,20 @@
       "triangles": 9672,
       "blender": "4.3.2",
       "corners": 29016,
-      "normalErrorP95": 5.85e-05,
+      "normalErrorP95": 5.86e-05,
       "normalErrorMax": 0.0040429,
       "cpuMaxErrorMM": 0.0001195,
       "cropRGBSha256": {
-        "frente-color": "9d4202097b941ac73a60321fc2799900bbdefeb92cba673dd9805104b7f7d655",
-        "frente-arcilla": "a8f427cb232aa0b08504beac4ed0ec5d598e1a025e007757b14b034ea22273a2",
-        "oblicua-color": "9fcfa245d2eb704c2f02cfae10f09d4b4582c9a94f2d36567c05e390fceb7d8a",
-        "oblicua-arcilla": "be08398c296204b90e7b98fba3df57487109c5aa3ebd392f2b79b99ae694d797"
+        "frente-color": "2d3aaf91c40ebf420f3ac17beb5ad1ce2421a4d64871fdb39712508cf900dccf",
+        "frente-arcilla": "2ad2e2a56ecf06f464197a97ce682d674e12a88ae0d3fcdcf89bf7cf59e89822",
+        "oblicua-color": "eac902c96ead436c170837bcf98e3def1fdf14c5192c0db30bc2cdb0b210dad1",
+        "oblicua-arcilla": "b45049c5b593f21ce375000a54dfb3461decb4af9b7d77a55efe297410c1033c"
       }
     },
     "despues/aurora-entallado": {
-      "glbSha256": "d06f4448e4713d7205ccba2af288f3a5f60ca0c5c6e7d8959c93b6f8330afb6c",
+      "glbSha256": "aef37fc4ce1f6cb0c14193b3ff17d29343d5c0546c3b28769e8ad97d21dc49bc",
       "glbBytes": 11164176,
-      "htmlSha256": "ba4ab9f472c41a832b5ddc77fa83f60d17b1bf64ddb15de1a1b99ba149dd9a7e",
+      "htmlSha256": "bff802cfcf3815670ba8c6d5545ba14a4ff3e784523a025b98d650f527811964",
       "appearance": {
         "version": 1,
         "outfit": 1,
@@ -182,14 +182,14 @@
       "triangles": 9672,
       "blender": "4.3.2",
       "corners": 29016,
-      "normalErrorP95": 5.87e-05,
+      "normalErrorP95": 5.85e-05,
       "normalErrorMax": 0.0034984,
       "cpuMaxErrorMM": 0.0001201,
       "cropRGBSha256": {
-        "frente-color": "4c19471d3382b715685f3a24bb117fd9e7de92eca42491fae44681658c57af3b",
-        "frente-arcilla": "6f6b402bed8fa7599554c50ee84b557b2056e6addb9c3f4725eb89a5439bb755",
-        "oblicua-color": "2bf19f392ef779e84fe6c529ff2315819989a8e02e2a5c2bfc2406686df879d0",
-        "oblicua-arcilla": "2a4ee9ee8d114e5ebc79b3b3422086ffe25036016570de8e17f788c9975629ab"
+        "frente-color": "5b1fef9d6853fcdad004909ec33e85cbee7a340efd3f1fc3ce568d2f0380bb5b",
+        "frente-arcilla": "11d07b17efb1ac18f3cc5ca70520af301b13e4575e439f77ca204955796cdd67",
+        "oblicua-color": "b6886cc4cd424b76617719fdda884d1b2d4a2a5cc4d28052415dbb6b77d1f79a",
+        "oblicua-arcilla": "501875984597ca9c2c8007031efe6d8793e55c2220fff5efcb2a238261e2d4f7"
       }
     },
     "antes/residente": {
@@ -252,10 +252,10 @@
       "vertices": 8021,
       "medianMM": 0.0,
       "p95MM": 2.38354,
-      "maxMM": 3.15094,
+      "maxMM": 3.14694,
       "belowOneMM": 6691,
       "axisMaxMM": [
-        3.01592,
+        3.0123,
         1.36673,
         1.85674
       ]
@@ -264,10 +264,10 @@
       "vertices": 4660,
       "medianMM": 0.0,
       "p95MM": 2.54747,
-      "maxMM": 3.01096,
+      "maxMM": 3.00672,
       "belowOneMM": 3376,
       "axisMaxMM": [
-        2.86401,
+        2.86011,
         1.36673,
         1.85674
       ]
@@ -276,10 +276,10 @@
       "vertices": 4863,
       "medianMM": 0.0,
       "p95MM": 2.33801,
-      "maxMM": 3.15094,
+      "maxMM": 3.14694,
       "belowOneMM": 4088,
       "axisMaxMM": [
-        3.01592,
+        3.0123,
         1.36673,
         1.85674
       ]
@@ -294,7 +294,7 @@
       ],
       "corner": 20934,
       "antes": 1.63031,
-      "despues": 3.15094
+      "despues": 3.14694
     },
     "cheek": {
       "sourceMM": [

@@ -119,8 +119,8 @@
   ],
   "crossings": 0,
   "minAreaRatio": 0.261363,
-  "maxAreaRatio": 2.066998,
-  "minNormalCosine": 0.66194,
+  "maxAreaRatio": 2.214474,
+  "minNormalCosine": 0.657291,
   "headPoses": {
     "poses": [
       {},

@@ -17,7 +17,7 @@ Reproducir las discontinuidades con la cabeza y las dos prendas de producción. 
 
 [Retratos, extremos y recorrido del control en WebGL](../../qa/player-range-v02040/README.md) · [Perfiles en Blender y prueba de contactos](../../qa/player-studio-v02040/README.md) · [Mediciones de los controles](controles.json).
 
-El civil del Mercado, generado con Higgsfield/Tripo, da la referencia de luz y vestuario. El jugador conserva su base HM08 con piel Aksel y su propio esqueleto de 49 huesos. Para que cada identidad conserve su expresión, el control de cara actúa en ocho regiones superpuestas y simétricas. La transición del cuello, los ángulos mandibulares, el mentón, los pómulos, la boca y la nariz comparten una tabla en milímetros en [appearance.js](../../src/appearance.js). El [shader](../../src/renderer.js) usa esa tabla para desplazar la superficie y ajustar las normales con las derivadas del desplazamiento. El recorrido es monótono y suaviza los extremos. La forma neutra incluye la transición entre la mandíbula y el cuello.
+El civil del Mercado, generado con Higgsfield/Tripo, da la referencia de luz y vestuario. El jugador conserva su base HM08 con piel Aksel y su propio esqueleto de 49 huesos. Para que cada identidad conserve su expresión, el control de cara actúa en ocho regiones superpuestas y simétricas. La transición del cuello, los ángulos mandibulares, el mentón, los pómulos, la boca y la nariz comparten una tabla en milímetros en [appearance.js](../../src/appearance.js). El [shader](../../src/renderer.js) usa esa tabla para desplazar la superficie y ajustar las normales con las derivadas del desplazamiento. El recorrido es monótono y suaviza los extremos. La forma neutra incluye la transición entre la mandíbula y el cuello. Una primera versión añadía anchura en la mandíbula aun con el control a cero. En una pose con la longitud de cuello al máximo rebasó en 0,123 mm el límite de contacto de 2 mm. Se retiró ese desplazamiento inicial sin recortar el recorrido del control ni cambiar el umbral de la prueba.
 
 Se movieron cinco puntos entre 0,1 y 0,6 mm en la malla de alta resolución. Las 30 copias de las esquinas afectadas conservan UV, índices de hueso y pesos. Se mantiene el activo original. Las guías cortas de Degradado alto y Undercut asimétrico terminan dentro del nacimiento del pelo en los tres niveles de detalle. El flequillo largo tiene su propio recorrido.
 
@@ -29,7 +29,7 @@ La piel expuesta comparte un reflejo especular más bajo y luz difusa más cáli
 | --- | ---: | ---: |
 | Mayor desplazamiento del borde del párpado al cambiar sólo la cara | 0,856 mm | 0 mm |
 | Mayor desplazamiento de la coronilla con ese mismo cambio | 0,104 mm | 0 mm |
-| Anchura de la banda mandibular de −100 a +100 | 107,51 a 124,89 mm | 106,66 a 129,86 mm |
+| Anchura de la banda mandibular de −100 a +100 | 107,51 a 124,89 mm | 103,80 a 127,00 mm |
 | Coordenada Z de la punta de la nariz en ese recorrido | 134,10 a 136,98 mm | 131,60 a 139,45 mm |
 | Poses de cabeza con algún cruce entre triángulos no adyacentes | 178 de 209 | 0 de 209 |
 
@@ -45,7 +45,7 @@ Las anchuras se toman entre los puntos laterales de la banda Y de 1,57 a 1,60 m,
 
 Para cada región se usa el peso `max(0, 1 − |q|²)²` en coordenadas normalizadas. La norma de su segunda derivada está acotada por 8 dentro del soporte y la pendiente llega a cero en el borde. La interpolación de cada coordenada incluye el error de curvatura, proporcional al cuadrado de la longitud del intervalo. El acortamiento cervical conserva el orden en Y. Para una cara y una escala fijas, el área orientada depende linealmente del descenso, de modo que basta comprobar los dos extremos de longitud de cuello.
 
-Se subdividen los intervalos hasta obtener una cota inferior positiva o fallar por profundidad. En esta versión se revisaron 459.028 cajas con profundidad máxima 15. El alcance es la orientación de la cabeza estática en CPU. La precisión del shader, los contactos entre triángulos no contiguos, la animación y el aspecto humano requieren pruebas independientes.
+Se subdividen los intervalos hasta obtener una cota inferior positiva o fallar por profundidad. En esta versión se revisaron 349.098 cajas con profundidad máxima 15. El alcance es la orientación de la cabeza estática en CPU. La precisión del shader, los contactos entre triángulos no contiguos, la animación y el aspecto humano requieren pruebas independientes.
 
 ### Costura de los vaqueros
 
