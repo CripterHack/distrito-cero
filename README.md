@@ -1,6 +1,6 @@
 # Distrito Cero
 
-Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.39 · Barrio del Mercado (`0.20.39`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
+Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.40 · Barrio del Mercado (`0.20.40`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
 
 El proyecto es un prototipo integrado en desarrollo. La dirección artística busca realismo, pero **no se presenta como un juego AAA terminado ni como fotorrealista**.
 
@@ -18,6 +18,8 @@ Abrir `http://127.0.0.1:8080`. También se puede abrir `index.html` directamente
 No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 son los objetivos del entorno de integración continua. Las dependencias de `requirements-dev.txt` son exclusivamente de autoría y pruebas.
 
 ## Estado jugable
+
+En v0.20.40 puedes ajustar el contorno de la cara sin mover los párpados ni la raíz del pelo. Observa de perfil cómo cambian la nariz, la mandíbula y el mentón. [Comparación con el residente](qa/player-range-v02040/README.md) · [Modelos para Blender](assets/mercado-20261126/jugador-portatil.md) · [Guía del creador](docs/v020/GUIA.md).
 
 En v0.20.39 el residente de la marquesina del Mercado conserva la forma de la cara al alejarte. Desde la visita de Aurora, acércate de frente para ver cómo te sigue con la mirada y parpadea. [Comparación a dos distancias](qa/market-face-lod-v02039/README.md) · [Partida de Aurora](specs/008-jugador-personalizable/partidas/aurora-entallado.json) · [Parpadeo del residente](specs/014-parpadeo-del-residente/README.md).
 

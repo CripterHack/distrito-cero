@@ -1,0 +1,255 @@
+{
+  "levels": {
+    "build": [
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1
+    ],
+    "neck": [
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1
+    ],
+    "face": [
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1
+    ],
+    "neckLength": [
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1
+    ]
+  },
+  "combinations": 625,
+  "triangles": 9672,
+  "uniquePoints": 4863,
+  "originalContacts": [
+    [
+      932,
+      950
+    ],
+    [
+      932,
+      951
+    ],
+    [
+      932,
+      961
+    ],
+    [
+      4751,
+      6412
+    ]
+  ],
+  "repairs": [
+    {
+      "fromMM": [
+        -33.5,
+        1576.4,
+        33.3
+      ],
+      "toMM": [
+        -33.1,
+        1576.4,
+        32.9
+      ],
+      "corners": 7
+    },
+    {
+      "fromMM": [
+        -40.5,
+        1580.6,
+        25.3
+      ],
+      "toMM": [
+        -39.9,
+        1580.6,
+        25.3
+      ],
+      "corners": 6
+    },
+    {
+      "fromMM": [
+        33.5,
+        1576.4,
+        33.3
+      ],
+      "toMM": [
+        33.1,
+        1576.4,
+        32.9
+      ],
+      "corners": 5
+    },
+    {
+      "fromMM": [
+        24.0,
+        1594.9,
+        102.4
+      ],
+      "toMM": [
+        24.0,
+        1594.9,
+        102.5
+      ],
+      "corners": 6
+    },
+    {
+      "fromMM": [
+        50.5,
+        1501.7,
+        -56.9
+      ],
+      "toMM": [
+        50.4,
+        1501.7,
+        -56.9
+      ],
+      "corners": 6
+    }
+  ],
+  "crossings": 0,
+  "minAreaRatio": 0.261363,
+  "maxAreaRatio": 2.066998,
+  "minNormalCosine": 0.66194,
+  "headPoses": {
+    "poses": [
+      {},
+      {
+        "lookYaw": -0.7
+      },
+      {
+        "lookYaw": 0.7
+      },
+      {
+        "lookPitch": -0.35,
+        "lookRoll": 0.15
+      },
+      {
+        "lookPitch": 0.35,
+        "lookRoll": -0.15
+      }
+    ],
+    "antes": {
+      "samples": 95,
+      "withContacts": 83,
+      "maxPairs": 5,
+      "uniquePairs": [
+        [
+          904,
+          943
+        ],
+        [
+          932,
+          950
+        ],
+        [
+          932,
+          951
+        ],
+        [
+          932,
+          961
+        ],
+        [
+          4751,
+          6412
+        ],
+        [
+          4752,
+          6412
+        ],
+        [
+          8604,
+          8709
+        ]
+      ]
+    },
+    "despues": {
+      "samples": 95,
+      "withContacts": 0,
+      "maxPairs": 0,
+      "uniquePairs": []
+    }
+  },
+  "axisLimits": {
+    "poses": [
+      {
+        "lookYaw": -0.85
+      },
+      {
+        "lookYaw": 0.85
+      },
+      {
+        "lookPitch": -0.34
+      },
+      {
+        "lookPitch": 0.4
+      },
+      {
+        "lookRoll": -0.22
+      },
+      {
+        "lookRoll": 0.22
+      }
+    ],
+    "antes": {
+      "samples": 114,
+      "withContacts": 95,
+      "maxPairs": 6,
+      "uniquePairs": [
+        [
+          904,
+          943
+        ],
+        [
+          932,
+          950
+        ],
+        [
+          932,
+          951
+        ],
+        [
+          932,
+          961
+        ],
+        [
+          4751,
+          6412
+        ],
+        [
+          4752,
+          6412
+        ],
+        [
+          8604,
+          8709
+        ],
+        [
+          8810,
+          8917
+        ],
+        [
+          8915,
+          8917
+        ]
+      ]
+    },
+    "despues": {
+      "samples": 114,
+      "withContacts": 0,
+      "maxPairs": 0,
+      "uniquePairs": []
+    }
+  }
+}

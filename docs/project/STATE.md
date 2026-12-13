@@ -1,3 +1,11 @@
+# v0.20.40 · El jugador y el residente del Mercado
+
+La prioridad de [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) es que las proporciones, el pelo, el vestuario y la luz se mantengan coherentes al combinar los controles. El rostro del jugador se ajusta por zonas y conserva los puntos de apoyo del pelo y los ojos. La piel de ambos personajes usa el mismo cálculo de luz directa. Las identidades, prendas y tonos siguen disponibles en las partidas existentes.
+
+[Controles y límites de la prueba](../../specs/016-coherencia-jugador/README.md) · [En la calle](../../qa/player-range-v02040/README.md) · [Estudio en Blender](../../qa/player-studio-v02040/README.md)
+
+## Registro anterior
+
 # v0.20.39 · Rostro del residente a distancia
 
 El juego y los GLB editables comparten la cabeza del residente del Mercado en los dos niveles de detalle. Al cambiar de malla, el contorno del pelo, las mejillas y las orejas siguen la misma pose. Se conserva la diferencia de detalle en el cuerpo. [Comprobación en la calle](../../qa/market-face-lod-v02039/README.md) · [Modelos en Blender](../../qa/portable-face-lod-v02039/README.md).

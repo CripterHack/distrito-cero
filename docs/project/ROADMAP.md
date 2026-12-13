@@ -1,5 +1,9 @@
 # Plan de desarrollo hacia una calidad visual y jugable superior
 
+## Prioridad actual del reparto
+
+Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. La referencia inicial de v0.20.40 incluye los recorridos de cada control y las limitaciones que siguen visibles al flexionar la cadera. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
+
 ## Estrategia
 
 La base v0.19 tiene amplitud funcional. La siguiente etapa debe aumentar **consistencia, fiabilidad y calidad por escena**, no volver a expandir el catálogo antes de estabilizar lo existente. La meta es acercar la presentación y el comportamiento a una producción de alta calidad dentro de las restricciones del navegador. «AAA» expresa una aspiración, no un estado alcanzado, una certificación ni una promesa de presupuesto o plazo.

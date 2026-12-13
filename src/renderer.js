@@ -1,6 +1,12 @@
 'use strict';
 (function(D){
  const shopDisplay=D.ShopDisplay=Object.freeze({material:53,stripLength:5.4});
+ // Only the actor renderer supplies appearance data. Use constant calls so
+ // WebGL does not need a per-vertex table, a new texture unit or a uniform loop.
+ const faceCalls=(D.Appearance?.faceRegions||[]).map(row=>{
+  const vec=i=>'vec3('+row.slice(i,i+3).map(v=>Number.isInteger(v)?v+'.0':String(v)).join(',')+')';
+  return 'faceRegion(q,'+vec(0)+','+vec(3)+','+vec(6)+'+amount*'+vec(9)+',shift,jac);';
+ }).join('\n  ');
  const VS=`#version 300 es
  precision highp float;
  layout(location=0) in vec3 aPosition; layout(location=1) in vec3 aNormal; layout(location=2) in vec2 aUV;
@@ -38,11 +44,13 @@
   float ax=smoothstep(.17,.235,abs(p.x)),a0=smoothstep(.92,1.01,p.y),a1=smoothstep(1.40,1.45,p.y);
   float arm=ax*a0*(1.-a1),armX=shapeSlope(.17,.235,abs(p.x))*sign(p.x)*a0*(1.-a1);
   float armY=ax*(shapeSlope(.92,1.01,p.y)*(1.-a1)-a0*shapeSlope(1.40,1.45,p.y));
-  float anchor=.2637-(p.y-.885)*.072,sg=sign(p.x),center=(arm*anchor+leg*.108)*sg;
-  float centerX=armX*anchor*sg,centerY=(armY*anchor-arm*.072+ly*.108)*sg;
+  // Join both leg centres smoothly where the trouser panels share a seam.
+  float seam=smoothstep(0.,.04,abs(p.x)),seamX=shapeSlope(0.,.04,abs(p.x));
+  float anchor=.2637-(p.y-.885)*.072,sg=sign(p.x),center=(arm*anchor+leg*.108*seam)*sg;
+  float centerX=armX*anchor*sg+leg*.108*seamX,centerY=(armY*anchor-arm*.072+ly*.108*seam)*sg;
   float xs=1.+amount*(body*.14*(1.-arm)+arm*.13+leg*.13),zs=1.+amount*(body*.18+leg*.13);
   float xsX=amount*(.13-body*.14)*armX,xsY=amount*(by*.14*(1.-arm)+(.13-body*.14)*armY+ly*.13);
-  float zsY=amount*(by*.18+ly*.13),e=exp(-pow((p.y-1.10)/.12,2.));
+  float zsY=amount*(by*.18+ly*.13),waist=(p.y-1.10)/.12,e=exp(-waist*waist);
   float shift=amount*.006*body*e,shiftY=amount*.006*e*(by-body*2.*(p.y-1.10)/(.12*.12));
   vec3 colX=vec3(xs+(p.x-center)*xsX+centerX*(1.-xs),0.,0.);
   vec3 colY=vec3((p.x-center)*xsY+centerY*(1.-xs),1.,p.z*zsY+shiftY),colZ=vec3(0.,0.,zs);
@@ -64,6 +72,24 @@
   vec3 colX=vec3(scale+p.x*grad.x,0.,(p.z+.010)*grad.x),colY=vec3(p.x*grad.y,1.,(p.z+.010)*grad.y),colZ=vec3(p.x*grad.z,0.,scale+(p.z+.010)*grad.z);
   n=normalize(cross(colY,colZ)*n.x+cross(colZ,colX)*n.y+cross(colX,colY)*n.z);
   p.x*=scale;p.z=-.010+(p.z+.010)*scale;
+ }
+ // The offset and gradient use the same rest point for every feature.
+ void faceRegion(vec3 q,vec3 centre,vec3 radii,vec3 travel,inout vec3 shift,inout mat3 jac){
+  vec3 d=(q-centre)/radii;
+  float t=max(0.,1.-dot(d,d));
+  shift+=travel*(t*t);
+  jac+=outerProduct(travel,(-4.*t)*d/radii);
+ }
+ void morphPlayerFace(inout vec3 p,inout vec3 n,float face){
+  if(p.y<1.511||p.y>1.655)return;
+  float amount=face*(1.4-.4*face*face);
+  vec3 mirror=vec3(p.x<0.?-1.:1.,1.,1.);
+  vec3 q=mirror*p*1000.,shift=vec3(0.);
+  mat3 jac=mat3(1.);
+  ${faceCalls}
+  p+=mirror*shift*.001;
+  vec3 a=mirror*n;
+  n=mirror*normalize(cross(jac[1],jac[2])*a.x+cross(jac[2],jac[0])*a.y+cross(jac[0],jac[1])*a.z);
  }
  // The sampled field scales a ray out from the joint. Use its complete
  // inverse-transpose Jacobian so compressed sides receive grazing light.
@@ -188,7 +214,7 @@
    int fitMaterial=(humanMaterial==54||humanMaterial==55)?31:humanMaterial==56?32:humanMaterial;
    if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
-   if(humanMaterial==40){float jaw=exp(-pow((position.y-1.60)/.043,2.));float xs=1.+vLook.y*.075*jaw;position.x*=xs;normal.x/=xs;position.z+=exp(-pow(position.x/.019,2.)-pow((position.y-1.645)/.029,2.))*vLook.y*.002;}
+   if(humanMaterial==40)morphPlayerFace(position,normal,vLook.y);
    if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.&&aGroomMorph.x>0.){
     vec3 radial=position-vec3(0.,1.68,-.012);
     float radius=length(radial),travel=vTraits.y*.014*aGroomMorph.x;
@@ -331,14 +357,13 @@
   for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float depth=texture(uShadow,p.xy+vec2(x,y)*uShadowTexel).r;sum+=p.z-bias<=depth?1.:.2;}
   return sum/9.;
  }
- vec3 groomTangent;float residentSkin;
+ vec3 groomTangent;float skinCoverage;
  vec3 brdf(vec3 n,vec3 v,vec3 l,vec3 albedo,float rough,float metal){
   float nl=max(dot(n,l),0.),nv=max(dot(n,v),.025);vec3 h=normalize(v+l);
   float nh=max(dot(n,h),0.),vh=max(dot(v,h),0.),a=max(.045,rough*rough),a2=a*a;
   float den=nh*nh*(a2-1.)+1.;float d=a2/max(3.141593*den*den,.00001);
   float k=pow(rough+1.,2.)*.125;float g=(nv/(nv*(1.-k)+k))*(nl/(nl*(1.-k)+k));
-  float dielectric=detailMaterial(30)||detailMaterial(40)?.028:.04;
-  if(detailMaterial(52))dielectric=mix(.04,.028,residentSkin);
+  float dielectric=mix(.04,.028,skinCoverage);
   vec3 f0=mix(vec3(dielectric),albedo,metal),f=f0+(1.-f0)*pow(1.-vh,5.);
   vec3 spec=d*g*f/max(4.*nv*nl,.001);vec3 diffuse=(1.-f)*(1.-metal)*albedo/3.141593;
   if((detailMaterial(46)||detailMaterial(47))&&dot(groomTangent,groomTangent)>.5){
@@ -353,11 +378,11 @@
   }
   // Clearcoat is a separate restrained lobe, not increased base-color saturation.
   if(vMaterial==5){float ca=.08*.08;float cd=ca/(3.141593*pow(nh*nh*(ca-1.)+1.,2.));spec+=vec3(.04+.96*pow(1.-vh,5.))*min(cd,30.)*.13;}
-  if(detailMaterial(52)&&residentSkin>0.){
+  if(skinCoverage>0.){
    // Energy-normalized wrap for the warm skin diffuse lobe. Specular retains the true incident cosine.
    vec3 width=vec3(.24,.16,.10);
    vec3 wrapped=max(vec3(0.),vec3(dot(n,l))+width)/((1.+width)*(1.+width));
-   return diffuse*mix(vec3(nl),wrapped,residentSkin)+min(spec,vec3(9.))*nl;
+   return diffuse*mix(vec3(nl),wrapped,skinCoverage)+min(spec,vec3(9.))*nl;
   }
   return (diffuse+min(spec,vec3(9.)))*nl;
  }
@@ -567,7 +592,8 @@
    vec2 uv=(tile+vec2(detailMaterial(50)?0.:1.,0.))/vec2(2.,3.);
    sampleStreetPBR(uMercadoAtlas,uv,1./3.,base,n,rough,metal);
   }
-  residentSkin=0.;
+  float orbitBounce=0.;
+  skinCoverage=(detailMaterial(30)||detailMaterial(40))?1.:0.;
   if(detailMaterial(52)){
    if(uMarketPedBodyUV.x>0. && vUV.y>uMarketPedBodyUV.y){
     vec2 bodyUV=vec2(vUV.x,1.-(1.-vUV.y)*uMarketPedBodyUV.x);
@@ -622,9 +648,16 @@
     rough=clamp(pow(pow(orm.g,4.)+.10*variance,.25),.06,1.);
     // Locate exposed facial skin on the bind mesh; the eye opening and neutral fabrics keep their source response.
     vec2 orbit=vec2(abs(vSurface.x)-.034,vSurface.y-1.721)/vec2(.025,.010);
-    residentSkin=smoothstep(1.55,1.62,vSurface.y)*smoothstep(.6,1.4,dot(orbit,orbit))*
+    // The resident atlas already includes a dark brow shadow. Restore a
+    // little diffuse skylight inside the moving eye patch only.
+    orbitBounce=orbitalCoverage*(1.-smoothstep(.30,1.8,dot(orbit,orbit)));
+    skinCoverage=smoothstep(1.55,1.62,vSurface.y)*smoothstep(.6,1.4,dot(orbit,orbit))*
                  smoothstep(.045,.16,pigment.r-pigment.g)*smoothstep(.16,.34,pigment.r);
-    metal=orm.b*(1.-residentSkin);
+    metal=orm.b*(1.-skinCoverage);
+    // The donor's jacket and face share a map. Keep the leather response
+    // outside the facial mask and soften the isolated nose/brow highlights.
+    rough=mix(rough,max(rough,.47),skinCoverage);
+    tangentNormal.xy*=1.-.26*skinCoverage;
     // Shallow eyelid skin has much softer relief than the leather on the same
     // donor. The full slope creates a hard silver facet at the medial canthus.
     tangentNormal.xy*=mix(1.,uMarketEyeSurface.x,orbitalCoverage);
@@ -773,7 +806,18 @@
    float perfusion=cheek*.047+nose*.026;
    pigment*=vec3(1.+perfusion*.60,1.-perfusion*.40,1.+perfusion*.10);
    pigment*=mix(vec3(1.),vec3(.97,.95,1.035),lip);
-   base=pow(pigment,vec3(2.2))*vColor.rgb;
+   // Calibrate the source to the same linear palette as the hands. Sampled
+   // RGB medians differ between the neck chart and the forehead/cheeks.
+   vec3 response=mix(vec3(.73,.79,.86),vec3(.64,.68,.70),faceBlend);
+   // Darker tints already attenuate the source. Retain diffuse detail there.
+   float tintWeight=smoothstep(.30,1.,vColor.r);
+   response=mix(vec3(.95),response,tintWeight);
+   vec2 orbit=(p-vec2(.03365,1.670))/vec2(.024,.013);
+   float socket=front*exp(-dot(orbit,orbit));
+   vec2 crease=(p-vec2(.006,1.579))/vec2(.022,.006);
+   float fold=front*exp(-dot(crease,crease));
+   pigment*=vec3(1.)-vec3(.11,.14,.13)*socket*mix(.25,.8,tintWeight)-vec3(.07)*fold;
+   base=pow(pigment,vec3(2.2))*response*vColor.rgb;
    float neckRough=.64+.018*noise(vSurface.xy*170.);
    rough=mix(neckRough,clamp(texture(uSkinRoughness,vUV).r,.42,.80),faceBlend);
    rough=clamp(rough-.075*nose-.125*lip,.32,.80);
@@ -813,8 +857,12 @@
     socketCover=coveredSocket(vEyeSocket.x,vEyeSocket.y,vEyeSocket.z,true);
   }
   float nv=max(dot(n,view),.025);vec3 sky=mix(vec3(.10,.12,.13),vec3(.26,.34,.40),n.y*.5+.5);
-  vec3 f0=mix(vec3(.04),base,metal),fresnel=f0+(1.-f0)*pow(1.-nv,5.);
-  sky=mix(sky,vec3(.34,.42,.49)*(n.y*.25+.75),uDaylight);vec3 light=base*sky*(1.-metal*.72);
+  // Use the same dielectric as the direct lobe. A rough skin surface
+  // reflects a spread of sky directions even at grazing incidence.
+  vec3 f0=mix(vec3(mix(.04,.028,skinCoverage)),base,metal);
+  vec3 grazing=mix(vec3(1.),max(vec3(1.-rough),f0),skinCoverage);
+  vec3 fresnel=f0+(grazing-f0)*pow(1.-nv,5.);
+  sky=mix(sky,vec3(.34,.42,.49)*(n.y*.25+.75),uDaylight);vec3 light=base*sky*(1.-metal*.72+orbitBounce);
   // Analytic environment reflection approximates the city sky; no ray tracing or cubemap claim.
   vec3 re=reflect(-view,n),env=mix(vec3(.048,.065,.075),vec3(.27,.36,.45),smoothstep(-.2,.8,re.y));
   float horizon=exp(-abs(re.y)*10.);env+=vec3(.20,.24,.25)*horizon;

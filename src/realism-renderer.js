@@ -27,6 +27,21 @@
    data[i+3]=slopeX/length;data[i+4]=slopeY/length;data[i+5]=1/length;
   }
  }
+ // Local contacts on the full-resolution HM08 shell, measured before skinning.
+ // Match all corner copies on the asset's own 0.1 mm grid, independent of UVs.
+ function fitFace(data){
+  for(let i=0;i<data.length;i+=16){
+   const y=Math.round(data[i+1]*10000);
+   if(y!==15806&&y!==15949&&y!==15764&&y!==15017)continue;
+   const x=Math.round(data[i]*10000),z=Math.round(data[i+2]*10000);
+   if(y===15017&&x===505&&z===-569)data[i]=.0504; // nape under rotation
+   if(y===15806&&x===-405&&z===253)data[i]=-.0399; // below the jaw
+   if(y===15949&&x===240&&z===1024)data[i+2]=.1025; // lip corner
+   if(y===15764&&Math.abs(x)===335&&z===333){
+    data[i]=Math.sign(x)*.0331;data[i+2]=.0329; // paired jaw hinge
+   }
+  }
+ }
  function decode(part,portrait=true){
   const raw=atob(part.data),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
   if(bytes.length!==part.vertices*24)throw new Error('Corrupt hero asset size');
@@ -102,7 +117,9 @@
    // Missing optional vertex arrays (including authoring VAOs) are neutral.
    this.gl.vertexAttrib4f(11,0,0,0,0);
    for(const part of D.HeroAsset.parts){
-    const data=decode(part),key='hero_'+part.name,m=this.createSkinMesh(data);
+    const data=decode(part),key='hero_'+part.name;
+    if(part.name==='face')fitFace(data);
+    const m=this.createSkinMesh(data);
     if(part.name==='jacket'||part.name==='pants'){
      const gl=this.gl;
      m.clothRelief=gl.createBuffer();gl.bindVertexArray(m.vao);
@@ -157,5 +174,5 @@
    put(low?'treeLeavesLow':'treeLeaves',0,0,0,.91,.93,.91,[.070,.155,.071],36);
   }
  }
- D.Realism={decode};D.Renderer=RealismRenderer;
+ D.Realism={decode,fitFace};D.Renderer=RealismRenderer;
 })(DC);

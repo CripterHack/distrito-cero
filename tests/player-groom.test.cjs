@@ -156,3 +156,15 @@ test('crown guides narrow into clipped hair at the temple and nape of the short 
   else assert.ok(Math.max(...widths)<.0003,'long lock visible in the shaved edge');
  }
 });
+
+test('short crown guides stop at the frontal hairline, separate from the swept fringe',()=>{
+ for(const style of [5,8])for(const lod of [0,1,2]){
+  // The asymmetric cut adds a distinct forelock group after the short guides.
+  const short=crownLocks(style,lod).slice(0,[360,156,60][lod]);
+  const overhang=short.map(({tip:[x,y,z]})=>{
+   const phi=Math.atan2(x,z+.012);
+   return Math.atan2(Math.hypot(x,z+.012),y-1.68)-DC.HairGeometry.edge(phi,style);
+  });
+  assert.ok(Math.max(...overhang)<=0,'short guides overhang by '+Math.max(...overhang)+' radians on '+[style,lod]);
+ }
+});

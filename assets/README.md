@@ -1,6 +1,8 @@
 # Recursos de Distrito Cero
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.39**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.40**.
+
+Los [perfiles de jugador](mercado-20261126/jugador-portatil.md) incorporan los cambios de contorno de la cara, tono de piel y caída de los vaqueros del creador. [Comparación con el residente bajo las mismas luces](../qa/player-studio-v02040/README.md).
 
 El Taller del Mercado y la marquesina tienen originales 4K, procedencia y métricas en [mercado-20261126](mercado-20261126/).
 

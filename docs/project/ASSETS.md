@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Jugador y residente · v0.20.40
+
+El contorno del jugador se calcula en la malla HM08 de MakeHuman, con la piel Aksel de Mindfront. Los dos GLB del jugador se generan a partir de los mismos búferes que usa el creador. La referencia de escala, ropa urbana y luz es el residente de Higgsfield/Tripo. La luz que recibe en la calle se calcula en WebGL. Se conservan los originales, los mapas, las UV y las 49 articulaciones. [Procedencia y reproducción](../../assets/mercado-20261126/jugador-portatil.md) · [Vistas de estudio](../../qa/player-studio-v02040/README.md).
+
 ## Cabeza del residente · v0.20.39
 
 Las dos mallas derivan del civil de Higgsfield/Tripo de 49 huesos. El conversor comparte la cabeza y recupera los pliegues de la nuca del original. Las texturas de los GLB se empaquetan al exportar según las islas UV que utilizan las dos mallas. [Original y procedencia](../../assets/higgsfield-20261125/manifest.json) · [Conversión](../../tools/prepare_market_ped.cjs) · [Modelos editables](../../assets/mercado-20261126/residente-de-calle.md).

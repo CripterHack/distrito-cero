@@ -1,6 +1,6 @@
 # Backlog priorizado
 
-Las filas del reparto recogen el trabajo comprobado hasta v0.20.39. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
+Las filas del reparto recogen el trabajo comprobado hasta v0.20.40. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
 
 | ID | Prioridad | Estado | Capacidad / salida | Dependencia |
 | :--- | :--- | :--- | :--- | :--- |
@@ -8,7 +8,7 @@ Las filas del reparto recogen el trabajo comprobado hasta v0.20.39. La columna d
 | DC-002 | P0 | accepted | Guardado HTTP y reapertura nativa; PR #9 | DC-001 |
 | DC-003 | P0 | accepted en alcance #3 | Conflicto entre páginas nativas y recuperación por copia/recarga; cuotas/corrupción conservan sus fixtures | DC-002 |
 | DC-004 | P0 | accepted en alcance #4 | Recuperación WebGL con reanudación explícita; PR #10 | DC-001 |
-| DC-005 | P1 | in-progress · #5 | Benchmark de cuatro complexiones y doce poses. Faltan la aceptación artística de las proporciones y el coste en hardware de referencia | M0 |
+| DC-005 | P1 | in-progress · #5 | Prioridad actual del reparto. [Coherencia del jugador frente al residente](../../specs/016-coherencia-jugador/README.md) al combinar todos los controles. Faltan resolver los cruces de vaqueros al correr y sentarse, aceptar las proporciones en las doce poses y medir el coste en hardware de referencia | M0 |
 | DC-006 | P1 | in-progress · #5 | Dos perfiles del jugador y dos niveles de detalle del residente exportables para editar mallas, UV y pesos. El civil conserva [la misma cabeza en ambas mallas](../../specs/015-rostro-a-distancia/README.md). Falta revisar la procedencia del conjunto que se apruebe. [Modelos del reparto](ASSETS.md) | DC-005 |
 | DC-007 | P1 | in-progress · #5 | Piel, párpados y cejas contrastados en la calle. El residente sigue al jugador cercano con la mirada y parpadea. Queda la revisión artística del conjunto bajo las mismas luces. [Párpados en el Mercado](../../specs/014-parpadeo-del-residente/README.md) | DC-006 |
 | DC-008 | P1 | in-progress · #5 | Silueta, volumen y transiciones entre mallas del pelo comprobados en el Mercado. Falta medir en GPU física el coste de las capas superpuestas. [Marcha y distancia](../../qa/groom-motion-v02035/README.md) | DC-005 |

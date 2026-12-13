@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -33,6 +34,30 @@ def source_triangles():
 
 
 class CollarMetricsTest(unittest.TestCase):
+    def test_player_repairs_preserve_every_collar_anchor(self):
+        # Read both rest streams from the production decoder before any morph.
+        script = """
+        const fs=require('node:fs'),vm=require('node:vm');
+        global.DC={Renderer:class {}};
+        for(const name of ['core','character-motion','skin-rig','hero-asset','realism-renderer'])
+          vm.runInThisContext(fs.readFileSync('src/'+name+'.js','utf8'));
+        const data=DC.Realism.decode(DC.HeroAsset.parts.find(p=>p.name==='face'));
+        function emit() {
+          const xyz=data.filter((v,i)=>i%16<3);
+          process.stdout.write(Buffer.from(xyz.buffer));
+        }
+        emit(); DC.Realism.fitFace(data); emit();
+        """
+        raw = subprocess.check_output(['node', '-e', script], cwd=qa.ROOT)
+        before, after = np.frombuffer(raw, dtype='<f4').reshape(2, qa.SOURCE_VERTICES, 3)
+        self.assertEqual(qa.rest_digest(after), qa.SOURCE_REST_SHA256)
+        self.assertEqual(qa.rest_digest(before), qa.ORIGINAL_REST_SHA256)
+        cohort = qa.make_cohort(before)
+        self.assertEqual(len(cohort), qa.EXPECTED_ANCHORS)
+        self.assertEqual(cohort, qa.make_cohort(after))
+        indices = [a['sourceTriangle'] for a in cohort]
+        np.testing.assert_array_equal(before.reshape(-1, 3, 3)[indices], after.reshape(-1, 3, 3)[indices])
+
     def test_cohort_uses_source_rest_region_and_stable_triangle_ids(self):
         cohort = qa.make_cohort(source_triangles())
         self.assertEqual([a['sourceTriangle'] for a in cohort], [0, 4])
@@ -190,6 +215,9 @@ class CollarReferenceTest(unittest.TestCase):
         self.assertEqual(result['captureStatus'], 'passed')
         self.assertEqual(result['geometricStatus'], 'failed')
         self.assertEqual(len(result['conditions']), 12)
+
+    def test_original_reference_remains_readable(self):
+        self.validate({**self.reference, 'sourceRestSha256': qa.ORIGINAL_REST_SHA256})
 
     def test_face_invariance_allows_jacket_changes_but_rejects_changed_skin(self):
         reference = self.reference['captures'][2]

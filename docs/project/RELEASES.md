@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Contorno del jugador y luz del reparto v0.20.40
+
+La entrega del 13 de diciembre de 2026 ocupa 13.597.452 bytes, 4.800 más que la anterior. SHA-256 del HTML `ba4ab9f472c41a832b5ddc77fa83f60d17b1bf64ddb15de1a1b99ba149dd9a7e`. Se conservan el esquema de guardado y los trece controles de aspecto. Los modelos editables de Nómada y Aurora se regeneran con el juego de esta versión. [Comparación y criterios](../../specs/016-coherencia-jugador/README.md) · [Guía del creador](../v020/GUIA.md).
+
 ## Rostro del residente a distancia v0.20.39
 
 La entrega del 13 de diciembre de 2026 ocupa 13.592.652 bytes. La tabla de vértices compartidos pasa de 8.276 a 8.145 entradas. El HTML disminuye en 1.875 bytes y los dos búferes de vértices decodificados crecen en conjunto 97.536 bytes. La versión de las partidas se conserva. [Mediciones de las mallas](../../specs/015-rostro-a-distancia/README.md) · [Pruebas](QA.md).

@@ -132,7 +132,8 @@
     // pole cannot accumulate guides while a neighbouring crown patch stays bare.
     const phi=TAU*(((i+.5)*.754877666+(rand()-.5)*.015)%1);
     const area=((i+.5)*.569840291+style*.173+(rand()-.5)*.015)%1;
-    const limit=(style===5||style===8)?1.17:edge(phi,style)-.035;
+    // The temple cap alone lets short guides escape over the forehead.
+    const limit=(style===5||style===8)?Math.min(1.17,edge(phi,style)-.058):edge(phi,style)-.035;
     const theta=Math.acos(1-area*(1-Math.cos(limit)));
     const root=direction(phi,theta);
     const polar=dot(crown,root),distance=Math.acos(D.clamp(polar,-1,1));
