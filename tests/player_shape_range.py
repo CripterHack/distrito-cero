@@ -1,7 +1,7 @@
 """Exercise the character sliders on the live player VAOs in a private WebGL2 page.
 
 The neutral bone palette isolates bind-space fitting. The measurements describe
-the sampled shapes. Separate posed draws check the actual trouser weights.
+the sampled shapes. Separate posed draws check the actual trouser weights and jacket fold.
 """
 import argparse
 import hashlib
@@ -71,10 +71,10 @@ PROBE = r"""async () => {
   faceDraws:0,rigidDraws:0,hairDraws:0,maxNormalError:0,maxCpuDeltaMm:0,
   anchorDeltaMm:0,eyeDeltaMm:0,scalpDeltaMm:0,blinkTravelMm:0,flipped:0,minAreaRatio:1,
   styleTravelMm:[],landmarks:[],seams:[]};
- function draw(p,look,time=1){
+ function draw(p,look,time=1,seat=0){
   const {build,face,neck,neckLength,hairStyle,hairVolume}=look;
   check(A.valid(look),'Invalid look');
-  pixels.set([build,face,hairStyle,neck,neckLength,hairVolume,1,0]);
+  pixels.set([build,face,hairStyle,neck,neckLength,hairVolume,1,seat]);
   g.texSubImage2D(g.TEXTURE_2D,0,0,0,2,1,g.RGBA,g.FLOAT,pixels);
   const mesh=r.meshes[p.key], out=new Float32Array(mesh.count*6);
   g.bindVertexArray(mesh.vao);
@@ -274,20 +274,24 @@ PROBE = r"""async () => {
   check(expected.length===actual.length&&actual.every((x,i)=>x===expected[i]),'Incorrect VBO '+key);
  }
  report.maxBendErrorMm=0;
- for(const actor of [{seated:true,seatBlend:1},{moveSpeed:6.1,walk:Math.PI/2}]){
+ for(const actor of [{seated:true,seatBlend:.8},{seated:true,seatBlend:1},{moveSpeed:6.1,walk:Math.PI/2}]){
   const rig=D.SkinRig.pose({...actor,neckDrop:D.CharacterFit.drop()},1.25);
   D.DualQuaternion.pack(rig.matrices,palette,0);
   g.activeTexture(g.TEXTURE0+8);
   g.texSubImage2D(g.TEXTURE_2D,0,0,0,palette.length/4,1,g.RGBA,g.FLOAT,palette);
   g.activeTexture(g.TEXTURE0+9);
-  for(const part of [body('pants'),urbanPart('jeans')]){
+  for(const part of [body('pants'),urbanPart('jeans'),urbanPart('jacket')]){
    const src=source(r.meshes[part.key]);
    for(const build of [-1,0,1]){
-    const out=draw(part,{...neutral,build});
+    const seat=actor.seatBlend||0, jacket=part.material===54;
+    const out=draw(part,{...neutral,build},1,seat);
     for(let i=0;i<src.length;i+=16){
-     if(src[i+1]<=.67||src[i+1]>1.025)continue;
-     const p=A.shapePoint(src.subarray(i,i+3),part.material,build);
-     const q=D.DualQuaternion.transform(palette,p,src.subarray(i+8,i+12),src.subarray(i+12,i+16));
+     // Stay below the collar morph, and above the trouser knee relief.
+     if(jacket ? src[i+1]>1.42 : src[i+1]<=.67||src[i+1]>1.025)continue;
+     const joints=src.subarray(i+8,i+12),weights=src.subarray(i+12,i+16);
+     const rest=A.shapePoint(src.subarray(i,i+3),part.material,build);
+     const p=jacket?D.JacketFit.flex(rest,joints,weights,build,seat):rest;
+     const q=D.DualQuaternion.transform(palette,p,joints,weights);
      const k=i/16*6;
      report.maxBendErrorMm=Math.max(report.maxBendErrorMm,
         1000*Math.hypot(q[0]-out[k],q[1]-out[k+1],q[2]-out[k+2]));

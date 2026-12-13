@@ -57,6 +57,26 @@
   n=normalize(cross(colY,colZ)*n.x+cross(colZ,colX)*n.y+cross(colX,colY)*n.z);
   p.x=center+(p.x-center)*xs;p.z=p.z*zs+shift;
  }
+ // After the build morph, give the inner sleeve room as the arms swing
+ // forward. Evaluate the same panel weights as JacketFit.flex in bind space.
+ void flexUrbanJacket(inout vec3 p,inout vec3 n,float build,float seat){
+  float r=abs(p.x);
+  if(seat<=.28||r<=.141||p.y<=1.06||p.y>=1.395)return;
+  float arm=0.;
+  for(int j=0;j<4;j++){
+   int bone=int(aJoints[j]);
+   if((bone>=5&&bone<=7)||(bone>=11&&bone<=13))arm+=aWeights[j];
+  }
+  float strength=smoothstep(.28,1.,seat)*(.4+.6*smoothstep(-.25,1.,build));
+  float up=smoothstep(1.06,1.21,p.y),down=1.-smoothstep(1.32,1.395,p.y);
+  float inner=smoothstep(.141,.18,r),outer=1.-smoothstep(.23,.32,r);
+  float shift=.015*arm*outer-.007*(1.-arm);
+  float dx=strength*up*down*(shapeSlope(.141,.18,r)*shift-inner*.015*arm*shapeSlope(.23,.32,r));
+  float offset=sign(p.x)*strength*inner*shift;
+  float dy=offset*(shapeSlope(1.06,1.21,p.y)*down-up*shapeSlope(1.32,1.395,p.y));
+  p.x+=offset*up*down;
+  n=normalize(vec3(n.x,(1.+dx)*n.y-dy*n.x,(1.+dx)*n.z));
+ }
  // Neck and neckline share a deformation mask. Jacobian cofactors preserve normals
  // across tapering transitions, rather than treating the whole neck as one scale.
  float cervicalMask(vec3 p,int material){
@@ -213,6 +233,7 @@
    }
    int fitMaterial=(humanMaterial==54||humanMaterial==55)?31:humanMaterial==56?32:humanMaterial;
    if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
+   if(uSkinned==2&&iExtra.w==200.&&humanMaterial==54)flexUrbanJacket(position,normal,vLook.x,vTraits.w);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
    if(humanMaterial==40)morphPlayerFace(position,normal,vLook.y);
    if((humanMaterial==46||humanMaterial==47)&&vLook.z!=1.&&aGroomMorph.x>0.){
@@ -862,8 +883,8 @@
   vec3 f0=mix(vec3(mix(.04,.028,skinCoverage)),base,metal);
   // A folded, rough textile spreads the sky reflection across the weave.
   // Keep the sharper grazing response of metallic fasteners.
-  float denim=(detailMaterial(32)||detailMaterial(56))?1.-smoothstep(.25,.8,metal):0.;
-  vec3 grazing=mix(vec3(1.),max(vec3(1.-rough),f0),max(skinCoverage,denim));
+  float fabric=(detailMaterial(32)||detailMaterial(54)||detailMaterial(56))?1.-smoothstep(.25,.8,metal):0.;
+  vec3 grazing=mix(vec3(1.),max(vec3(1.-rough),f0),max(skinCoverage,fabric));
   vec3 fresnel=f0+(grazing-f0)*pow(1.-nv,5.);
   sky=mix(sky,vec3(.34,.42,.49)*(n.y*.25+.75),uDaylight);vec3 light=base*sky*(1.-metal*.72+orbitBounce);
   // Analytic environment reflection approximates the city sky; no ray tracing or cubemap claim.

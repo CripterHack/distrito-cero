@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Costado y sisa · v0.20.42
+
+La cazadora reutiliza el material 54 del conjunto derivado del residente de Higgsfield y Tripo. La flexión se calcula en WebGL a partir de los pesos existentes, de la postura y de la complexión. Sólo cambian los pesos del vaquero en el modelo exportado. [Perfiles editables](../../assets/mercado-20261126/jugador-portatil.md) · [Holgura del corte urbano](../../specs/018-holgura-urbana/README.md).
+
 ## Prendas en movimiento · v0.20.41
 
 `src/garment-fit.js` aplica el reparto del giro de cadera y ajusta el bajo del entallado. `src/jacket-fit.js` ajusta la cazadora derivada del residente de Higgsfield/Tripo. Se reutilizan los originales, los mapas y el esqueleto. Los GLB del jugador se exportan desde los búferes resultantes. [Procedencia y reproducción](../../assets/mercado-20261126/jugador-portatil.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md).

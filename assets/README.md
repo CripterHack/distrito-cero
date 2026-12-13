@@ -1,6 +1,8 @@
 # Recursos de Distrito Cero
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.41**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.42**.
+
+En Nómada, el GLB incluye los pesos del panel lateral izquierdo. El ajuste al sentarse y el reflejo de la cazadora se calculan durante el dibujo en WebGL. [Alcance de la exportación](mercado-20261126/jugador-portatil.md).
 
 Los pesos de la cadera, la forma de la cintura y el apoyo de las mangas se ajustan al preparar la ropa del jugador para WebGL y la exportación. [Ajuste de las prendas](../specs/017-ajuste-prendas/README.md).
 

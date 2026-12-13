@@ -19,17 +19,31 @@
   const ribs=(1-arm)*smooth(1.04,1.095,y)*pressure(radius-line+.016);
   return .62*(sleeve-ribs)*(1-smooth(1.315,1.395,y));
  }
+ // CPU reference for the post-build, pre-skinning corrective in the vertex shader.
+ // The sleeve moves out by up to 15 mm and the side panel yields up to 7 mm.
+ function flex(p,joints,weights,build,seat){
+  const [x,y,z]=p, r=Math.abs(x);
+  const strength=smooth(.28,1,seat)*(.4+.6*smooth(-.25,1,build));
+  const band=smooth(1.06,1.21,y)*(1-smooth(1.32,1.395,y))*smooth(.141,.18,r);
+  const arm=armWeight(joints,weights);
+  const shift=.015*arm*(1-smooth(.23,.32,r))-.007*(1-arm);
+  return [x+Math.sign(x)*strength*band*shift,y,z];
+ }
+ function armWeight(joints,weights,start=0,offset=0){
+  let arm=0;
+  for(let j=start;j<start+4;j++){
+   const joint=joints[j];
+   if((joint>=5&&joint<=7)||(joint>=11&&joint<=13))arm+=weights[j+offset];
+  }
+  return arm;
+ }
  function apply(data){
   for(let i=0;i<data.length;i+=16){
    const x=data[i],y=data[i+1],r=Math.abs(x);
    if(y<=.945||y>=1.395)continue;
    // Native upper-arm, forearm and hand joints on each side. Blended weights
    // at the shoulder fade between the two panels without changing the rig.
-   let arm=0;
-   for(let j=0;j<4;j++){
-    const joint=data[i+8+j];
-    if((joint>=5&&joint<=7)||(joint>=11&&joint<=13))arm+=data[i+12+j];
-   }
+   const arm=armWeight(data,data,i+8,4);
    const delta=offset(r,y,arm);
    if(!delta)continue;
    const side=Math.sign(x);
@@ -43,5 +57,5 @@
    data[i+3]=nx/length;data[i+4]=ny/length;data[i+5]=nz/length;
   }
  }
- D.JacketFit=Object.freeze({apply});
+ D.JacketFit=Object.freeze({apply,flex});
 })(DC);

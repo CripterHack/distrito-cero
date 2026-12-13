@@ -107,7 +107,10 @@
    const actor=this.motionTracker.update(isPlayer?'player':n.personId||n.id||('ped:'+this.currentSim.peds.indexOf(n)),rawActor,time,!!this.previewStudio);
    const look=D.Appearance.actorLook(n,isPlayer,this.currentSim),A=D.Appearance;
    this.appearancePixels.set([look.build,look.face,look.hairStyle,look.neck||0],slot*8);
-   this.appearancePixels.set([look.neckLength||0,look.hairVolume||0,look.browMatch?1:0,0],slot*8+4);
+   // The wheel solver already spreads both elbows. Apply the jacket fold
+   // only during free-arm seating, using the spare component of this row.
+   const seat=isPlayer&&!actor.handTargets?(actor.seatBlend??(actor.seated?1:0)):0;
+   this.appearancePixels.set([look.neckLength||0,look.hairVolume||0,look.browMatch?1:0,seat],slot*8+4);
    const neckDrop=D.CharacterFit.drop(look.neckLength);
    const pose=D.SkinRig.pose({...actor,neckDrop},time);if(isPlayer){this.motionDebug={neckDrop,rootY:pose.rootY,feet:pose.feet,gripStyle:pose.gripStyle,motion:actor.motion,contacts:pose.handContacts||null};}
    this.posePixels.set(pose.matrices,slot*D.SkinRig.paletteStride);D.DualQuaternion.pack(pose.matrices,this.dualPixels,slot*D.SkinRig.bones.length*8);if(isPlayer)this.heroPalette.set(pose.matrices);
