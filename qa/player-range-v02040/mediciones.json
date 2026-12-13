@@ -1,0 +1,2157 @@
+{
+  "browser": "156.0.8078.79",
+  "environment": {
+    "seed": 1337,
+    "actor": "ped:38",
+    "actorOrigin": [
+      155.5,
+      130
+    ],
+    "workshop": [
+      168,
+      96
+    ],
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "canvas": [
+      852,
+      744
+    ],
+    "quality": "high"
+  },
+  "stage": {
+    "ground": 0.15000000000000002,
+    "player": [
+      156.62,
+      149
+    ],
+    "resident": [
+      155.5,
+      149
+    ],
+    "yaw": 0,
+    "look": {
+      "version": 1,
+      "outfit": 0,
+      "skin": 1,
+      "hair": 1,
+      "coat": 0,
+      "pants": 0,
+      "eyes": 1,
+      "hairStyle": 0,
+      "build": 0,
+      "face": 0,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "simTime": 22.216666666666686
+  },
+  "sweepBox": [
+    266,
+    296,
+    586,
+    584
+  ],
+  "controlBox": [
+    8,
+    8,
+    56,
+    56
+  ],
+  "portraitBox": [
+    166,
+    28,
+    686,
+    708
+  ],
+  "fringeBox": [
+    365,
+    175,
+    487,
+    275
+  ],
+  "detailBoxes": {
+    "leftEye": [
+      331,
+      338,
+      402,
+      363
+    ],
+    "rightEye": [
+      446,
+      338,
+      517,
+      363
+    ],
+    "hairline": [
+      320,
+      130,
+      529,
+      273
+    ],
+    "mouthAndJaw": [
+      300,
+      436,
+      552,
+      572
+    ],
+    "nose": [
+      387,
+      372,
+      465,
+      437
+    ]
+  },
+  "orbitalSamples": {
+    "player": {
+      "leftEye": [
+        333,
+        326,
+        399,
+        365
+      ],
+      "leftCheek": [
+        318,
+        378,
+        354,
+        413
+      ],
+      "rightEye": [
+        449,
+        326,
+        515,
+        365
+      ],
+      "rightCheek": [
+        489,
+        378,
+        525,
+        413
+      ]
+    },
+    "resident": {
+      "leftEye": [
+        322,
+        348,
+        402,
+        392
+      ],
+      "leftCheek": [
+        318,
+        403,
+        356,
+        440
+      ],
+      "rightEye": [
+        441,
+        348,
+        521,
+        392
+      ],
+      "rightCheek": [
+        492,
+        403,
+        530,
+        440
+      ]
+    }
+  },
+  "builds": [
+    {
+      "version": "0.20.39",
+      "htmlSha256": "d8435fd820d7cd5a2fdb99e28a7733a94e6490ffa620a0361e6bd4fb12e94bfb",
+      "eyeToCheek": {
+        "nomada": {
+          "left": 0.29066,
+          "right": 0.43122
+        },
+        "residente": {
+          "left": 0.12085,
+          "right": 0.11514
+        },
+        "aurora": {
+          "left": 0.35233,
+          "right": 0.43952
+        }
+      },
+      "stepDifferences": [
+        {
+          "meanRgb": 1.06157,
+          "maxRgb": 147,
+          "pixelsOver8": 3317
+        },
+        {
+          "meanRgb": 1.07393,
+          "maxRgb": 117,
+          "pixelsOver8": 3317
+        },
+        {
+          "meanRgb": 1.10489,
+          "maxRgb": 182,
+          "pixelsOver8": 3315
+        },
+        {
+          "meanRgb": 1.07328,
+          "maxRgb": 111,
+          "pixelsOver8": 3237
+        },
+        {
+          "meanRgb": 1.09813,
+          "maxRgb": 180,
+          "pixelsOver8": 3281
+        },
+        {
+          "meanRgb": 1.08116,
+          "maxRgb": 149,
+          "pixelsOver8": 3294
+        },
+        {
+          "meanRgb": 1.10945,
+          "maxRgb": 153,
+          "pixelsOver8": 3282
+        },
+        {
+          "meanRgb": 1.09169,
+          "maxRgb": 112,
+          "pixelsOver8": 3286
+        }
+      ],
+      "fringe": {
+        "marfil-0-front": {
+          "90": {
+            "columns": 112,
+            "maxDepth": 20,
+            "columnsPast8": 19
+          },
+          "105": {
+            "columns": 112,
+            "maxDepth": 20,
+            "columnsPast8": 21
+          },
+          "120": {
+            "columns": 112,
+            "maxDepth": 20,
+            "columnsPast8": 22
+          }
+        },
+        "marfil-2-front": {
+          "90": {
+            "columns": 112,
+            "maxDepth": 20,
+            "columnsPast8": 21
+          },
+          "105": {
+            "columns": 112,
+            "maxDepth": 20,
+            "columnsPast8": 25
+          },
+          "120": {
+            "columns": 112,
+            "maxDepth": 20,
+            "columnsPast8": 24
+          }
+        }
+      },
+      "fullRange": {
+        "meanRgb": 5.60985,
+        "maxRgb": 180,
+        "pixelsOver8": 20179
+      },
+      "spread": {
+        "leftEye": {
+          "maxRgb": 91,
+          "pixelsOver8": 188
+        },
+        "rightEye": {
+          "maxRgb": 71,
+          "pixelsOver8": 133
+        },
+        "hairline": {
+          "maxRgb": 3,
+          "pixelsOver8": 0
+        },
+        "mouthAndJaw": {
+          "maxRgb": 182,
+          "pixelsOver8": 12711
+        },
+        "nose": {
+          "maxRgb": 76,
+          "pixelsOver8": 1087
+        }
+      },
+      "details": {
+        "leftEye": {
+          "meanRgb": 2.63211,
+          "maxRgb": 88,
+          "pixelsOver8": 162
+        },
+        "rightEye": {
+          "meanRgb": 1.99305,
+          "maxRgb": 58,
+          "pixelsOver8": 111
+        },
+        "hairline": {
+          "meanRgb": 0.00105,
+          "maxRgb": 3,
+          "pixelsOver8": 0
+        },
+        "mouthAndJaw": {
+          "meanRgb": 7.42907,
+          "maxRgb": 180,
+          "pixelsOver8": 11060
+        },
+        "nose": {
+          "meanRgb": 4.46857,
+          "maxRgb": 71,
+          "pixelsOver8": 1013
+        }
+      }
+    },
+    {
+      "version": "0.20.40",
+      "htmlSha256": "bff802cfcf3815670ba8c6d5545ba14a4ff3e784523a025b98d650f527811964",
+      "eyeToCheek": {
+        "nomada": {
+          "left": 0.23276,
+          "right": 0.33426
+        },
+        "residente": {
+          "left": 0.1677,
+          "right": 0.14976
+        },
+        "aurora": {
+          "left": 0.26572,
+          "right": 0.3246
+        }
+      },
+      "stepDifferences": [
+        {
+          "meanRgb": 0.43645,
+          "maxRgb": 54,
+          "pixelsOver8": 724
+        },
+        {
+          "meanRgb": 0.77607,
+          "maxRgb": 73,
+          "pixelsOver8": 2153
+        },
+        {
+          "meanRgb": 0.99465,
+          "maxRgb": 98,
+          "pixelsOver8": 3443
+        },
+        {
+          "meanRgb": 1.1001,
+          "maxRgb": 88,
+          "pixelsOver8": 4136
+        },
+        {
+          "meanRgb": 1.15347,
+          "maxRgb": 99,
+          "pixelsOver8": 4137
+        },
+        {
+          "meanRgb": 1.11658,
+          "maxRgb": 108,
+          "pixelsOver8": 3416
+        },
+        {
+          "meanRgb": 0.91569,
+          "maxRgb": 101,
+          "pixelsOver8": 2115
+        },
+        {
+          "meanRgb": 0.52371,
+          "maxRgb": 86,
+          "pixelsOver8": 921
+        }
+      ],
+      "fringe": {
+        "marfil-0-front": {
+          "90": {
+            "columns": 112,
+            "maxDepth": 3,
+            "columnsPast8": 0
+          },
+          "105": {
+            "columns": 112,
+            "maxDepth": 3,
+            "columnsPast8": 0
+          },
+          "120": {
+            "columns": 112,
+            "maxDepth": 3,
+            "columnsPast8": 0
+          }
+        },
+        "marfil-2-front": {
+          "90": {
+            "columns": 112,
+            "maxDepth": 3,
+            "columnsPast8": 0
+          },
+          "105": {
+            "columns": 112,
+            "maxDepth": 3,
+            "columnsPast8": 0
+          },
+          "120": {
+            "columns": 112,
+            "maxDepth": 4,
+            "columnsPast8": 0
+          }
+        }
+      },
+      "fullRange": {
+        "meanRgb": 4.95714,
+        "maxRgb": 120,
+        "pixelsOver8": 23739
+      },
+      "spread": {
+        "leftEye": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "rightEye": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "hairline": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "mouthAndJaw": {
+          "maxRgb": 116,
+          "pixelsOver8": 19986
+        },
+        "nose": {
+          "maxRgb": 89,
+          "pixelsOver8": 2163
+        }
+      },
+      "details": {
+        "leftEye": {
+          "meanRgb": 0.0,
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "rightEye": {
+          "meanRgb": 0.0,
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "hairline": {
+          "meanRgb": 0.0,
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "mouthAndJaw": {
+          "meanRgb": 10.15114,
+          "maxRgb": 116,
+          "pixelsOver8": 17847
+        },
+        "nose": {
+          "meanRgb": 8.03978,
+          "maxRgb": 89,
+          "pixelsOver8": 2024
+        }
+      }
+    }
+  ],
+  "frames": {
+    "nomada-front": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "3d8bcf6e3f24feaa0b914ef8a9d0e5f569d918bfcf7f5d7fe0ea75ea83a05130",
+        "102a4946b5b175aa0ec7e869b3a65d9423b4f6086dc21b50fd1b887e7232a19a"
+      ],
+      "change": {
+        "meanRgb": 7.55947,
+        "maxRgb": 183,
+        "pixelsOver8": 91530
+      }
+    },
+    "nomada-threeQuarter": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          157.1012086664844,
+          1.7520000000000002,
+          149.6885043349902
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "caacf0cdf161cd738b64afc11d68c58189301ccee7e35f13edebefdc7124587a",
+        "68e1c2e467eff88aed20e8b45d44db093d0562d5f6090233a56522c7c7ff93e1"
+      ],
+      "change": {
+        "meanRgb": 7.10255,
+        "maxRgb": 157,
+        "pixelsOver8": 98326
+      }
+    },
+    "nomada-profile": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          157.4313776940828,
+          1.7520000000000002,
+          149.2174079978861
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "8aaa79515a04d9167c4f6773a88cccace5dbe5d58cbbfb0ae23d14058304e794",
+        "0f8148e8f3e81f955e50f51ad9c095dcc571d75133306147e8f9e566caf49d32"
+      ],
+      "change": {
+        "meanRgb": 6.59076,
+        "maxRgb": 104,
+        "pixelsOver8": 91592
+      }
+    },
+    "aurora-front": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "63502e5b0e69a232cbf05f76740e5af61b0d36bf4ba115d968e483cb525b6e22",
+        "efe2c727a3caa5a008e76f49ba2032b56b7925191151814b88be6b52d73fec1a"
+      ],
+      "change": {
+        "meanRgb": 7.89431,
+        "maxRgb": 123,
+        "pixelsOver8": 93342
+      }
+    },
+    "aurora-threeQuarter": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          157.1012086664844,
+          1.7520000000000002,
+          149.6885043349902
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "5fae56f38523c9d8a6aeb01607712ecc0c7d40b890088499797b7f120dae3725",
+        "62cc25d7564bfde23205a3c2dc3601e676d4fa98d774e1d4ab947e3c9f7ce8fc"
+      ],
+      "change": {
+        "meanRgb": 8.28272,
+        "maxRgb": 180,
+        "pixelsOver8": 100305
+      }
+    },
+    "aurora-profile": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          157.4313776940828,
+          1.7520000000000002,
+          149.2174079978861
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "9d0d36a1ba3f2228b4134f123dcdf70f7ac603d41da4d3546cd77b04f5f1a2ab",
+        "de9b5429ccf5da82b4c4688e95fa64ead4145bd8f3cb6e928548e4d2d97392d3"
+      ],
+      "change": {
+        "meanRgb": 8.40165,
+        "maxRgb": 189,
+        "pixelsOver8": 100609
+      }
+    },
+    "residente-front": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          155.5,
+          1.866,
+          149.84
+        ],
+        "target": [
+          155.5,
+          1.854,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "ac02d72f4848171b5c26251e9803851206b244bf7da3203d9fc40c5fd9eee3b0",
+        "a62a29676227fd00760fe5bef320acbb17f0845ca12832588fc87aee9084c53f"
+      ],
+      "change": {
+        "meanRgb": 1.40456,
+        "maxRgb": 119,
+        "pixelsOver8": 19415
+      }
+    },
+    "residente-threeQuarter": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          155.9812086664844,
+          1.866,
+          149.6885043349902
+        ],
+        "target": [
+          155.5,
+          1.854,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "8a9f5260fdce0cfcee9e7b9c446effd935ceda55eb133845091a4c57eec35685",
+        "87351f78e8c19aa819b4808a1f08a89f12ada406057fdd35db81365375e0e9d7"
+      ],
+      "change": {
+        "meanRgb": 1.02631,
+        "maxRgb": 114,
+        "pixelsOver8": 13155
+      }
+    },
+    "residente-profile": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.3113776940828,
+          1.866,
+          149.2174079978861
+        ],
+        "target": [
+          155.5,
+          1.854,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "5bef4f0477fe4944112f22d3e2e7cad9ed74c1852354497b69bf1fb0af4ba705",
+        "638f56f8bca3efccfb4df569dd4e20deafe32254edfc7b2024608ec3f9864af5"
+      ],
+      "change": {
+        "meanRgb": 0.79551,
+        "maxRgb": 112,
+        "pixelsOver8": 8972
+      }
+    },
+    "forma-0": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -1,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "889697f778480f66b2932d3d193dcc98f175abb08d127f6aa27f829a29230449",
+        "809481c69404494aad9b99d25554ab72f3255a795a44a5da2fdfc570422ccf58"
+      ],
+      "change": {
+        "meanRgb": 7.71071,
+        "maxRgb": 182,
+        "pixelsOver8": 90586
+      }
+    },
+    "forma-1": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.75,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "3fdee29a29710803b0ec745cdac52bcd48476cb192a316c5f1124a1f421b9172",
+        "48b61a4eadbc93a3b28decd500eab7a670ebba971a8084d9a9ced6b2b4dcad8e"
+      ],
+      "change": {
+        "meanRgb": 7.66515,
+        "maxRgb": 181,
+        "pixelsOver8": 90803
+      }
+    },
+    "forma-2": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.5,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "deb40ff3922f332ea35f0bc99db5bdeaa3eb575e16ca916a1137b9c7c4ab2f20",
+        "f4ef7adf939437534546d445d0885116710d9650b9023855d3fa4f2818c95c2f"
+      ],
+      "change": {
+        "meanRgb": 7.60583,
+        "maxRgb": 181,
+        "pixelsOver8": 91106
+      }
+    },
+    "forma-3": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.25,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "e203d8ac29bc2af6a08bf254df2f7fe54c6ae46b4078b052f993d03140764591",
+        "d942b1fe23200a03710e041d6af4e030106a593e5e055c161afd62da63c10064"
+      ],
+      "change": {
+        "meanRgb": 7.56141,
+        "maxRgb": 183,
+        "pixelsOver8": 91520
+      }
+    },
+    "forma-4": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.0,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "581b5fd078786752451b938f2c72cb8bebe188aa94ed79c926717dcbdde77f42",
+        "059faeb90d52396a15861ca8c4c6d56caf277c8608fad5a354d3e16f242efc16"
+      ],
+      "change": {
+        "meanRgb": 7.50945,
+        "maxRgb": 182,
+        "pixelsOver8": 91847
+      }
+    },
+    "forma-5": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": 0.25,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "05345b552cb0242fec60ec8807385e96d9cf58bcaef062c7cf2026647f14d8e6",
+        "6c5ff5e8475d39547be875c56f12ab3845917ddeb33c8e6580d0eb096ce8f0dd"
+      ],
+      "change": {
+        "meanRgb": 7.50516,
+        "maxRgb": 183,
+        "pixelsOver8": 92246
+      }
+    },
+    "forma-6": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": 0.5,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "0d1a8609483b3b46cfd966c0a3e9824f4a0953c65a2553aa35e8fd0897570434",
+        "796a115256b4255a3f64ddc0f1ebf73750ba6ae9a5d07dca2eb81ae5abab0431"
+      ],
+      "change": {
+        "meanRgb": 7.51136,
+        "maxRgb": 181,
+        "pixelsOver8": 92407
+      }
+    },
+    "forma-7": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": 0.75,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "4bc54fff475bda58dd077e3175a146286b00aa549a8e30119ef3c85f5c802615",
+        "c22185e657db187e1af07e664fcc27365ce9cbb968a27365bffb6d4b066f898d"
+      ],
+      "change": {
+        "meanRgb": 7.53132,
+        "maxRgb": 182,
+        "pixelsOver8": 92753
+      }
+    },
+    "forma-8": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": 1,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "f9ca3e3e68cc1404c7aac7b130f209de867f55b9bcc13ed6e1719da9a0e55331",
+        "f3d149ca47ba4b8f933a9d04f6a6cf8d496e7d329a506aeaae1129ef82e7eb94"
+      ],
+      "change": {
+        "meanRgb": 7.55665,
+        "maxRgb": 181,
+        "pixelsOver8": 93184
+      }
+    },
+    "ebano-0-front": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 4,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": 1,
+        "face": -1,
+        "neck": -1,
+        "neckLength": 1,
+        "hairVolume": -1,
+        "browMatch": true
+      },
+      "paletteSha256": "57e8e305a08d88be1f6fbe6fa8babb2f61ba5c24746fe4c103c1bfd0cdb68c08",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "daa185497f27c1f935886aabca374718e39976981839f8c54968badbbad6ca2c",
+        "ee98c9b8d26e5c4f3ef03cb644d502a7464fb479158e80684afede3020442bb4"
+      ],
+      "change": {
+        "meanRgb": 2.34067,
+        "maxRgb": 195,
+        "pixelsOver8": 45241
+      }
+    },
+    "ebano-0-profile": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 4,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": 1,
+        "face": -1,
+        "neck": -1,
+        "neckLength": 1,
+        "hairVolume": -1,
+        "browMatch": true
+      },
+      "paletteSha256": "57e8e305a08d88be1f6fbe6fa8babb2f61ba5c24746fe4c103c1bfd0cdb68c08",
+      "shot": {
+        "eye": [
+          157.4313776940828,
+          1.7520000000000002,
+          149.2174079978861
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "254b5c7a55c7aa7ed0f3855022c87de10cdd3f717195000b770f4156e4400ca1",
+        "3346bbd52bbba6d58a2328bc5fe621d2133ff505b5fd4a7c39538f30308cef0b"
+      ],
+      "change": {
+        "meanRgb": 0.93397,
+        "maxRgb": 124,
+        "pixelsOver8": 9462
+      }
+    },
+    "ebano-0-rasante": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 4,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": 1,
+        "face": -1,
+        "neck": -1,
+        "neckLength": 1,
+        "hairVolume": -1,
+        "browMatch": true
+      },
+      "paletteSha256": "57e8e305a08d88be1f6fbe6fa8babb2f61ba5c24746fe4c103c1bfd0cdb68c08",
+      "shot": {
+        "eye": [
+          157.1012086664844,
+          1.7520000000000002,
+          149.6885043349902
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        0.9711800813674927,
+        0.2079116851091385,
+        0.11654160916805267
+      ],
+      "pngSha256": [
+        "7482b622aca2019b23a6f8b3180f3eec055341774bae5d402345bf5da9287560",
+        "dfaaaaa67795d3dab7a616a3cf1f0cb82d2c463e17714c0d5ce32cc108c1d17b"
+      ],
+      "change": {
+        "meanRgb": 2.8793,
+        "maxRgb": 125,
+        "pixelsOver8": 74547
+      }
+    },
+    "ebano-0-noche": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 4,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": 1,
+        "face": -1,
+        "neck": -1,
+        "neckLength": 1,
+        "hairVolume": -1,
+        "browMatch": true
+      },
+      "paletteSha256": "57e8e305a08d88be1f6fbe6fa8babb2f61ba5c24746fe4c103c1bfd0cdb68c08",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.054999999701976776,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "99ab089dbeb5b81f4b831169ad083ee8613125a671bfdc3b78aa0684cb6fc2af",
+        "a6e30879737c88dbfcb026e0c4eb96b92bb38f62b4a97cea353a8a9ef567e98d"
+      ],
+      "change": {
+        "meanRgb": 2.15012,
+        "maxRgb": 192,
+        "pixelsOver8": 41014
+      }
+    },
+    "ebano-2-front": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 4,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": -1,
+        "face": 1,
+        "neck": 1,
+        "neckLength": -1,
+        "hairVolume": 1,
+        "browMatch": true
+      },
+      "paletteSha256": "90b6a6daee7dc8d98da69f87b43df8ed9f2f667a8b030ee5c511f63e13d91358",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "53bc12755dd508000de8b17790b1b682ddfd108615cca71795f8282b3d1c0778",
+        "7b539b838da2cfe579658071d29a646be721b205524ab18e51958fc981ae8716"
+      ],
+      "change": {
+        "meanRgb": 2.45373,
+        "maxRgb": 195,
+        "pixelsOver8": 46530
+      }
+    },
+    "ebano-2-profile": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 4,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": -1,
+        "face": 1,
+        "neck": 1,
+        "neckLength": -1,
+        "hairVolume": 1,
+        "browMatch": true
+      },
+      "paletteSha256": "90b6a6daee7dc8d98da69f87b43df8ed9f2f667a8b030ee5c511f63e13d91358",
+      "shot": {
+        "eye": [
+          157.4313776940828,
+          1.7520000000000002,
+          149.2174079978861
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "1070f85f37bd748f2ca6d62077ebf6116691ebd9dd0b2284f9502abf242bf460",
+        "63e36a4cd5e534f4733a5fb0d33060e9233c460181aca2c6e149f9c688941ade"
+      ],
+      "change": {
+        "meanRgb": 1.04333,
+        "maxRgb": 130,
+        "pixelsOver8": 12419
+      }
+    },
+    "ebano-2-rasante": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 4,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": -1,
+        "face": 1,
+        "neck": 1,
+        "neckLength": -1,
+        "hairVolume": 1,
+        "browMatch": true
+      },
+      "paletteSha256": "90b6a6daee7dc8d98da69f87b43df8ed9f2f667a8b030ee5c511f63e13d91358",
+      "shot": {
+        "eye": [
+          157.1012086664844,
+          1.7520000000000002,
+          149.6885043349902
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        0.9711800813674927,
+        0.2079116851091385,
+        0.11654160916805267
+      ],
+      "pngSha256": [
+        "9dd382b0059624ba4fa2db4a9e9ecfeefc2f64a4e3a4c1f9d1dee9ac8c7edf86",
+        "345ba5ee854692f33322953df46603931fe5670ab3f2bfa0dc65efaa17ce5136"
+      ],
+      "change": {
+        "meanRgb": 2.75374,
+        "maxRgb": 125,
+        "pixelsOver8": 70962
+      }
+    },
+    "ebano-2-noche": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 4,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": -1,
+        "face": 1,
+        "neck": 1,
+        "neckLength": -1,
+        "hairVolume": 1,
+        "browMatch": true
+      },
+      "paletteSha256": "90b6a6daee7dc8d98da69f87b43df8ed9f2f667a8b030ee5c511f63e13d91358",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.054999999701976776,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "0b619a954016436554aa0677811be8a1737d1f8e8ea0456c6607c1a821bbb2ff",
+        "7d8220a0e39b4c8064d054e3a1f7419f9d40ecffd3817e80d1bd3efe4a5034e8"
+      ],
+      "change": {
+        "meanRgb": 2.22428,
+        "maxRgb": 190,
+        "pixelsOver8": 41281
+      }
+    },
+    "marfil-0-front": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 5,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": 1,
+        "face": -1,
+        "neck": -1,
+        "neckLength": 1,
+        "hairVolume": -1,
+        "browMatch": true
+      },
+      "paletteSha256": "57e8e305a08d88be1f6fbe6fa8babb2f61ba5c24746fe4c103c1bfd0cdb68c08",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "664f0c42d487067a4c3249df2bf6538c3ec1a643f47c0f6dfefc125c0f1c5fee",
+        "896360b0e1543d1dcb7716bcb30fc5a8bb35226304bff72a4493d220b3c89ba6"
+      ],
+      "change": {
+        "meanRgb": 7.9809,
+        "maxRgb": 201,
+        "pixelsOver8": 94104
+      }
+    },
+    "marfil-0-profile": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 5,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": 1,
+        "face": -1,
+        "neck": -1,
+        "neckLength": 1,
+        "hairVolume": -1,
+        "browMatch": true
+      },
+      "paletteSha256": "57e8e305a08d88be1f6fbe6fa8babb2f61ba5c24746fe4c103c1bfd0cdb68c08",
+      "shot": {
+        "eye": [
+          157.4313776940828,
+          1.7520000000000002,
+          149.2174079978861
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "60c0e1a56dd3fecf503ee291866c38f9f90ac015728e880070b4b02131bd243e",
+        "6d1708c2cc124773779482c8a659f186ca84c1e3739df42a705d57df04f02111"
+      ],
+      "change": {
+        "meanRgb": 7.76343,
+        "maxRgb": 201,
+        "pixelsOver8": 89007
+      }
+    },
+    "marfil-0-rasante": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 5,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": 1,
+        "face": -1,
+        "neck": -1,
+        "neckLength": 1,
+        "hairVolume": -1,
+        "browMatch": true
+      },
+      "paletteSha256": "57e8e305a08d88be1f6fbe6fa8babb2f61ba5c24746fe4c103c1bfd0cdb68c08",
+      "shot": {
+        "eye": [
+          157.1012086664844,
+          1.7520000000000002,
+          149.6885043349902
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        0.9711800813674927,
+        0.2079116851091385,
+        0.11654160916805267
+      ],
+      "pngSha256": [
+        "cc3afa813057a02a845a10216a15f523b983ed348f6b65a3b74e061f50df1483",
+        "c9d1ab4171040d43dfc6cbe1f7986e003b6f0ea5e98d637eb3e31b19ff8d94ec"
+      ],
+      "change": {
+        "meanRgb": 6.83181,
+        "maxRgb": 176,
+        "pixelsOver8": 100359
+      }
+    },
+    "marfil-0-noche": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 5,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": 1,
+        "face": -1,
+        "neck": -1,
+        "neckLength": 1,
+        "hairVolume": -1,
+        "browMatch": true
+      },
+      "paletteSha256": "57e8e305a08d88be1f6fbe6fa8babb2f61ba5c24746fe4c103c1bfd0cdb68c08",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.054999999701976776,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "7edb46e0c48e497cd41361923a77ba362ae317e01a832fc516e207ebfe748480",
+        "8878332efae9c94e0bd0042ba6f00e38e273376b3e18a7e4ba62ff9fee690024"
+      ],
+      "change": {
+        "meanRgb": 8.14784,
+        "maxRgb": 192,
+        "pixelsOver8": 93564
+      }
+    },
+    "marfil-2-front": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": -1,
+        "face": 1,
+        "neck": 1,
+        "neckLength": -1,
+        "hairVolume": 1,
+        "browMatch": true
+      },
+      "paletteSha256": "90b6a6daee7dc8d98da69f87b43df8ed9f2f667a8b030ee5c511f63e13d91358",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "b33f49698df01df323986f90039e2c22dd1869489336b242703d0728a0dd6690",
+        "7c879a7da050eab2df96f8a183b5791a5bab936ffefdcdea505ffea209745c4e"
+      ],
+      "change": {
+        "meanRgb": 7.75432,
+        "maxRgb": 170,
+        "pixelsOver8": 94668
+      }
+    },
+    "marfil-2-profile": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": -1,
+        "face": 1,
+        "neck": 1,
+        "neckLength": -1,
+        "hairVolume": 1,
+        "browMatch": true
+      },
+      "paletteSha256": "90b6a6daee7dc8d98da69f87b43df8ed9f2f667a8b030ee5c511f63e13d91358",
+      "shot": {
+        "eye": [
+          157.4313776940828,
+          1.7520000000000002,
+          149.2174079978861
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "32d72891973b96986306b74e921ace945f41653cf33eac5f6bc0fbc96ad4a10b",
+        "d3494e18cfcb33f96b47ff88b588d125ede97832663af32b606fec78b04901b1"
+      ],
+      "change": {
+        "meanRgb": 7.88643,
+        "maxRgb": 195,
+        "pixelsOver8": 97246
+      }
+    },
+    "marfil-2-rasante": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": -1,
+        "face": 1,
+        "neck": 1,
+        "neckLength": -1,
+        "hairVolume": 1,
+        "browMatch": true
+      },
+      "paletteSha256": "90b6a6daee7dc8d98da69f87b43df8ed9f2f667a8b030ee5c511f63e13d91358",
+      "shot": {
+        "eye": [
+          157.1012086664844,
+          1.7520000000000002,
+          149.6885043349902
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        0.9711800813674927,
+        0.2079116851091385,
+        0.11654160916805267
+      ],
+      "pngSha256": [
+        "73c6083e162aa5b426ae849cccd547fe6ccf26a08615fa61f41ca8389b7a3ecb",
+        "8bd0b83b73414b6943024be56f16059b9ca0041c60a05fd58eafa537e83f3966"
+      ],
+      "change": {
+        "meanRgb": 6.96344,
+        "maxRgb": 180,
+        "pixelsOver8": 100534
+      }
+    },
+    "marfil-2-noche": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 8,
+        "build": -1,
+        "face": 1,
+        "neck": 1,
+        "neckLength": -1,
+        "hairVolume": 1,
+        "browMatch": true
+      },
+      "paletteSha256": "90b6a6daee7dc8d98da69f87b43df8ed9f2f667a8b030ee5c511f63e13d91358",
+      "shot": {
+        "eye": [
+          156.62,
+          1.7520000000000002,
+          149.84
+        ],
+        "target": [
+          156.62,
+          1.7400000000000002,
+          149
+        ],
+        "fov": 0.54
+      },
+      "day": 0.054999999701976776,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "e3ba42db44d3de36757911ecca65dcae0a58c28fa665ebf3e0421bf51c2a8457",
+        "21e362c30327c57e56ec25a1471150cb68d21a796de39eed761d2d4d77a2fb95"
+      ],
+      "change": {
+        "meanRgb": 7.87721,
+        "maxRgb": 154,
+        "pixelsOver8": 93675
+      }
+    },
+    "nomada-calle": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.06,
+          1.3,
+          152.36
+        ],
+        "target": [
+          156.06,
+          1.1400000000000001,
+          149
+        ],
+        "fov": 0.7
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "925c00d9a6890b7274b2a913a4426ca6ecdf715e3dc7e7ef70ca196745d1702c",
+        "599392a62720973609988c9f7a168d8e4f5049de8ec5a06d5021974f56892c16"
+      ],
+      "change": {
+        "meanRgb": 0.21184,
+        "maxRgb": 131,
+        "pixelsOver8": 4849
+      }
+    },
+    "aurora-calle": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "paletteSha256": "5d7140b5a4a22b4f537acbc5b7731a6402321edd82b189d1810b0c635e1e396a",
+      "shot": {
+        "eye": [
+          156.06,
+          1.3,
+          152.36
+        ],
+        "target": [
+          156.06,
+          1.1400000000000001,
+          149
+        ],
+        "fov": 0.7
+      },
+      "day": 0.8299999833106995,
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "pngSha256": [
+        "529886a66e3e6334fe83d0180a54d3728aaa6f8e2c8839bf4f4bcde052f610bd",
+        "208569fc4ff385b1381b8cbfe0527ff0501837d5dfbb9ded7fd0dcd369463cea"
+      ],
+      "change": {
+        "meanRgb": 0.18984,
+        "maxRgb": 90,
+        "pixelsOver8": 4266
+      }
+    }
+  }
+}

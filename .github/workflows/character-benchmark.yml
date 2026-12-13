@@ -2,10 +2,10 @@ name: Character reference benchmark
 on:
   pull_request:
     branches: [master]
-    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'qa/market-resident-blink-v02038/*.py', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
+    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tests/check_player_face_domain.cjs', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'qa/market-resident-blink-v02038/*.py', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
   push:
     branches: [master]
-    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'qa/market-resident-blink-v02038/*.py', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
+    paths: ['src/**', 'build.py', 'version.json', 'requirements-dev.txt', 'tools/qa/**', 'tests/character*', 'tests/player*', 'tests/check_player_face_domain.cjs', 'tools/prepare_player_outfit*.py', 'tools/prepare_fitted_relief.py', 'tests/fitted_relief.test.py', 'tests/native_tangent_frame.test.py', 'tests/groom_surface.test.py', 'tests/lod_seam_qa.test.py', 'tests/collar_lod_qa.test.py', 'tests/collar_visibility.test.py', 'tests/neckline_detail.test.py', 'tests/crowd-seam-continuity.test.cjs', 'tests/crowd-garment-lod.test.cjs', 'tests/benchmarks/**', 'qa/market-resident-blink-v02038/*.py', 'tests/qa_stage_assets.test.py', '.github/workflows/character-benchmark.yml']
   workflow_dispatch:
     inputs:
       matrix:
@@ -114,6 +114,9 @@ jobs:
           python3 tools/prepare_fitted_relief.py --check
       - name: Exercise both outfits in the player editor and save library
         run: |
+          node tests/check_player_face_domain.cjs
+          python3 tests/player_shape_range.py --out artifacts/ci-wardrobe/player-shapes.json
+          python3 tests/player_look_palette.py
           python3 tests/player_identity_browser.py --out artifacts/ci-wardrobe/identity
           python3 tests/player_tailoring.test.py --output artifacts/ci-wardrobe/tailoring
           python3 tests/fitted_relief.test.py
@@ -123,6 +126,7 @@ jobs:
         with:
           name: player-wardrobe-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            artifacts/ci-wardrobe/player-shapes.json
             artifacts/ci-wardrobe/identity
             artifacts/ci-wardrobe/tailoring
           retention-days: 14

@@ -1,3 +1,13 @@
+# Coherencia del jugador y el residente · v0.20.40
+
+[Retratos y extremos en WebGL](../../qa/player-range-v02040/README.md) · [Contactos y GLB en Blender](../../qa/player-studio-v02040/README.md) · [Medidas, alcance y comandos](../../specs/016-coherencia-jugador/README.md).
+
+La rama de vestuario del flujo de personajes comprueba la orientación de la cabeza en reposo, los recorridos de los controles en WebGL y la lectura de los perfiles guardados. Los controles de intersección se ejecutan aparte en Blender. En las 209 poses de cabeza ensayadas los casos con cruces pasan de 178 a cero. En los vaqueros quedan intersecciones durante la carrera y al sentarse.
+
+La prueba de cuello de `continuity.test.cjs` antes exigía que el punto superior de 1,55 m coincidiera con el original con el control a cero. Ahora verifica la nueva unión de mandíbula y cuello, con la misma tolerancia. Comprueba también la zona a 1,50 m y que la coronilla, las manos y las suelas se mantengan fijas con el grosor a −100, 0 y +100.
+
+La huella de reposo de las 29.016 esquinas de la cara cambió con los cinco ajustes. La captura actual de cuello exige la nueva huella. La anterior se admite para la lectura de referencias históricas, sujetas a las mismas comprobaciones de entradas y de shader. [La prueba de la franja del cuello](../../tests/collar_lod_qa.test.py) coteja los 611 triángulos con sus tres esquinas, centros, normales y áreas. Se mantienen idénticos.
+
 # Rostro del residente a distancia · v0.20.39
 
 En v0.20.38 había 896 triángulos desde la mandíbula hasta la coronilla en la malla cercana y 749 en la lejana. La prueba de igualdad falló al comparar esas cantidades. En v0.20.39 se comparan los 16 atributos por esquina de 1.002 triángulos en cada malla. El modelo lejano ocupa el 60,5 % de los triángulos del cercano. [Prueba de los búferes](../../tests/market-ped-asset.test.cjs).

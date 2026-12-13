@@ -1,3 +1,7 @@
+# v0.20.40 · Barrio del Mercado · 2026-12-13
+
+El control **Contorno del rostro** modifica los pómulos, la nariz y la mandíbula sin arrastrar los párpados ni el pelo. El jugador y el residente comparten la respuesta de la piel a la luz. Los cortes Degradado alto y Undercut asimétrico respetan mejor la frente. En complexiones anchas se corrigió el cruce central de los vaqueros al caminar. Se mantienen las opciones y las partidas. [Pruebas y límites](specs/016-coherencia-jugador/README.md).
+
 # v0.20.39 · Barrio del Mercado · 2026-12-13
 
 El residente de la marquesina conserva el perfil de la sien, la nariz, las mejillas y las orejas cuando se aleja la cámara. Se corrigieron también los cruces entre las dos capas de la nuca en los modelos de calle y sus exportaciones. [Rostro a distancia](specs/015-rostro-a-distancia/README.md).

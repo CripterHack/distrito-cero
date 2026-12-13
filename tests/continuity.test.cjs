@@ -11,6 +11,17 @@ test('antipodal quaternion signs do not cancel blended skin',()=>{const p=DC.Dua
 test('packing writes only the requested actor row',()=>{const out=new Float32Array(49*8*3).fill(99);DC.DualQuaternion.pack(DC.SkinRig.rest(),out,49*8);assert.equal(out[0],99);assert.equal(out[49*8*2],99);assert.equal(out[49*8+3],1);});
 test('invalid palette input is rejected',()=>{assert.throws(()=>DC.DualQuaternion.pack(new Float32Array(3)));const a=DC.SkinRig.rest();a[0]=NaN;assert.throws(()=>DC.DualQuaternion.pack(a));});
 test('neck parameter is bounded, optional for old saves, and copied',()=>{const x=DC.Appearance.default();assert.equal(x.neck,0);x.neck=.65;assert.equal(DC.Appearance.copy(x).neck,.65);x.neck=2;assert.equal(DC.Appearance.valid(x),false);delete x.neck;assert.equal(DC.Appearance.copy(x).neck,0);});
-test('neck volume does not move the head crown, skin hands or soles',()=>{const f=DC.Appearance.shapePoint;close(f([.04,1.55,.03],40,0,0,0),[.04,1.55,.03]);const a=f([.04,1.55,.03],40,0,0,1);assert.ok(a[0]>.04);for(const [p,m]of[[[.02,1.78,.03],40],[[.26,.8,.02],30],[[.1,.015,.13],4]])close(f(p,m,0,0,1),p);});
+test('neck volume does not move the head crown, skin hands or soles',()=>{
+ const f=DC.Appearance.shapePoint;
+ // The neutral jaw now tapers into the upper neck before the cervical drop.
+ const upper=neck=>f([.04,1.55,.03],40,0,0,neck);
+ close(upper(0),[.03874216,1.54999797,.03]);
+ assert.ok(upper(-1)[0]<upper(0)[0]&&upper(1)[0]>.04);
+ for(const neck of [-1,0,1]){
+  // Below the jaw, a zero setting still preserves the original bind position.
+  close(f([.04,1.50,.03],40,0,0,neck),[.04*(1+.09*neck),1.50,.03+.0036*neck]);
+  for(const [p,m]of[[[.02,1.78,.03],40],[[.26,.8,.02],30],[[.1,.015,.13],4]])close(f(p,m,0,0,neck),p);
+ }
+});
 test('neck appearance roundtrips with full save and rejects invalid import atomically',()=>{const sim=new DC.Simulation(new DC.World());sim.setIdentity('Alex',{...DC.Appearance.default(),neck:.4});const storeData=new Map(),store=new DC.SaveStore({getItem:k=>storeData.get(k)||null,setItem:(k,v)=>storeData.set(k,v)});const s=store.create('Antes',sim.serialize());assert.equal(store.get(s.id).data.identity.look.neck,.4);const before=store.raw(),bad=sim.serialize();bad.identity.look.neck=9;assert.throws(()=>store.create('Corrupta',bad));assert.equal(store.raw(),before);});
 test('save library search/sort never mutates slots or writes storage',()=>{const mem=new Map(),store=new DC.SaveStore({getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v)}),sim=new DC.Simulation(new DC.World());sim.setIdentity('Nácar',DC.Appearance.default());store.create('Ruta rural',sim.serialize());sim.setIdentity('Alex',DC.Appearance.default());store.create('Ciudad',sim.serialize());const before=store.raw();assert.equal(store.list({query:'nacar'}).length,1);assert.equal(store.list({sort:'name'})[0].name,'Ciudad');assert.equal(store.list({query:'zzz'}).length,0);assert.equal(store.raw(),before);});

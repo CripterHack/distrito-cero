@@ -1,3 +1,13 @@
+# Continuación · v0.20.40 · Consistencia del reparto
+
+La prioridad es conservar la identidad del jugador en todo el recorrido de los controles. Para repetir las pruebas, partir de [la especificación de la cara y el cuerpo](../../specs/016-coherencia-jugador/README.md). Comparar las vistas [en el juego](../../qa/player-range-v02040/README.md) y [en Blender](../../qa/player-studio-v02040/README.md) antes de ajustar la forma o la respuesta de la piel. Mantener el mismo encuadre, luz, pose y fase de parpadeo.
+
+En la revisión del rostro, comparar primero Ébano en los dos extremos del cuello con la cámara de perfil y luz rasante. La esclerótica destaca y el perfil en sombra pierde detalle. En Nómada y Aurora aún se repiten el dibujo de cejas y los detalles de la piel. Verificar cualquier cambio con los ocho tonos y las mismas fases de parpadeo.
+
+El siguiente caso reproducible del vestuario está en los vaqueros. Con complexión máxima, el urbano aún presenta 10 pares de triángulos en contacto en la muestra de carrera y 26 al sentarse. El entallado presenta 6 al sentarse. Usar `tests/check_player_jeans.py` para aislar la flexión de la cadera y mantener la cinturilla en su sitio. Revisar también la línea de la frente y el lagrimal del residente con luz lateral y la banda de la rodilla de Aurora. [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) continúa abierto para revisión de arte, procedencia y coste en GPU física.
+
+## Registro anterior
+
 # Continuación · v0.20.39 · Rostro a distancia
 
 Para comprobar la identidad del residente, usa las vistas frontal, de tres cuartos y de perfil y el recorrido de cámara entre 12,6 y 19,4 m. Las dos mallas llevan la cabeza cercana con una corrección en la nuca. En la vista posterior, la chaqueta cubre parte de esa unión. La prueba geométrica recorre el cuello y los hombros en reposo y movimiento. [Capturas en WebGL](../../qa/market-face-lod-v02039/README.md) · [Geometría y reproducción](../../specs/015-rostro-a-distancia/README.md).

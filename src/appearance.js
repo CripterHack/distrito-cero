@@ -20,12 +20,43 @@
   {id:'aurora',name:'Aurora',tag:'Salvia · perfil definido',look:{...baseline,skin:5,hair:5,coat:6,pants:2,eyes:3,hairStyle:2,build:-.10,face:-.65}},
   {id:'asfalto',name:'Asfalto',tag:'Grafito · contorno amplio',look:{...baseline,skin:2,hair:4,coat:4,pants:1,eyes:2,hairStyle:0,build:.7,face:.2}}
  ].map(p=>Object.freeze({...p,look:Object.freeze(p.look)})));
+ // Mirrored ellipsoids in the HM08 bind pose, in millimetres. Each row gives
+ // centre, radii, neutral offset and travel at full width. A squared falloff
+ // brings displacement and slope to zero before the lid and scalp attachments.
+ // The vertex shader compiles the same rows into its position and normal field.
+ const faceRegions=Object.freeze([
+  //                 centre       radii      offset       travel
+  /* neck taper */ [62,1568,-12, 56,57,76, -6.5,0,0,    0,0,0],
+  /* jaw angle  */ [51,1596, 50, 27,58,50,    0, 0,0,   7.3,-2,1],
+  /* jaw front  */ [32,1580, 94, 32,49,54,    0,0,0,    5.6,-2,1.5],
+  /* chin       */ [ 0,1566,108, 44,36,53,  0,0,1,      0,-2.8,3.8],
+  /* cheekbone  */ [46,1626, 88, 32,29,51,  1,.5,1.8,   3.5,-1.6,-1],
+  /* mouth      */ [23,1596,112, 23,25,35,  0,0,0,      1.6,0,-1],
+  /* nose wing  */ [14,1626,115, 14,23,34,  0,0,0,      1.8,0,0],
+  /* nose tip   */ [ 0,1627,133, 28,28,34,  0,0,0,      0,-1.2,4]
+ ].map(row=>Object.freeze(row)));
+ function facePoint(x,y,z,face){
+  const side=Math.sign(x),amount=face*(1.4-.4*face*face);
+  let u=x,v=y,w=z;
+  for(const [cx,cy,cz,rx,ry,rz,ox,oy,oz,dx,dy,dz] of faceRegions){
+   const a=(Math.abs(x)*1000-cx)/rx,b=(y*1000-cy)/ry,c=(z*1000-cz)/rz;
+   const t=1-a*a-b*b-c*c;
+   if(t<=0)continue;
+   const weight=t*t*.001;
+   u+=side*(ox+amount*dx)*weight;
+   v+=(oy+amount*dy)*weight;
+   w+=(oz+amount*dz)*weight;
+  }
+  return [u,v,w];
+ }
  // Volume morphs leave wrists, finger bones and the soles untouched. Skeleton/IK lengths do not change.
  function shapePoint(point,mat,build=0,face=0,neck=0){
   let [x,y,z]=point;const smooth=(a,b,v)=>{let t=D.clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+  if(mat===54||mat===55)mat=31;
+  if(mat===56)mat=32;
   if(mat===31||mat===32||mat===3){
    const body=smooth(.91,.98,y)*(1-smooth(1.40,1.49,y)),leg=(1-smooth(.79,.91,y))*smooth(.10,.24,y),arm=smooth(.17,.235,Math.abs(x))*smooth(.92,1.01,y)*(1-smooth(1.40,1.45,y));
-   const center=(arm*(.2637-(y-.885)*.072)+leg*.108)*Math.sign(x);
+   const center=(arm*(.2637-(y-.885)*.072)+leg*.108*smooth(0,.04,Math.abs(x)))*Math.sign(x);
    const scale=1+build*(body*.14*(1-arm)+arm*.13+leg*.13);x=center+(x-center)*scale;z*=1+build*(body*.18+leg*.13);z+=build*.006*body*Math.exp(-Math.pow((y-1.10)/.12,2));
   }
   if(mat===40||mat===31){
@@ -34,14 +65,14 @@
    mask*=mat===40?1-jawGuard:(1-smooth(.095,.145,Math.abs(x)))*(1-smooth(.092,.140,Math.abs(z+.010)));
    const ns=1+(neck*.09+build*.055)*mask;x*=ns;z=-.010+(z+.010)*ns;
   }
-  if(mat===40){const jaw=Math.exp(-Math.pow((y-1.60)/.043,2));x*=1+face*.075*jaw;z+=Math.exp(-Math.pow(x/.019,2)-Math.pow((y-1.645)/.029,2))*face*.002;}
+  if(mat===40)return facePoint(x,y,z,face);
   return [x,y,z];
  }
  function actorLook(n,player=false,sim=null){
   if(player)return copy(sim?.appearance||n.appearance||defaults());
   const v=Math.abs(n.variant||0),look={...baseline,skin:v%skin.length,hair:v%hair.length,coat:v%coats.length,pants:v%pants.length,eyes:v%eyes.length,hairStyle:v%hairstyles.length,hairVolume:Math.sin(v*3.11)*.5,neckLength:Math.sin(v*1.87)*.5,build:Math.sin(v*2.4)*.65,face:Math.sin(v*1.73)*.7,neck:Math.sin(v*2.73)*.45};return look;
  }
- D.Appearance=Object.freeze({skin,hair,coats,pants,eyes,hairstyles,outfits,presets,default:defaults,copy,valid,name,actorLook,shapePoint});
+ D.Appearance=Object.freeze({skin,hair,coats,pants,eyes,hairstyles,outfits,presets,default:defaults,copy,valid,name,actorLook,shapePoint,faceRegions});
  const Base=D.Simulation;
  class IdentitySimulation extends Base{
   constructor(world){super(world);this.appearance=defaults();this.characterName='Alex';}

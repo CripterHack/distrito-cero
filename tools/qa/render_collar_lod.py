@@ -12,7 +12,10 @@ from tools.qa import render_lod_seam as seam
 from playwright.sync_api import sync_playwright
 base=seam.base
 CONTRACT='native-collar-lod-v1'
-SOURCE_REST_SHA256='86ba0aeb8a98df0aabe84a98cb5d90abdeeb34977b205e253c9e8a765b15daed'
+# Both meshes have identical triangles throughout the 611-anchor collar.
+# Current captures must include all five repairs above that band.
+SOURCE_REST_SHA256='4ddbf0d776ac125e7dce362ccf735a1c64a118385dc171e1b8119f1fae153afb'
+ORIGINAL_REST_SHA256='86ba0aeb8a98df0aabe84a98cb5d90abdeeb34977b205e253c9e8a765b15daed'
 SOURCE_VERTICES=29016
 EXPECTED_ANCHORS=611
 FULLBODY_CAMERA={'targetY':.93,'distance':3.3,'eyeOffsetY':.10,'fov':.62}
@@ -105,7 +108,7 @@ def validate_reference(reference,inputs,planned):
     hashes=reference.get('inputHashes')
     require(isinstance(hashes,dict) and all(sha(hashes.get(k)) for k in inputs),'input hashes')
     require(all(hashes[k]==inputs[k] for k in inputs if k!='html'),'helper/fixture mismatch')
-    require(reference.get('sourceRestSha256')==SOURCE_REST_SHA256,'canonical source geometry')
+    require(reference.get('sourceRestSha256') in (ORIGINAL_REST_SHA256,SOURCE_REST_SHA256),'canonical source geometry')
     cohort=reference.get('cohort')
     require(isinstance(cohort,list) and len(cohort)==EXPECTED_ANCHORS,'complete source cohort')
     ids=[]

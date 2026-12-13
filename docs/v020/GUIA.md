@@ -1,3 +1,9 @@
+# v0.20.40 · Comparar perfiles en el creador
+
+Elige Nómada y mueve **Contorno del rostro** de un extremo al otro. De frente observa la anchura de la mandíbula y la posición de los ojos. Gira al personaje para ver la punta de la nariz y el mentón. Prueba después **Complexión**, **Grosor del cuello** y **Longitud del cuello**. En **Volumen del peinado**, el corte Rapado y la opción Sin cabello mantienen su forma.
+
+Para comparar ambos conjuntos en la misma calle, importa las visitas de [Nómada](../../specs/008-jugador-personalizable/partidas/nomada-urbano.json) y [Aurora](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json) desde **Mis partidas → Importar JSON**. [Fotos del reparto y recorrido del control de cara](../../qa/player-range-v02040/README.md).
+
 # v0.20.39 · Ver al residente a dos distancias
 
 En **Mis partidas → Importar JSON**, abre la visita de Aurora y pulsa **Jugar**. Busca al residente de la marquesina. Camina hacia atrás por la acera con la cámara orientada a su cara y vuelve a acercarte. Observa la forma de la cabeza y la línea del pelo al cambiar la distancia. [Partida de Aurora](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json) · [Recorrido de cámara](../../qa/market-face-lod-v02039/README.md).

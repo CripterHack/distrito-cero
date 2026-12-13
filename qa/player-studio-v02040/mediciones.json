@@ -1,0 +1,384 @@
+{
+  "models": {
+    "antes/nomada-urbano": {
+      "glbSha256": "f229b54add19919f93dedcd5e4bb0c13777dd5ea86bc8438d3162d227ec98e2c",
+      "glbBytes": 11498628,
+      "htmlSha256": "d8435fd820d7cd5a2fdb99e28a7733a94e6490ffa620a0361e6bd4fb12e94bfb",
+      "appearance": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "rigAndClipsSha256": "36b997c9c7e2b23562992edb848fae85117509e64914b0250a24a33ff0012569",
+      "eyesSha256": "55f526f50c04f7365645e98ef1312ac1193f3eb1a7517cec5b155252aaf7a166",
+      "contacts": [
+        [
+          932,
+          950
+        ],
+        [
+          932,
+          951
+        ],
+        [
+          932,
+          961
+        ],
+        [
+          4751,
+          6412
+        ],
+        [
+          4752,
+          6412
+        ]
+      ],
+      "points": 4863,
+      "vertices": 8021,
+      "triangles": 9672,
+      "blender": "4.3.2",
+      "corners": 29016,
+      "normalErrorP95": 5.78e-05,
+      "normalErrorMax": 0.0045022,
+      "cropRGBSha256": {
+        "frente-color": "e3b7f0a1a728641e9255da091d2a5bfd2438a1fdffc9d010f55a7bc4ce1a88bd",
+        "frente-arcilla": "fcb03da3512e7ec52dd6a2bd87322fe46bccbf81000a5a73cd733765d832c46e",
+        "oblicua-color": "855d75a398c7ef6861cbdf1f4a4cbf17bcfb128390a5117c76e8dc5b5d7d5134",
+        "oblicua-arcilla": "e1b3c992ff59149eb18708807fd881b1dcf232bc663d13e27ff2712e6b84c6f0"
+      }
+    },
+    "antes/aurora-entallado": {
+      "glbSha256": "7b1038531383e301871fe5ae5a25bd113e075ef6a07432e93fb5f38bc4320ff9",
+      "glbBytes": 11154432,
+      "htmlSha256": "d8435fd820d7cd5a2fdb99e28a7733a94e6490ffa620a0361e6bd4fb12e94bfb",
+      "appearance": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "rigAndClipsSha256": "50fec965edd5d03a5a97e4f5dfaa69d8c46a374dc1294412b5f72fd54f2a44de",
+      "eyesSha256": "55f526f50c04f7365645e98ef1312ac1193f3eb1a7517cec5b155252aaf7a166",
+      "contacts": [
+        [
+          932,
+          950
+        ],
+        [
+          932,
+          951
+        ],
+        [
+          932,
+          961
+        ],
+        [
+          4751,
+          6412
+        ],
+        [
+          4752,
+          6412
+        ]
+      ],
+      "points": 4863,
+      "vertices": 8021,
+      "triangles": 9672,
+      "blender": "4.3.2",
+      "corners": 29016,
+      "normalErrorP95": 5.83e-05,
+      "normalErrorMax": 0.0050548,
+      "cropRGBSha256": {
+        "frente-color": "5c65843ec5d85a898eab3e58bd5feb352fbec9a78899a43235909c57665b94c9",
+        "frente-arcilla": "269cf77d3b4ad85565e5aa2e822de4f28c55b5df9777968b3fe9e90adad6bf3a",
+        "oblicua-color": "0cc1ae37b6547196326595415e3ae83ef81f0b29dcd9897e1d0b43bb197448f4",
+        "oblicua-arcilla": "39e9822af7c64e2ec8ea1187f0c14e541311b0de2d7f07e2a2ec531d3465cc14"
+      }
+    },
+    "despues/nomada-urbano": {
+      "glbSha256": "9c2ad7a9de0d93911b402b1ac321ea6585d76dfde5044d7155a67e3fb9752e36",
+      "glbBytes": 11479356,
+      "htmlSha256": "bff802cfcf3815670ba8c6d5545ba14a4ff3e784523a025b98d650f527811964",
+      "appearance": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "rigAndClipsSha256": "36b997c9c7e2b23562992edb848fae85117509e64914b0250a24a33ff0012569",
+      "eyesSha256": "55f526f50c04f7365645e98ef1312ac1193f3eb1a7517cec5b155252aaf7a166",
+      "contacts": [],
+      "points": 4863,
+      "vertices": 8021,
+      "triangles": 9672,
+      "blender": "4.3.2",
+      "corners": 29016,
+      "normalErrorP95": 5.86e-05,
+      "normalErrorMax": 0.0040429,
+      "cpuMaxErrorMM": 0.0001195,
+      "cropRGBSha256": {
+        "frente-color": "2d3aaf91c40ebf420f3ac17beb5ad1ce2421a4d64871fdb39712508cf900dccf",
+        "frente-arcilla": "2ad2e2a56ecf06f464197a97ce682d674e12a88ae0d3fcdcf89bf7cf59e89822",
+        "oblicua-color": "eac902c96ead436c170837bcf98e3def1fdf14c5192c0db30bc2cdb0b210dad1",
+        "oblicua-arcilla": "b45049c5b593f21ce375000a54dfb3461decb4af9b7d77a55efe297410c1033c"
+      }
+    },
+    "despues/aurora-entallado": {
+      "glbSha256": "aef37fc4ce1f6cb0c14193b3ff17d29343d5c0546c3b28769e8ad97d21dc49bc",
+      "glbBytes": 11164176,
+      "htmlSha256": "bff802cfcf3815670ba8c6d5545ba14a4ff3e784523a025b98d650f527811964",
+      "appearance": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 2,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -0.1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "rigAndClipsSha256": "50fec965edd5d03a5a97e4f5dfaa69d8c46a374dc1294412b5f72fd54f2a44de",
+      "eyesSha256": "55f526f50c04f7365645e98ef1312ac1193f3eb1a7517cec5b155252aaf7a166",
+      "contacts": [],
+      "points": 4863,
+      "vertices": 8021,
+      "triangles": 9672,
+      "blender": "4.3.2",
+      "corners": 29016,
+      "normalErrorP95": 5.85e-05,
+      "normalErrorMax": 0.0034984,
+      "cpuMaxErrorMM": 0.0001201,
+      "cropRGBSha256": {
+        "frente-color": "5b1fef9d6853fcdad004909ec33e85cbee7a340efd3f1fc3ce568d2f0380bb5b",
+        "frente-arcilla": "11d07b17efb1ac18f3cc5ca70520af301b13e4575e439f77ca204955796cdd67",
+        "oblicua-color": "b6886cc4cd424b76617719fdda884d1b2d4a2a5cc4d28052415dbb6b77d1f79a",
+        "oblicua-arcilla": "501875984597ca9c2c8007031efe6d8793e55c2220fff5efcb2a238261e2d4f7"
+      }
+    },
+    "antes/residente": {
+      "glbSha256": "2e561bdc55741d145c75661bbcee9dd5d6a17121142f0900f72dbdc795f71731",
+      "glbBytes": 3666136,
+      "binarySha256": "4a149613b0a03554f3f76c32efb12e1a3be9ea2a4e37533a375434e6218bc214",
+      "renderedGlbSha256": "f94b676bceb03fc0b5ab43397a50cf4cfc648c89ef3fde3ae77c4e215e63a71d",
+      "blender": "4.3.2",
+      "corners": 30177,
+      "normalErrorP95": 6.95e-05,
+      "normalErrorMax": 0.0030553,
+      "cropRGBSha256": {
+        "frente-color": "14d469dee0d733e71fa386eb8773a5502d475ae1e063613a4566a15811f38855",
+        "frente-arcilla": "62ac72b9c4d48019a7d4129dc8402036fda9c712b964244c7865da90f03ee6d9",
+        "oblicua-color": "fd5e445e52d0bdd6dc4be52cc7462103bebd2e1243f2f0a526f0cf97dee7dd62",
+        "oblicua-arcilla": "99155c1f405f4538ee7915a270c9d6f72224b1adb984af153cffc479b21d234e"
+      }
+    }
+  },
+  "antes": {
+    "all": {
+      "vertices": 8021,
+      "medianMM": 0.37134,
+      "p95MM": 1.1185,
+      "maxMM": 1.89606,
+      "belowOneMM": 7435,
+      "axisMaxMM": [
+        1.89605,
+        0.0,
+        0.81976
+      ]
+    },
+    "front": {
+      "vertices": 4660,
+      "medianMM": 0.20004,
+      "p95MM": 0.81435,
+      "maxMM": 1.62686,
+      "belowOneMM": 4571,
+      "axisMaxMM": [
+        1.62684,
+        0.0,
+        0.81976
+      ]
+    },
+    "withoutRepeats": {
+      "vertices": 4863,
+      "medianMM": 0.35992,
+      "p95MM": 1.13944,
+      "maxMM": 1.89606,
+      "belowOneMM": 4519,
+      "axisMaxMM": [
+        1.89605,
+        0.0,
+        0.81976
+      ]
+    }
+  },
+  "despues": {
+    "all": {
+      "vertices": 8021,
+      "medianMM": 0.0,
+      "p95MM": 2.38354,
+      "maxMM": 3.14694,
+      "belowOneMM": 6691,
+      "axisMaxMM": [
+        3.0123,
+        1.36673,
+        1.85674
+      ]
+    },
+    "front": {
+      "vertices": 4660,
+      "medianMM": 0.0,
+      "p95MM": 2.54747,
+      "maxMM": 3.00672,
+      "belowOneMM": 3376,
+      "axisMaxMM": [
+        2.86011,
+        1.36673,
+        1.85674
+      ]
+    },
+    "withoutRepeats": {
+      "vertices": 4863,
+      "medianMM": 0.0,
+      "p95MM": 2.33801,
+      "maxMM": 3.14694,
+      "belowOneMM": 4088,
+      "axisMaxMM": [
+        3.0123,
+        1.36673,
+        1.85674
+      ]
+    }
+  },
+  "landmarksMM": {
+    "jaw": {
+      "sourceMM": [
+        54.8,
+        1599.3,
+        58.8
+      ],
+      "corner": 20934,
+      "antes": 1.63031,
+      "despues": 3.14694
+    },
+    "cheek": {
+      "sourceMM": [
+        49.5,
+        1629.3,
+        91.2
+      ],
+      "corner": 22010,
+      "antes": 0.95677,
+      "despues": 1.76136
+    },
+    "chin": {
+      "sourceMM": [
+        0.0,
+        1566.0,
+        113.4
+      ],
+      "corner": 7898,
+      "antes": 0.00048,
+      "despues": 2.17118
+    },
+    "noseTip": {
+      "sourceMM": [
+        0.0,
+        1629.3,
+        135.4
+      ],
+      "corner": 1224,
+      "antes": 0.61168,
+      "despues": 1.9157
+    },
+    "noseWing": {
+      "sourceMM": [
+        14.5,
+        1626.1,
+        116.3
+      ],
+      "corner": 13794,
+      "antes": 0.44136,
+      "despues": 0.96324
+    },
+    "eyelid": {
+      "sourceMM": [
+        31.7,
+        1664.9,
+        101.2
+      ],
+      "corner": 17261,
+      "antes": 0.10518,
+      "despues": 0.0
+    },
+    "hairline": {
+      "sourceMM": [
+        62.6,
+        1704.3,
+        64.5
+      ],
+      "corner": 13608,
+      "antes": 0.00536,
+      "despues": 0.0
+    },
+    "ear": {
+      "sourceMM": [
+        76.7,
+        1645.1,
+        10.7
+      ],
+      "corner": 23478,
+      "antes": 0.78504,
+      "despues": 0.0
+    }
+  },
+  "cropXYXY": {
+    "frente": [
+      78,
+      20,
+      422,
+      540
+    ],
+    "oblicua": [
+      139,
+      20,
+      483,
+      540
+    ]
+  }
+}
