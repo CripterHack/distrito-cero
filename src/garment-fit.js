@@ -1,0 +1,85 @@
+/* Fit the two authored trouser cuts in bind space, once per mesh upload. */
+'use strict';
+(function(D){
+ function smooth(a,b,x){
+  const t=Math.max(0,Math.min(1,(x-a)/(b-a)));
+  return t*t*(3-2*t);
+ }
+ // Spread the thigh rotation along the front of the hip, then blend the
+ // opposing strides across the inseam. All lengths are bind-space metres.
+ function jeans(data,urban){
+  const hip=.94,top=Math.atan((1.015-hip)/.095),span=top-Math.atan((.77-hip)/.095);
+  vertex: for(let i=0;i<data.length;i+=16){
+   const x=data[i],y=data[i+1],z=data[i+2];
+   if(urban ? y<=.68||y>=1||z<=-.10 : y<=.775||y>=1.013||z<=.005)continue;
+   let left=0,right=0,other=0,fixed=0;
+   for(let j=i+8;j<i+12;j++){
+    const bone=data[j],weight=data[j+4];
+    if(bone===8)left+=weight;
+    else if(bone===14)right+=weight;
+    else if(bone!==0&&weight){
+     // Leave other panels untouched. A fourth slot on the urban
+     // trousers may retain the original shin or spine influence.
+     if(!urban||fixed)continue vertex;
+     other=bone;fixed=weight;
+    }
+   }
+   const total=left+right;
+   if(!total)continue;
+   let front,seam,radius,target;
+   if(urban){
+    // The loose cut projects farther forward. Use the actual depth over
+    // the fly, with a 95 mm minimum radius at the sides. Invert the
+    // quaternion blend for the rig's 1.40 rad seated hip flexion.
+    const angle=Math.atan2(y-hip,Math.max(.095,z));
+    const u=Math.max(0,Math.min(1,(.48-angle)/1.75));
+    const a=Math.sin(.7*u),b=Math.sin(.7*(1-u));
+    target=Math.min(1-fixed,a/(a+b));
+    const fade=1-smooth(.965,1,y);
+    front=fade*smooth(.68,.785,y)*smooth(.005,.085,z);
+    seam=fade*smooth(.75,.825,y)*smooth(-.10,-.045,z);
+    radius=.06+.04*smooth(.04,.122,z);
+   }else{
+    // The fitted shell follows a 95 mm arc. Only return excess thigh
+    // influence to the pelvis, preserving the rigid waist and back panels.
+    target=Math.min(total,(top-Math.atan((y-hip)/.095))/span);
+    const fade=1-smooth(.985,1.013,y);
+    front=fade*smooth(.77,.85,y)*smooth(.01,.065,z);
+    seam=.85*fade*smooth(.79,.86,y)*smooth(.005,.04,z);
+    radius=.05;
+   }
+   const thighs=total+front*(target-total);
+   const share=right/total+seam*(smooth(-radius,radius,x)-right/total);
+   if(thighs===total&&share===right/total)continue;
+   // The shader uses the first joint as the reference hemisphere.
+   const rightFirst=share>.5;
+   data[i+8]=rightFirst?14:8;data[i+9]=rightFirst?8:14;
+   data[i+10]=0;data[i+11]=other;
+   data[i+12]=thighs*(rightFirst?share:1-share);
+   data[i+13]=thighs*(rightFirst?1-share:share);
+   data[i+14]=Math.max(0,1-fixed-thighs);data[i+15]=fixed;
+  }
+  return data;
+ }
+ // The fitted jacket is closed at Y=.963. Its hem sits on the waistband
+ // (top Y=1.025). Stop below the pocket piping and leave sleeves untouched.
+ function hem(data,part){
+  for(let i=0;i<data.length;i+=16){
+   const x=data[i],y=data[i+1],z=data[i+2],r=Math.abs(x);
+   if(y<.96||y>=1.084||r>.18)continue;
+   // The two strips of zipper tape are packed with the trousers. The
+   // teeth are a separate metal part. All three follow the jacket fabric.
+   if(part==='pants'&&!(r>.0026&&r<.0065&&y>.979&&z>.09))continue;
+   const t=Math.max(0,(y-.963)/.121),f=1-t*t*(3-2*t);
+   const sx=1+.135*f,sz=1+.085*f,lift=.046;
+   data[i]=x*sx;data[i+1]=y+lift*f;data[i+2]=z*sz;
+   // Inverse transpose of the taper, including the vertical compression.
+   const slope=-6*t*(1-t)/.121;
+   const nx=data[i+3]/sx,nz=data[i+5]/sz;
+   const ny=(data[i+4]-slope*(.135*x*nx+.085*z*nz))/(1+lift*slope);
+   const len=Math.hypot(nx,ny,nz);
+   data[i+3]=nx/len;data[i+4]=ny/len;data[i+5]=nz/len;
+  }
+ }
+ D.GarmentFit=Object.freeze({jeans,hem});
+})(DC);

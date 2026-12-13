@@ -119,6 +119,8 @@
    for(const part of D.HeroAsset.parts){
     const data=decode(part),key='hero_'+part.name;
     if(part.name==='face')fitFace(data);
+    if(part.name==='pants')D.GarmentFit.jeans(data,false);
+    if(part.name==='jacket'||part.name==='pants'||part.name==='metal')D.GarmentFit.hem(data,part.name);
     const m=this.createSkinMesh(data);
     if(part.name==='jacket'||part.name==='pants'){
      const gl=this.gl;

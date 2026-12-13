@@ -1,5 +1,7 @@
 # Modelos editables del jugador
 
+Desde v0.20.41 los dos GLB llevan los pesos corregidos de los muslos y la pelvis. En Nómada se modifica la cara interior de las mangas y el costado. En Aurora cambian el bajo, la cinta y los dientes de la cremallera. Las correcciones ya están aplicadas al exportar. Para revisar los contactos, comparar la misma acción en el visor y en el juego. [Ajuste de las prendas](../../specs/017-ajuste-prendas/README.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md).
+
 **Nómada · Urbano** lleva la cazadora, camiseta, vaqueros y zapatos del conjunto urbano. **Aurora · Entallado** lleva la chaqueta y el pantalón del patrón entallado, con su calzado y herrajes. Cada GLB conserva la cara, las manos, la forma corporal, el iris, el peinado y los tintes que usa ese perfil en el creador.
 
 La receta abre el HTML autónomo en Chromium/WebGL2, identifica las mallas dibujadas para cada perfil y lee sus buffers. El vertex shader de producción aplica los ajustes de volumen y los pliegues sobre la paleta de reposo. La receta hornea el pigmento facial, los iris y los tintes urbanos antes de la iluminación. Los mapas se integran como PNG dentro del GLB. Los conjuntos urbanos comparten sus mapas de normales y rugosidad-metal. Los tintes de chaqueta y vaqueros tienen imágenes de color independientes.

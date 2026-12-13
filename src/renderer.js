@@ -421,7 +421,7 @@
   float stitch=max(fabricBand(x-.012,.0008,footprint)*closure,
                    fabricBand(pocketLine+.008,.0008,footprint)*pocketSpan);
   float stitchFade=1.-smoothstep(.0015,.004,footprint);
-  float hem=(1.-smoothstep(.983,.994,y))*torso;
+  float hem=(1.-smoothstep(1.027,1.033,y))*torso;
   float rib=hem*(.5+.5*cos(p.x*1200.+p.z*720.))*(1.-smoothstep(.001,.004,footprint));
   // Pressed lower front and sleeve folds grow away from their anchor and
   // dissolve at the centre zipper; they have both a crown and a trough.
@@ -860,7 +860,10 @@
   // Use the same dielectric as the direct lobe. A rough skin surface
   // reflects a spread of sky directions even at grazing incidence.
   vec3 f0=mix(vec3(mix(.04,.028,skinCoverage)),base,metal);
-  vec3 grazing=mix(vec3(1.),max(vec3(1.-rough),f0),skinCoverage);
+  // A folded, rough textile spreads the sky reflection across the weave.
+  // Keep the sharper grazing response of metallic fasteners.
+  float denim=(detailMaterial(32)||detailMaterial(56))?1.-smoothstep(.25,.8,metal):0.;
+  vec3 grazing=mix(vec3(1.),max(vec3(1.-rough),f0),max(skinCoverage,denim));
   vec3 fresnel=f0+(grazing-f0)*pow(1.-nv,5.);
   sky=mix(sky,vec3(.34,.42,.49)*(n.y*.25+.75),uDaylight);vec3 light=base*sky*(1.-metal*.72+orbitBounce);
   // Analytic environment reflection approximates the city sky; no ray tracing or cubemap claim.

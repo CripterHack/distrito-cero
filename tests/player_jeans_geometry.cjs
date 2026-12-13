@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ctx = vm.createContext({atob, DC:{Renderer:class {}, Simulation:class {}}});
 for (const name of ['core','character-fit','character-motion','skin-rig','dual-quaternion',
-                    'hero-asset','player-outfit-data','realism-renderer','appearance','fitted-cloth-relief']) {
+                    'hero-asset','garment-fit','player-outfit-data','realism-renderer','appearance','fitted-cloth-relief']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../src',name+'.js'),'utf8'),ctx);
 }
 const {HeroAsset,PlayerOutfitData,Realism,Appearance,FittedClothRelief,SkinRig,DualQuaternion} = ctx.DC;
@@ -14,6 +14,7 @@ const fitted = HeroAsset.parts.find(p=>p.name==='pants');
 const urban = PlayerOutfitData.parts.find(p=>p.name==='jeans');
 
 function seam(cut,material,data) {
+  ctx.DC.GarmentFit.jeans(data,cut==='urban');
   const vertices = [], triangles = [], ids = new Map();
   const minY = FittedClothRelief.parts.pants.high;
   // Above the transferred relief and knee folds, the build slider alone moves the fabric.
@@ -59,6 +60,8 @@ if (require.main===module) {
     idle:poses.idle.actor, walk:poses.walk.actor, run:poses.run.actor, crouch:poses.crouch.actor,
     seat:{seated:true,seatBlend:1},
   };
+  for(let i=0;i<16;i++) actors['stride'+i]={...poses.run.actor,walk:Math.PI*i/8};
+  for(let i=0;i<10;i++) actors['sit'+i]={seated:true,seatBlend:i/10};
   const palettes = Object.entries(actors).map(([name,actor])=>{
     const pose = SkinRig.pose({...actor,neckDrop:ctx.DC.CharacterFit.drop()},time);
     return [name,DualQuaternion.pack(pose.matrices)];

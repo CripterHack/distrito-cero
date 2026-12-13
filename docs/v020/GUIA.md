@@ -1,3 +1,9 @@
+# v0.20.41 · Revisar la ropa en movimiento
+
+En **Pausa → Editar personaje → Vestuario → Corte** elige **Urbano** o **Entallado**. Prueba una chaqueta clara y un pantalón oscuro para distinguir la cintura. Mueve **Complexión** hacia ambos extremos y gira al personaje. En el corte urbano, mira el espacio entre la manga y el costado. En el entallado, sigue la cremallera hasta el borde de punto.
+
+Al volver a la calle, corre, agáchate y sube a un coche. Las [vistas del estudio](../../qa/garment-motion-v02041/README.md) permiten ver la flexión de la cadera sin que la carrocería tape el pantalón.
+
 # v0.20.40 · Comparar perfiles en el creador
 
 Elige Nómada y mueve **Contorno del rostro** de un extremo al otro. De frente observa la anchura de la mandíbula y la posición de los ojos. Gira al personaje para ver la punta de la nariz y el mentón. Prueba después **Complexión**, **Grosor del cuello** y **Longitud del cuello**. En **Volumen del peinado**, el corte Rapado y la opción Sin cabello mantienen su forma.

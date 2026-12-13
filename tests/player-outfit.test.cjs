@@ -16,7 +16,7 @@ function stage() {
   const uploads = [];
   const DC = {Renderer, loadStreetAtlas:async (r,t,s,unit,level) => { uploads.push([unit,level]); return true; }};
   const context = vm.createContext({DC, Uint8Array, Float32Array, DataView, atob, Uint16Array});
-  for (const file of ['player-outfit-data','player-outfit-materials','player-outfit-renderer']) {
+  for (const file of ['player-outfit-data','player-outfit-materials','garment-fit','jacket-fit','player-outfit-renderer']) {
     vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),context);
   }
   return {DC,uploads};

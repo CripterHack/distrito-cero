@@ -1,3 +1,13 @@
+# Continuación · v0.20.41 · La ropa en movimiento
+
+Repetir primero la flexión con Nómada en complexión +100. En el asiento, el recuento de cruces entre manga y costado baja de 189 a 103. En el lateral izquierdo del vaquero quedan contactos fuera de la costura central, cerca de X = −0,19 m en reposo. En la vista posterior del urbano comprobar también la línea clara bajo la cazadora. Mantener los puños y las costuras compartidas al revisar el apoyo de la axila.
+
+En Aurora repetir carrera y cuclillas a −100 y +100. Revisar la silueta de la rodilla y el pliegue junto al muslo elevado. El bajo entallado y las piezas de la cremallera deben seguir la misma curva. Para cambiar la altura de la banda de punto, cotejar la malla y la función `playerJacket` bajo la misma luz.
+
+[Ajuste de las prendas](../../specs/017-ajuste-prendas/README.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md). [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) continúa con revisión artística y medidas en GPU física.
+
+## Registro anterior
+
 # Continuación · v0.20.40 · Consistencia del reparto
 
 La prioridad es conservar la identidad del jugador en todo el recorrido de los controles. Para repetir las pruebas, partir de [la especificación de la cara y el cuerpo](../../specs/016-coherencia-jugador/README.md). Comparar las vistas [en el juego](../../qa/player-range-v02040/README.md) y [en Blender](../../qa/player-studio-v02040/README.md) antes de ajustar la forma o la respuesta de la piel. Mantener el mismo encuadre, luz, pose y fase de parpadeo.
