@@ -1,3 +1,7 @@
+# v0.20.42 · Barrio del Mercado · 2026-12-13
+
+La cazadora urbana cede al adelantar los brazos para sentarse. La holgura se adapta a la complexión del jugador. Se corrigieron un pliegue invertido junto al bolsillo izquierdo del vaquero y el reflejo que dibujaba una raya clara bajo la chaqueta. [Secuencia del cambio](qa/urban-fit-v02042/README.md) · [Detalles técnicos](specs/018-holgura-urbana/README.md).
+
 # v0.20.41 · Barrio del Mercado · 2026-12-13
 
 Los dos pantalones reparten mejor el giro de la cadera en carrera y al sentarse. Se ajustó el bajo de la chaqueta entallada junto con el cierre y se dio más espacio a las mangas de la cazadora urbana. El vaquero ya no muestra un reflejo gris intenso en la cara interna del muslo al levantar la pierna. Se conservan las opciones del creador y las partidas. [Antes y después](qa/garment-motion-v02041/README.md) · [Pruebas y límites](specs/017-ajuste-prendas/README.md).

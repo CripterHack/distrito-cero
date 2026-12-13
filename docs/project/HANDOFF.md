@@ -1,3 +1,13 @@
+# Continuación · v0.20.42 · Pliegues en flexión
+
+En Nómada, la prueba de manga y costado cubre los paneles separados por articulación dominante. Revisar ahora las caras mixtas de la sisa y la parte interior de la manga al girar el volante a ambos topes. Usar la posición del asiento con y sin objetivos de mano. La corrección de holgura se reserva a la segunda postura. Comprobar por separado el contacto que persiste en la cadera derecha del vaquero con deformación lineal en visores glTF. El juego usa cuaterniones duales.
+
+En Aurora siguen pendientes la silueta de la rodilla y el pliegue junto al muslo elevado en carrera y cuclillas con complexión −100 y +100. Conservar la continuidad entre el cierre y el bajo de punto.
+
+[Holgura del corte urbano](../../specs/018-holgura-urbana/README.md) · [Secuencia de asiento](../../qa/urban-fit-v02042/README.md). [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto para la revisión artística y las medidas en GPU física.
+
+## Registro anterior
+
 # Continuación · v0.20.41 · La ropa en movimiento
 
 Repetir primero la flexión con Nómada en complexión +100. En el asiento, el recuento de cruces entre manga y costado baja de 189 a 103. En el lateral izquierdo del vaquero quedan contactos fuera de la costura central, cerca de X = −0,19 m en reposo. En la vista posterior del urbano comprobar también la línea clara bajo la cazadora. Mantener los puños y las costuras compartidas al revisar el apoyo de la axila.

@@ -2,7 +2,7 @@
 
 ## Prioridad actual del reparto
 
-Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Tomar la [prueba de flexión del vestuario](../../specs/017-ajuste-prendas/README.md) de v0.20.41 como referencia para los contactos laterales y de manga al sentarse. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
+Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [flexión del urbano](../../specs/018-holgura-urbana/README.md) de v0.20.42 como referencia al revisar la sisa al volante y la rodilla del entallado. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
 
 ## Estrategia
 

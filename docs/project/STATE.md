@@ -1,3 +1,11 @@
+# v0.20.42 · Cazadora y vaquero urbanos
+
+La manga y el costado de Nómada se separan durante la entrada al asiento. El vaquero conserva la orientación del panel izquierdo y el bajo de la cazadora pierde la línea de reflejo. Se mantienen el corte entallado, el residente, los controles de aspecto y las partidas. [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) continúa en revisión.
+
+[Holgura del corte urbano](../../specs/018-holgura-urbana/README.md) · [Secuencia de asiento](../../qa/urban-fit-v02042/README.md)
+
+## Registro anterior
+
 # v0.20.41 · Ajuste del vestuario del jugador
 
 En las pruebas de carrera y asiento, la costura central de ambos pantalones sigue el giro de la cadera sin cruzarse. La chaqueta entallada se apoya sobre la cinturilla y la cazadora urbana deja más espacio a los brazos. Al sentarse todavía se solapan la manga y el costado en algunas complexiones. [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto. Se mantiene la personalización de las partidas.

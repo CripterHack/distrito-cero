@@ -48,7 +48,13 @@
     seam=.85*fade*smooth(.79,.86,y)*smooth(.005,.04,z);
     radius=.05;
    }
-   const thighs=total+front*(target-total);
+   let thighs=total+front*(target-total);
+   if(urban&&x<-.17){
+    // Two points on the narrow left hip panel lag behind the thigh as
+    // the knee rises. Borrow up to 15% from the pelvis inside a 21 mm patch.
+    const follow=1-smooth(.012,.021,Math.hypot(x+.187,y-.9095,z-.0045));
+    thighs+=follow*Math.min(.15,1-fixed-thighs);
+   }
    const share=right/total+seam*(smooth(-radius,radius,x)-right/total);
    if(thighs===total&&share===right/total)continue;
    // The shader uses the first joint as the reference hemisphere.

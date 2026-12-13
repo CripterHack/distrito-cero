@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Holgura del corte urbano v0.20.42
+
+La manga acompaña el gesto de sentarse, se estabiliza el lateral del pantalón y se suaviza el reflejo de la cazadora. Se conserva el esquema de partidas. Para comparar con v0.20.41 usar la misma cámara y el mismo valor de complexión. [Holgura del corte urbano](../../specs/018-holgura-urbana/README.md) · [Secuencia de asiento](../../qa/urban-fit-v02042/README.md).
+
 ## Cadera y cintura del vestuario v0.20.41
 
 Cambian los pesos de los vaqueros, las mangas y el costado urbanos, el bajo del entallado y el ajuste del cierre. Se mantiene el canal de prototipo y el esquema de partidas. Reproducir las poses de carrera y asiento en los dos cortes antes de comparar la versión publicada. [Ajuste de las prendas](../../specs/017-ajuste-prendas/README.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md).

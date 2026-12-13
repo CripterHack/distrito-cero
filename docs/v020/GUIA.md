@@ -1,3 +1,7 @@
+# v0.20.42 · Comprobar el corte urbano
+
+Desde **Pausa → Editar personaje → Vestuario → Corte** elige **Urbano**. Sube **Complexión** a +100, vuelve a la calle y entra en un coche. Observa el hueco bajo el brazo al adelantar las manos y el pliegue del vaquero sobre la cadera izquierda. Repite con complexión media y con −100. La [secuencia del estudio](../../qa/urban-fit-v02042/README.md) permite mirar el mismo gesto sin la puerta delante.
+
 # v0.20.41 · Revisar la ropa en movimiento
 
 En **Pausa → Editar personaje → Vestuario → Corte** elige **Urbano** o **Entallado**. Prueba una chaqueta clara y un pantalón oscuro para distinguir la cintura. Mueve **Complexión** hacia ambos extremos y gira al personaje. En el corte urbano, mira el espacio entre la manga y el costado. En el entallado, sigue la cremallera hasta el borde de punto.

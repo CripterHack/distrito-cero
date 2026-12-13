@@ -1,3 +1,9 @@
+# Corte urbano · v0.20.42
+
+Para repetir la flexión, ejecutar `blender -b -t 1 --python-exit-code 1 -P tests/check_player_jacket.py -- --sweep`. Compara 1.576 triángulos de manga con 3.514 de torso en once pasos de asiento y 201 valores de complexión. La prueba de Node incluye también el volante. `tests/player_shape_range.py` compara la posición de la tela de la cazadora y los vaqueros en GPU y CPU. La prueba de reflejo requiere la serie de PNG de la galería, sin recomprimir.
+
+[Holgura del corte urbano](../../specs/018-holgura-urbana/README.md) · [Secuencia de asiento](../../qa/urban-fit-v02042/README.md).
+
 # Ajuste de las prendas · v0.20.41
 
 La prueba de costura central en Blender incluye las dos posturas que fallaban, 16 fases de carrera y diez pasos hacia el asiento. Pasan las 384 muestras directas de los dos cortes y el barrido de 12.864 casos en los 201 niveles de complexión. En Node se comprueban la posición de la cinturilla, el cierre, las uniones y el cruce de manga con costado en el urbano. En WebGL se leen los cinco búferes modificados y se compara la deformación de cadera con la referencia de CPU. Las capturas representan posturas preparadas con cámara controlada.

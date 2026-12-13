@@ -7,7 +7,7 @@ const {poses,time} = require('./benchmarks/characters.json');
 
 const ctx = vm.createContext({atob,Math,DC:{Simulation:class {}}});
 for (const name of ['core','character-fit','character-motion','skin-rig','dual-quaternion',
-                    'appearance','player-outfit-data','jacket-fit']) {
+                    'occupancy','appearance','player-outfit-data','jacket-fit']) {
   vm.runInContext(fs.readFileSync('src/'+name+'.js','utf8'),ctx);
 }
 const {PlayerOutfitData,SkinRig,DualQuaternion,Appearance,CharacterFit,dot,cross} = ctx.DC;
@@ -29,7 +29,7 @@ test('urban jacket keeps cuffs, shoulder line, shared seams, UVs and skinning',(
       assert.deepEqual(fitted.subarray(i,i+48),original.subarray(i,i+48));
     }
   }
-  let moved = 0;
+  let moved = 0, flexed = 0;
   for (let i=0;i<fitted.length;i+=16) {
     const y = original[i+1];
     if (y<=.945 || y>=1.395 || shared.has(key(original,i))) {
@@ -40,8 +40,19 @@ test('urban jacket keeps cuffs, shoulder line, shared seams, UVs and skinning',(
     const dx = Math.abs(fitted[i]-original[i]);
     assert.ok(dx<.03);
     if (dx>0) moved++;
+    for (const build of [-1,0,1]) {
+      const p = Appearance.shapePoint(fitted.subarray(i,i+3),54,build);
+      const q = ctx.DC.JacketFit.flex(p,fitted.subarray(i+8,i+12),fitted.subarray(i+12,i+16),build,1);
+      if (q[0]!==p[0]) {
+        assert.ok(y>1.06 && y<1.395 && !shared.has(key(original,i)));
+        assert.ok(Math.abs(q[0]-p[0])<=.015001);
+        flexed++;
+      }
+      assert.equal(q[1],p[1]);
+      assert.equal(q[2],p[2]);
+    }
   }
-  assert.ok(moved>0);
+  assert.ok(moved>0 && flexed>0);
 });
 
 const sub = (a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
@@ -56,7 +67,7 @@ function pierces(p,q,[a,b,c]) {
   return v>0 && u+v<1 && t>0 && t<1;
 }
 const crosses = (a,b)=>a.some((p,i)=>pierces(p,a[(i+1)%3],b));
-function intersections(data,build,palette) {
+function intersections(data,build,palette,seat) {
   const sleeves = [], body = [], points = new Map();
   for (let i=0;i<data.length;i+=48) {
     const corners = [i,i+16,i+32];
@@ -66,7 +77,8 @@ function intersections(data,build,palette) {
     const face = corners.map(j=>{
       const id = key(data,j);
       if (!points.has(id)) {
-        const p = Appearance.shapePoint(data.subarray(j,j+3),54,build);
+        const rest = Appearance.shapePoint(data.subarray(j,j+3),54,build);
+        const p = ctx.DC.JacketFit.flex(rest,data.subarray(j+8,j+12),data.subarray(j+12,j+16),build,seat);
         points.set(id,palette ? DualQuaternion.transform(palette,p,data.subarray(j+8,j+12),data.subarray(j+12,j+16)) : p);
       }
       return points.get(id);
@@ -86,15 +98,20 @@ function intersections(data,build,palette) {
   return count;
 }
 
-test('urban sleeves clear the flanks across builds and poses and reduce seated penetration',()=>{
+test('urban sleeves clear the flanks across builds and poses including full seat',()=>{
   const actors = {bind:null,idle:poses.idle.actor,walk:poses.walk.actor,run:poses.run.actor,
                   crouch:poses.crouch.actor,seat:{seated:true,seatBlend:1}};
+  for (const step of [4,6,7,8,9]) actors['sit'+step]={seated:true,seatBlend:step/10};
+  for (const steerAngle of [-.5,0,.5]) {
+    const car={x:0,z:0,yaw:0,steerAngle};
+    actors['wheel'+steerAngle]={...ctx.DC.carPoint(car,-.38,-.20),yaw:0,y:-.29,seated:true,
+      seatBlend:1,handTargets:ctx.DC.VehicleCabin.hands(car)};
+  }
   for (const [pose,actor] of Object.entries(actors)) {
     const palette = actor && DualQuaternion.pack(SkinRig.pose({...actor,neckDrop:CharacterFit.drop()},time).matrices);
     for (const build of [0,-1,1]) {
-      const count = intersections(fitted,build,palette);
-      const limit = pose==='seat' ? intersections(original,build,palette)*.6 : 0;
-      assert.ok(count<=limit,pose+' build '+build+' has '+count+' sleeve/flank crossings');
+      const count = intersections(fitted,build,palette,actor?.handTargets ? 0 : actor?.seatBlend||0);
+      assert.equal(count,0,pose+' build '+build+' has '+count+' sleeve/flank crossings');
     }
   }
 });

@@ -1,5 +1,7 @@
 # Modelos editables del jugador
 
+En v0.20.42 cambian los pesos de dos puntos del vaquero de Nómada y sus copias de UV. Para revisar la caída de la manga con los brazos libres, usar la [secuencia de WebGL](../../qa/urban-fit-v02042/README.md). El GLB contiene la malla en reposo y las acciones del rig. El ajuste según la flexión y la respuesta de la tela al reflejo del cielo son propios del motor. [Holgura del corte urbano](../../specs/018-holgura-urbana/README.md).
+
 Desde v0.20.41 los dos GLB llevan los pesos corregidos de los muslos y la pelvis. En Nómada se modifica la cara interior de las mangas y el costado. En Aurora cambian el bajo, la cinta y los dientes de la cremallera. Las correcciones ya están aplicadas al exportar. Para revisar los contactos, comparar la misma acción en el visor y en el juego. [Ajuste de las prendas](../../specs/017-ajuste-prendas/README.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md).
 
 **Nómada · Urbano** lleva la cazadora, camiseta, vaqueros y zapatos del conjunto urbano. **Aurora · Entallado** lleva la chaqueta y el pantalón del patrón entallado, con su calzado y herrajes. Cada GLB conserva la cara, las manos, la forma corporal, el iris, el peinado y los tintes que usa ese perfil en el creador.
