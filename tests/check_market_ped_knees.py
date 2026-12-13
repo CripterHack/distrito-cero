@@ -37,10 +37,7 @@ def self_contacts(points, triangles, canonical):
             if a < b and not set(canonical[a]).intersection(canonical[b])}
 
 
-def check_leg(vertices, sign, clips, lod):
-    centers = vertices[:, :, :3].mean(axis=1)
-    # Capture the full 30 cm band around each knee in the GLB's Y-up bind pose.
-    band = vertices[(sign * centers[:, 0] > .015) & (np.abs(centers[:, 1] - .5) < .15)]
+def check_band(band, clips, lod, region):
     assert len(band) > 0
     rows = band.reshape(-1, 16)
     skin, indices = np.unique(rows[:, [0, 1, 2, 8, 9, 10, 11, 12, 13, 14, 15]],
@@ -50,6 +47,8 @@ def check_leg(vertices, sign, clips, lod):
     canonical = same_position[faces]
     triangles = faces.tolist()
     rest = self_contacts(skin[:, :3], triangles, canonical)
+    if region == "collar":
+        assert not rest, (lod, region, "bind pose", rest)
     homogeneous = np.column_stack([skin[:, :3], np.ones(len(skin))])
     joints, weights = skin[:, 3:7].astype(int), skin[:, 7:]
     for name, clip in clips.items():
@@ -57,7 +56,7 @@ def check_leg(vertices, sign, clips, lod):
             transforms = np.einsum('ij,ijxy->ixy', weights, palette[joints])
             deformed = np.einsum('ixy,iy->ix', transforms, homogeneous)[:, :3]
             contacts = self_contacts(deformed, triangles, canonical) - rest
-            assert not contacts, (lod, sign, name, frame, contacts)
+            assert not contacts, (lod, region, name, frame, contacts)
 
 
 with TemporaryDirectory() as directory:
@@ -69,6 +68,12 @@ with TemporaryDirectory() as directory:
         clips[name] = column_major.swapaxes(-1, -2)
     for lod in [0, 1]:
         vertices = np.fromfile(out / f'mesh{lod}', dtype='<f4').reshape(-1, 3, 16)
+        centers = vertices[:, :, :3].mean(axis=1)
+        # Capture the full 30 cm band around each knee in the GLB's Y-up bind pose.
         for sign in [-1, 1]:
-            check_leg(vertices, sign, clips, lod)
-print(f"Street LOD knees passed {PHASES} phases of seven poses on both legs and both meshes.")
+            knee = (sign * centers[:, 0] > .015) & (np.abs(centers[:, 1] - .5) < .15)
+            check_band(vertices[knee], clips, lod, sign)
+        # Include the adjoining shoulders and the head, not just the joining edges.
+        collar = (np.abs(centers[:, 0]) < .24) & (centers[:, 1] > 1.32)
+        check_band(vertices[collar], clips, lod, "collar")
+print(f"Street LOD knees and collar passed {PHASES} phases of seven poses on both meshes.")

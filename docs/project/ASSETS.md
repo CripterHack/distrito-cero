@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Cabeza del residente · v0.20.39
+
+Las dos mallas derivan del civil de Higgsfield/Tripo de 49 huesos. El conversor comparte la cabeza y recupera los pliegues de la nuca del original. Las texturas de los GLB se empaquetan al exportar según las islas UV que utilizan las dos mallas. [Original y procedencia](../../assets/higgsfield-20261125/manifest.json) · [Conversión](../../tools/prepare_market_ped.cjs) · [Modelos editables](../../assets/mercado-20261126/residente-de-calle.md).
+
 ## Párpados del residente · v0.20.38
 
 El punto de partida es el GLB con rig del civil de Higgsfield/Tripo que se usa en el Mercado. Cada ojo se reconstruye con la textura de su propio lado de la cara, incluidas las pestañas y la piel que cubre el iris. [GLB original](../../assets/higgsfield-20261125/character-walk.glb) · [Receta del atlas](../../tools/prepare_market_eyes.py) · [Criterios del parpadeo](../../specs/014-parpadeo-del-residente/README.md).

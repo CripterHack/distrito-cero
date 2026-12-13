@@ -1,3 +1,9 @@
+# v0.20.39 · Rostro del residente a distancia
+
+El juego y los GLB editables comparten la cabeza del residente del Mercado en los dos niveles de detalle. Al cambiar de malla, el contorno del pelo, las mejillas y las orejas siguen la misma pose. Se conserva la diferencia de detalle en el cuerpo. [Comprobación en la calle](../../qa/market-face-lod-v02039/README.md) · [Modelos en Blender](../../qa/portable-face-lod-v02039/README.md).
+
+## Registro anterior
+
 # v0.20.38 · Parpadeo del residente del Mercado
 
 Los párpados del civil se cierran durante su recorrido por la acera. En la visita de Aurora se comprobó el gesto al cruzarse ambos en la acera. En primer plano se distingue el recorrido de la pestaña y, con los párpados cerrados, el iris queda oculto aunque cambie la dirección de la mirada. [Visita en el juego](../../qa/market-blink-visit-v02038/README.md) · [Criterios y referencia del modelo](../../specs/014-parpadeo-del-residente/README.md).

@@ -110,9 +110,9 @@ function meshEdges(part,order){
  }
  return incidentFaces;
 }
-// A shared edge is an unchanged pair of donor positions. Starting inside the
-// openings, extend only across edges absent in the other triangulation.
-function orbitalPatch(part,order,edges,otherEdges){
+// Grow the patch from the requested faces up to the first ring of edges
+// shared by both triangulations, including edges that cross UV seams.
+function selectPatch(part,order,edges,otherEdges,contains){
  const count=order.length/3;
  const neighbors=Array.from({length:count},()=>[]);
  for(const [edge,faces] of edges){
@@ -124,7 +124,7 @@ function orbitalPatch(part,order,edges,otherEdges){
  }
  const selected=new Uint8Array(count),queue=[];
  for(let start=0;start<order.length;start+=3){
-  if(orbitalFace(part,order[start],order[start+1],order[start+2])){
+  if(contains(part,order[start],order[start+1],order[start+2])){
    selected[start/3]=1;
    queue.push(start/3);
   }
@@ -142,25 +142,32 @@ function orbitalPatch(part,order,edges,otherEdges){
  }
  return {selected,boundary};
 }
-function refineEyeOpenings(opt,part,ratio){
- const coarse=simplify(opt,part,ratio,part.lock.slice());
+// The thin folds at the nape intersect when a reduction spans both layers.
+// Keep the original triangles at the contact band, including both UV islands.
+function napeFace(part,i,j,k){
+ const p=part.positions;
+ return [i,j,k].some(v=>Math.abs(p[3*v])<.045 && p[3*v+1]>1.623 &&
+                      p[3*v+1]<1.636 && p[3*v+2]<-.042);
+}
+function headDetails(opt,part,coarse,ratio){
  const lock=part.lock.slice();
- // Anchor the head vertices retained by this LOD and every corner of the donor
- // eyelid triangles. Locking just the lids would change the whole reduction.
+ // Anchor the near silhouette while recovering the donor eyelids and nape.
  for(const vertex of coarse){
   if(part.positions[vertex*3+1]>1.53)lock[vertex]=1;
  }
  for(let k=0;k<part.order.length;k+=3){
   const i=part.order[k],j=part.order[k+1],l=part.order[k+2];
-  if(orbitalFace(part,i,j,l))lock[i]=lock[j]=lock[l]=1;
+  if(orbitalFace(part,i,j,l)||napeFace(part,i,j,l))lock[i]=lock[j]=lock[l]=1;
  }
- const refined=simplify(opt,part,ratio,lock);
+ return simplify(opt,part,ratio,lock);
+}
+function replacePatch(part,coarse,refined,contains){
  const coarseEdges=meshEdges(part,coarse),refinedEdges=meshEdges(part,refined);
- const removed=orbitalPatch(part,coarse,coarseEdges,refinedEdges);
- const inserted=orbitalPatch(part,refined,refinedEdges,coarseEdges);
+ const removed=selectPatch(part,coarse,coarseEdges,refinedEdges,contains);
+ const inserted=selectPatch(part,refined,refinedEdges,coarseEdges,contains);
  if(!removed.boundary.size || removed.boundary.size!==inserted.boundary.size ||
     [...removed.boundary].some(edge=>!inserted.boundary.has(edge))){
-  throw new Error('The two orbital patches do not share the same boundary');
+  throw new Error('The two mesh patches do not share the same boundary');
  }
  const result=[];
  for(let k=0;k<coarse.length;k+=3){
@@ -170,6 +177,28 @@ function refineEyeOpenings(opt,part,ratio){
   if(inserted.selected[k/3])result.push(refined[k],refined[k+1],refined[k+2]);
  }
  return result;
+}
+function headFace(part,i,j,k){
+ const p=part.positions;
+ return Math.max(p[3*i+1],p[3*j+1],p[3*k+1])>1.60;
+}
+function shareHead(opt,part,near,far,ratio){
+ // The two independent reductions have no common ring around the neck.
+ // Make a temporary reduction with overlapping anchors at the collar so
+ // each join can follow existing edges, without splitting or welding UVs.
+ const lock=part.lock.slice();
+ const collarHalfWidth=.15;
+ for(const vertex of near){
+  const x=part.positions[3*vertex],y=part.positions[3*vertex+1];
+  if(y>1.53 && Math.abs(x)<collarHalfWidth)lock[vertex]=1;
+ }
+ for(const vertex of far){
+  const x=part.positions[3*vertex],y=part.positions[3*vertex+1];
+  if(y>1.35 && (y<1.55 || Math.abs(x)>collarHalfWidth))lock[vertex]=1;
+ }
+ const transition=simplify(opt,part,ratio,lock);
+ const head=replacePatch(part,transition,near,headFace);
+ return replacePatch(part,far,head,headFace);
 }
 function simplify(opt,part,ratio,lock){
  const target=Math.floor(part.order.length*ratio/3)*3;
@@ -228,13 +257,22 @@ async function prepare(filename,meshopt){
   if(x>.19 && y>.49 && y<.61 && z>.01 && z<.065)body.lock[i]=1;
  }
  const vertices=[],lookup=new Map();
- const levels=[.30,.085].map(ratio=>{
+ const nearRatio=.30,farRatio=.085;
+ const base=simplify(opt,body,nearRatio,body.lock.slice());
+ const details=headDetails(opt,body,base,nearRatio);
+ const near=replacePatch(body,base,details,orbitalFace);
+ const far=simplify(opt,body,farRatio,body.lock.slice());
+ const distant=shareHead(opt,body,near,far,farRatio);
+ // Restore the nape last on both sides of the join. Its lower edge extends
+ // below the shared head into the neck transition.
+ const levels=[near,distant].map(level=>{
+  const bodyFaces=replacePatch(body,level,details,napeFace);
   const ids=[];
   for(const part of parts){
    // The thin repaired interdigital walls carry 1,062 faces. Retain the source
    // connectivity in both levels: collapsing two opposite walls onto the same
    // diagonal makes a four-face edge across the two material primitives.
-   const reduced=part.attr.COLOR_0?part.order:refineEyeOpenings(opt,part,ratio);
+   const reduced=part.attr.COLOR_0?part.order:bodyFaces;
    const packedIds=new Map();
    for(const i of reduced){
     if(!packedIds.has(i)){

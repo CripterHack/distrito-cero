@@ -133,3 +133,22 @@ test('both street meshes retain each donor triangle and UV beneath the moving ir
   assert.equal(missing.size,0,'missing donor triangles with their original UV in LOD '+lod);
  }
 });
+
+test('the distant resident keeps the near head silhouette, shading and skinning',()=>{
+ const {MarketPedAsset:asset}=load();
+ // Compare whole triangles crossing the jaw as well as the visible sides of the
+ // head. Keep winding and all 16 attributes, including the two sides of UV seams.
+ function head(lod){
+  const mesh=asset.decodeLevel(lod),triangles=[];
+  for(let i=0;i<mesh.length;i+=48){
+   if(Math.max(mesh[i+1],mesh[i+17],mesh[i+33])>1.60){
+    triangles.push(mesh.subarray(i,i+48).join(','));
+   }
+  }
+  return triangles.sort();
+ }
+ const near=head(0),distant=head(1);
+ assert.ok(near.length>0);
+ assert.equal(distant.length,near.length,'triangles at the jaw, face, ears and crown');
+ assert.deepEqual(distant,near);
+});

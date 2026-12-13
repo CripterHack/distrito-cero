@@ -1,3 +1,13 @@
+# Continuación · v0.20.39 · Rostro a distancia
+
+Para comprobar la identidad del residente, usa las vistas frontal, de tres cuartos y de perfil y el recorrido de cámara entre 12,6 y 19,4 m. Las dos mallas llevan la cabeza cercana con una corrección en la nuca. En la vista posterior, la chaqueta cubre parte de esa unión. La prueba geométrica recorre el cuello y los hombros en reposo y movimiento. [Capturas en WebGL](../../qa/market-face-lod-v02039/README.md) · [Geometría y reproducción](../../specs/015-rostro-a-distancia/README.md).
+
+En la cara queda una línea fina en el eje de la frente y la nariz que también se veía en la malla cercana de v0.20.38. El siguiente control puede comparar la iluminación del rostro con y sin el mapa de normales en la misma pose, junto con el pigmento y la superficie en arcilla. En el ojo sigue pendiente el relieve del lagrimal durante el parpadeo. En Aurora queda la banda de la rodilla flexionada. [Estudio de Blender](../../qa/portable-face-lod-v02039/README.md) · [Luz rasante](../../qa/market-resident-blink-v02038/oblicua/README.md) · [Flexión de la rodilla](../../qa/tailored-folds-v02036/README.md).
+
+El issue #5 sigue abierto para la revisión artística, la procedencia global del reparto y la medición en GPU física. [Seguimiento](https://github.com/CripterHack/distrito-cero/issues/5).
+
+## Registro anterior
+
 # Continuación · v0.20.38 · Párpados del residente
 
 Para repetir el encuentro, importa la visita de Aurora, pasa por delante del residente y observa un ciclo de cierre y apertura. Para examinar el recorrido del borde de las pestañas, usa las posiciones de cámara de la revisión ocular y compara los dos niveles de detalle. [Criterios y referencia](../../specs/014-parpadeo-del-residente/README.md) · [Modelos editables](../../assets/mercado-20261126/residente-de-calle.md).

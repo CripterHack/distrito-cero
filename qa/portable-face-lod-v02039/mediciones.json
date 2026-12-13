@@ -1,0 +1,194 @@
+{
+  "cropXYXY": [
+    0,
+    130,
+    500,
+    405
+  ],
+  "temples": [
+    [
+      155,
+      195,
+      190,
+      246
+    ],
+    [
+      313,
+      195,
+      348,
+      246
+    ]
+  ],
+  "cheeks": [
+    [
+      150,
+      310,
+      210,
+      386
+    ],
+    [
+      288,
+      310,
+      348,
+      386
+    ]
+  ],
+  "nose": [
+    243,
+    310,
+    253,
+    350
+  ],
+  "models": {
+    "antes/lod0": {
+      "blender": "4.3.2",
+      "glbSha256": "98490f1d96d6d323a4ced08e0c76cfca06a44b4cfebeefddbcd96f78adb1bbd7",
+      "glbBytes": 3724820,
+      "corners": 29859,
+      "normalErrorP95": 6.95e-05,
+      "normalErrorMax": 0.0030553,
+      "rgbSha256": "a01130e638c59c42924a7a80cf5ce39c4b2780efc50e8ace2faf6c86d3d0dd0e",
+      "clayRgbaSha256": "e8f2e591500b70532522b16065f17cb9e7d8b41618bbddc449dd562b1f621b77",
+      "noseStep": 3.947
+    },
+    "antes/lod1": {
+      "blender": "4.3.2",
+      "glbSha256": "f96aab6dd2c5399256e50fd043e1d08a592c1c5062ab7c246b8b50d13d74ca3b",
+      "glbBytes": 3358852,
+      "corners": 17049,
+      "normalErrorP95": 7.71e-05,
+      "normalErrorMax": 0.0073069,
+      "rgbSha256": "e7cec2109f7014fe8f349f02e850d474fa9e0037af79030c853762372b995f90",
+      "clayRgbaSha256": "58cd5491644b6ba13d6429294e60c6e8ce0747ffcd05b0c548a41f4af08012fd",
+      "noseStep": 17.903
+    },
+    "atlas/lod0": {
+      "blender": "4.3.2",
+      "glbSha256": "5345204486143e49d480e647043037e9278915539205ce75abc9f40b62f9b1ae",
+      "glbBytes": 3658032,
+      "corners": 29859,
+      "normalErrorP95": 6.95e-05,
+      "normalErrorMax": 0.0030553,
+      "rgbSha256": "c183d7f74c85d2940d431343e66c88dacbc07e110b902f6d46b0a288a97b879b",
+      "clayRgbaSha256": "e8f2e591500b70532522b16065f17cb9e7d8b41618bbddc449dd562b1f621b77",
+      "noseStep": 3.947
+    },
+    "despues/lod0": {
+      "blender": "4.3.2",
+      "glbSha256": "f94b676bceb03fc0b5ab43397a50cf4cfc648c89ef3fde3ae77c4e215e63a71d",
+      "glbBytes": 3666136,
+      "corners": 30177,
+      "normalErrorP95": 6.95e-05,
+      "normalErrorMax": 0.0030553,
+      "rgbSha256": "b319522b62457b199129792d8a051a30e6c01fa7d32b80d846977a4d63f48d70",
+      "clayRgbaSha256": "b447d5c7437523b686a40c942811b4a3efd7a38f61d850f2158b5d4e514108ee",
+      "noseStep": 3.947
+    },
+    "despues/lod1": {
+      "blender": "4.3.2",
+      "glbSha256": "6502ba362b9c7637511cf21b1273269370a44c8e4acb5eacaa58429ba84487e2",
+      "glbBytes": 3327352,
+      "corners": 18255,
+      "normalErrorP95": 7.57e-05,
+      "normalErrorMax": 0.0060783,
+      "rgbSha256": "2193ba39c5b89a2694b4678d3d2b3a9217f7fc0971d7d7887660c814c339e716",
+      "clayRgbaSha256": "661755b586b826bad190debbc17a93477b89dd9445a8e116b391abc1dc105bc0",
+      "noseStep": 3.947
+    }
+  },
+  "nearAtlas": {
+    "beforeWH": [
+      1472,
+      1088
+    ],
+    "afterWH": [
+      1392,
+      1056
+    ],
+    "maxTranslationErrorTexels": 8.297e-05,
+    "matchingTriangleBoxes": 8891,
+    "translations": [
+      [
+        -128,
+        -64
+      ],
+      [
+        0,
+        -64
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "sharedTriangles": 8825,
+    "removedTriangles": 66,
+    "insertedTriangles": 172
+  },
+  "atlasOnly": {
+    "changedPixels": 12,
+    "maxDifference": 1,
+    "aboveOne": 0,
+    "rowsAboveOne": [],
+    "maxInTemplesCheeksAndNose": 1
+  },
+  "napeOnly": {
+    "changedPixels": 87,
+    "maxDifference": 19,
+    "aboveOne": 39,
+    "rowsAboveOne": [
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404
+    ],
+    "maxInTemplesCheeksAndNose": 0
+  },
+  "nearClay": {
+    "changedPixels": 73,
+    "maxDifference": 9,
+    "aboveOne": 30,
+    "rowsAboveOne": [
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404
+    ],
+    "maxInTemplesCheeksAndNose": 0
+  },
+  "nearPortrait": {
+    "changedPixels": 99,
+    "maxDifference": 19,
+    "aboveOne": 39,
+    "rowsAboveOne": [
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404
+    ],
+    "maxInTemplesCheeksAndNose": 1
+  },
+  "antes": {
+    "portraitMae": 8.303,
+    "templesMae": 10.146,
+    "cheeksMae": 14.9,
+    "silhouetteDisagreementPx": 4619,
+    "noseStepError": 13.956
+  },
+  "despues": {
+    "portraitMae": 0.035,
+    "templesMae": 0.01,
+    "cheeksMae": 0.096,
+    "silhouetteDisagreementPx": 0,
+    "noseStepError": 0.0
+  }
+}

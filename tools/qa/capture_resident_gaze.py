@@ -12,7 +12,8 @@ from capture_market_pedestrian import SETUP, launch_options, load_page, sync_pla
 
 
 # Capture the actual street draw and its skin palette. No camera input enters the gaze target.
-PHOTO = """({angle, view, neutral, reset}) => {
+PHOTO = """({angle, view, neutral, reset, azimuth, portraitHeight=1.721, streetRange,
+             expectedLOD=view==='detail0'?0:1}) => {
  const {r,sim,ped,live,storage}=marketQA, gl=r.gl, p=sim.player;
  if(sim.actor()!==p||p.car!==null) throw Error('Expected an on-foot attention target');
  const a=ped.yaw+angle*Math.PI/180;
@@ -20,11 +21,16 @@ PHOTO = """({angle, view, neutral, reset}) => {
  if(sim.world.blocked(p.x,p.z,.18)) throw Error('Blocked position of player');
  // The distant-mesh detail uses the same optical camera as the close-mesh detail.
  // The separate street view allows the normal distance selector to choose a LOD.
- const optical=view!=='street', theta=ped.yaw+(optical?0:.23);
- const distance=optical?.84:24.0,height=optical?1.721:1.00, lift=optical?.012:.55;
+ const optical=view!=='street', theta=ped.yaw+(azimuth??(optical?0:.23));
+ const height=optical?portraitHeight:1.00, lift=optical?.012:.55;
+ // The LOD selector measures from a point 90 cm above the pavement.
+ const distance=streetRange===undefined?(optical?.84:24.0):Math.sqrt(streetRange**2-(height+lift-.9)**2);
  const ground=ped.groundY||0;
  const target=[ped.x,ground+height,ped.z],eye=[ped.x+Math.sin(theta)*distance,target[1]+lift,ped.z+Math.cos(theta)*distance];
- Object.assign(r.camera,{eye,target,initialized:true});r.fovOverride=optical?.265:.47;
+ if(streetRange!==undefined && (optical||!Number.isFinite(distance)||
+    sim.world.blocked(eye[0],eye[2],.1)||!sim.world.visible(eye[0],eye[2],ped.x,ped.z)))
+   throw Error('Invalid street camera');
+ Object.assign(r.camera,{eye,target,initialized:true});r.fovOverride=streetRange===undefined?(optical?.265:.47):null;
  if(reset) r.marketPedMotion.delete(ped);
  const prevSave=JSON.stringify(sim.serialize()),lod=r.chooseLOD,add=r.add,bind=gl.bindVertexArray;
  const arrays=gl.drawArraysInstanced,elements=gl.drawElementsInstanced;
@@ -45,7 +51,6 @@ PHOTO = """({angle, view, neutral, reset}) => {
  gl.drawElementsInstanced=function(mode,count,type,off,instances){observe(count,instances);return elements.call(this,mode,count,type,off,instances)};
  try{r.frame=0;r.lightTime=-1;r.lightVP=null;r.render(sim);gl.finish()}
  finally{r.chooseLOD=lod;r.add=add;gl.bindVertexArray=bind;gl.drawArraysInstanced=arrays;gl.drawElementsInstanced=elements}
- const expectedLOD=view==='detail0'?0:1;
  if(calls.length!==1||calls[0].instances!==1||calls[0].lod!==expectedLOD)throw Error('Missing native mesh '+JSON.stringify(calls));
  const instance=r.dynamic['marketPed'+expectedLOD],slot=instance[15]-200,stride=DC.SkinRig.paletteStride;
  if(slot<1||slot>=r.castCursor||!Number.isInteger(slot))throw Error('Missing pose row');

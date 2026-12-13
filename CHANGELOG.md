@@ -1,3 +1,7 @@
+# v0.20.39 · Barrio del Mercado · 2026-12-13
+
+El residente de la marquesina conserva el perfil de la sien, la nariz, las mejillas y las orejas cuando se aleja la cámara. Se corrigieron también los cruces entre las dos capas de la nuca en los modelos de calle y sus exportaciones. [Rostro a distancia](specs/015-rostro-a-distancia/README.md).
+
 # v0.20.38 · Barrio del Mercado · 2026-12-10
 
 El residente del Mercado parpadea al caminar y al detenerse. El borde del párpado cubre el iris y vuelve a dejar visible la dirección de la mirada. [Parpadeo en la calle](specs/014-parpadeo-del-residente/README.md).

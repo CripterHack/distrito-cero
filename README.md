@@ -1,6 +1,6 @@
 # Distrito Cero
 
-Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.38 · Barrio del Mercado (`0.20.38`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
+Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.39 · Barrio del Mercado (`0.20.39`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
 
 El proyecto es un prototipo integrado en desarrollo. La dirección artística busca realismo, pero **no se presenta como un juego AAA terminado ni como fotorrealista**.
 
@@ -19,7 +19,7 @@ No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 so
 
 ## Estado jugable
 
-En v0.20.38 puedes ver parpadear al residente que camina junto a la marquesina del Mercado. Desde la visita de Aurora, acércate de frente y observa cómo vuelve a mirarte al abrir los ojos. [Partida de Aurora](specs/008-jugador-personalizable/partidas/aurora-entallado.json) · [Parpadeo del residente](specs/014-parpadeo-del-residente/README.md).
+En v0.20.39 el residente de la marquesina del Mercado conserva la forma de la cara al alejarte. Desde la visita de Aurora, acércate de frente para ver cómo te sigue con la mirada y parpadea. [Comparación a dos distancias](qa/market-face-lod-v02039/README.md) · [Partida de Aurora](specs/008-jugador-personalizable/partidas/aurora-entallado.json) · [Parpadeo del residente](specs/014-parpadeo-del-residente/README.md).
 
 En v0.20.37, al cruzarte de frente con el residente del Mercado, sus ojos siguen tu posición y vuelven al frente cuando te alejas. El pigmento procede del personaje original de Higgsfield. [Visita de Aurora](specs/008-jugador-personalizable/partidas/aurora-entallado.json) · [Mirada del residente](specs/013-mirada-del-residente/README.md).
 

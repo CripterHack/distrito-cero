@@ -1,3 +1,7 @@
+# v0.20.39 · Ver al residente a dos distancias
+
+En **Mis partidas → Importar JSON**, abre la visita de Aurora y pulsa **Jugar**. Busca al residente de la marquesina. Camina hacia atrás por la acera con la cámara orientada a su cara y vuelve a acercarte. Observa la forma de la cabeza y la línea del pelo al cambiar la distancia. [Partida de Aurora](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json) · [Recorrido de cámara](../../qa/market-face-lod-v02039/README.md).
+
 # v0.20.38 · Ver parpadear al residente
 
 En **Mis partidas → Importar JSON**, abre la visita de Aurora y pulsa **Jugar**. Pasa junto al residente de la marquesina, colócate delante de él y espera unos segundos. El gesto dura una fracción de segundo. En el primer plano se aprecia cómo el borde del párpado cubre el iris y lo descubre otra vez. [Partida del Mercado](../../specs/008-jugador-personalizable/partidas/aurora-entallado.json) · [Primer plano del residente](../../qa/market-resident-blink-v02038/README.md).
