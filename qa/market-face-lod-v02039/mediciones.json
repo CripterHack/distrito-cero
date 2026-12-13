@@ -1,0 +1,931 @@
+{
+  "versions": [
+    "0.20.38",
+    "0.20.39"
+  ],
+  "htmlSha256": [
+    "52da1a1b6793c61f8cfa9fbd5e75a6fd69048e042a70dc7bac24dacc8e9fd505",
+    "d8435fd820d7cd5a2fdb99e28a7733a94e6490ffa620a0361e6bd4fb12e94bfb"
+  ],
+  "browser": "156.0.8078.79",
+  "environment": {
+    "seed": 1337,
+    "actor": "ped:38",
+    "actorOrigin": [
+      155.5,
+      130
+    ],
+    "workshop": [
+      168,
+      96
+    ],
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "canvas": [
+      852,
+      744
+    ],
+    "quality": "high"
+  },
+  "actor": [
+    155.5,
+    149
+  ],
+  "time": 22.216666666666686,
+  "poseSha256": "a7cddae8380da498beae2720f72412b9601f2bf709205b32a10baebf44750e9b",
+  "regions": {
+    "frente": [
+      70,
+      0,
+      780,
+      700
+    ],
+    "oblicua": [
+      140,
+      0,
+      850,
+      640
+    ],
+    "perfil": [
+      0,
+      0,
+      710,
+      640
+    ]
+  },
+  "features": {
+    "temple": [
+      110,
+      60,
+      320,
+      340
+    ],
+    "bridge": [
+      390,
+      175,
+      450,
+      640
+    ],
+    "cheeks": [
+      190,
+      470,
+      650,
+      620
+    ]
+  },
+  "napeBox": [
+    190,
+    280,
+    662,
+    340
+  ],
+  "collarBox": [
+    80,
+    52,
+    772,
+    552
+  ],
+  "nearPortraitChanges": {
+    "frente": {
+      "fullFrame": {
+        "pixels": 912,
+        "bounds": [
+          174,
+          700,
+          207,
+          744
+        ],
+        "maximum": 84,
+        "meanAbsRGB": 0.0184
+      },
+      "faceBox": [
+        70,
+        0,
+        780,
+        700
+      ],
+      "face": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      }
+    },
+    "oblicua": {
+      "fullFrame": {
+        "pixels": 17018,
+        "bounds": [
+          148,
+          304,
+          287,
+          744
+        ],
+        "maximum": 104,
+        "meanAbsRGB": 0.5661
+      },
+      "faceBox": [
+        300,
+        0,
+        852,
+        744
+      ],
+      "face": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      }
+    },
+    "perfil": {
+      "fullFrame": {
+        "pixels": 15797,
+        "bounds": [
+          505,
+          462,
+          693,
+          744
+        ],
+        "maximum": 76,
+        "meanAbsRGB": 0.1176
+      },
+      "faceBox": [
+        0,
+        0,
+        500,
+        744
+      ],
+      "face": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      }
+    }
+  },
+  "napeChangeByLod": [
+    {
+      "pixels": 13110,
+      "bounds": [
+        218,
+        280,
+        662,
+        340
+      ],
+      "maximum": 78,
+      "meanAbsRGB": 2.1502
+    },
+    {
+      "pixels": 23566,
+      "bounds": [
+        190,
+        280,
+        662,
+        340
+      ],
+      "maximum": 193,
+      "meanAbsRGB": 6.283
+    }
+  ],
+  "collarChangeByLod": [
+    {
+      "pixels": 90683,
+      "bounds": [
+        208,
+        52,
+        697,
+        552
+      ],
+      "maximum": 131,
+      "meanAbsRGB": 1.0613
+    },
+    {
+      "pixels": 232206,
+      "bounds": [
+        102,
+        52,
+        772,
+        552
+      ],
+      "maximum": 207,
+      "meanAbsRGB": 9.7933
+    }
+  ],
+  "portraitCameras": {
+    "frente": {
+      "eye": [
+        155.5,
+        1.8780000000000001,
+        149.84
+      ],
+      "target": [
+        155.5,
+        1.866,
+        149
+      ],
+      "fov": 0.265,
+      "light": {
+        "sun": [
+          -0.5199565489178251,
+          0.7563004347895638,
+          0.3970577282645209
+        ],
+        "day": 0.83
+      }
+    },
+    "oblicua": {
+      "eye": [
+        154.85652266778007,
+        1.8780000000000001,
+        149.5399415921367
+      ],
+      "target": [
+        155.5,
+        1.866,
+        149
+      ],
+      "fov": 0.265,
+      "light": {
+        "sun": [
+          0.971180097390149,
+          0.20791169081775931,
+          0.11654161168681788
+        ],
+        "day": 0.83
+      }
+    },
+    "perfil": {
+      "eye": [
+        156.32723851253024,
+        1.8780000000000001,
+        149.14586446924022
+      ],
+      "target": [
+        155.5,
+        1.866,
+        149
+      ],
+      "fov": 0.265,
+      "light": {
+        "sun": [
+          -0.5199565489178251,
+          0.7563004347895638,
+          0.3970577282645209
+        ],
+        "day": 0.83
+      }
+    },
+    "nuca": {
+      "eye": [
+        155.5,
+        1.787,
+        148.16
+      ],
+      "target": [
+        155.5,
+        1.775,
+        149
+      ],
+      "fov": 0.265,
+      "light": {
+        "sun": [
+          -0.5199565489178251,
+          0.7563004347895638,
+          0.3970577282645209
+        ],
+        "day": 0.83
+      }
+    }
+  },
+  "sweep": [
+    {
+      "distance": 12.6,
+      "lod": 0
+    },
+    {
+      "distance": 12.9,
+      "lod": 0
+    },
+    {
+      "distance": 14.4,
+      "lod": 0
+    },
+    {
+      "distance": 16.0,
+      "lod": 0
+    },
+    {
+      "distance": 17.6,
+      "lod": 0
+    },
+    {
+      "distance": 19.1,
+      "lod": 0
+    },
+    {
+      "distance": 19.4,
+      "lod": 1
+    },
+    {
+      "distance": 19.1,
+      "lod": 1
+    },
+    {
+      "distance": 17.6,
+      "lod": 1
+    },
+    {
+      "distance": 16.0,
+      "lod": 1
+    },
+    {
+      "distance": 14.4,
+      "lod": 1
+    },
+    {
+      "distance": 12.9,
+      "lod": 1
+    },
+    {
+      "distance": 12.6,
+      "lod": 0
+    }
+  ],
+  "before": {
+    "draws": [
+      {
+        "lod": 0,
+        "count": 29859,
+        "instances": 1
+      },
+      {
+        "lod": 1,
+        "count": 17049,
+        "instances": 1
+      }
+    ],
+    "portraits": {
+      "frente": {
+        "pixels": 317323,
+        "bounds": [
+          92,
+          0,
+          751,
+          700
+        ],
+        "maximum": 192,
+        "meanAbsRGB": 19.3099
+      },
+      "oblicua": {
+        "pixels": 348795,
+        "bounds": [
+          144,
+          0,
+          850,
+          640
+        ],
+        "maximum": 183,
+        "meanAbsRGB": 16.3387
+      },
+      "perfil": {
+        "pixels": 359513,
+        "bounds": [
+          0,
+          0,
+          709,
+          640
+        ],
+        "maximum": 152,
+        "meanAbsRGB": 9.656
+      }
+    },
+    "features": {
+      "temple": {
+        "pixels": 43672,
+        "bounds": [
+          151,
+          60,
+          320,
+          340
+        ],
+        "maximum": 192,
+        "meanAbsRGB": 38.5857
+      },
+      "bridge": {
+        "pixels": 24519,
+        "bounds": [
+          390,
+          175,
+          450,
+          640
+        ],
+        "maximum": 136,
+        "meanAbsRGB": 17.8002
+      },
+      "cheeks": {
+        "pixels": 55334,
+        "bounds": [
+          190,
+          470,
+          650,
+          620
+        ],
+        "maximum": 140,
+        "meanAbsRGB": 16.5358
+      }
+    },
+    "street": [
+      {
+        "distance": 12.9,
+        "box": [
+          419,
+          333,
+          434,
+          348
+        ],
+        "window": {
+          "pixels": 153,
+          "bounds": [
+            419,
+            333,
+            434,
+            348
+          ],
+          "maximum": 76,
+          "meanAbsRGB": 7.9541
+        },
+        "faceBox": [
+          419,
+          333,
+          434,
+          343
+        ],
+        "face": {
+          "pixels": 91,
+          "bounds": [
+            421,
+            333,
+            431,
+            343
+          ],
+          "maximum": 59,
+          "meanAbsRGB": 5.6
+        }
+      },
+      {
+        "distance": 14.4,
+        "box": [
+          419,
+          336,
+          434,
+          351
+        ],
+        "window": {
+          "pixels": 131,
+          "bounds": [
+            419,
+            337,
+            434,
+            351
+          ],
+          "maximum": 80,
+          "meanAbsRGB": 5.5852
+        },
+        "faceBox": [
+          419,
+          337,
+          434,
+          346
+        ],
+        "face": {
+          "pixels": 70,
+          "bounds": [
+            421,
+            337,
+            431,
+            346
+          ],
+          "maximum": 50,
+          "meanAbsRGB": 4.079
+        }
+      },
+      {
+        "distance": 16,
+        "box": [
+          419,
+          339,
+          434,
+          354
+        ],
+        "window": {
+          "pixels": 133,
+          "bounds": [
+            419,
+            340,
+            434,
+            354
+          ],
+          "maximum": 49,
+          "meanAbsRGB": 6.2459
+        },
+        "faceBox": [
+          419,
+          341,
+          434,
+          349
+        ],
+        "face": {
+          "pixels": 62,
+          "bounds": [
+            422,
+            341,
+            430,
+            349
+          ],
+          "maximum": 45,
+          "meanAbsRGB": 5.0417
+        }
+      },
+      {
+        "distance": 17.6,
+        "box": [
+          419,
+          341,
+          434,
+          356
+        ],
+        "window": {
+          "pixels": 122,
+          "bounds": [
+            419,
+            343,
+            434,
+            356
+          ],
+          "maximum": 58,
+          "meanAbsRGB": 5.2222
+        },
+        "faceBox": [
+          419,
+          344,
+          434,
+          351
+        ],
+        "face": {
+          "pixels": 52,
+          "bounds": [
+            422,
+            344,
+            430,
+            351
+          ],
+          "maximum": 36,
+          "meanAbsRGB": 4.3619
+        }
+      },
+      {
+        "distance": 19.1,
+        "box": [
+          419,
+          343,
+          434,
+          358
+        ],
+        "window": {
+          "pixels": 119,
+          "bounds": [
+            419,
+            345,
+            434,
+            358
+          ],
+          "maximum": 58,
+          "meanAbsRGB": 5.0222
+        },
+        "faceBox": [
+          419,
+          346,
+          434,
+          353
+        ],
+        "face": {
+          "pixels": 47,
+          "bounds": [
+            422,
+            346,
+            430,
+            353
+          ],
+          "maximum": 38,
+          "meanAbsRGB": 4.2159
+        }
+      }
+    ],
+    "nape": {
+      "pixels": 22498,
+      "bounds": [
+        190,
+        280,
+        662,
+        340
+      ],
+      "maximum": 193,
+      "meanAbsRGB": 6.7475
+    },
+    "collar": {
+      "pixels": 230073,
+      "bounds": [
+        102,
+        52,
+        772,
+        552
+      ],
+      "maximum": 207,
+      "meanAbsRGB": 9.7223
+    },
+    "pngSha256": {
+      "frente-0": "365a11557ed9e322d7ad5c1a6b610728b668fcbc89a4c40003ad9c805982b20b",
+      "frente-1": "d6bb5ffc796837fa8163a54989418879e4b00b2e6b96f8e18c19bb917c2bcc70",
+      "oblicua-0": "ebd775a904fdf83bc5465d0c1dd0e2c57aaa95cb937be2293d1b9a45eac3a1ef",
+      "oblicua-1": "4f288a02f8763ae625a2341e4c0b3cd305904e8c79229771de54c5b6b9ef16cb",
+      "perfil-0": "2b667a7d02eafd2105090a6fb5fce6ad02ab9182d135314c69ba17c5426547bf",
+      "perfil-1": "ab79e81b65eeb0fe81d856affe7cfa601c42d53cc9930ae1e931138d7aaa3b1f",
+      "nuca-0": "1376d408a63061118c2ca7a5e937e909d39cfde0506adae1e546dfeaabaf53a2",
+      "nuca-1": "4075ff91208399520b36fc264f7829fdc814ab366fc6c0bcd17f005ff18ab978",
+      "calle-00": "50e155ab5337e981e731280705c8b34954399ca0c5a0d5ad08804e0203077a4f",
+      "calle-01": "1c5bb634205ef5f68b6a37483430e800e02613ba1e2fe3fdc324898a9efe1ef2",
+      "calle-02": "efc30b29c0de95b990fdb30c925b2d50704643d8a9e309f37327f03b018ba2cf",
+      "calle-03": "a77a380e50593ee88cd13eed1f30efac828dc5e00fdaad5384e8f8254e560c21",
+      "calle-04": "40346772caf35cda806eb75253792f0f46991c3d3be859989010cb514ceb81b4",
+      "calle-05": "ad93b53d200aee4abd66d6e4bf0eec6521427787b3bec63d1e0099ef5d8d4763",
+      "calle-06": "153a550e0acebcd26f2b4cbdcd47424a4e6956f91e0b6fd8f53018ec7cde3316",
+      "calle-07": "3c02ebae0b3ab970cce3c1727698d3daa0705feeb9d8272a7328f611d841d754",
+      "calle-08": "07d4250688886c0d48c9b003a734c0e2642bb0eace572f673f03abb45f1def73",
+      "calle-09": "7b600c4d8c52857e6b8900d437c6adb86958a6335a513e23a22886a95b7c58d0",
+      "calle-10": "9ce35205707d2ac797445cc009b095b041cdeca9583dc6563a91e67cdb650121",
+      "calle-11": "81ac1ed8d874c70cc7cbdbf82e18c2a7e7fd511727c56da5456cd754d848d02e",
+      "calle-12": "50e155ab5337e981e731280705c8b34954399ca0c5a0d5ad08804e0203077a4f"
+    }
+  },
+  "after": {
+    "draws": [
+      {
+        "lod": 0,
+        "count": 30177,
+        "instances": 1
+      },
+      {
+        "lod": 1,
+        "count": 18255,
+        "instances": 1
+      }
+    ],
+    "portraits": {
+      "frente": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      },
+      "oblicua": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      },
+      "perfil": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      }
+    },
+    "features": {
+      "temple": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      },
+      "bridge": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      },
+      "cheeks": {
+        "pixels": 0,
+        "bounds": null,
+        "maximum": 0,
+        "meanAbsRGB": 0.0
+      }
+    },
+    "street": [
+      {
+        "distance": 12.9,
+        "box": [
+          419,
+          333,
+          434,
+          348
+        ],
+        "window": {
+          "pixels": 34,
+          "bounds": [
+            419,
+            344,
+            434,
+            348
+          ],
+          "maximum": 26,
+          "meanAbsRGB": 0.957
+        },
+        "faceBox": [
+          419,
+          333,
+          434,
+          343
+        ],
+        "face": {
+          "pixels": 0,
+          "bounds": null,
+          "maximum": 0,
+          "meanAbsRGB": 0.0
+        }
+      },
+      {
+        "distance": 14.4,
+        "box": [
+          419,
+          336,
+          434,
+          351
+        ],
+        "window": {
+          "pixels": 47,
+          "bounds": [
+            419,
+            346,
+            434,
+            351
+          ],
+          "maximum": 28,
+          "meanAbsRGB": 0.7333
+        },
+        "faceBox": [
+          419,
+          337,
+          434,
+          346
+        ],
+        "face": {
+          "pixels": 0,
+          "bounds": null,
+          "maximum": 0,
+          "meanAbsRGB": 0.0
+        }
+      },
+      {
+        "distance": 16,
+        "box": [
+          419,
+          339,
+          434,
+          354
+        ],
+        "window": {
+          "pixels": 57,
+          "bounds": [
+            419,
+            348,
+            434,
+            354
+          ],
+          "maximum": 37,
+          "meanAbsRGB": 1.6119
+        },
+        "faceBox": [
+          419,
+          341,
+          434,
+          349
+        ],
+        "face": {
+          "pixels": 1,
+          "bounds": [
+            422,
+            348,
+            423,
+            349
+          ],
+          "maximum": 2,
+          "meanAbsRGB": 0.0111
+        }
+      },
+      {
+        "distance": 17.6,
+        "box": [
+          419,
+          341,
+          434,
+          356
+        ],
+        "window": {
+          "pixels": 45,
+          "bounds": [
+            419,
+            351,
+            434,
+            356
+          ],
+          "maximum": 38,
+          "meanAbsRGB": 1.1911
+        },
+        "faceBox": [
+          419,
+          344,
+          434,
+          351
+        ],
+        "face": {
+          "pixels": 0,
+          "bounds": null,
+          "maximum": 0,
+          "meanAbsRGB": 0.0
+        }
+      },
+      {
+        "distance": 19.1,
+        "box": [
+          419,
+          343,
+          434,
+          358
+        ],
+        "window": {
+          "pixels": 60,
+          "bounds": [
+            419,
+            353,
+            434,
+            358
+          ],
+          "maximum": 40,
+          "meanAbsRGB": 1.9956
+        },
+        "faceBox": [
+          419,
+          346,
+          434,
+          353
+        ],
+        "face": {
+          "pixels": 0,
+          "bounds": null,
+          "maximum": 0,
+          "meanAbsRGB": 0.0
+        }
+      }
+    ],
+    "nape": {
+      "pixels": 0,
+      "bounds": null,
+      "maximum": 0,
+      "meanAbsRGB": 0.0
+    },
+    "collar": {
+      "pixels": 23,
+      "bounds": [
+        503,
+        550,
+        524,
+        552
+      ],
+      "maximum": 5,
+      "meanAbsRGB": 0.0001
+    },
+    "pngSha256": {
+      "frente-0": "ec8a28529a53ac3b97e3c1d1c04f7421cd81d502db5cffbb6c93fbaafe0678b9",
+      "frente-1": "ec8a28529a53ac3b97e3c1d1c04f7421cd81d502db5cffbb6c93fbaafe0678b9",
+      "oblicua-0": "d5ad21aa5ebd1a0b515c23a6c5121cc7d37a17228149c0f1a815d25fbfe4ce15",
+      "oblicua-1": "d5ad21aa5ebd1a0b515c23a6c5121cc7d37a17228149c0f1a815d25fbfe4ce15",
+      "perfil-0": "7cc958fe49064fcc7331aaa2a388b0f3ecb3f3df3ac671a58821553c7b9c1a35",
+      "perfil-1": "7cc958fe49064fcc7331aaa2a388b0f3ecb3f3df3ac671a58821553c7b9c1a35",
+      "nuca-0": "b35c7b6aabf38d01b68cc042644fa831c3811ba3418dbb11377782f8ff7d3ffd",
+      "nuca-1": "0eb6accda50e28589b2e3946de12a402a0159e6578afb4b378ee8e3c864ab16f",
+      "calle-00": "50e155ab5337e981e731280705c8b34954399ca0c5a0d5ad08804e0203077a4f",
+      "calle-01": "1c5bb634205ef5f68b6a37483430e800e02613ba1e2fe3fdc324898a9efe1ef2",
+      "calle-02": "efc30b29c0de95b990fdb30c925b2d50704643d8a9e309f37327f03b018ba2cf",
+      "calle-03": "a77a380e50593ee88cd13eed1f30efac828dc5e00fdaad5384e8f8254e560c21",
+      "calle-04": "40346772caf35cda806eb75253792f0f46991c3d3be859989010cb514ceb81b4",
+      "calle-05": "ad93b53d200aee4abd66d6e4bf0eec6521427787b3bec63d1e0099ef5d8d4763",
+      "calle-06": "bf4b6a8f710dfb5e5cb90b3d87ce4abbaaedf9bfb2137aecb00f47b30a4d0a0e",
+      "calle-07": "9f58846aa322a7e42985adbc0f3584da02f259aa4f0e219dc6af0734eb47656f",
+      "calle-08": "5281091e36672336d077d896b66c5d56b46257f7b8c45d92ea6c79d34dda2b01",
+      "calle-09": "814f4ece45e21a92698202e21f06e11ed03dfdfcfaa17ebb1cf9ac3ac86e31b3",
+      "calle-10": "49a607b03bdbaa326d750640ee4bc9363c15fc9c4512a562e9e0ae20c72e3304",
+      "calle-11": "d30410a72458917bbd83813a022969b3ae94e3e7861e21ef83cf741cd98cae3a",
+      "calle-12": "50e155ab5337e981e731280705c8b34954399ca0c5a0d5ad08804e0203077a4f"
+    }
+  },
+  "errors": []
+}

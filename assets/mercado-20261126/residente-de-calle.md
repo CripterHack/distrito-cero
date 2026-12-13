@@ -1,8 +1,10 @@
 # Residente editable del Mercado
 
-Los dos GLB contienen las mallas que se dibujan en la acera. El modelo cercano contiene 9.953 triángulos y el lejano, 5.683. Las órbitas de ambos conservan los triángulos del donante alrededor de los párpados. Ambos incluyen las 1.062 caras de las paredes entre los dedos, los pesos de las 49 articulaciones y las seis acciones del civil de Higgsfield. El [original de autoría](../higgsfield-20261125/character-walk.glb) conserva sus imágenes 4K y las dos claves adicionales para inspeccionar los índices.
+Los dos GLB contienen las mallas que se dibujan en la acera. El modelo cercano contiene 10.059 triángulos y el lejano, 6.085. Comparten los 1.002 triángulos de la cabeza por encima de 1,60 m, incluidos los que cruzan esa altura en reposo. Las órbitas de ambos conservan los triángulos del donante alrededor de los párpados. Ambos incluyen las 1.062 caras de las paredes entre los dedos, los pesos de las 49 articulaciones y las seis acciones del civil de Higgsfield. El [original de autoría](../higgsfield-20261125/character-walk.glb) conserva sus imágenes 4K y las dos claves adicionales para inspeccionar los índices.
 
 El exportador recupera las UV del cuerpo y guarda en PNG los mapas de color, normales y rugosidad-metal de 1024 × 1024 que comparte con el jugador urbano. La superficie entre los dedos conserva su muestra de color en un segundo material. Las tangentes siguen MikkTSpace. En glTF, las luces del visor determinan el aspecto de esos materiales.
+
+En v0.20.39 la base del cuello une la cabeza con los hombros de cada malla por aristas comunes. El pliegue de la nuca recupera los triángulos del original. El atlas de color del GLB se ajusta a la cobertura de las dos mallas. Al llevar los ojos de la cabeza cercana a ambos modelos, ese atlas pasó de 1.472 × 1.088 a 1.392 × 1.056. Al editar el material, usa la segunda capa de UV de la misma exportación para el color. [Prueba de pigmento y retratos](../../qa/portable-face-lod-v02039/README.md).
 
 ## Reconstrucción
 

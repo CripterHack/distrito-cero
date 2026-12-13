@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Rostro del residente a distancia v0.20.39
+
+La entrega del 13 de diciembre de 2026 ocupa 13.592.652 bytes. La tabla de vértices compartidos pasa de 8.276 a 8.145 entradas. El HTML disminuye en 1.875 bytes y los dos búferes de vértices decodificados crecen en conjunto 97.536 bytes. La versión de las partidas se conserva. [Mediciones de las mallas](../../specs/015-rostro-a-distancia/README.md) · [Pruebas](QA.md).
+
 ## Parpadeo del residente v0.20.38
 
 El HTML de 13.594.527 bytes tiene SHA-256 `52da1a1b6793c61f8cfa9fbd5e75a6fd69048e042a70dc7bac24dacc8e9fd505`. La versión incorpora el ciclo de parpadeo del residente y el pigmento de sus párpados en la textura orbital. La descarga reúne seis GLB editables con ojos abiertos, entrecerrados y cerrados en los dos niveles de detalle. La exportación de control comprueba también las fijaciones laterales, hasta catorce GLB. La comprobación de la entrega coteja el HTML y el manifiesto con la rama publicada. [Criterios y reproducción](../../specs/014-parpadeo-del-residente/README.md) · [Seguimiento de integración](https://github.com/CripterHack/distrito-cero/issues/5).

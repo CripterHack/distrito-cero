@@ -1,3 +1,13 @@
+# Rostro del residente a distancia · v0.20.39
+
+En v0.20.38 había 896 triángulos desde la mandíbula hasta la coronilla en la malla cercana y 749 en la lejana. La prueba de igualdad falló al comparar esas cantidades. En v0.20.39 se comparan los 16 atributos por esquina de 1.002 triángulos en cada malla. El modelo lejano ocupa el 60,5 % de los triángulos del cercano. [Prueba de los búferes](../../tests/market-ped-asset.test.cjs).
+
+Al trasladar la cabeza cercana aparecieron en las dos mallas diez intersecciones entre triángulos de la nuca. La revisión del modelo de partida localizó diez en la malla cercana y dos en la lejana. El original de autoría pasó ese control. Tras recuperar el pliegue, la región del cuello y la cabeza pasó tanto el control en reposo como las 129 fases de cada una de las seis acciones y de la transición entre marcha y carrera. Se comprueban en la misma ejecución las dos rodillas. [Prueba en Blender](../../tests/check_market_ped_knees.py) · [Comandos y referencia](../../specs/015-rostro-a-distancia/README.md).
+
+La prueba WebGL registra los dibujos del residente durante el recorrido de ida y vuelta. El estudio de Blender contrasta las normales importadas, el encuadre de 85 mm, la silueta y la superficie sin texturas. El control del atlas mantiene la geometría cercana anterior y cambia la distribución de las islas de color para distinguir los efectos del empaquetado de los de la nuca. [Vista de calle](../../qa/market-face-lod-v02039/README.md) · [Retratos y mediciones](../../qa/portable-face-lod-v02039/README.md).
+
+## Registro anterior
+
 # Parpadeo del residente · v0.20.38
 
 En v0.20.37 la mirada seguía a Aurora y el borde del párpado permanecía en su sitio. La nueva prueba de autoría falló al buscar el contorno de cierre en el atlas de esa versión. El exportador anterior también rechazó la opción `--blink`. La comprobación de autoría contrasta el trazado de los dos bordes con las aberturas del donante. [Prueba del atlas](../../tests/market_resident_eyes.test.py) · [Criterios para repetir las tomas](../../specs/014-parpadeo-del-residente/README.md).
