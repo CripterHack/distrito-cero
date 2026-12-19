@@ -1,5 +1,7 @@
 # Modelos editables del jugador
 
+En v0.20.43 el GLB de Nómada lleva la sisa suavizada, la nueva transición del codo y los pesos del panel derecho del vaquero. El de Aurora incluye los pesos de rodilla y forro. Los visores glTF pueden usar deformación lineal. El juego usa cuaterniones duales y conserva la corrección para sentarse con los brazos libres. El giro con objetivos de mano se comprueba en el motor. [Pliegues en movimiento](../../specs/019-pliegues-en-movimiento/README.md) · [Giro y zancada](../../qa/steering-fit-v02043/README.md).
+
 En v0.20.42 cambian los pesos de dos puntos del vaquero de Nómada y sus copias de UV. Para revisar la caída de la manga con los brazos libres, usar la [secuencia de WebGL](../../qa/urban-fit-v02042/README.md). El GLB contiene la malla en reposo y las acciones del rig. El ajuste según la flexión y la respuesta de la tela al reflejo del cielo son propios del motor. [Holgura del corte urbano](../../specs/018-holgura-urbana/README.md).
 
 Desde v0.20.41 los dos GLB llevan los pesos corregidos de los muslos y la pelvis. En Nómada se modifica la cara interior de las mangas y el costado. En Aurora cambian el bajo, la cinta y los dientes de la cremallera. Las correcciones ya están aplicadas al exportar. Para revisar los contactos, comparar la misma acción en el visor y en el juego. [Ajuste de las prendas](../../specs/017-ajuste-prendas/README.md) · [Comparación en movimiento](../../qa/garment-motion-v02041/README.md).

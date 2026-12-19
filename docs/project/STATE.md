@@ -1,3 +1,11 @@
+# v0.20.43 · Ropa al conducir y correr
+
+En Nómada se ha ampliado la comprobación del volante a las caras mixtas de la sisa y los pliegues de la propia manga. El panel derecho del vaquero fallaba también en el juego con algunas complexiones intermedias. En Aurora la rodilla flexiona en una franja más amplia y el forro acompaña al tobillo. Se mantienen los controles de aspecto, las partidas y los dos niveles del residente importado. [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto.
+
+[Pliegues en movimiento](../../specs/019-pliegues-en-movimiento/README.md) · [Giro y zancada](../../qa/steering-fit-v02043/README.md)
+
+## Registro anterior
+
 # v0.20.42 · Cazadora y vaquero urbanos
 
 La manga y el costado de Nómada se separan durante la entrada al asiento. El vaquero conserva la orientación del panel izquierdo y el bajo de la cazadora pierde la línea de reflejo. Se mantienen el corte entallado, el residente, los controles de aspecto y las partidas. [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) continúa en revisión.

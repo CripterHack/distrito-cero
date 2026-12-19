@@ -10,7 +10,7 @@
    this.playerOutfitParts = D.PlayerOutfitData.parts.map(part => {
     const key = 'playerOutfit_' + part.name, data = D.PlayerOutfitData.decode(part);
     if(part.name==='jeans')D.GarmentFit.jeans(data,true);
-    if(part.name==='jacket')D.JacketFit.apply(data);
+    if(part.name==='jacket'){D.JacketFit.apply(data);D.JacketFit.sleeves(data);}
     // Source UVs are glTF top-down. The renderer uploads the image bottom-up.
     for(let i=7;i<data.length;i+=16)data[i]=1-data[i];
     const mesh = this.createSkinMesh(data);

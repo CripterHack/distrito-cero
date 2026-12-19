@@ -68,41 +68,43 @@ function pierces(p,q,[a,b,c]) {
 }
 const crosses = (a,b)=>a.some((p,i)=>pierces(p,a[(i+1)%3],b));
 function intersections(data,build,palette,seat) {
-  const sleeves = [], body = [], points = new Map();
+  const faces = [], points = new Map();
   for (let i=0;i<data.length;i+=48) {
     const corners = [i,i+16,i+32];
-    // Dominant joints split the sleeve panels from the torso. Omit mixed shoulder faces.
-    const arm = corners.filter(j=>/^(upperArm|forearm|hand)[LR]$/.test(SkinRig.bones[data[j+8]][0]));
-    if (arm.length>0 && arm.length<3) continue;
     const face = corners.map(j=>{
       const id = key(data,j);
       if (!points.has(id)) {
-        const rest = Appearance.shapePoint(data.subarray(j,j+3),54,build);
+        const rest = CharacterFit.point(Appearance.shapePoint(data.subarray(j,j+3),54,build),CharacterFit.drop());
         const p = ctx.DC.JacketFit.flex(rest,data.subarray(j+8,j+12),data.subarray(j+12,j+16),build,seat);
         points.set(id,palette ? DualQuaternion.transform(palette,p,data.subarray(j+8,j+12),data.subarray(j+12,j+16)) : p);
       }
       return points.get(id);
     });
     const x = face.map(p=>p[0]), y = face.map(p=>p[1]), z = face.map(p=>p[2]);
-    (arm.length ? sleeves : body).push({face,low:Math.min(...y),high:Math.max(...y),
+    if (new Set(face).size<3) continue;
+    faces.push({face,low:Math.min(...y),high:Math.max(...y),
       left:Math.min(...x),right:Math.max(...x),front:Math.max(...z),back:Math.min(...z)});
   }
   let count = 0;
-  body.sort((a,b)=>a.low-b.low);
-  for (const a of sleeves) for (const b of body) {
+  // Include folds within a sleeve and the faces spanning the armhole.
+  faces.sort((a,b)=>a.low-b.low);
+  for (let i=0;i<faces.length;i++) for (let j=i+1;j<faces.length;j++) {
+    const a=faces[i], b=faces[j];
     if (b.low>a.high) break;
-    if (b.high<a.low || b.left>a.right || b.right<a.left || b.front<a.back || b.back>a.front) continue;
+    if (b.left>a.right || b.right<a.left || b.front<a.back || b.back>a.front) continue;
     if (a.face.some(p=>b.face.includes(p))) continue;
     if (crosses(a.face,b.face) || crosses(b.face,a.face)) count++;
   }
   return count;
 }
 
-test('urban sleeves clear the flanks across builds and poses including full seat',()=>{
+test('urban jacket keeps its panels and folds clear at the wheel and across builds and poses',()=>{
+  const jacket=fitted.slice();
+  ctx.DC.JacketFit.sleeves(jacket);
   const actors = {bind:null,idle:poses.idle.actor,walk:poses.walk.actor,run:poses.run.actor,
                   crouch:poses.crouch.actor,seat:{seated:true,seatBlend:1}};
   for (const step of [4,6,7,8,9]) actors['sit'+step]={seated:true,seatBlend:step/10};
-  for (const steerAngle of [-.5,0,.5]) {
+  for (const steerAngle of [-.5,-.42,-.3,-.24,0,.24,.3,.42,.5]) {
     const car={x:0,z:0,yaw:0,steerAngle};
     actors['wheel'+steerAngle]={...ctx.DC.carPoint(car,-.38,-.20),yaw:0,y:-.29,seated:true,
       seatBlend:1,handTargets:ctx.DC.VehicleCabin.hands(car)};
@@ -110,8 +112,37 @@ test('urban sleeves clear the flanks across builds and poses including full seat
   for (const [pose,actor] of Object.entries(actors)) {
     const palette = actor && DualQuaternion.pack(SkinRig.pose({...actor,neckDrop:CharacterFit.drop()},time).matrices);
     for (const build of [0,-1,1]) {
-      const count = intersections(fitted,build,palette,actor?.handTargets ? 0 : actor?.seatBlend||0);
-      assert.equal(count,0,pose+' build '+build+' has '+count+' sleeve/flank crossings');
+      const count = intersections(jacket,build,palette,actor?.handTargets ? 0 : actor?.seatBlend||0);
+      assert.equal(count,0,pose+' build '+build+' has '+count+' non-adjacent crossings');
     }
   }
+});
+
+test('sleeve smoothing preserves the collar, cuffs, UVs and shared stitches',()=>{
+  const jacket=fitted.slice(), shared=new Set();
+  ctx.DC.JacketFit.sleeves(jacket);
+  SkinRig.validate(jacket);
+  for(const name of ['jeans','shirt']){
+    const part=decode(name);
+    for(let i=0;i<part.length;i+=16)shared.add(key(part,i));
+  }
+  let moved=0,reweighted=0;
+  for(let i=0;i<jacket.length;i+=16){
+    const x=fitted[i],y=fitted[i+1],r=Math.abs(x);
+    if(y<=1.015||y>=1.498||r<=.134||shared.has(key(original,i))){
+      assert.deepEqual(jacket.subarray(i,i+16),fitted.subarray(i,i+16));
+    }
+    assert.deepEqual(jacket.subarray(i+3,i+8),fitted.subarray(i+3,i+8));
+    const shift=Math.hypot(...sub(jacket.subarray(i,i+3),fitted.subarray(i,i+3)));
+    assert.ok(shift<=.007501 && Math.abs(jacket[i]-original[i])<.03);
+    if(shift>0)moved++;
+    if(jacket.subarray(i+8,i+16).some((v,k)=>v!==fitted[i+8+k])){
+      const upper=x<0?5:11;
+      assert.ok(y>1.015&&y<1.25);
+      assert.deepEqual([jacket[i+8],jacket[i+9]].sort((a,b)=>a-b),[upper,upper+1]);
+      assert.ok(jacket[i+12]>=jacket[i+13] && jacket[i+14]===0 && jacket[i+15]===0);
+      reweighted++;
+    }
+  }
+  assert.ok(moved && reweighted);
 });
