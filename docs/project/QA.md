@@ -1,3 +1,11 @@
+# Equipo y continuidad de partida · v0.20.49
+
+Ejecutar las [regresiones de equipo](../../specs/025-continuidad-equipo/evidence.md). Verificar los efectos de la pistola en la calle y con dos posiciones del muro. Durante la cancelación, tomar por separado el desplazamiento de la pieza, el error entre palma y ancla y la posición del personaje. Al bajar los prismáticos hay que controlar el ángulo de la muñeca y el giro del antebrazo.
+
+Ejecutar `node --test tests/terminal-story-continuity.test.cjs` y repetir [la ruta y los guardados](../../specs/004-vertical-slice/continuidad.md) respetando los tiempos indicados. No generalizar la pérdida de la búsqueda a cualquier punto de guardado.
+
+## Registro anterior
+
 # Recarga de pistola · v0.20.48
 
 Ejecutar `node --test tests/pistol-reload-clearance.test.cjs`. Comprobar las dos manos y el cargador en guardia baja, durante la extracción y al volver al agarre. Incluir el disparo y la transferencia de munición con el personaje en movimiento.

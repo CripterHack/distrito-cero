@@ -1,0 +1,746 @@
+{
+  "prev": [
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 1,
+      "pose": "6ce7af57baa4805aa4a3633e9d37168eeda3c6243cde9f65666470d5c1a481f4",
+      "L": {
+        "bendDeg": 129.551,
+        "elbowOverWristZmm": 195.325,
+        "ocularOffsetMm": [
+          -30.932,
+          -3.561,
+          -42.554
+        ]
+      },
+      "R": {
+        "bendDeg": 130.793,
+        "elbowOverWristZmm": 198.489,
+        "ocularOffsetMm": [
+          35.487,
+          -3.548,
+          -44.094
+        ]
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.904,
+      "pose": "ed8a2793aeddd10d0455fbd72b719f4cf2d17ced70dbb6af7ea11ff1226de27e",
+      "L": {
+        "bendDeg": 128.605,
+        "elbowOverWristZmm": 191.773
+      },
+      "R": {
+        "bendDeg": 129.968,
+        "elbowOverWristZmm": 195.452
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.75,
+      "pose": "b15584db835dc9371da8b51b2ed1a050986407b1d10558e598153e498e895a76",
+      "L": {
+        "bendDeg": 124.287,
+        "elbowOverWristZmm": 176.15
+      },
+      "R": {
+        "bendDeg": 125.673,
+        "elbowOverWristZmm": 180.606
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.5,
+      "pose": "0198dcb41caa7c59ec75abb2762e4d1bee3e37f5bc48f7b7b969350187c9390f",
+      "L": {
+        "bendDeg": 115.134,
+        "elbowOverWristZmm": 128.276
+      },
+      "R": {
+        "bendDeg": 115.902,
+        "elbowOverWristZmm": 131.79
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.25,
+      "pose": "461cca74fc4d67270ccfd0a1fde592cfbbb053ce38856c4f965bb83d34419117",
+      "L": {
+        "bendDeg": 114.45,
+        "elbowOverWristZmm": 97.174
+      },
+      "R": {
+        "bendDeg": 114.697,
+        "elbowOverWristZmm": 98.514
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0,
+      "pose": "f4e3aa64fb07bdcd847716924c3865e677bf205db5fdfa332961bba82eb307e6",
+      "L": {
+        "bendDeg": 116.027,
+        "elbowOverWristZmm": 80.65
+      },
+      "R": {
+        "bendDeg": 116.027,
+        "elbowOverWristZmm": 80.65
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 1,
+      "pose": "9bd31c15a8a132a57dca26ebb418e618ed811d4391b2790ad170833dc1e8087b",
+      "L": {
+        "bendDeg": 146.536,
+        "elbowOverWristZmm": 228.455,
+        "ocularOffsetMm": [
+          -30.538,
+          0.67,
+          -125.176
+        ]
+      },
+      "R": {
+        "bendDeg": 147.383,
+        "elbowOverWristZmm": 229.476,
+        "ocularOffsetMm": [
+          35.881,
+          0.891,
+          -126.7
+        ]
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0.904,
+      "pose": "1a0601998f95d4d0d658cdfbef0711dab31d13213f139f65e3e8ca341e0dfde7",
+      "L": {
+        "bendDeg": 148.381,
+        "elbowOverWristZmm": 231.755
+      },
+      "R": {
+        "bendDeg": 149.448,
+        "elbowOverWristZmm": 233.017
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0.75,
+      "pose": "f340aba62bd9fcfed5748bcc56e03480b00df5d00393942c929c93da9d325d13",
+      "L": {
+        "bendDeg": 147.387,
+        "elbowOverWristZmm": 232.181
+      },
+      "R": {
+        "bendDeg": 148.772,
+        "elbowOverWristZmm": 234.273
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": -0.75,
+      "aim": 0.75,
+      "pose": "b329614d9d5f2bdb5a9739ef23a5b1f13c0e17e3d6691825916edde4dc36b967",
+      "L": {
+        "bendDeg": 159.609,
+        "elbowOverWristZmm": 236.985
+      },
+      "R": {
+        "bendDeg": 159.743,
+        "elbowOverWristZmm": 238.261
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0,
+      "pose": "8dabe678d73ce84d84b867b90e10a26ae6f2958ab7f9963004dd38674f198b59",
+      "L": {
+        "bendDeg": 127.871,
+        "elbowOverWristZmm": 132.133
+      },
+      "R": {
+        "bendDeg": 127.871,
+        "elbowOverWristZmm": 132.133
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 1,
+      "pose": "6ce7af57baa4805aa4a3633e9d37168eeda3c6243cde9f65666470d5c1a481f4",
+      "L": {
+        "bendDeg": 129.551,
+        "elbowOverWristZmm": 195.325,
+        "ocularOffsetMm": [
+          -30.932,
+          -3.561,
+          -42.554
+        ]
+      },
+      "R": {
+        "bendDeg": 130.793,
+        "elbowOverWristZmm": 198.489,
+        "ocularOffsetMm": [
+          35.487,
+          -3.548,
+          -44.094
+        ]
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.904,
+      "pose": "ed8a2793aeddd10d0455fbd72b719f4cf2d17ced70dbb6af7ea11ff1226de27e",
+      "L": {
+        "bendDeg": 128.605,
+        "elbowOverWristZmm": 191.773
+      },
+      "R": {
+        "bendDeg": 129.968,
+        "elbowOverWristZmm": 195.452
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.75,
+      "pose": "b15584db835dc9371da8b51b2ed1a050986407b1d10558e598153e498e895a76",
+      "L": {
+        "bendDeg": 124.287,
+        "elbowOverWristZmm": 176.15
+      },
+      "R": {
+        "bendDeg": 125.673,
+        "elbowOverWristZmm": 180.606
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.5,
+      "pose": "0198dcb41caa7c59ec75abb2762e4d1bee3e37f5bc48f7b7b969350187c9390f",
+      "L": {
+        "bendDeg": 115.134,
+        "elbowOverWristZmm": 128.276
+      },
+      "R": {
+        "bendDeg": 115.902,
+        "elbowOverWristZmm": 131.79
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.25,
+      "pose": "461cca74fc4d67270ccfd0a1fde592cfbbb053ce38856c4f965bb83d34419117",
+      "L": {
+        "bendDeg": 114.45,
+        "elbowOverWristZmm": 97.174
+      },
+      "R": {
+        "bendDeg": 114.697,
+        "elbowOverWristZmm": 98.514
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0,
+      "pose": "f4e3aa64fb07bdcd847716924c3865e677bf205db5fdfa332961bba82eb307e6",
+      "L": {
+        "bendDeg": 116.027,
+        "elbowOverWristZmm": 80.65
+      },
+      "R": {
+        "bendDeg": 116.027,
+        "elbowOverWristZmm": 80.65
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 1,
+      "pose": "9bd31c15a8a132a57dca26ebb418e618ed811d4391b2790ad170833dc1e8087b",
+      "L": {
+        "bendDeg": 146.536,
+        "elbowOverWristZmm": 228.455,
+        "ocularOffsetMm": [
+          -30.538,
+          0.67,
+          -125.176
+        ]
+      },
+      "R": {
+        "bendDeg": 147.383,
+        "elbowOverWristZmm": 229.476,
+        "ocularOffsetMm": [
+          35.881,
+          0.891,
+          -126.7
+        ]
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0.904,
+      "pose": "1a0601998f95d4d0d658cdfbef0711dab31d13213f139f65e3e8ca341e0dfde7",
+      "L": {
+        "bendDeg": 148.381,
+        "elbowOverWristZmm": 231.755
+      },
+      "R": {
+        "bendDeg": 149.448,
+        "elbowOverWristZmm": 233.017
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0.75,
+      "pose": "f340aba62bd9fcfed5748bcc56e03480b00df5d00393942c929c93da9d325d13",
+      "L": {
+        "bendDeg": 147.387,
+        "elbowOverWristZmm": 232.181
+      },
+      "R": {
+        "bendDeg": 148.772,
+        "elbowOverWristZmm": 234.273
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": -0.75,
+      "aim": 0.75,
+      "pose": "b329614d9d5f2bdb5a9739ef23a5b1f13c0e17e3d6691825916edde4dc36b967",
+      "L": {
+        "bendDeg": 159.609,
+        "elbowOverWristZmm": 236.985
+      },
+      "R": {
+        "bendDeg": 159.743,
+        "elbowOverWristZmm": 238.261
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0,
+      "pose": "8dabe678d73ce84d84b867b90e10a26ae6f2958ab7f9963004dd38674f198b59",
+      "L": {
+        "bendDeg": 127.871,
+        "elbowOverWristZmm": 132.133
+      },
+      "R": {
+        "bendDeg": 127.871,
+        "elbowOverWristZmm": 132.133
+      }
+    }
+  ],
+  "current": [
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 1,
+      "pose": "21055c6d7c5286e07b627b607605be99f3005b461c2cef5c7f979d2d44188541",
+      "L": {
+        "bendDeg": 78.244,
+        "elbowOverWristZmm": 81.212,
+        "ocularOffsetMm": [
+          -30.932,
+          -3.561,
+          15.446
+        ]
+      },
+      "R": {
+        "bendDeg": 79.378,
+        "elbowOverWristZmm": 85.788,
+        "ocularOffsetMm": [
+          35.487,
+          -3.548,
+          13.906
+        ]
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.904,
+      "pose": "70549b3fb78ebdf8b87069241ebfbf6e8dbc9f55ff56bf8a25838fd20a569679",
+      "L": {
+        "bendDeg": 65.291,
+        "elbowOverWristZmm": 56.54
+      },
+      "R": {
+        "bendDeg": 66.377,
+        "elbowOverWristZmm": 61.095
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.75,
+      "pose": "b7af960d259604687ee96e761093e341cf5465169efd4ce347994fb458db1d19",
+      "L": {
+        "bendDeg": 42.981,
+        "elbowOverWristZmm": 1.454
+      },
+      "R": {
+        "bendDeg": 43.911,
+        "elbowOverWristZmm": 5.557
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.5,
+      "pose": "66824513bdc21c72671ce064a7b12637edb54581279adf17ddd35075f13f08f4",
+      "L": {
+        "bendDeg": 16.496,
+        "elbowOverWristZmm": -94.336
+      },
+      "R": {
+        "bendDeg": 16.933,
+        "elbowOverWristZmm": -91.87
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.25,
+      "pose": "75232121499388e43e6c87931b36c28d90b21ae1547b0b6df2f65a6b715ec93a",
+      "L": {
+        "bendDeg": 14.457,
+        "elbowOverWristZmm": -159.438
+      },
+      "R": {
+        "bendDeg": 14.448,
+        "elbowOverWristZmm": -158.497
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0,
+      "pose": "e20eaaf097c4845aa98d9f21d9fea59f811bb38e711de93b57b815e0967e907b",
+      "L": {
+        "bendDeg": 18.589,
+        "elbowOverWristZmm": -192.341
+      },
+      "R": {
+        "bendDeg": 18.589,
+        "elbowOverWristZmm": -192.341
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 1,
+      "pose": "537872057495921c42e2bff2536b3e9ef74991d17170d9df56acad801ac1279b",
+      "L": {
+        "bendDeg": 77.004,
+        "elbowOverWristZmm": 76.149,
+        "ocularOffsetMm": [
+          -30.538,
+          0.67,
+          -12.176
+        ]
+      },
+      "R": {
+        "bendDeg": 77.984,
+        "elbowOverWristZmm": 80.148,
+        "ocularOffsetMm": [
+          35.881,
+          0.891,
+          -13.7
+        ]
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0.904,
+      "pose": "add8ac0d70c9f523eb32e3af76211a698c963f312d8c04bb702532539085dbeb",
+      "L": {
+        "bendDeg": 64.754,
+        "elbowOverWristZmm": 54.27
+      },
+      "R": {
+        "bendDeg": 65.696,
+        "elbowOverWristZmm": 58.239
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0.75,
+      "pose": "3f5eb550c9809617c9708a5216ed32c1ccb96d7fdf651483f0b53bde36d2dc94",
+      "L": {
+        "bendDeg": 43.895,
+        "elbowOverWristZmm": 5.478
+      },
+      "R": {
+        "bendDeg": 44.711,
+        "elbowOverWristZmm": 9.088
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": -0.75,
+      "aim": 0.75,
+      "pose": "27727de5d42046bae17168f06ff0353b3642ff1ad1bf0280fcd6d484b044173c",
+      "L": {
+        "bendDeg": 35.933,
+        "elbowOverWristZmm": -15.888
+      },
+      "R": {
+        "bendDeg": 36.799,
+        "elbowOverWristZmm": -12.075
+      }
+    },
+    {
+      "profile": "nomada",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0,
+      "pose": "21062f2ec10e538ecdff4b726040d8dfd56adba6fe1411a64f49d1687beb6bc7",
+      "L": {
+        "bendDeg": 20.178,
+        "elbowOverWristZmm": -180.159
+      },
+      "R": {
+        "bendDeg": 20.178,
+        "elbowOverWristZmm": -180.159
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 1,
+      "pose": "21055c6d7c5286e07b627b607605be99f3005b461c2cef5c7f979d2d44188541",
+      "L": {
+        "bendDeg": 78.244,
+        "elbowOverWristZmm": 81.212,
+        "ocularOffsetMm": [
+          -30.932,
+          -3.561,
+          15.446
+        ]
+      },
+      "R": {
+        "bendDeg": 79.378,
+        "elbowOverWristZmm": 85.788,
+        "ocularOffsetMm": [
+          35.487,
+          -3.548,
+          13.906
+        ]
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.904,
+      "pose": "70549b3fb78ebdf8b87069241ebfbf6e8dbc9f55ff56bf8a25838fd20a569679",
+      "L": {
+        "bendDeg": 65.291,
+        "elbowOverWristZmm": 56.54
+      },
+      "R": {
+        "bendDeg": 66.377,
+        "elbowOverWristZmm": 61.095
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.75,
+      "pose": "b7af960d259604687ee96e761093e341cf5465169efd4ce347994fb458db1d19",
+      "L": {
+        "bendDeg": 42.981,
+        "elbowOverWristZmm": 1.454
+      },
+      "R": {
+        "bendDeg": 43.911,
+        "elbowOverWristZmm": 5.557
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.5,
+      "pose": "66824513bdc21c72671ce064a7b12637edb54581279adf17ddd35075f13f08f4",
+      "L": {
+        "bendDeg": 16.496,
+        "elbowOverWristZmm": -94.336
+      },
+      "R": {
+        "bendDeg": 16.933,
+        "elbowOverWristZmm": -91.87
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0.25,
+      "pose": "75232121499388e43e6c87931b36c28d90b21ae1547b0b6df2f65a6b715ec93a",
+      "L": {
+        "bendDeg": 14.457,
+        "elbowOverWristZmm": -159.438
+      },
+      "R": {
+        "bendDeg": 14.448,
+        "elbowOverWristZmm": -158.497
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 0,
+      "pitch": 0,
+      "aim": 0,
+      "pose": "e20eaaf097c4845aa98d9f21d9fea59f811bb38e711de93b57b815e0967e907b",
+      "L": {
+        "bendDeg": 18.589,
+        "elbowOverWristZmm": -192.341
+      },
+      "R": {
+        "bendDeg": 18.589,
+        "elbowOverWristZmm": -192.341
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 1,
+      "pose": "537872057495921c42e2bff2536b3e9ef74991d17170d9df56acad801ac1279b",
+      "L": {
+        "bendDeg": 77.004,
+        "elbowOverWristZmm": 76.149,
+        "ocularOffsetMm": [
+          -30.538,
+          0.67,
+          -12.176
+        ]
+      },
+      "R": {
+        "bendDeg": 77.984,
+        "elbowOverWristZmm": 80.148,
+        "ocularOffsetMm": [
+          35.881,
+          0.891,
+          -13.7
+        ]
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0.904,
+      "pose": "add8ac0d70c9f523eb32e3af76211a698c963f312d8c04bb702532539085dbeb",
+      "L": {
+        "bendDeg": 64.754,
+        "elbowOverWristZmm": 54.27
+      },
+      "R": {
+        "bendDeg": 65.696,
+        "elbowOverWristZmm": 58.239
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0.75,
+      "pose": "3f5eb550c9809617c9708a5216ed32c1ccb96d7fdf651483f0b53bde36d2dc94",
+      "L": {
+        "bendDeg": 43.895,
+        "elbowOverWristZmm": 5.478
+      },
+      "R": {
+        "bendDeg": 44.711,
+        "elbowOverWristZmm": 9.088
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": -0.75,
+      "aim": 0.75,
+      "pose": "27727de5d42046bae17168f06ff0353b3642ff1ad1bf0280fcd6d484b044173c",
+      "L": {
+        "bendDeg": 35.933,
+        "elbowOverWristZmm": -15.888
+      },
+      "R": {
+        "bendDeg": 36.799,
+        "elbowOverWristZmm": -12.075
+      }
+    },
+    {
+      "profile": "aurora",
+      "crouch": 1,
+      "pitch": 0,
+      "aim": 0,
+      "pose": "21062f2ec10e538ecdff4b726040d8dfd56adba6fe1411a64f49d1687beb6bc7",
+      "L": {
+        "bendDeg": 20.178,
+        "elbowOverWristZmm": -180.159
+      },
+      "R": {
+        "bendDeg": 20.178,
+        "elbowOverWristZmm": -180.159
+      }
+    }
+  ]
+}

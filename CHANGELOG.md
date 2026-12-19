@@ -1,3 +1,12 @@
+# v0.20.49 · Barrio del Mercado · 2026-12-19
+
+- Al cancelar la recarga de pistola para elegir el fusil, el subfusil, la escopeta o el revólver, la mano izquierda acompaña al cargador hasta que vuelve a entrar.
+- Los codos bajan y las muñecas se doblan menos al apartar los prismáticos de la cara, también en cuclillas. Los dedos se abren según la inclinación para dejar libres los objetivos.
+- El destello de la pistola y el inicio de la traza coinciden sobre la calle. Si el impacto queda antes de la boca visible, se conserva el impacto y se ocultan los dos efectos.
+- Se incluye una [partida de prueba](specs/004-vertical-slice/continuidad.md) para comprobar la transmisión de Vértice, el recorrido al muelle y sus dos desenlaces.
+
+[Pruebas y límites de los cambios de equipo](specs/025-continuidad-equipo/evidence.md)
+
 # v0.20.48 · Barrio del Mercado · 2026-12-19
 
 - La mano izquierda y el cargador dejan de hundirse en la cintura al recargar la pistola. Se adelanta la guardia baja y se levanta el arma antes de extraer la pieza.

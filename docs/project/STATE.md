@@ -1,3 +1,13 @@
+# v0.20.49 · Continuidad al cambiar de equipo
+
+La mano de apoyo guía el cargador de la pistola al cancelar la extracción y cambiar al fusil, subfusil, revólver o escopeta. Los prismáticos describen un arco al bajar y se corrige el giro de ambos antebrazos. El destello tiene en cuenta la elevación de la calle. [Recorridos y vistas en el motor](../../specs/025-continuidad-equipo/evidence.md).
+
+El [ensayo de Vértice al muelle](../../specs/004-vertical-slice/continuidad.md) recorre dos capítulos existentes, con un punto de partida importable y guardados separados. La aceptación de [#7](https://github.com/CripterHack/distrito-cero/issues/7) requiere todavía el encargo de 10–15 minutos, evaluación humana y un equipo de referencia.
+
+[Anatomía y materiales](https://github.com/CripterHack/distrito-cero/issues/5) y [contactos de equipo](https://github.com/CripterHack/distrito-cero/issues/6) siguen abiertos. Quedan por revisar los oculares respecto a los ojos, las superficies de los dedos y el paso a las familias sin transición animada.
+
+## Registro anterior
+
 # v0.20.48 · Recarga de la pistola
 
 Nómada y Aurora adelantan las manos en guardia baja y levantan la pistola antes de extraer el cargador. El movimiento utiliza el esqueleto de 49 huesos de v0.20.47 y conserva los controles del creador. La [comparación lateral](../../qa/reload-v02048/README.md) permite ver el hueco entre la cintura y la mano de apoyo.

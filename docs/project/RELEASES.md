@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Continuidad de equipo v0.20.49
+
+Comprobar el [cambio de equipo](../../specs/025-continuidad-equipo/README.md) en el HTML generado. Repetir las tres comparaciones con la misma cámara y los controles de versión, contacto, exportación y guardados. Comprobar la importación de la [partida de prueba](../../specs/004-vertical-slice/antes-de-la-terminal.json) en un perfil de prueba. El gesto de cambiar de equipo pertenece al motor y no se incluye en los clips genéricos de los perfiles.
+
 ## Recarga de pistola v0.20.48
 
 Comprobar la [trayectoria de la pistola](../../specs/024-recarga-pistola/README.md) en el HTML generado. Los clips de los perfiles de autoría no incluyen esta acción procedimental. Contrastar las mallas y los pesos de los perfiles con v0.20.47 y verificar por separado la posición de las manos en el juego. Conservar los guardados y la secuencia de orígenes de disparo.

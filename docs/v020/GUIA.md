@@ -1,3 +1,11 @@
+# v0.20.49 · Comprobar los cambios de equipo
+
+1. Con Nómada, dispara una vez y empieza a recargar la pistola. Cuando el cargador esté fuera, elige el fusil. La mano izquierda debe acompañarlo de vuelta antes de buscar el apoyo del fusil. Repite volviendo enseguida a la pistola. Comprueba el contador de munición.
+2. Con Aurora, usa los prismáticos y suelta el apuntado. Observa el giro de la muñeca y el codo mientras baja el instrumento. Repite en cuclillas y con la vista hacia abajo.
+3. Para comprobar las decisiones de la campaña, importa [la copia de prueba de Vértice](../../specs/004-vertical-slice/antes-de-la-terminal.json) en un espacio libre. Sigue la [guía del recorrido](../../specs/004-vertical-slice/continuidad.md) sin sobrescribir tus partidas.
+
+[Comparaciones de equipo](../../specs/025-continuidad-equipo/evidence.md)
+
 # v0.20.48 · Revisar la recarga de la pistola
 
 Elige **Nómada**, equipa la pistola y dispara un tiro. Suelta el apuntado y recarga. Sigue el puño izquierdo al retirar el cargador. Debe quedar espacio entre la mano y la cintura hasta que vuelva a sujetar la pistola. Repite en cuclillas y con **Aurora**. Prueba también a apuntar hacia el suelo con la complexión al máximo.

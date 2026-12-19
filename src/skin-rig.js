@@ -228,7 +228,11 @@
     const initial=project([-side*fore[0],-side*fore[1],-side*fore[2]]),desired=project(palm);
     let twist=0;
     if(Math.hypot(...initial)>.001&&Math.hypot(...desired)>.001){
-     const a=D.normalize(initial),b=D.normalize(desired);twist=D.clamp(Math.atan2(D.dot(axis,D.cross(a,b)),D.dot(a,b)),-1.7,1.7)*.72;
+     const a=D.normalize(initial),b=D.normalize(desired),roll=Math.atan2(D.dot(axis,D.cross(a,b)),D.dot(a,b));
+     // With the forearm raised toward the eye, the shortest-arc frame
+     // crosses ±pi. Follow the projected optical palm through that seam
+     // instead of switching between the two clamped rotations.
+     twist=n.weaponPose?.family==='optics'?roll:D.clamp(roll,-1.7,1.7)*.72;
      const [ax,ay,az]=axis,c=Math.cos(twist),sn=Math.sin(twist),t=1-c;
      const r=new Float32Array([t*ax*ax+c,t*ax*ay+sn*az,t*ax*az-sn*ay,0,t*ax*ay-sn*az,t*ay*ay+c,t*ay*az+sn*ax,0,t*ax*az+sn*ay,t*ay*az-sn*ax,t*az*az+c,0,0,0,0,1]);
      const turned=multiply(r,fore),at=transformed(turned,eb);for(let i=0;i<3;i++)turned[12+i]+=elbow[i]-at[i];q.matrices.set(turned,ei*16);

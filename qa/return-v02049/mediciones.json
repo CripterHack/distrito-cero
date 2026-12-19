@@ -1,0 +1,378 @@
+{
+  "before": {
+    "html": "232a8705827bb8219640e1856acd74f795837ca1867b463fb72f055dfb2ba959",
+    "frames": [
+      {
+        "tick": 0,
+        "sha256": "2063c56ba4b31eb9654a3972b5ba2a4a5de402831b868a6751aca13bd9af8548",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 0,
+        "offsetMm": 213.94158081121114,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 7,
+        "sha256": "c8d0e9bd9226846306e074648e3461888d3a4ac3ff991b34cf99cd6c1ac15812",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 24.775687635687525,
+        "offsetMm": 189.6546481149126,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 12,
+        "sha256": "4c9e2fb3dc62aa95fcf2d25d9c8a8cb7b3ae32bec8d0331479c4dcfee8af8f74",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 63.521067472437174,
+        "offsetMm": 129.07363065249874,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 17,
+        "sha256": "81b5b7c527b73c353fe354c68b849c86ee87ebff81b8871cd2b6aeb7585a5909",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 93.52591737854718,
+        "offsetMm": 57.25423339318112,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 20,
+        "sha256": "a06c1d28b154c1fe2f7dd18f69c0c4f39a18bcd6bc23a0760550502c505b9e15",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 94.23912537753743,
+        "offsetMm": 24.2869326962986,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 24,
+        "sha256": "17dfec63da0cb227c82eee2fffadbf0ef3b90b4459ebfff764b7b3de0db36c18",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 68.44205362615652,
+        "offsetMm": 2.467344350157365,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.79",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        600,
+        520
+      ],
+      "drawingBuffer": [
+        720,
+        624
+      ],
+      "quality": "high"
+    },
+    "case": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "time": 1.25,
+      "light": "neutral",
+      "daylight": 0.5,
+      "pose": "reload",
+      "sample": {
+        "actor": {
+          "crouch": 0
+        },
+        "weapon": "pistol",
+        "scene": "game",
+        "aim": 0.2,
+        "reload": 0.52
+      },
+      "yaw": -1.17,
+      "height": 1.135,
+      "focusX": -0.035,
+      "focusZ": 0.34,
+      "lift": 0.015,
+      "distance": 0.853
+    }
+  },
+  "after": {
+    "html": "c8394d3739dd7d80b5b1bc5b0984b825b4c7f6f9ef7e40b7fea7c3fd67247bfb",
+    "frames": [
+      {
+        "tick": 0,
+        "sha256": "2063c56ba4b31eb9654a3972b5ba2a4a5de402831b868a6751aca13bd9af8548",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 0,
+        "offsetMm": 213.94158081121114,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 7,
+        "sha256": "1552d4fd15e8929b634fb7c0aaf7f78727dd78721714131ad59b9bfae4e5398e",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 0,
+        "offsetMm": 160.2361700746335,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 12,
+        "sha256": "62153215a31fa54908537a93b89b31f7d51374add7d39b9317b8c4ae6c590608",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 0,
+        "offsetMm": 61.620727760615104,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 17,
+        "sha256": "ee5beb52584fc088948d68357c57dd15974939829887821a5bab832a550515a3",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 0,
+        "offsetMm": 3.4738786136806326,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 20,
+        "sha256": "1f222cf70bae214e24168b6a56553f9be78a22dc950e8e8ec0546372c272917c",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 0.02663314588862611,
+        "offsetMm": 0,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      },
+      {
+        "tick": 24,
+        "sha256": "2f9fb7f051b534cdfaff0397b14f9684c0e1ac3cfd3c3fb3ee0603044e1b2733",
+        "camera": {
+          "eye": [
+            3.179599740131076,
+            1.15,
+            36.67279938671492
+          ],
+          "target": [
+            3.965,
+            1.135,
+            36.34
+          ],
+          "fov": 0.62
+        },
+        "gapMm": 6.22195146630835,
+        "offsetMm": 0,
+        "loaded": 9,
+        "visible": "pistol",
+        "selected": "rifle"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.79",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        600,
+        520
+      ],
+      "drawingBuffer": [
+        720,
+        624
+      ],
+      "quality": "high"
+    },
+    "case": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -0.25,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "time": 1.25,
+      "light": "neutral",
+      "daylight": 0.5,
+      "pose": "reload",
+      "sample": {
+        "actor": {
+          "crouch": 0
+        },
+        "weapon": "pistol",
+        "scene": "game",
+        "aim": 0.2,
+        "reload": 0.52
+      },
+      "yaw": -1.17,
+      "height": 1.135,
+      "focusX": -0.035,
+      "focusZ": 0.34,
+      "lift": 0.015,
+      "distance": 0.853
+    }
+  }
+}

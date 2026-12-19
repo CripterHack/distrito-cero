@@ -1,0 +1,608 @@
+[
+  {
+    "html": "232a8705827bb8219640e1856acd74f795837ca1867b463fb72f055dfb2ba959",
+    "frames": {
+      "calle": {
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "shot",
+          "panel": 0,
+          "sample": {
+            "actor": {},
+            "weapon": "pistol",
+            "scene": "game",
+            "aim": 0
+          },
+          "yaw": -1.56,
+          "height": 1.24,
+          "focusZ": 0.49,
+          "lift": 0.014,
+          "distance": 0.745
+        },
+        "camera": {
+          "eye": [
+            3.255043418428675,
+            1.254,
+            36.49804310720841
+          ],
+          "target": [
+            4,
+            1.24,
+            36.49
+          ],
+          "fov": 0.62
+        },
+        "glError": 0,
+        "palette": "10520139a5d529f6e70e16c87d4a65ada84640f03fc16aa6462b9fc603cc26d6",
+        "flashes": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "segments": [
+          {
+            "from": [
+              4.045,
+              1.2009523021152888,
+              36.517400698108915
+            ],
+            "to": [
+              3.6131158577844564,
+              1.5429668526415385,
+              146.51602115370792
+            ]
+          }
+        ],
+        "muzzles": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "shot": {
+          "from": [
+            4.045,
+            1.2009523021152888,
+            36.517400698108915
+          ],
+          "to": [
+            3.6131158577844564,
+            1.5429668526415385,
+            146.51602115370792
+          ],
+          "mark": null,
+          "before": 12,
+          "after": 11,
+          "aim": 0,
+          "ready": 1
+        },
+        "lift": -0.041999999999999996,
+        "png": "349deb02f707b3e91b41bb65659d9d0965a1b6613fccffe138b7ef45a5d182a0"
+      },
+      "cerca": {
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "shot",
+          "panel": 0.58,
+          "sample": {
+            "actor": {},
+            "weapon": "pistol",
+            "scene": "game",
+            "aim": 0
+          },
+          "yaw": -1.56,
+          "height": 1.24,
+          "focusZ": 0.49,
+          "lift": 0.014,
+          "distance": 0.745
+        },
+        "camera": {
+          "eye": [
+            3.255043418428675,
+            1.254,
+            36.49804310720841
+          ],
+          "target": [
+            4,
+            1.24,
+            36.49
+          ],
+          "fov": 0.62
+        },
+        "glError": 0,
+        "palette": "10520139a5d529f6e70e16c87d4a65ada84640f03fc16aa6462b9fc603cc26d6",
+        "flashes": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "segments": [
+          {
+            "from": [
+              4.045,
+              1.2009523021152888,
+              36.517400698108915
+            ],
+            "to": [
+              3.999305772309505,
+              1.3413390669034726,
+              36.58
+            ]
+          }
+        ],
+        "muzzles": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "shot": {
+          "from": [
+            4.045,
+            1.2009523021152888,
+            36.517400698108915
+          ],
+          "to": [
+            3.999305772309505,
+            1.3413390669034726,
+            36.58
+          ],
+          "mark": [
+            3.999305772309505,
+            1.3413390669034726,
+            36.58
+          ],
+          "before": 12,
+          "after": 11,
+          "aim": 0,
+          "ready": 1
+        },
+        "lift": -0.041999999999999996,
+        "png": "f89b00ff72d3c3c84b6154aaf3af1a48ea34a6ad42b5c70ade357fc9a628b736"
+      },
+      "bloqueo": {
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "shot",
+          "panel": 0.35,
+          "sample": {
+            "actor": {},
+            "weapon": "pistol",
+            "scene": "game",
+            "aim": 0
+          },
+          "yaw": -1.56,
+          "height": 1.24,
+          "focusZ": 0.49,
+          "lift": 0.014,
+          "distance": 0.745
+        },
+        "camera": {
+          "eye": [
+            3.255043418428675,
+            1.254,
+            36.49804310720841
+          ],
+          "target": [
+            4,
+            1.24,
+            36.49
+          ],
+          "fov": 0.62
+        },
+        "glError": 0,
+        "palette": "10520139a5d529f6e70e16c87d4a65ada84640f03fc16aa6462b9fc603cc26d6",
+        "flashes": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "segments": [
+          {
+            "from": [
+              4,
+              1.2009523021152888,
+              36
+            ],
+            "to": [
+              4.030440623790354,
+              1.2009523021152888,
+              36.35
+            ]
+          }
+        ],
+        "muzzles": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "shot": {
+          "from": [
+            4,
+            1.2009523021152888,
+            36
+          ],
+          "to": [
+            4.030440623790354,
+            1.2009523021152888,
+            36.35
+          ],
+          "mark": [
+            4.030440623790354,
+            1.2009523021152888,
+            36.35
+          ],
+          "before": 12,
+          "after": 11,
+          "aim": 0,
+          "ready": 1
+        },
+        "lift": -0.041999999999999996,
+        "png": "2773697ae9a11ce519db99fa1d0be60910fc1891e007cf41a03004a7344527d5"
+      }
+    },
+    "env": {
+      "browser": "156.0.8078.79",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        630,
+        336
+      ],
+      "drawingBuffer": [
+        756,
+        403
+      ],
+      "quality": "high"
+    },
+    "version": "0.20.48"
+  },
+  {
+    "html": "c8394d3739dd7d80b5b1bc5b0984b825b4c7f6f9ef7e40b7fea7c3fd67247bfb",
+    "frames": {
+      "calle": {
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "shot",
+          "panel": 0,
+          "sample": {
+            "actor": {},
+            "weapon": "pistol",
+            "scene": "game",
+            "aim": 0
+          },
+          "yaw": -1.56,
+          "height": 1.24,
+          "focusZ": 0.49,
+          "lift": 0.014,
+          "distance": 0.745
+        },
+        "camera": {
+          "eye": [
+            3.255043418428675,
+            1.254,
+            36.49804310720841
+          ],
+          "target": [
+            4,
+            1.24,
+            36.49
+          ],
+          "fov": 0.62
+        },
+        "glError": 0,
+        "palette": "10520139a5d529f6e70e16c87d4a65ada84640f03fc16aa6462b9fc603cc26d6",
+        "flashes": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "segments": [
+          {
+            "from": [
+              4.045,
+              1.1589523021152888,
+              36.663400698108916
+            ],
+            "to": [
+              3.6131158577844564,
+              1.5429668526415385,
+              146.51602115370792
+            ]
+          }
+        ],
+        "muzzles": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "shot": {
+          "from": [
+            4.045,
+            1.2009523021152888,
+            36.517400698108915
+          ],
+          "to": [
+            3.6131158577844564,
+            1.5429668526415385,
+            146.51602115370792
+          ],
+          "mark": null,
+          "before": 12,
+          "after": 11,
+          "aim": 0,
+          "ready": 1
+        },
+        "lift": -0.041999999999999996,
+        "png": "10e177fc825adb082ddad17b8113aca4934d790737c2521b83b1520cbd3c1c0d"
+      },
+      "cerca": {
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "shot",
+          "panel": 0.58,
+          "sample": {
+            "actor": {},
+            "weapon": "pistol",
+            "scene": "game",
+            "aim": 0
+          },
+          "yaw": -1.56,
+          "height": 1.24,
+          "focusZ": 0.49,
+          "lift": 0.014,
+          "distance": 0.745
+        },
+        "camera": {
+          "eye": [
+            3.255043418428675,
+            1.254,
+            36.49804310720841
+          ],
+          "target": [
+            4,
+            1.24,
+            36.49
+          ],
+          "fov": 0.62
+        },
+        "glError": 0,
+        "palette": "10520139a5d529f6e70e16c87d4a65ada84640f03fc16aa6462b9fc603cc26d6",
+        "flashes": [],
+        "segments": [],
+        "muzzles": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "shot": {
+          "from": [
+            4.045,
+            1.2009523021152888,
+            36.517400698108915
+          ],
+          "to": [
+            3.999305772309505,
+            1.3413390669034726,
+            36.58
+          ],
+          "mark": [
+            3.999305772309505,
+            1.3413390669034726,
+            36.58
+          ],
+          "before": 12,
+          "after": 11,
+          "aim": 0,
+          "ready": 1
+        },
+        "lift": -0.041999999999999996,
+        "png": "6b62625dd7b96f5057b6a5893a4010ffa643efc73a737166530caad07fe8bc99"
+      },
+      "bloqueo": {
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "shot",
+          "panel": 0.35,
+          "sample": {
+            "actor": {},
+            "weapon": "pistol",
+            "scene": "game",
+            "aim": 0
+          },
+          "yaw": -1.56,
+          "height": 1.24,
+          "focusZ": 0.49,
+          "lift": 0.014,
+          "distance": 0.745
+        },
+        "camera": {
+          "eye": [
+            3.255043418428675,
+            1.254,
+            36.49804310720841
+          ],
+          "target": [
+            4,
+            1.24,
+            36.49
+          ],
+          "fov": 0.62
+        },
+        "glError": 0,
+        "palette": "10520139a5d529f6e70e16c87d4a65ada84640f03fc16aa6462b9fc603cc26d6",
+        "flashes": [],
+        "segments": [],
+        "muzzles": [
+          [
+            4.045,
+            1.1589523021152888,
+            36.663400698108916
+          ]
+        ],
+        "shot": {
+          "from": [
+            4,
+            1.2009523021152888,
+            36
+          ],
+          "to": [
+            4.030440623790354,
+            1.2009523021152888,
+            36.35
+          ],
+          "mark": [
+            4.030440623790354,
+            1.2009523021152888,
+            36.35
+          ],
+          "before": 12,
+          "after": 11,
+          "aim": 0,
+          "ready": 1
+        },
+        "lift": -0.041999999999999996,
+        "png": "c279fd4f36a3b17d662144e11c21303fdd20c44aadae4133f1218d3f8d57cd4b"
+      }
+    },
+    "env": {
+      "browser": "156.0.8078.79",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        630,
+        336
+      ],
+      "drawingBuffer": [
+        756,
+        403
+      ],
+      "quality": "high"
+    },
+    "version": "0.20.49"
+  }
+]

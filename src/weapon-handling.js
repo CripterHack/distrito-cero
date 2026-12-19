@@ -37,10 +37,15 @@
   baton:{family:'melee',primary:{p:[.031,0,-.080],palm:[-1,0,0],fingers:[0,0,1]}},
   blade:{family:'melee',primary:{p:[.025,0,-.080],palm:[-1,0,0],fingers:[0,0,1]}},
   grenade:{family:'throw',primary:{p:[.056,.020,.015],palm:[-1,0,0],fingers:[0,-1,0]}},
-  // Compact near-face optics need forward/downward elbows. The generic rear pole
-  // nearly opposes the raised wrist direction when crouching and flips the IK plane.
-  binoculars:{family:'optics',elbows:{L:[-.5,-.25,1],R:[.5,-.25,1]},primary:{p:[.113,-.020,.018],palm:[-1,0,0],fingers:[0,.20,.979796]},support:{p:[-.113,-.020,.018],palm:[1,0,0],fingers:[0,.20,.979796]}}
+  binoculars:{family:'optics'}
  };
+ // Anchor each palm on the outer quadrant of its own tube. The fingers
+ // roll around this tangent as the instrument moves between chest and eye.
+ function opticalGrip(side,angle){
+  const c=Math.cos(.34),s=Math.sin(.34),t=Math.sin(angle);
+  return{p:[side*(.064+.050*c),.050*s,.078],palm:[-side*c,-s,0],
+   fingers:[-side*s*t,c*t,Math.cos(angle)]};
+ }
  function freeze(o){Object.values(o).forEach(v=>{if(v&&typeof v==='object'&&!Object.isFrozen(v))freeze(v);});return Object.freeze(o);}
  freeze(profiles);
  const profile=id=>profiles[id]||profiles.unarmed;
@@ -239,9 +244,14 @@
   // Fade the eye constraint over that same arc. Independent curves make
   // the support hand snap upward at high elevation on the way back.
   const lift=pistol?sm(0,.27,t)*(1-sm(.73,1,t)):0;
+  const opticsPose=optic&&!forShot;
+  const raise=opticsPose?aim+.52*aim*aim*(1-aim):aim;
   const pos=[optic?0:sidearm?.045:melee||thrown?.22:.12,
-   (p.y||0)+(optic?lerp(1.27,eye-.012,aim):melee||thrown?1.06:lerp(1.285,sidearm?1.505:1.37,aim))-(p.crouch||0)*.22,
+   (p.y||0)+(optic?lerp(1.27,eye-.012,raise):melee||thrown?1.06:lerp(1.285,sidearm?1.505:1.37,aim))-(p.crouch||0)*.22,
    optic?lerp(.22,.135,aim):sidearm?lerp(.24,.515,aim):melee||thrown?.22:lerp(.145,.235,aim)];
+  // Carry in front of the chest. Let the elbows drop before settling at
+  // the eyes, following the torso's forward shift in a crouch.
+  if(opticsPose)pos[2]=lerp(.316,.193+.055*(p.crouch||0),raise)+.22*raise*(1-raise);
   pos[0]+=sway;
   const bob=Math.sin(time*1.47)*.0014+Math.cos(phase*2)*.003*gait-(1-ready)*.06;
   const yaw=(p.yaw||0)+blend('yaw',sway*.3+inertia.yaw);
@@ -338,28 +348,53 @@
   const magazineSurface=sidearm?[-.030,-.180,-.018]:[-.031,-.145,.12];
   const magazine={offset:detached?[-.025*pull,-.211*pull,.025*pull]:[0,0,0],rotation:[0,0,detached?-.23*pull:0],
    pivot:sidearm?[0,-.18,-.016]:[0,-.135,.12],surface:magazineSurface,attachedToHand:detached&&t>=.24&&t<=.84};
+  // On cancellation, seat an extracted pistol magazine before releasing it.
+  // Its pose is also captured when a second selection interrupts this return.
+  const returning=handover?.item==='pistol'&&handover.magazine?.attachedToHand&&Math.hypot(...handover.magazine.offset)>0;
+  const seatEnd=.36,hold=returning?1-ease((u-seatEnd)/seatEnd):0;
   if(handover?.magazine&&u<.5){
    // Cancellation ends the logical reload immediately. The one visible old
    // piece returns to its seat before that prop is replaced at mid-handoff.
    // Preserve its transform at age zero, not an extra magazine or ammo event.
-   const old=handover.magazine,seat=ease(u*2);
+   const old=handover.magazine,seat=ease(returning?u/seatEnd:u*2);
    Object.assign(magazine,{offset:mix(old.offset,[0,0,0],seat),rotation:mix(old.rotation,[0,0,0],seat),
-    pivot:old.pivot.slice(),surface:old.surface.slice(),attachedToHand:u===0&&old.attachedToHand});
+    pivot:old.pivot.slice(),surface:old.surface.slice(),attachedToHand:returning?u<seatEnd:u===0&&old.attachedToHand});
   }
   function partLocal(role,q){if(role!=='magazine')return q.slice();const z=magazine.rotation[2],co=Math.cos(z),si=Math.sin(z),v=sub(q,magazine.pivot);return add(add([v[0]*co-v[1]*si,v[0]*si+v[1]*co,v[2]],magazine.pivot),magazine.offset);}
   const localRotate=(role,q)=>{if(role!=='magazine')return q.slice();const z=magazine.rotation[2],c=Math.cos(z),s=Math.sin(z);return[q[0]*c-q[1]*s,q[0]*s+q[1]*c,q[2]];};
   const contacts={R:spec.primary||PRIMARY};let support=spec.support;
+  function magazineFrame(){
+   return frame(localRotate('magazine',[1,0,0]),localRotate('magazine',[0,-.10,.994987]));
+  }
+  let opticalCurl;
+  if(optic){
+   // Counter the pitch without folding the palm back at steep upward views.
+   const rollUp=.445+.42*Math.sin(Math.PI*aim)-pitch+.6*Math.max(0,pitch)**2;
+   contacts.R=opticalGrip(1,rollUp);
+   support=opticalGrip(-1,rollUp);
+   // The two outer fingertips travel across the objective if they curl
+   // like the index. Open the other digits as they turn along the tube.
+   const across=clamp((rollUp-.12)/.34,0,1);
+   opticalCurl={index:lerp(.32,.98,across),middle:lerp(.17,.71,across),
+    ring:lerp(.17,.32,across),little:.23,thumb:lerp(.72,1,across)};
+  }
   if(reload&&support){
    const z=spec.reload==='cylinder'?.078:spec.reload==='port'?.22:sidearm?-.018:.12;
    const surface=spec.reload==='magazine'?partLocal('magazine',magazine.surface):[-.051,-.105,z];
    if(spec.reload==='port')surface[1]-=.045*Math.sin(Math.PI*sm(.2,.82,t));
-   const orientation=frame(localRotate('magazine',[1,0,0]),localRotate('magazine',[0,-.10,.994987]));
+   const orientation=magazineFrame();
    support={p:mix(support.p,surface,contact),...frame(mix(support.palm,orientation.palm,contact),mix(support.fingers,orientation.fingers,contact))};
   }
   if(support)contacts.L=support;
   if(handover)for(const k of Object.keys(contacts)){
    const old=handover.contacts[k],next=contacts[k];
    if(old)contacts[k]={p:mix(old.p,next.p,weight),...frame(mix(old.palm,next.palm,weight),mix(old.fingers,next.fingers,weight))};
+  }
+  if(hold){
+   // Keep the pistol socket as the release reference even after its model
+   // leaves the screen. Switching to the next prop's socket would snap the palm.
+   const surface=partLocal('magazine',handover.magazine.surface),pose=magazineFrame(),reach=contacts.L;
+   contacts.L={p:mix(reach.p,surface,hold),...frame(mix(reach.palm,pose.palm,hold),mix(reach.fingers,pose.fingers,hold))};
   }
   const localHands={},orientations={};
   for(const [k,v]of Object.entries(contacts))if(family!=='none'){const f=frame(v.palm,v.fingers);orientations[k]=f;localHands[k]=sub(v.p,palmOffset(k,f));}
@@ -380,20 +415,43 @@
    origin=add(origin,direction([0,0,(handover.clearance||.08)*arc]));
    const wrist=add(origin,direction(localHands.R)),delta=sub(wrist,shoulders.R),length=Math.hypot(...delta);
    if(length>.547){fitDistance+=length-.547;origin=add(origin,delta.map(v=>-v*(length-.547)/length));}
+   if(hold){
+    // The left wrist also limits the arc while seating the piece. Both arms
+    // reach the starting mount. Interpolate toward it to keep both in range.
+    const base=sub(add(start,direction(localHands.L)),shoulders.L);
+    const outer=Math.hypot(...add(base,sub(origin,start).map(x=>x*hold)));
+    if(outer>.547){
+     const inner=Math.hypot(...base),allowed=inner>=.547?0:(.547-inner)/(outer-inner);
+     fitDistance+=(1-allowed)*Math.hypot(...sub(origin,start));
+     origin=mix(start,origin,allowed);
+    }
+   }
    const actual=sub(origin,start),local=[[1,0,0],[0,1,0],[0,0,1]].map(axis=>D.dot(actual,direction(axis)));
-   // Preserve the reachable support-hand approach, independent of the arc.
-   // These are transient reach targets, not claims of grip-surface contact.
+   // A hand still holding the magazine travels with the arc. Only the
+   // released hand needs the independent approach to the new prop.
+   if(hold)for(let i=0;i<3;i++)local[i]*=1-hold;
    contacts.L={...contacts.L,p:sub(contacts.L.p,local)};
    localHands.L=sub(localHands.L,local);
   }
   const point=(x,y,z)=>add(origin,direction([x,y,z]));
-  function socket(k){const local=localHands[k],o=orientations[k];return{...vec(point(...local)),orientation:frame(direction(o.palm),direction(o.fingers)),pole:spec.elbows?.[k]||(k==='L'?[-.72,-1,-.18]:[.60,-1,-.30])};}
+  function socket(k){
+   const local=localHands[k],o=orientations[k],wrist=point(...local);
+   let pole=k==='L'?[-.72,-1,-.18]:[.60,-1,-.30];
+   if(optic){
+    // In actor space the downward normal to the shoulder-wrist vector
+    // in the sagittal plane stays clear of the IK singularity. Bias out.
+    const delta=sub(wrist,shoulders[k]),dy=delta[1],dz=delta[0]*s+delta[2]*c;
+    pole=[(k==='L'?-.52:.52)*Math.hypot(dy,dz),-dz,dy];
+   }
+   return{...vec(wrist),orientation:frame(direction(o.palm),direction(o.fingers)),pole};
+  }
   const hands={},palmContacts={},grips={};
   for(const k of Object.keys(localHands)){hands[k]=socket(k);palmContacts[k]={...vec(point(...contacts[k].p)),local:contacts[k].p.slice()};}
   const trigger=Number.isFinite(state?.triggerWeight)?clamp(state.triggerWeight,0,1):(!e.reloading&&(e.trigger||e.recoil>.72))?1:0;
   function grip(amount,style){
    const f={};for(const name of['index','middle','ring','little','thumb']){
-    const v=clamp(amount*(name==='little'?1.05:name==='ring'?1.025:1),0,.94);
+    const curl=style==='optics'?opticalCurl[name]:1;
+    const v=clamp(amount*curl*(name==='little'?1.05:name==='ring'?1.025:1),0,.94);
     f[name]=name==='thumb'?[v*.86,v*.34,v*.23]:[v*.97,v*1.36,v*.86];
    }
    if(style==='primary')f.index=mix([.10,.12,.08],[.43,.67,.30],trigger);
@@ -436,13 +494,19 @@
   }
   if(handover)for(const k of Object.keys(grips)){
    const old=handover.grips[k],g=grips[k];if(!old)continue;
-   for(const name of Object.keys(g.fingers))g.fingers[name]=mix(old.fingers[name],g.fingers[name],weight);
-   g.thumbOpposition=mix(old.thumbOpposition||[0,0,0],g.thumbOpposition||[0,0,0],weight);
-   g.indexLift=lerp(old.indexLift||0,g.indexLift||0,weight);
+   const fade=k==='L'?weight*(1-hold):weight;
+   for(const name of Object.keys(g.fingers))g.fingers[name]=mix(old.fingers[name],g.fingers[name],fade);
+   g.thumbOpposition=mix(old.thumbOpposition||[0,0,0],g.thumbOpposition||[0,0,0],fade);
+   g.indexLift=lerp(old.indexLift||0,g.indexLift||0,fade);
    // Thumb lateral rotation also reads amount; retain it across grip families.
-   g.amount=lerp(old.amount,g.amount,weight);
+   g.amount=lerp(old.amount,g.amount,fade);
    if(k==='L'){
-    const release=16*u*u*(1-u)*(1-u),loose=grip(.16,'transfer');
+    if(hold===1){
+     g.style=old.style;
+     fingerContacts.L={profile:'magazine-pistol-L',weight:1};
+     continue;
+    }
+    const release=16*u*u*(1-u)*(1-u)*(1-hold),loose=grip(.16,'transfer');
     for(const name of Object.keys(g.fingers))g.fingers[name]=mix(g.fingers[name],loose.fingers[name],release);
     g.amount=lerp(g.amount,.16,release);g.style='transfer';
     fingerContacts.L={profile:null,weight:0,mode:'free-reach'};
@@ -467,7 +531,7 @@
    brace={weight:braceWeight,target:rifleDock.target,stock:contact,error:Math.hypot(...sub(contact,rifleDock.target)),reference:rifleDock.reference,legacy:brace};
   }
   const reloadStage=!reload?'':t<.24?'Buscar agarre':t<.57?'Extraer':t<.82?'Insertar':t<.90?'Asentar':'Recuperar apoyo';
-  return{displayItem:handover&&u<.5?handover.item:w.id,handoff:handover?{progress:u,from:handover.item,to:w.id,freeHand:'L'}:null,lookPitch,localContacts:contacts,point,direction,partPoint,partTransform,yaw,pitch,roll,origin,hands,palmContacts,grips,fingerContacts,magazine,reloadContact:contact,reload,reloadStage,aim,kick,ready,family,inertia,brace,braceWeight,fitDistance,neckDrop,sighting,coordination,rifleDock,
+  return{displayItem:handover&&u<.5?handover.item:w.id,handoff:handover?{progress:u,from:handover.item,to:w.id,freeHand:hold===1?null:'L'}:null,lookPitch,localContacts:contacts,point,direction,partPoint,partTransform,yaw,pitch,roll,origin,hands,palmContacts,grips,fingerContacts,magazine,reloadContact:contact,reload,reloadStage,aim,kick,ready,family,inertia,brace,braceWeight,fitDistance,neckDrop,sighting,coordination,rifleDock,
    phase:handover?'Cambiar equipo':reload?'Recargar':optic?(aim>.5?'Observar':'Transportar'):kick>.12?(melee?'Golpear':thrown?'Lanzar':'Recuperar'):aim>.5?'Apuntar':'Guardia baja',
    muzzle:point(0,.012,w.length||.3),supportLocal:support?.p.slice()||null};
  }

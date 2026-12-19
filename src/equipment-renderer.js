@@ -31,6 +31,27 @@
    if(!isPlayer&&n.combatHitUntil>this.currentTime){super.renderPerson({...n,stagger:.8,bodyLean:-.10},false);return;}
    super.renderPerson(n,isPlayer);
   }
+  // The actor pass precedes renderReactive. Track the visible muzzle while
+  // the flash is lit, then leave this shot at its last position in the world.
+  pistolFlash(sim,m,e){
+   if(!e.shotSerial||!sim.weaponEffects.length)return false;
+   const trace=sim.weaponEffects.find(f=>f.pistolShot===e.shotSerial);
+   if(!trace||trace.blocked)return false;
+   if(this.pistolTrace?.effect===trace&&(!this.pistolTrace.from||e.recoil<=.55))return false;
+   // add() applies the street elevation to the actor and flash, but the
+   // later trace is drawn outside that frame. Apply it exactly once to each.
+   const from=m.muzzle.slice();
+   from[1]+=this.playerSurfaceFrame?.lift||0;
+   const delta=from.map((v,i)=>v-trace.from[i]),length=Math.hypot(...delta);
+   const ray=trace.to.map((v,i)=>v-trace.from[i]);
+   // A close impact can precede the visible muzzle. Keep the impact but
+   // never draw a backward segment or a flash on the far side of a wall.
+   const pastHit=D.dot(ray,delta)>=D.dot(ray,ray);
+   const hidden=pastHit||length>1e-6&&
+    E.trace(sim,trace.from,delta,length,{onlyBuildings:true,radius:.055}).length>0;
+   this.pistolTrace={effect:trace,from:hidden?null:from};
+   return !hidden;
+  }
   drawEquipment(sim,m=D.WeaponHandling.present(sim),e=sim.equipment){
    const w=E.get(m.displayItem||e.selected),parts=this.equipmentMeshes.get(w.id)||[];
    for(const p of parts){
@@ -39,11 +60,16 @@
     this.add(this.dynamic,p.key,...transform.origin,1,1,1,p.color,p.material,emission,transform.yaw,0,0,transform.rx,transform.roll);
    }
    this.equipmentStats={selected:w.id,logicalSelected:e.selected,handoff:m.handoff,parts:parts.length,triangles:parts.reduce((v,p)=>v+p.count,0),hands:m.hands,phase:m.phase,reloadStage:m.reloadStage,magazine:m.magazine,palms:m.palmContacts,brace:m.brace,fitDistance:m.fitDistance,inertia:m.inertia,grips:m.grips,contacts:this.motionDebug?.contacts||null};
-   if(e.recoil>.55&&['hitscan','rocket','gauss'].includes(w.kind)){const size=w.kind==='gauss'?.09:.055;this.add(this.dynamic,'sphere',...m.muzzle,size,size,size,w.kind==='gauss'?[.25,.75,1]:[1,.63,.23],0,2.0);}
+   const flash=w.id!=='pistol'||this.pistolFlash(sim,m,e);
+   if(flash&&e.recoil>.55&&['hitscan','rocket','gauss'].includes(w.kind)){const size=w.kind==='gauss'?.09:.055;this.add(this.dynamic,'sphere',...m.muzzle,size,size,size,w.kind==='gauss'?[.25,.75,1]:[1,.63,.23],0,2.0);}
   }
   segment(a,b,width,color,emission=0){const v=b.map((n,i)=>n-a[i]),len=Math.hypot(...v);if(len<.001)return;this.add(this.dynamic,'body',...(a.map((v,i)=>(v+b[i])*.5)),width,width,len,color,0,emission,Math.atan2(v[0],v[2]),0,0,-Math.asin(D.clamp(v[1]/len,-1,1)),0);}
   renderReactive(sim){super.renderReactive(sim);if(this.previewStudio||!sim.equipment)return;
-   for(const f of sim.weaponEffects){const alpha=D.clamp(f.life/f.total,0,1),t=1-alpha;if(f.kind==='trace'||f.kind==='gauss')this.segment(f.from,f.to,(f.kind==='gauss'?.021:.006)*(alpha*.5+.5),f.color,f.kind==='gauss'?2:1.2);
+   for(const f of sim.weaponEffects){const alpha=D.clamp(f.life/f.total,0,1),t=1-alpha;
+    if(f.kind==='trace'||f.kind==='gauss'){
+     const from=f.pistolShot===undefined?f.from:this.pistolTrace?.effect===f?this.pistolTrace.from:null;
+     if(from)this.segment(from,f.to,(f.kind==='gauss'?.021:.006)*(alpha*.5+.5),f.color,f.kind==='gauss'?2:1.2);
+    }
     else if(f.point){const r=f.radius*(f.kind==='emp'?Math.sin(t*Math.PI*.5):(.08+t*.9)),count=f.kind==='emp'?56:32;
      for(let j=0;j<count;j++){const a=j*Math.PI*2/count,b=(j+1)*Math.PI*2/count;this.segment([f.point[0]+Math.cos(a)*r,.20+Math.sin(t*Math.PI)*.30,f.point[2]+Math.sin(a)*r],[f.point[0]+Math.cos(b)*r,.20+Math.sin(t*Math.PI)*.30,f.point[2]+Math.sin(b)*r],f.kind==='emp'?.022:.050,f.color,1.2*alpha);}
      if(f.kind==='blast'&&t<.24)this.add(this.dynamic,'sphere',...f.point,.30+t*4,.35+t*4,.30+t*4,f.color,0,2*alpha);

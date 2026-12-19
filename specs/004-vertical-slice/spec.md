@@ -2,6 +2,8 @@
 
 Estado: **proposed**, no implementada. Dependencias: gates de fiabilidad, personaje/contactos y escena/mundo. Duración objetivo de diseño: 10–15 minutos, a validar mediante playtest.
 
+[Prueba preparatoria de continuidad en la campaña existente](continuidad.md) · SLICE-05 a SLICE-07
+
 ## Intención y propuesta narrativa
 
 Un encargo en un barrio del consorcio Vértice conduce al jugador a observar un punto de intercambio, conversar o conseguir un acceso, obtener una prueba y abandonar la zona con una decisión final. Debe poder resolverse mediante observación/sigilo/tecnología o una alternativa más directa. Es una propuesta original que se integra con la campaña existente sin sustituir sus guardados.
