@@ -1,0 +1,1544 @@
+{
+  "unit": "intersecting triangle pairs",
+  "columns": ["packed", "fitted", "newPairs"],
+  "poses": 242,
+  "triangles": {
+    "L": {
+      "before": 2828,
+      "after": 2828,
+      "urban": 50,
+      "tailored": 150
+    },
+    "R": {
+      "before": 2828,
+      "after": 2828,
+      "urban": 98,
+      "tailored": 142
+    }
+  },
+  "ranges": {
+    "nomada": {
+      "poses": 40,
+      "urbanL": [
+        [19, 26],
+        [0, 0],
+        [0, 0]
+      ],
+      "urbanR": [
+        [29, 36],
+        [29, 36],
+        [0, 0]
+      ],
+      "tailoredL": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ],
+      "tailoredR": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    "extreme": {
+      "poses": 40,
+      "urbanL": [
+        [15, 33],
+        [0, 0],
+        [0, 0]
+      ],
+      "urbanR": [
+        [25, 36],
+        [25, 36],
+        [0, 0]
+      ],
+      "tailoredL": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ],
+      "tailoredR": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    },
+    "turn": {
+      "poses": 162,
+      "urbanL": [
+        [22, 28],
+        [0, 0],
+        [0, 0]
+      ],
+      "urbanR": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ],
+      "tailoredL": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ],
+      "tailoredR": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+      ]
+    }
+  },
+  "frames": {
+    "nomada_reload2": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [36, 36, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload4.5": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [34, 34, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload7": {
+      "urbanL": [21, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [33, 33, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload9.5": {
+      "urbanL": [21, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [31, 31, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload12": {
+      "urbanL": [19, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [30, 30, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload14.5": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [30, 30, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload17": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [31, 31, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload19.5": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [31, 31, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload22": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload24.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload27": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload29.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload32": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload34.5": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload37": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload39.5": {
+      "urbanL": [24, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload42": {
+      "urbanL": [24, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload44.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload47": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload49.5": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload52": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload54.5": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload57": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload59.5": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload62": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload64.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload67": {
+      "urbanL": [24, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload69.5": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload72": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload74.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload77": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload79.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [31, 31, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload82": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [31, 31, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload84.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload87": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [30, 30, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload89.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [30, 30, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload92": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [32, 32, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload94.5": {
+      "urbanL": [19, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [34, 34, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload97": {
+      "urbanL": [21, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [34, 34, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "nomada_reload99.5": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [36, 36, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload2": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [34, 34, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload4.5": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [36, 36, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload7": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [33, 33, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload9.5": {
+      "urbanL": [15, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [28, 28, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload12": {
+      "urbanL": [21, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [26, 26, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload14.5": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [26, 26, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload17": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [25, 25, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload19.5": {
+      "urbanL": [30, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [25, 25, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload22": {
+      "urbanL": [29, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload24.5": {
+      "urbanL": [33, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload27": {
+      "urbanL": [33, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload29.5": {
+      "urbanL": [33, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload32": {
+      "urbanL": [29, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload34.5": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload37": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload39.5": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload42": {
+      "urbanL": [30, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload44.5": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload47": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload49.5": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload52": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload54.5": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload57": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload59.5": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload62": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload64.5": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload67": {
+      "urbanL": [27, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload69.5": {
+      "urbanL": [25, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload72": {
+      "urbanL": [26, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload74.5": {
+      "urbanL": [29, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload77": {
+      "urbanL": [33, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [29, 29, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload79.5": {
+      "urbanL": [33, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [25, 25, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload82": {
+      "urbanL": [33, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [25, 25, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload84.5": {
+      "urbanL": [33, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [26, 26, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload87": {
+      "urbanL": [29, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [28, 28, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload89.5": {
+      "urbanL": [24, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [28, 28, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload92": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [27, 27, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload94.5": {
+      "urbanL": [16, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [30, 30, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload97": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [33, 33, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "extreme_reload99.5": {
+      "urbanL": [20, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [32, 32, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_-1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_-1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_-1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_0_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_0_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_0_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_-1_1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_-1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_-1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_-1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_0_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_0_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_0_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_0_1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_-1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_-1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_-1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_0_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_0_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_0_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_-1_1_1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_-1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_-1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_-1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_0_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_0_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_0_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_-1_1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_-1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_-1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_-1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_0_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_0_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_0_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_0_1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_-1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_-1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_-1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_0_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_0_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_0_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_0_1_1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_-1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_-1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_-1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_0_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_0_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_0_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_-1_1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_-1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_-1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_-1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_0_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_0_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_0_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_0_1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_-1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_-1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_-1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_0_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_0_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_0_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_-1_1_1_1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_-1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_-1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_-1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_0_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_0_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_0_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_-1_1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_-1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_-1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_-1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_0_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_0_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_0_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_0_1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_-1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_-1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_-1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_0_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_0_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_0_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_-1_1_1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_-1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_-1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_-1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_0_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_0_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_0_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_-1_1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_-1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_-1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_-1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_0_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_0_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_0_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_0_1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_-1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_-1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_-1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_0_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_0_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_0_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_0_1_1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_-1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_-1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_-1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_0_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_0_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_0_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_1_0.4": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_1_0.62": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_-1_1_0.8": {
+      "urbanL": [22, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_-1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_-1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_-1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_0_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_0_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_0_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_1_0.4": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_1_0.62": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_0_1_0.8": {
+      "urbanL": [28, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_-1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_-1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_-1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_0_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_0_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_0_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_1_0.4": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_1_0.62": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    },
+    "t_1_1_1_1_0.8": {
+      "urbanL": [23, 0, 0],
+      "tailoredL": [0, 0, 0],
+      "urbanR": [0, 0, 0],
+      "tailoredR": [0, 0, 0]
+    }
+  }
+}

@@ -1,3 +1,13 @@
+# Continuación · v0.20.46 · Cuello y puños
+
+El inicio de recarga de Nómada queda incluido en la regresión de la cazadora con la opción `--nomada`. Las 40 fases de pie y las 40 en cuclillas se comprobaron por separado. Mantener los ensayos de cuello, muñeca, sisa, volante y asiento. Las correcciones en reposo se exportan con los modelos. Las de las mangas durante la animación siguen dependiendo del motor.
+
+Para continuar [DC-005](https://github.com/CripterHack/distrito-cero/issues/5), reproducir el [cambio de fusil a pistola](../../specs/022-cuello-y-punos/cambio.json). Comprobar primero la posición de la muñeca derecha respecto al panel delantero en guardia baja. Seguir el codo y el arma al soltar el apuntado y al interrumpir la recarga. Conservar el contacto con la empuñadura y comprobar por separado la palma contra la tela. Revisar además el volante al pasar por el centro, el cambio de detalle en la calle y el rendimiento en hardware de referencia.
+
+[Cuello y puños](../../specs/022-cuello-y-punos/README.md) · [Comparación en el motor](../../qa/collar-v02046/README.md)
+
+## Registro anterior
+
 # Continuación · v0.20.45 · Mangas en movimiento
 
 Para continuar DC-005, localizar primero el [par de caras del cuello de Nómada](../../specs/021-mangas-en-movimiento/nomada.json) que se cruzan al 2 % de la recarga con el perfil de fábrica. Revisar la manga durante el cambio de equipo y la recarga en cuclillas, además del contacto de las manos con el volante al pasar por el centro. Distinguir los cruces internos de la prenda del contacto con el cuerpo y con objetos. El barrido del fusil cubre muestras determinadas de la acción. Faltan la revisión libre en GPU física, el cambio de detalle de los residentes y la aceptación artística del conjunto.

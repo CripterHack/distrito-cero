@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.20.45",
+  "version": "0.20.46",
   "name": "Barrio del Mercado",
   "channel": "prototype",
   "date": "2026-12-19",
-  "label": "v0.20.45",
+  "label": "v0.20.46",
   "product": "Distrito Cero",
-  "sourceSha256": "ff07d272acefa5794a883b7877f266b0d497ccd4da76018c1458319bfadee6b3",
-  "htmlSha256": "ff5be38e4919989df1a9fa8eafb69fa2a726373bb1a1ef89d016cff889b938b3",
-  "htmlBytes": 13623010
+  "sourceSha256": "118c3203b171839ab0a65ed3b5ec1e2200020618ec885cfc0aa68222f44486fd",
+  "htmlSha256": "d90688d8fa7062a672632d39c407cc421de7f45a7c3f8d018a22f6ab32ff2748",
+  "htmlBytes": 13625315
 }

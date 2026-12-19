@@ -1,3 +1,9 @@
+# v0.20.46 · Revisar cuello y muñecas
+
+Con **Nómada** y el corte **Urbano**, observa desde atrás el borde izquierdo del cuello justo cuando levanta el brazo para recargar el fusil. Fíjate en el lado del pulgar de la mano de apoyo cuando la manga se acerca al cargador. Repite la acción agachado. En **Pausa → Editar personaje → Vestuario → Corte**, cambia a **Entallado** y compara la transición entre la mano y el antebrazo.
+
+[Comparación en el motor](../../qa/collar-v02046/README.md)
+
 # v0.20.45 · Revisar las mangas
 
 En **Pausa → Editar personaje → Vestuario → Corte** elige **Urbano**. Observa la unión entre el hombro y el pecho al levantar los brazos. Al recargar, fíjate en el espacio entre el costado y el antebrazo y en el pliegue interior del codo. Compara esos puntos con la complexión baja y alta.

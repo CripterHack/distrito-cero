@@ -1,3 +1,13 @@
+# v0.20.46 · Cuello de la cazadora y salida de las manos
+
+Los dos cortes comparten la nueva transición de la muñeca a la palma. La cazadora urbana mantiene separado el borde posterior izquierdo del cuello al iniciar la recarga de Nómada. Se ajustan los vértices durante la preparación de las mallas de alta resolución del jugador y la piel compartida con los peatones genéricos cercanos, con los mismos controles, esqueleto y animaciones. El residente del Mercado se conserva como referencia.
+
+[DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto. En las muestras de cambio del fusil a la pistola persisten cruces de la manga con el torso. Queda también contacto de la palma derecha con el puño al sujetar el arma.
+
+[Cuello y puños](../../specs/022-cuello-y-punos/README.md) · [Comparación en el motor](../../qa/collar-v02046/README.md)
+
+## Registro anterior
+
 # v0.20.45 · Mangas al apuntar, recargar y girar
 
 El corte urbano del jugador adapta por separado cada manga al acercar los brazos al pecho. El ajuste sigue la orientación del tronco y la posición de los codos y las muñecas. La malla de reposo, las paletas de animación, el residente y los controles del creador se mantienen. La corrección se aplica en WebGL2 después de la deformación del esqueleto.

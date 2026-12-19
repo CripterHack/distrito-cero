@@ -141,8 +141,25 @@
     // Ease the back fold away from the lining during head turns.
     data[i+1]-=.002;
     data[i+2]-=.0046;
+   }else if(stitch(data,i,-.0958,1.5667,-.0426)){
+    // Keep the left lip apart from its lining without smoothing across it.
+    data[i]+=.0002;data[i+2]+=.0001;
    }
   }
+ }
+ // The narrow diagonal on the back left of the collar can fold through
+ // the shoulder when the arm rises. Spread the seam in XZ, without
+ // altering neck height or the balance of head and clavicle influences.
+ function refitBackCollar(data,i,v){
+  if(v[0]>=0||v[1]<1.54)return false;
+  if(stitch(data,i,-.1266,1.5446,-.0265)){
+   v[0]+=.0002;v[2]+=.0022;
+  }else if(stitch(data,i,-.1311,1.5420,-.0282)){
+   v[0]-=.0008;v[2]-=.0008;
+  }else if(stitch(data,i,-.1219,1.5490,-.0341)){
+   v[0]+=.0006;v[2]-=.0014;
+  }else return false;
+  return true;
  }
  // Round the sleeve heads and ease the raised edge at the back of the collar.
  // Bind-space neighbours are shared across UV seams, never across garments.
@@ -198,6 +215,7 @@
   for(const p of points.values()){
    const v=p.values,y=data[p.i+1];
    v[0]-=Math.sign(v[0])*.33*smooth(1.35,1.42,y)*pressure(Math.abs(v[0])-.278,.012);
+   p.refit=refitBackCollar(data,p.i,v);
    p.collar=Math.min(1,Math.max(0,(v[1]-1.537)/.033));
    v[1]-=.012*smooth(1.537,1.57,v[1]);
    if(!p.band&&!p.collar&&v[0]===data[p.i])continue;
@@ -225,7 +243,7 @@
   for(const p of points.values()){
    const n=p.normal,len=Math.hypot(...n);
    const t=p.collar;
-   const k=len>1e-12 ? .75*p.band : 0;
+   const k=len>1e-12 ? .75*(p.refit?1:p.band) : 0;
    if(!k&&!t)continue;
    for(const i of p.copies){
     const x=data[i+3],y=data[i+4],z=data[i+5];

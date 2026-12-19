@@ -1,3 +1,9 @@
+# Cuello y puños · v0.20.46
+
+Ejecutar la [serie de poses y pruebas de geometría](../../specs/022-cuello-y-punos/evidence.md) con el HTML compilado. Revisar el borde posterior izquierdo al 2 % de la recarga y la base del pulgar junto a la boca de la manga. Distinguir los cruces entre caras de una misma prenda, los de la piel con el puño y el contacto con el equipo. Los resultados de la recarga no se extienden a la selección de otra arma. [Comparación en el motor](../../qa/collar-v02046/README.md).
+
+## Registro anterior
+
 # Mangas en movimiento · v0.20.45
 
 La prueba de [Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md) captura las paletas del juego y usa Blender para medir los cruces de la cazadora. El ensayo de WebGL2 contrasta la posición de los vértices con la referencia de CPU. Revisar además la continuidad en el codo, el interior de la sisa y el costado en las cinco fases de la [galería](../../qa/sleeves-v02045/README.md). El barrido de volante sigue las dos correcciones de la prenda, antes y después del esqueleto.
