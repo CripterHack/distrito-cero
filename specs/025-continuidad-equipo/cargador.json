@@ -1,0 +1,132 @@
+{
+  "antes": {
+    "handling": "0d1cb3d7a8f4dce1925aa8a2fd806e178b055a5a29c8785c8142c2750e972d0a",
+    "results": [
+      {
+        "id": "rifle",
+        "paths": 48,
+        "frames": 3288,
+        "samples": 1824,
+        "unsupported": 1600,
+        "gap": 158.0696,
+        "palm": 17.5286,
+        "part": 19.6397,
+        "first": 0,
+        "case17": {
+          "extension": 57.2542,
+          "gap": 93.5259
+        }
+      },
+      {
+        "id": "smg",
+        "paths": 48,
+        "frames": 3288,
+        "samples": 1824,
+        "unsupported": 1600,
+        "gap": 158.0696,
+        "palm": 17.5286,
+        "part": 19.6397,
+        "first": 0,
+        "case17": {
+          "extension": 57.2542,
+          "gap": 93.5259
+        }
+      },
+      {
+        "id": "shotgun",
+        "paths": 48,
+        "frames": 3288,
+        "samples": 1824,
+        "unsupported": 1584,
+        "gap": 158.5803,
+        "palm": 17.5286,
+        "part": 19.6397,
+        "first": 0,
+        "case17": {
+          "extension": 57.2542,
+          "gap": 99.2797
+        }
+      },
+      {
+        "id": "revolver",
+        "paths": 48,
+        "frames": 3288,
+        "samples": 1824,
+        "unsupported": 1584,
+        "gap": 141.976,
+        "palm": 15.8871,
+        "part": 18.1567,
+        "first": 0,
+        "case17": {
+          "extension": 57.2542,
+          "gap": 112.7779
+        }
+      }
+    ]
+  },
+  "despues": {
+    "handling": "3769216608847d6201acdd63136607a1c27d6b5915891ddb0d44e932c3931b8b",
+    "results": [
+      {
+        "id": "rifle",
+        "paths": 48,
+        "frames": 3288,
+        "samples": 1180,
+        "unsupported": 0,
+        "gap": 0.0001,
+        "palm": 22.7263,
+        "part": 23.1888,
+        "first": 0,
+        "case17": {
+          "extension": 3.4739,
+          "gap": 0
+        }
+      },
+      {
+        "id": "smg",
+        "paths": 48,
+        "frames": 3288,
+        "samples": 1180,
+        "unsupported": 0,
+        "gap": 0.0001,
+        "palm": 22.7263,
+        "part": 23.1888,
+        "first": 0,
+        "case17": {
+          "extension": 3.4739,
+          "gap": 0
+        }
+      },
+      {
+        "id": "shotgun",
+        "paths": 48,
+        "frames": 3288,
+        "samples": 1180,
+        "unsupported": 0,
+        "gap": 0.0001,
+        "palm": 22.7263,
+        "part": 23.1888,
+        "first": 0,
+        "case17": {
+          "extension": 3.4739,
+          "gap": 0
+        }
+      },
+      {
+        "id": "revolver",
+        "paths": 48,
+        "frames": 3288,
+        "samples": 1180,
+        "unsupported": 0,
+        "gap": 0.0001,
+        "palm": 20.9888,
+        "part": 20.0731,
+        "first": 0,
+        "case17": {
+          "extension": 3.4739,
+          "gap": 0.0001
+        }
+      }
+    ]
+  }
+}

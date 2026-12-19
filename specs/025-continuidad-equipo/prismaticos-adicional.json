@@ -1,0 +1,3156 @@
+{
+  "prev": {
+    "version": "0.20.48",
+    "points": {
+      "L": 4426,
+      "R": 4426
+    },
+    "samples": [
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 1,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -30.932,
+            -3.561,
+            -42.554
+          ],
+          "ocularDistanceMm": 52.729
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.487,
+            -3.548,
+            -44.094
+          ],
+          "ocularDistanceMm": 56.712
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.904,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -31.156,
+            -36.741,
+            -33.745
+          ],
+          "ocularDistanceMm": 58.816
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.26,
+            -36.73,
+            -35.137
+          ],
+          "ocularDistanceMm": 61.862
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.75,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -31.512,
+            -89.964,
+            -19.611
+          ],
+          "ocularDistanceMm": 97.319
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            34.899,
+            -89.956,
+            -20.766
+          ],
+          "ocularDistanceMm": 98.698
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.5,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -32.083,
+            -176.359,
+            3.341
+          ],
+          "ocularDistanceMm": 179.285
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            34.322,
+            -176.356,
+            2.571
+          ],
+          "ocularDistanceMm": 179.683
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.25,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -32.646,
+            -262.746,
+            26.301
+          ],
+          "ocularDistanceMm": 266.07
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            33.755,
+            -262.746,
+            25.916
+          ],
+          "ocularDistanceMm": 266.17
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -33.2,
+            -349.126,
+            49.269
+          ],
+          "ocularDistanceMm": 354.145
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            33.2,
+            -349.126,
+            49.269
+          ],
+          "ocularDistanceMm": 354.145
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 1,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -30.538,
+            0.67,
+            -125.176
+          ],
+          "ocularDistanceMm": 128.849
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.881,
+            0.891,
+            -126.7
+          ],
+          "ocularDistanceMm": 131.686
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0.904,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -30.8,
+            -32.619,
+            -116.393
+          ],
+          "ocularDistanceMm": 124.739
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.616,
+            -32.422,
+            -117.77
+          ],
+          "ocularDistanceMm": 127.238
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0.75,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -31.217,
+            -86.02,
+            -102.299
+          ],
+          "ocularDistanceMm": 137.255
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.194,
+            -85.857,
+            -103.443
+          ],
+          "ocularDistanceMm": 138.962
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": -0.75,
+        "aim": 0.75,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -30.744,
+            -3.144,
+            -109.569
+          ],
+          "ocularDistanceMm": 113.844
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.667,
+            -2.982,
+            -110.712
+          ],
+          "ocularDistanceMm": 116.354
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -33.2,
+            -346.052,
+            -33.608
+          ],
+          "ocularDistanceMm": 349.262
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            33.2,
+            -346.052,
+            -33.608
+          ],
+          "ocularDistanceMm": 349.262
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 1,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -30.932,
+            -3.561,
+            -42.554
+          ],
+          "ocularDistanceMm": 52.729
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.487,
+            -3.548,
+            -44.094
+          ],
+          "ocularDistanceMm": 56.712
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.904,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -31.156,
+            -36.741,
+            -33.745
+          ],
+          "ocularDistanceMm": 58.816
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.26,
+            -36.73,
+            -35.137
+          ],
+          "ocularDistanceMm": 61.862
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.75,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -31.512,
+            -89.964,
+            -19.611
+          ],
+          "ocularDistanceMm": 97.319
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            34.899,
+            -89.956,
+            -20.766
+          ],
+          "ocularDistanceMm": 98.698
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.5,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -32.083,
+            -176.359,
+            3.341
+          ],
+          "ocularDistanceMm": 179.285
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            34.322,
+            -176.356,
+            2.571
+          ],
+          "ocularDistanceMm": 179.683
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.25,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -32.646,
+            -262.746,
+            26.301
+          ],
+          "ocularDistanceMm": 266.07
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            33.755,
+            -262.746,
+            25.916
+          ],
+          "ocularDistanceMm": 266.17
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -33.2,
+            -349.126,
+            49.269
+          ],
+          "ocularDistanceMm": 354.145
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            33.2,
+            -349.126,
+            49.269
+          ],
+          "ocularDistanceMm": 354.145
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 1,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -30.538,
+            0.67,
+            -125.176
+          ],
+          "ocularDistanceMm": 128.849
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.881,
+            0.891,
+            -126.7
+          ],
+          "ocularDistanceMm": 131.686
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0.904,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -30.8,
+            -32.619,
+            -116.393
+          ],
+          "ocularDistanceMm": 124.739
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.616,
+            -32.422,
+            -117.77
+          ],
+          "ocularDistanceMm": 127.238
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0.75,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -31.217,
+            -86.02,
+            -102.299
+          ],
+          "ocularDistanceMm": 137.255
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.194,
+            -85.857,
+            -103.443
+          ],
+          "ocularDistanceMm": 138.962
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": -0.75,
+        "aim": 0.75,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -30.744,
+            -3.144,
+            -109.569
+          ],
+          "ocularDistanceMm": 113.844
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            35.667,
+            -2.982,
+            -110.712
+          ],
+          "ocularDistanceMm": 116.354
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0,
+        "L": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            -33.2,
+            -346.052,
+            -33.608
+          ],
+          "ocularDistanceMm": 349.262
+        },
+        "R": {
+          "inside": 1957,
+          "depthMm": 28.94,
+          "projected": 0,
+          "nearestAxisMm": null,
+          "ocularOffsetMm": [
+            33.2,
+            -346.052,
+            -33.608
+          ],
+          "ocularDistanceMm": 349.262
+        }
+      }
+    ]
+  },
+  "current": {
+    "version": "0.20.49",
+    "points": {
+      "L": 4426,
+      "R": 4426
+    },
+    "samples": [
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 1,
+        "L": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            -30.932,
+            -3.561,
+            15.446
+          ],
+          "ocularDistanceMm": 34.757
+        },
+        "R": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            35.487,
+            -3.548,
+            13.906
+          ],
+          "ocularDistanceMm": 38.279
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.904,
+        "L": {
+          "inside": 40,
+          "depthMm": 1.8,
+          "projected": 0,
+          "nearestAxisMm": 47.381,
+          "ocularOffsetMm": [
+            -31.156,
+            -22.748,
+            34.36
+          ],
+          "ocularDistanceMm": 51.66
+        },
+        "R": {
+          "inside": 40,
+          "depthMm": 1.8,
+          "projected": 0,
+          "nearestAxisMm": 47.381,
+          "ocularOffsetMm": [
+            35.26,
+            -22.737,
+            32.968
+          ],
+          "ocularDistanceMm": 53.358
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.75,
+        "L": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            -31.512,
+            -64.882,
+            70.925
+          ],
+          "ocularDistanceMm": 101.158
+        },
+        "R": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            34.899,
+            -64.874,
+            69.77
+          ],
+          "ocularDistanceMm": 101.461
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.5,
+        "L": {
+          "inside": 59,
+          "depthMm": 2.62,
+          "projected": 0,
+          "nearestAxisMm": 54.723,
+          "ocularOffsetMm": [
+            -32.083,
+            -154.064,
+            126.416
+          ],
+          "ocularDistanceMm": 201.857
+        },
+        "R": {
+          "inside": 59,
+          "depthMm": 2.62,
+          "projected": 0,
+          "nearestAxisMm": 54.723,
+          "ocularOffsetMm": [
+            34.322,
+            -154.061,
+            125.646
+          ],
+          "ocularDistanceMm": 201.742
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.25,
+        "L": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            -32.646,
+            -254.386,
+            153.603
+          ],
+          "ocularDistanceMm": 298.951
+        },
+        "R": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            33.755,
+            -254.385,
+            153.218
+          ],
+          "ocularDistanceMm": 298.876
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0,
+        "L": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            -33.2,
+            -349.126,
+            145.269
+          ],
+          "ocularDistanceMm": 379.598
+        },
+        "R": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            33.2,
+            -349.126,
+            145.269
+          ],
+          "ocularDistanceMm": 379.598
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 1,
+        "L": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            -30.538,
+            0.67,
+            -12.176
+          ],
+          "ocularDistanceMm": 32.883
+        },
+        "R": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            35.881,
+            0.891,
+            -13.7
+          ],
+          "ocularDistanceMm": 38.418
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0.904,
+        "L": {
+          "inside": 40,
+          "depthMm": 1.8,
+          "projected": 0,
+          "nearestAxisMm": 47.381,
+          "ocularOffsetMm": [
+            -30.8,
+            -18.627,
+            3.676
+          ],
+          "ocularDistanceMm": 36.181
+        },
+        "R": {
+          "inside": 40,
+          "depthMm": 1.8,
+          "projected": 0,
+          "nearestAxisMm": 47.381,
+          "ocularOffsetMm": [
+            35.616,
+            -18.429,
+            2.298
+          ],
+          "ocularDistanceMm": 40.167
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0.75,
+        "L": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            -31.217,
+            -60.938,
+            33.508
+          ],
+          "ocularDistanceMm": 76.228
+        },
+        "R": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            35.194,
+            -60.776,
+            32.365
+          ],
+          "ocularDistanceMm": 77.329
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": -0.75,
+        "aim": 0.75,
+        "L": {
+          "inside": 89,
+          "depthMm": 8.051,
+          "projected": 0,
+          "nearestAxisMm": 68.617,
+          "ocularOffsetMm": [
+            -30.744,
+            21.937,
+            26.239
+          ],
+          "ocularDistanceMm": 45.988
+        },
+        "R": {
+          "inside": 89,
+          "depthMm": 8.051,
+          "projected": 0,
+          "nearestAxisMm": 68.617,
+          "ocularOffsetMm": [
+            35.667,
+            22.1,
+            25.095
+          ],
+          "ocularDistanceMm": 48.891
+        }
+      },
+      {
+        "profile": "nomada",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0,
+        "L": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            -33.2,
+            -346.052,
+            62.392
+          ],
+          "ocularDistanceMm": 353.196
+        },
+        "R": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            33.2,
+            -346.052,
+            62.392
+          ],
+          "ocularDistanceMm": 353.196
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 1,
+        "L": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            -30.932,
+            -3.561,
+            15.446
+          ],
+          "ocularDistanceMm": 34.757
+        },
+        "R": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            35.487,
+            -3.548,
+            13.906
+          ],
+          "ocularDistanceMm": 38.279
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.904,
+        "L": {
+          "inside": 40,
+          "depthMm": 1.8,
+          "projected": 0,
+          "nearestAxisMm": 47.381,
+          "ocularOffsetMm": [
+            -31.156,
+            -22.748,
+            34.36
+          ],
+          "ocularDistanceMm": 51.66
+        },
+        "R": {
+          "inside": 40,
+          "depthMm": 1.8,
+          "projected": 0,
+          "nearestAxisMm": 47.381,
+          "ocularOffsetMm": [
+            35.26,
+            -22.737,
+            32.968
+          ],
+          "ocularDistanceMm": 53.358
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.75,
+        "L": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            -31.512,
+            -64.882,
+            70.925
+          ],
+          "ocularDistanceMm": 101.158
+        },
+        "R": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            34.899,
+            -64.874,
+            69.77
+          ],
+          "ocularDistanceMm": 101.461
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.5,
+        "L": {
+          "inside": 59,
+          "depthMm": 2.62,
+          "projected": 0,
+          "nearestAxisMm": 54.723,
+          "ocularOffsetMm": [
+            -32.083,
+            -154.064,
+            126.416
+          ],
+          "ocularDistanceMm": 201.857
+        },
+        "R": {
+          "inside": 59,
+          "depthMm": 2.62,
+          "projected": 0,
+          "nearestAxisMm": 54.723,
+          "ocularOffsetMm": [
+            34.322,
+            -154.061,
+            125.646
+          ],
+          "ocularDistanceMm": 201.742
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0.25,
+        "L": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            -32.646,
+            -254.386,
+            153.603
+          ],
+          "ocularDistanceMm": 298.951
+        },
+        "R": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            33.755,
+            -254.385,
+            153.218
+          ],
+          "ocularDistanceMm": 298.876
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 0,
+        "pitch": 0,
+        "aim": 0,
+        "L": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            -33.2,
+            -349.126,
+            145.269
+          ],
+          "ocularDistanceMm": 379.598
+        },
+        "R": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            33.2,
+            -349.126,
+            145.269
+          ],
+          "ocularDistanceMm": 379.598
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 1,
+        "L": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            -30.538,
+            0.67,
+            -12.176
+          ],
+          "ocularDistanceMm": 32.883
+        },
+        "R": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            35.881,
+            0.891,
+            -13.7
+          ],
+          "ocularDistanceMm": 38.418
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0.904,
+        "L": {
+          "inside": 40,
+          "depthMm": 1.8,
+          "projected": 0,
+          "nearestAxisMm": 47.381,
+          "ocularOffsetMm": [
+            -30.8,
+            -18.627,
+            3.676
+          ],
+          "ocularDistanceMm": 36.181
+        },
+        "R": {
+          "inside": 40,
+          "depthMm": 1.8,
+          "projected": 0,
+          "nearestAxisMm": 47.381,
+          "ocularOffsetMm": [
+            35.616,
+            -18.429,
+            2.298
+          ],
+          "ocularDistanceMm": 40.167
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0.75,
+        "L": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            -31.217,
+            -60.938,
+            33.508
+          ],
+          "ocularDistanceMm": 76.228
+        },
+        "R": {
+          "inside": 49,
+          "depthMm": 1.734,
+          "projected": 0,
+          "nearestAxisMm": 51.614,
+          "ocularOffsetMm": [
+            35.194,
+            -60.776,
+            32.365
+          ],
+          "ocularDistanceMm": 77.329
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": -0.75,
+        "aim": 0.75,
+        "L": {
+          "inside": 89,
+          "depthMm": 8.051,
+          "projected": 0,
+          "nearestAxisMm": 68.617,
+          "ocularOffsetMm": [
+            -30.744,
+            21.937,
+            26.239
+          ],
+          "ocularDistanceMm": 45.988
+        },
+        "R": {
+          "inside": 89,
+          "depthMm": 8.051,
+          "projected": 0,
+          "nearestAxisMm": 68.617,
+          "ocularOffsetMm": [
+            35.667,
+            22.1,
+            25.095
+          ],
+          "ocularDistanceMm": 48.891
+        }
+      },
+      {
+        "profile": "aurora",
+        "crouch": 1,
+        "pitch": 0,
+        "aim": 0,
+        "L": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            -33.2,
+            -346.052,
+            62.392
+          ],
+          "ocularDistanceMm": 353.196
+        },
+        "R": {
+          "inside": 39,
+          "depthMm": 1.795,
+          "projected": 0,
+          "nearestAxisMm": 45.96,
+          "ocularOffsetMm": [
+            33.2,
+            -346.052,
+            62.392
+          ],
+          "ocularDistanceMm": 353.196
+        }
+      }
+    ]
+  },
+  "hands": {
+    "blender": "4.3.2",
+    "preset": "nomada",
+    "item": "binoculars",
+    "aimPercent": [
+      0,
+      10,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70,
+      75,
+      80,
+      90.4,
+      95,
+      100
+    ],
+    "columns": [
+      "intersectionPairs",
+      "normalFlips",
+      "maxWebGrowthMm"
+    ],
+    "baseline": {
+      "version": "0.20.48",
+      "materials": [
+        "skin",
+        "nails"
+      ],
+      "meshSHA256": "238f4495542466e156ca1bb1da0df2848ae46f3f7d1e08ec9d83a6ba93bf1b95",
+      "paletteSHA256": "265f3cffd49150d5d12ce0ab5c1d8669a18ce654e983ca5dee3908e62cfd2e11",
+      "hands": {
+        "L": {
+          "triangles": 8596,
+          "degenerate": 0
+        },
+        "R": {
+          "triangles": 8596,
+          "degenerate": 0
+        }
+      },
+      "0:-0.75": {
+        "L": [
+          [
+            100,
+            88,
+            1.029
+          ],
+          [
+            96,
+            93,
+            1.029
+          ],
+          [
+            123,
+            104,
+            1.029
+          ],
+          [
+            122,
+            107,
+            1.029
+          ],
+          [
+            123,
+            117,
+            1.029
+          ],
+          [
+            133,
+            134,
+            1.029
+          ],
+          [
+            143,
+            118,
+            1.029
+          ],
+          [
+            140,
+            125,
+            1.029
+          ],
+          [
+            138,
+            135,
+            1.029
+          ],
+          [
+            132,
+            149,
+            1.029
+          ],
+          [
+            133,
+            147,
+            1.029
+          ],
+          [
+            125,
+            146,
+            1.029
+          ],
+          [
+            126,
+            145,
+            1.029
+          ],
+          [
+            119,
+            144,
+            1.029
+          ]
+        ],
+        "R": [
+          [
+            100,
+            88,
+            1.029
+          ],
+          [
+            96,
+            94,
+            1.029
+          ],
+          [
+            123,
+            104,
+            1.029
+          ],
+          [
+            122,
+            108,
+            1.029
+          ],
+          [
+            121,
+            117,
+            1.029
+          ],
+          [
+            140,
+            134,
+            1.029
+          ],
+          [
+            142,
+            120,
+            1.029
+          ],
+          [
+            142,
+            126,
+            1.029
+          ],
+          [
+            134,
+            136,
+            1.029
+          ],
+          [
+            133,
+            148,
+            1.029
+          ],
+          [
+            128,
+            147,
+            1.029
+          ],
+          [
+            124,
+            146,
+            1.029
+          ],
+          [
+            119,
+            145,
+            1.029
+          ],
+          [
+            116,
+            144,
+            1.029
+          ]
+        ]
+      },
+      "0:0": {
+        "L": [
+          [
+            100,
+            88,
+            1.029
+          ],
+          [
+            99,
+            98,
+            1.029
+          ],
+          [
+            120,
+            106,
+            1.029
+          ],
+          [
+            119,
+            114,
+            1.029
+          ],
+          [
+            132,
+            123,
+            1.029
+          ],
+          [
+            124,
+            105,
+            1.029
+          ],
+          [
+            111,
+            94,
+            1.029
+          ],
+          [
+            111,
+            92,
+            1.029
+          ],
+          [
+            108,
+            92,
+            1.029
+          ],
+          [
+            108,
+            92,
+            1.029
+          ],
+          [
+            111,
+            93,
+            1.029
+          ],
+          [
+            124,
+            94,
+            1.029
+          ],
+          [
+            120,
+            94,
+            1.029
+          ],
+          [
+            119,
+            94,
+            1.029
+          ]
+        ],
+        "R": [
+          [
+            100,
+            88,
+            1.029
+          ],
+          [
+            99,
+            98,
+            1.029
+          ],
+          [
+            120,
+            106,
+            1.029
+          ],
+          [
+            119,
+            115,
+            1.029
+          ],
+          [
+            134,
+            125,
+            1.029
+          ],
+          [
+            124,
+            105,
+            1.029
+          ],
+          [
+            110,
+            94,
+            1.029
+          ],
+          [
+            113,
+            92,
+            1.029
+          ],
+          [
+            110,
+            92,
+            1.029
+          ],
+          [
+            109,
+            94,
+            1.029
+          ],
+          [
+            118,
+            94,
+            1.029
+          ],
+          [
+            124,
+            95,
+            1.029
+          ],
+          [
+            122,
+            96,
+            1.029
+          ],
+          [
+            123,
+            96,
+            1.029
+          ]
+        ]
+      },
+      "0:0.75": {
+        "L": [
+          [
+            100,
+            88,
+            1.029
+          ],
+          [
+            115,
+            103,
+            1.029
+          ],
+          [
+            118,
+            112,
+            1.029
+          ],
+          [
+            122,
+            120,
+            1.029
+          ],
+          [
+            126,
+            127,
+            1.029
+          ],
+          [
+            115,
+            89,
+            1.029
+          ],
+          [
+            71,
+            67,
+            1.029
+          ],
+          [
+            56,
+            49,
+            1.029
+          ],
+          [
+            42,
+            32,
+            1.029
+          ],
+          [
+            38,
+            30,
+            1.029
+          ],
+          [
+            32,
+            21,
+            1.029
+          ],
+          [
+            18,
+            14,
+            1.029
+          ],
+          [
+            14,
+            13,
+            1.029
+          ],
+          [
+            6,
+            8,
+            1.029
+          ]
+        ],
+        "R": [
+          [
+            100,
+            88,
+            1.029
+          ],
+          [
+            115,
+            103,
+            1.029
+          ],
+          [
+            115,
+            113,
+            1.029
+          ],
+          [
+            126,
+            121,
+            1.029
+          ],
+          [
+            146,
+            110,
+            1.029
+          ],
+          [
+            115,
+            87,
+            1.029
+          ],
+          [
+            71,
+            67,
+            1.029
+          ],
+          [
+            56,
+            50,
+            1.029
+          ],
+          [
+            44,
+            32,
+            1.029
+          ],
+          [
+            38,
+            30,
+            1.029
+          ],
+          [
+            34,
+            23,
+            1.029
+          ],
+          [
+            22,
+            15,
+            1.029
+          ],
+          [
+            18,
+            13,
+            1.029
+          ],
+          [
+            12,
+            10,
+            1.029
+          ]
+        ]
+      },
+      "1:-0.75": {
+        "L": [
+          [
+            120,
+            118,
+            1.029
+          ],
+          [
+            127,
+            125,
+            1.029
+          ],
+          [
+            135,
+            133,
+            1.029
+          ],
+          [
+            138,
+            136,
+            1.029
+          ],
+          [
+            144,
+            142,
+            1.029
+          ],
+          [
+            152,
+            132,
+            1.029
+          ],
+          [
+            130,
+            135,
+            1.029
+          ],
+          [
+            127,
+            158,
+            1.029
+          ],
+          [
+            116,
+            148,
+            1.029
+          ],
+          [
+            107,
+            142,
+            1.029
+          ],
+          [
+            111,
+            140,
+            1.029
+          ],
+          [
+            100,
+            138,
+            1.029
+          ],
+          [
+            97,
+            136,
+            1.029
+          ],
+          [
+            97,
+            135,
+            1.029
+          ]
+        ],
+        "R": [
+          [
+            120,
+            118,
+            1.029
+          ],
+          [
+            127,
+            125,
+            1.029
+          ],
+          [
+            135,
+            133,
+            1.029
+          ],
+          [
+            138,
+            137,
+            1.029
+          ],
+          [
+            151,
+            142,
+            1.029
+          ],
+          [
+            153,
+            133,
+            1.029
+          ],
+          [
+            126,
+            136,
+            1.029
+          ],
+          [
+            121,
+            159,
+            1.029
+          ],
+          [
+            111,
+            148,
+            1.029
+          ],
+          [
+            108,
+            142,
+            1.029
+          ],
+          [
+            103,
+            139,
+            1.029
+          ],
+          [
+            98,
+            136,
+            1.029
+          ],
+          [
+            97,
+            134,
+            1.029
+          ],
+          [
+            97,
+            135,
+            1.029
+          ]
+        ]
+      },
+      "1:0": {
+        "L": [
+          [
+            120,
+            118,
+            1.029
+          ],
+          [
+            129,
+            126,
+            1.029
+          ],
+          [
+            136,
+            136,
+            1.029
+          ],
+          [
+            143,
+            142,
+            1.029
+          ],
+          [
+            143,
+            120,
+            1.029
+          ],
+          [
+            137,
+            112,
+            1.029
+          ],
+          [
+            127,
+            107,
+            1.029
+          ],
+          [
+            102,
+            112,
+            1.029
+          ],
+          [
+            97,
+            119,
+            1.029
+          ],
+          [
+            101,
+            120,
+            1.029
+          ],
+          [
+            101,
+            121,
+            1.029
+          ],
+          [
+            101,
+            121,
+            1.029
+          ],
+          [
+            100,
+            121,
+            1.029
+          ],
+          [
+            95,
+            121,
+            1.029
+          ]
+        ],
+        "R": [
+          [
+            120,
+            118,
+            1.029
+          ],
+          [
+            131,
+            126,
+            1.029
+          ],
+          [
+            138,
+            136,
+            1.029
+          ],
+          [
+            143,
+            144,
+            1.029
+          ],
+          [
+            145,
+            120,
+            1.029
+          ],
+          [
+            131,
+            112,
+            1.029
+          ],
+          [
+            136,
+            107,
+            1.029
+          ],
+          [
+            97,
+            115,
+            1.029
+          ],
+          [
+            100,
+            119,
+            1.029
+          ],
+          [
+            102,
+            120,
+            1.029
+          ],
+          [
+            104,
+            122,
+            1.029
+          ],
+          [
+            101,
+            123,
+            1.029
+          ],
+          [
+            102,
+            122,
+            1.029
+          ],
+          [
+            98,
+            121,
+            1.029
+          ]
+        ]
+      },
+      "1:0.75": {
+        "L": [
+          [
+            120,
+            118,
+            1.029
+          ],
+          [
+            130,
+            130,
+            1.029
+          ],
+          [
+            141,
+            141,
+            1.029
+          ],
+          [
+            141,
+            116,
+            1.029
+          ],
+          [
+            125,
+            110,
+            1.029
+          ],
+          [
+            113,
+            92,
+            1.029
+          ],
+          [
+            92,
+            81,
+            1.029
+          ],
+          [
+            85,
+            72,
+            1.029
+          ],
+          [
+            82,
+            63,
+            1.029
+          ],
+          [
+            81,
+            60,
+            1.029
+          ],
+          [
+            76,
+            56,
+            1.029
+          ],
+          [
+            67,
+            51,
+            1.029
+          ],
+          [
+            64,
+            43,
+            1.029
+          ],
+          [
+            57,
+            39,
+            1.029
+          ]
+        ],
+        "R": [
+          [
+            120,
+            118,
+            1.029
+          ],
+          [
+            130,
+            130,
+            1.029
+          ],
+          [
+            140,
+            141,
+            1.029
+          ],
+          [
+            143,
+            116,
+            1.029
+          ],
+          [
+            121,
+            109,
+            1.029
+          ],
+          [
+            113,
+            91,
+            1.029
+          ],
+          [
+            96,
+            81,
+            1.029
+          ],
+          [
+            86,
+            72,
+            1.029
+          ],
+          [
+            81,
+            68,
+            1.029
+          ],
+          [
+            81,
+            62,
+            1.029
+          ],
+          [
+            78,
+            60,
+            1.029
+          ],
+          [
+            71,
+            52,
+            1.029
+          ],
+          [
+            69,
+            47,
+            1.029
+          ],
+          [
+            59,
+            40,
+            1.029
+          ]
+        ]
+      }
+    },
+    "current": {
+      "version": "0.20.49",
+      "materials": [
+        "skin",
+        "nails"
+      ],
+      "meshSHA256": "238f4495542466e156ca1bb1da0df2848ae46f3f7d1e08ec9d83a6ba93bf1b95",
+      "paletteSHA256": "6296c61e15184175bd24a42db10936de237bad8644236b3d93288cdafa9c745f",
+      "hands": {
+        "L": {
+          "triangles": 8596,
+          "degenerate": 0
+        },
+        "R": {
+          "triangles": 8596,
+          "degenerate": 0
+        }
+      },
+      "0:-0.75": {
+        "L": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ]
+        ],
+        "R": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ]
+        ]
+      },
+      "0:0": {
+        "L": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.013
+          ]
+        ],
+        "R": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.013
+          ]
+        ]
+      },
+      "0:0.75": {
+        "L": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            0.992
+          ],
+          [
+            0,
+            0,
+            0.933
+          ],
+          [
+            0,
+            0,
+            0.869
+          ],
+          [
+            0,
+            0,
+            0.724
+          ],
+          [
+            0,
+            0,
+            0.677
+          ],
+          [
+            0,
+            0,
+            0.677
+          ]
+        ],
+        "R": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            0.992
+          ],
+          [
+            0,
+            0,
+            0.933
+          ],
+          [
+            0,
+            0,
+            0.869
+          ],
+          [
+            0,
+            0,
+            0.724
+          ],
+          [
+            0,
+            0,
+            0.677
+          ],
+          [
+            0,
+            0,
+            0.677
+          ]
+        ]
+      },
+      "1:-0.75": {
+        "L": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ]
+        ],
+        "R": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ]
+        ]
+      },
+      "1:0": {
+        "L": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.013
+          ]
+        ],
+        "R": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.013
+          ]
+        ]
+      },
+      "1:0.75": {
+        "L": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            0.992
+          ],
+          [
+            0,
+            0,
+            0.933
+          ],
+          [
+            0,
+            0,
+            0.869
+          ],
+          [
+            0,
+            0,
+            0.724
+          ],
+          [
+            0,
+            0,
+            0.677
+          ],
+          [
+            0,
+            0,
+            0.677
+          ]
+        ],
+        "R": [
+          [
+            0,
+            0,
+            1.013
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            1.029
+          ],
+          [
+            0,
+            0,
+            0.992
+          ],
+          [
+            0,
+            0,
+            0.933
+          ],
+          [
+            0,
+            0,
+            0.869
+          ],
+          [
+            0,
+            0,
+            0.724
+          ],
+          [
+            0,
+            0,
+            0.677
+          ],
+          [
+            0,
+            0,
+            0.677
+          ]
+        ]
+      }
+    }
+  }
+}

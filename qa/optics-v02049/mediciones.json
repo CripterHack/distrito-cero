@@ -1,0 +1,1446 @@
+{
+  "environment": {
+    "browser": "156.0.8078.79",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      550,
+      460
+    ],
+    "drawingBuffer": [
+      660,
+      552
+    ],
+    "quality": "high"
+  },
+  "seed": 1337,
+  "time": 1.25,
+  "htmlSha256": {
+    "0.20.48": "232a8705827bb8219640e1856acd74f795837ca1867b463fb72f055dfb2ba959",
+    "0.20.49": "c8394d3739dd7d80b5b1bc5b0984b825b4c7f6f9ef7e40b7fea7c3fd67247bfb"
+  },
+  "profiles": {
+    "nomada": {
+      "version": 1,
+      "outfit": 0,
+      "skin": 1,
+      "hair": 1,
+      "coat": 0,
+      "pants": 0,
+      "eyes": 1,
+      "hairStyle": 0,
+      "build": -0.25,
+      "face": -0.24,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "aurora": {
+      "version": 1,
+      "outfit": 1,
+      "skin": 5,
+      "hair": 5,
+      "coat": 6,
+      "pants": 2,
+      "eyes": 3,
+      "hairStyle": 2,
+      "build": -0.1,
+      "face": -0.65,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    }
+  },
+  "pigmentSha256": "54db96f6ce4d5d25fa124a1b9f9828ad38ab2ac05abf3f80549d46115d1eb1d4",
+  "controlBox": [
+    6,
+    6,
+    34,
+    32
+  ],
+  "frames": {
+    "nomada_perfil": {
+      "camera": {
+        "eye": [
+          2.995039134635164,
+          1.538,
+          36.14249592601963
+        ],
+        "target": [
+          3.919,
+          1.52,
+          36.151
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.904,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "ed8a2793aeddd10d0455fbd72b719f4cf2d17ced70dbb6af7ea11ff1226de27e",
+        "70549b3fb78ebdf8b87069241ebfbf6e8dbc9f55ff56bf8a25838fd20a569679"
+      ],
+      "pngSha256": [
+        "c8db58be9259165a3f33ae35b877fc176b10203e9639a4f14b51b8911b1f812f",
+        "dd9e97b89933e26902c2ba9762fb73c3734bd700d02c1eeb79f5c1101443110e"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          128.61,
+          65.29
+        ],
+        "R": [
+          129.97,
+          66.38
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.1e-05,
+          5.9e-05
+        ],
+        "R": [
+          5.1e-05,
+          5.9e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 132809
+    },
+    "nomada_abajo": {
+      "camera": {
+        "eye": [
+          2.8894482680660616,
+          1.255,
+          36.46693889824276
+        ],
+        "target": [
+          3.948,
+          1.24,
+          36.207
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21788548230124347,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.75,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "b329614d9d5f2bdb5a9739ef23a5b1f13c0e17e3d6691825916edde4dc36b967",
+        "27727de5d42046bae17168f06ff0353b3642ff1ad1bf0280fcd6d484b044173c"
+      ],
+      "pngSha256": [
+        "9b30ea112bf3461d75c46a0d2ad08f0fcf681baa9175af4c5e763b27b6a942c2",
+        "6b7e2ee759e961e1934e8db7391eac91f14c045ee429ef1804f734bb42a54993"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          159.61,
+          35.93
+        ],
+        "R": [
+          159.74,
+          36.8
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.6e-05,
+          3.7e-05
+        ],
+        "R": [
+          1.6e-05,
+          3.7e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 110786
+    },
+    "nomada_cuclillas": {
+      "camera": {
+        "eye": [
+          2.8894482680660616,
+          1.255,
+          36.46693889824276
+        ],
+        "target": [
+          3.948,
+          1.24,
+          36.207
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21788548230124347,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.75,
+      "pitch": 0,
+      "crouch": 1,
+      "paletteSha256": [
+        "f340aba62bd9fcfed5748bcc56e03480b00df5d00393942c929c93da9d325d13",
+        "3f5eb550c9809617c9708a5216ed32c1ccb96d7fdf651483f0b53bde36d2dc94"
+      ],
+      "pngSha256": [
+        "8fb138d0a226e8ee97283bdca9a380eb3c1e8ab29541af293c3e124b8a8153dd",
+        "0178d113a04637d8216f023c3f050b907e015d32caacdc0cf17f047a58a80df9"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          147.39,
+          43.9
+        ],
+        "R": [
+          148.77,
+          44.71
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.9e-05,
+          4.1e-05
+        ],
+        "R": [
+          5.9e-05,
+          4.1e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 107937
+    },
+    "nomada_bajo": {
+      "camera": {
+        "eye": [
+          3.076429188078094,
+          1.2429999999999999,
+          36.950062198462746
+        ],
+        "target": [
+          3.956,
+          1.071,
+          36.217
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21788548230124347,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0,
+      "pitch": 0,
+      "crouch": 1,
+      "paletteSha256": [
+        "8dabe678d73ce84d84b867b90e10a26ae6f2958ab7f9963004dd38674f198b59",
+        "21062f2ec10e538ecdff4b726040d8dfd56adba6fe1411a64f49d1687beb6bc7"
+      ],
+      "pngSha256": [
+        "fe487f3419f120dfcd637805630339701cf4239120c98b3fa3c2f5a5cda2c409",
+        "95da2d43c61e671bc91389b2871731ecc3c8709cb75b6ed7493d61d0efddde4e"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          127.87,
+          20.18
+        ],
+        "R": [
+          127.87,
+          20.18
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1e-05,
+          5.3e-05
+        ],
+        "R": [
+          1e-05,
+          5.3e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 101190
+    },
+    "aurora_perfil": {
+      "camera": {
+        "eye": [
+          2.995039134635164,
+          1.538,
+          36.14249592601963
+        ],
+        "target": [
+          3.919,
+          1.52,
+          36.151
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.904,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "ed8a2793aeddd10d0455fbd72b719f4cf2d17ced70dbb6af7ea11ff1226de27e",
+        "70549b3fb78ebdf8b87069241ebfbf6e8dbc9f55ff56bf8a25838fd20a569679"
+      ],
+      "pngSha256": [
+        "7e119feea0369e1de72f435b87b2435609edf45cf2da8989d3412ae5c20e4d27",
+        "5d1ec16079d7e660baa683c01f52a2f4f577040fd93d87789334fb032345c3fb"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          128.61,
+          65.29
+        ],
+        "R": [
+          129.97,
+          66.38
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.1e-05,
+          5.9e-05
+        ],
+        "R": [
+          5.1e-05,
+          5.9e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 108953
+    },
+    "aurora_abajo": {
+      "camera": {
+        "eye": [
+          2.8894482680660616,
+          1.255,
+          36.46693889824276
+        ],
+        "target": [
+          3.948,
+          1.24,
+          36.207
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21788548230124347,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.75,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "b329614d9d5f2bdb5a9739ef23a5b1f13c0e17e3d6691825916edde4dc36b967",
+        "27727de5d42046bae17168f06ff0353b3642ff1ad1bf0280fcd6d484b044173c"
+      ],
+      "pngSha256": [
+        "1323b1fc3b636263ebd9ecb03c1605b7fa1dd3efd677faf3871180ff8a1e19cc",
+        "549846b1324a9216df832e9cc6888bcc7b1475b1ce56142f0f2fbd26dacb4ead"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          159.61,
+          35.93
+        ],
+        "R": [
+          159.74,
+          36.8
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.6e-05,
+          3.7e-05
+        ],
+        "R": [
+          1.6e-05,
+          3.7e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 96636
+    },
+    "aurora_cuclillas": {
+      "camera": {
+        "eye": [
+          2.8894482680660616,
+          1.255,
+          36.46693889824276
+        ],
+        "target": [
+          3.948,
+          1.24,
+          36.207
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21788548230124347,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.75,
+      "pitch": 0,
+      "crouch": 1,
+      "paletteSha256": [
+        "f340aba62bd9fcfed5748bcc56e03480b00df5d00393942c929c93da9d325d13",
+        "3f5eb550c9809617c9708a5216ed32c1ccb96d7fdf651483f0b53bde36d2dc94"
+      ],
+      "pngSha256": [
+        "e8aba34b79543a65ae74d66e79c3727986e52ea2f32fb7b17397d5e9b8f3a62b",
+        "5509cefc3e7356332449dac2bfeea65abaaa48826c4cbfab8b2e8ab648d11993"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          147.39,
+          43.9
+        ],
+        "R": [
+          148.77,
+          44.71
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.9e-05,
+          4.1e-05
+        ],
+        "R": [
+          5.9e-05,
+          4.1e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 89014
+    },
+    "aurora_bajo": {
+      "camera": {
+        "eye": [
+          3.076429188078094,
+          1.2429999999999999,
+          36.950062198462746
+        ],
+        "target": [
+          3.956,
+          1.071,
+          36.217
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21788548230124347,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0,
+      "pitch": 0,
+      "crouch": 1,
+      "paletteSha256": [
+        "8dabe678d73ce84d84b867b90e10a26ae6f2958ab7f9963004dd38674f198b59",
+        "21062f2ec10e538ecdff4b726040d8dfd56adba6fe1411a64f49d1687beb6bc7"
+      ],
+      "pngSha256": [
+        "24fbbafdbb4c3a444530236f9a375e7541215e0b276e204e825779aabfea9e87",
+        "8dd98459b9fda3f966a529c779a2eba7a2a656c2b3b6618d357339ac870471a8"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          127.87,
+          20.18
+        ],
+        "R": [
+          127.87,
+          20.18
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1e-05,
+          5.3e-05
+        ],
+        "R": [
+          1e-05,
+          5.3e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 82787
+    },
+    "paso0": {
+      "camera": {
+        "eye": [
+          3.2547129840891764,
+          1.486,
+          37.010507996946735
+        ],
+        "target": [
+          3.974,
+          1.458,
+          36.139
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 1,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "6ce7af57baa4805aa4a3633e9d37168eeda3c6243cde9f65666470d5c1a481f4",
+        "21055c6d7c5286e07b627b607605be99f3005b461c2cef5c7f979d2d44188541"
+      ],
+      "pngSha256": [
+        "4eac460bd1a09fa5949d7a5f6c176e857e708899b6b13906493f38f422541d4c",
+        "d760bed5fc8277a323ca6def16e7f6387d05ec703308a138494a0d1ed91ab1a7"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          129.55,
+          78.24
+        ],
+        "R": [
+          130.79,
+          79.38
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          4.5e-05,
+          6e-05
+        ],
+        "R": [
+          4.5e-05,
+          6e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 93418
+    },
+    "paso1": {
+      "camera": {
+        "eye": [
+          3.2547129840891764,
+          1.486,
+          37.010507996946735
+        ],
+        "target": [
+          3.974,
+          1.458,
+          36.139
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.904,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "ed8a2793aeddd10d0455fbd72b719f4cf2d17ced70dbb6af7ea11ff1226de27e",
+        "70549b3fb78ebdf8b87069241ebfbf6e8dbc9f55ff56bf8a25838fd20a569679"
+      ],
+      "pngSha256": [
+        "b276414933139f1b2226798057b27ad04be88333d5b60fe5a8405f190265624a",
+        "dede3b316bcff4ed1fd33cf77cf2855c4a462802ba5ace9c93c063129eca3930"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          128.61,
+          65.29
+        ],
+        "R": [
+          129.97,
+          66.38
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.1e-05,
+          5.9e-05
+        ],
+        "R": [
+          5.1e-05,
+          5.9e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 97924
+    },
+    "paso2": {
+      "camera": {
+        "eye": [
+          3.2547129840891764,
+          1.486,
+          37.010507996946735
+        ],
+        "target": [
+          3.974,
+          1.458,
+          36.139
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.75,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "b15584db835dc9371da8b51b2ed1a050986407b1d10558e598153e498e895a76",
+        "b7af960d259604687ee96e761093e341cf5465169efd4ce347994fb458db1d19"
+      ],
+      "pngSha256": [
+        "6ab77b1f8cc430100652304fb45d6ae3a5e876b63c08ff7fa36f491595cbbbe2",
+        "c3157bc73a1d8493c0f5cf2d2e4a6c5797098b18beb957d3190f976abddc03e2"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          124.29,
+          42.98
+        ],
+        "R": [
+          125.67,
+          43.91
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.6e-05,
+          3e-05
+        ],
+        "R": [
+          5.6e-05,
+          3e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 104533
+    },
+    "paso3": {
+      "camera": {
+        "eye": [
+          3.2547129840891764,
+          1.486,
+          37.010507996946735
+        ],
+        "target": [
+          3.974,
+          1.458,
+          36.139
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.5,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "0198dcb41caa7c59ec75abb2762e4d1bee3e37f5bc48f7b7b969350187c9390f",
+        "66824513bdc21c72671ce064a7b12637edb54581279adf17ddd35075f13f08f4"
+      ],
+      "pngSha256": [
+        "487a8a2710843833a54ab87a412b076bce9e6dff9aa2f8c099022cd768926b60",
+        "1b0bbbbe6fd80e714e96bef668e7c9ea44e25ec5579694caf3d61d734107652d"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          115.13,
+          16.5
+        ],
+        "R": [
+          115.9,
+          16.93
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.4e-05,
+          0.000103
+        ],
+        "R": [
+          5.4e-05,
+          0.000103
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 104281
+    },
+    "paso4": {
+      "camera": {
+        "eye": [
+          3.2547129840891764,
+          1.486,
+          37.010507996946735
+        ],
+        "target": [
+          3.974,
+          1.458,
+          36.139
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.25,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "461cca74fc4d67270ccfd0a1fde592cfbbb053ce38856c4f965bb83d34419117",
+        "75232121499388e43e6c87931b36c28d90b21ae1547b0b6df2f65a6b715ec93a"
+      ],
+      "pngSha256": [
+        "67d93a86720fddd3fe35a08506562b7bc2b4dc9248096835c2e084762858bdcb",
+        "a08ac53b0637c74859fa44017642847b40f7f93176fc29dbd11ae818300a229b"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          114.45,
+          14.46
+        ],
+        "R": [
+          114.7,
+          14.45
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          3.7e-05,
+          5.5e-05
+        ],
+        "R": [
+          3.7e-05,
+          5.5e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 99086
+    },
+    "paso5": {
+      "camera": {
+        "eye": [
+          3.2547129840891764,
+          1.486,
+          37.010507996946735
+        ],
+        "target": [
+          3.974,
+          1.458,
+          36.139
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "f4e3aa64fb07bdcd847716924c3865e677bf205db5fdfa332961bba82eb307e6",
+        "e20eaaf097c4845aa98d9f21d9fea59f811bb38e711de93b57b815e0967e907b"
+      ],
+      "pngSha256": [
+        "0305a3c0b77e5d23634ee57a3d9e1b158f93a18b9484f1489cd3f29352428db8",
+        "4be1e3a35b266ebbf88f062456e7069d605301269cedd4095245b93c056976fa"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          116.03,
+          18.59
+        ],
+        "R": [
+          116.03,
+          18.59
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          2.1e-05,
+          5.4e-05
+        ],
+        "R": [
+          2.1e-05,
+          5.4e-05
+        ]
+      },
+      "controlMaxRgb": 0,
+      "pixelsOver8": 100035
+    }
+  },
+  "referenceSha256": "2ef06eba9f7a4b55eada7812becafe64abf17aa2d3c9525bb4df6bacb7354ead",
+  "surfacesSha256": "7a9a4faf052fe481630101a069c5de916a6ee825e1cc67786768c54c9e9099f3",
+  "lensProjection": {
+    "0.20.48": {
+      "paso0": {
+        "L": {
+          "axial": 0,
+          "camera": 0
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso1": {
+        "L": {
+          "axial": 0,
+          "camera": 0
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso2": {
+        "L": {
+          "axial": 0,
+          "camera": 0
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso3": {
+        "L": {
+          "axial": 0,
+          "camera": 0
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso4": {
+        "L": {
+          "axial": 0,
+          "camera": 0
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso5": {
+        "L": {
+          "axial": 0,
+          "camera": 0
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      }
+    },
+    "0.20.49": {
+      "paso0": {
+        "L": {
+          "axial": 0,
+          "camera": 312
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso1": {
+        "L": {
+          "axial": 0,
+          "camera": 228
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso2": {
+        "L": {
+          "axial": 0,
+          "camera": 55
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso3": {
+        "L": {
+          "axial": 0,
+          "camera": 5
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso4": {
+        "L": {
+          "axial": 0,
+          "camera": 233
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      },
+      "paso5": {
+        "L": {
+          "axial": 0,
+          "camera": 733
+        },
+        "R": {
+          "axial": 0,
+          "camera": 0
+        }
+      }
+    }
+  },
+  "webpSha256": {
+    "abajo.webp": "5c1ebd4b9e6986dc4e116b117c395731b5b115caacc33feee303d9230ca73d80",
+    "bajo.webp": "9dabd37420d765593d7ac81f582bcb0c0f4542242ecc28557cb9ce3784f14081",
+    "cuclillas.webp": "f6e41a23235406f745a468e2ca611c23d9138e83e1a318979d6f1f15cd8053e4",
+    "movimiento.webp": "807b4f61c8e18114870fbbb2515484db7d58f90c7c9b631cfde9d24019512f2c",
+    "perfil.webp": "e99e15b5a3d45e019a91b5d8c6457a476391637e30bbd222615571373a54c15c"
+  }
+}

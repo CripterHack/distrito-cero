@@ -1,0 +1,27 @@
+{
+  "version": "0.20.49",
+  "htmlSha256": "c8394d3739dd7d80b5b1bc5b0984b825b4c7f6f9ef7e40b7fea7c3fd67247bfb",
+  "slotSha256": "5c4c27faf02f6bfa143dc553e421660339d83de900a398cf2b8276c9445f66e7",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "origin": "HTTP loopback",
+  "sameBytesAfterRestart": true,
+  "externalRequests": 0,
+  "nativeStorage": [
+    true,
+    true
+  ],
+  "renderMode": "WebGL boot, stopped frame loop, simulation at 60 Hz",
+  "identityAndEquipmentPreserved": true,
+  "saves": [
+    {
+      "story": 4,
+      "cash": 850,
+      "heat": 28
+    },
+    {
+      "story": 5,
+      "cash": 1750,
+      "heat": 63.79999999999937
+    }
+  ]
+}

@@ -1,3 +1,14 @@
+# Continuación · v0.20.49 · Contactos y cambios de estado
+
+- Para revisar el [retorno del cargador](../../qa/return-v02049/README.md), cancelar al 52 % y detenerse 17 pasos después del cambio a fusil. Mantener las pruebas de reselección y de alcance. El siguiente ensayo debe comparar las falanges con el cargador y el guardamanos del fusil durante el paso de un apoyo al otro.
+- Para [los prismáticos](../../specs/025-continuidad-equipo/prismaticos.md), cotejar ambos ojos a inclinación neutra y en cuclillas. Persiste una separación lateral con el ocular, además de la diferencia en profundidad al agacharse. En la [comprobación del objetivo](../../specs/025-continuidad-equipo/prismaticos-adicional.md), medir a la vez el espacio entre dedos y tubo y la proyección de las yemas por delante de la lente. Revisar el cierre de cada dedo y el anclaje longitudinal sin volver a plegar la muñeca.
+- La traza de la pistola se representa después de dibujar al personaje. El origen de simulación conserva las reglas de impacto. Al preparar nuevos planos de [obstrucción](../../qa/flash-v02049/README.md), medir las instancias después de sumar la altura del suelo. El brazo y la pistola siguen sin replegarse ante los dos paneles.
+- La [prueba de Vértice](../../specs/004-vertical-slice/continuidad.md) ya compara el autoguardado y la copia manual después de reiniciar Chromium. Extender la comprobación en navegador al tramo entre la terminal y el muelle. Registrar el tiempo al huir y la alerta al llegar al muelle. La trayectoria aún debe probarse con personas y sin instrucciones de ruta.
+
+[Especificación 025](../../specs/025-continuidad-equipo/README.md) · [Estado del encargo](../../specs/004-vertical-slice/spec.md)
+
+## Registro anterior
+
 # Continuación · v0.20.48 · Recarga de la pistola
 
 Reproducir primero la [postura del 52 %](../../specs/024-recarga-pistola/evidence.md) y mirar de perfil la mano izquierda. Una mano totalmente dentro del pantalón puede pasar inadvertida si solo se buscan triángulos que se corten. Mantener las pruebas de puntos encerrados.

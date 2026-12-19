@@ -46,7 +46,9 @@
    // The entire shoulder-to-muzzle path must be clear before a shot can emerge.
    const torso=[this.player.x,origin[1],this.player.z],barrelDirection=D.normalize(origin.map((v,i)=>v-torso[i])),barrelLength=Math.hypot(...origin.map((v,i)=>v-torso[i]));
    const obstruction=E.trace(this,torso,barrelDirection,barrelLength,{onlyBuildings:true})[0];
-   if(obstruction){this.impactWeapon(obstruction,w.damage||15);this.addWeaponEffect({kind:'trace',from:torso,to:obstruction.point,life:.13,total:.13,color:[.9,.72,.42]});this.reportWeapon(w);this.emit('sound','shot');return true;}
+   // Transient presentation metadata only. Keep the simulation's segment intact.
+   const pistolFX=w.id==='pistol'?{pistolShot:e.shotSerial,blocked:!!obstruction}:null;
+   if(obstruction){this.impactWeapon(obstruction,w.damage||15);this.addWeaponEffect({...pistolFX,kind:'trace',from:torso,to:obstruction.point,life:.13,total:.13,color:[.9,.72,.42]});this.reportWeapon(w);this.emit('sound','shot');return true;}
    if(w.kind==='rocket'||w.kind==='grenade'){
     const grenade=w.kind==='grenade';this.weaponProjectiles.push({id:++this.weaponId,kind:w.kind,position:origin.slice(),velocity:direction.map((v,i)=>v*w.speed+(grenade&&i===1?5.5:0)),life:grenade?2.4:6,radius:w.radius,damage:w.damage,gravity:grenade?10:0,bounces:0});
    }else{
@@ -55,7 +57,7 @@
      const d=D.normalize(direction.map((x,i)=>x+right[i]*u+up[i]*v));
      const hits=E.trace(this,origin,d,w.range,{radius:w.kind==='melee'?.23:0});let end=E.endpoint(origin,d,w.range),remaining=w.kind==='gauss'?3:1,falloff=1;
      for(const h of hits){end=h.point;if(h.type==='wall'||h.type==='ground'){this.impactWeapon(h,3);break;}this.impactWeapon(h,(w.damage||20)*(w.kind==='gauss'?.35+.65*charge:1)*falloff);falloff*=.7;if(--remaining<=0)break;}
-     if(w.kind!=='melee')this.addWeaponEffect({kind:w.kind==='gauss'?'gauss':'trace',from:origin.slice(),to:end,life:w.kind==='gauss'?.44:.13,total:w.kind==='gauss'?.44:.13,charge,color:w.kind==='gauss'?[.16,.75,1]:[.96,.72,.39]});
+     if(w.kind!=='melee')this.addWeaponEffect({...pistolFX,kind:w.kind==='gauss'?'gauss':'trace',from:origin.slice(),to:end,life:w.kind==='gauss'?.44:.13,total:w.kind==='gauss'?.44:.13,charge,color:w.kind==='gauss'?[.16,.75,1]:[.96,.72,.39]});
     }
    }
    this.reportWeapon(w);this.emit('sound',w.kind==='gauss'?'gauss':w.kind==='melee'?'swing':w.kind==='grenade'?'throw':w.kind==='rocket'?'launch':'shot');return true;
