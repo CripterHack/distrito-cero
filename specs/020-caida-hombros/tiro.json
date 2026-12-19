@@ -1,0 +1,139 @@
+{
+  "basis": "tests/player_jeans_geometry.cjs",
+  "source": "src/garment-fit.js",
+  "cut": "fitted",
+  "vertices": 1383,
+  "triangles": 2572,
+  "buildSteps": 201,
+  "phases": "reference idle / walk / run / crouch / seat, run phases 0..47 \u00d7 pi/24, sit0..sit9",
+  "tick": 1.25,
+  "neckDrop": 0.045,
+  "samplesPerMethod": 12663,
+  "test": "proper edge-triangle intersections of non-adjacent triangles, no shared vertex. Linear interpolation of rest build between endpoints under fixed skin and pose. No contact with jacket included.",
+  "comparison": {
+    "0.20.43": {
+      "dq": {
+        "phase38": {
+          "intersections": 15,
+          "affectedSamples": 15
+        },
+        "total": {
+          "intersections": 15,
+          "affectedSamples": 15
+        }
+      },
+      "linear": {
+        "seat": {
+          "intersections": 834,
+          "affectedSamples": 62
+        },
+        "phase11": {
+          "intersections": 23,
+          "affectedSamples": 14
+        },
+        "phase12": {
+          "intersections": 50,
+          "affectedSamples": 30
+        },
+        "phase13": {
+          "intersections": 82,
+          "affectedSamples": 48
+        },
+        "phase14": {
+          "intersections": 128,
+          "affectedSamples": 87
+        },
+        "phase15": {
+          "intersections": 85,
+          "affectedSamples": 49
+        },
+        "phase16": {
+          "intersections": 64,
+          "affectedSamples": 37
+        },
+        "phase17": {
+          "intersections": 36,
+          "affectedSamples": 21
+        },
+        "phase18": {
+          "intersections": 5,
+          "affectedSamples": 3
+        },
+        "total": {
+          "intersections": 1307,
+          "affectedSamples": 351
+        }
+      }
+    },
+    "0.20.44": {
+      "dq": {
+        "total": {
+          "intersections": 0,
+          "affectedSamples": 0
+        }
+      },
+      "linear": {
+        "seat": {
+          "intersections": 834,
+          "affectedSamples": 62
+        },
+        "phase11": {
+          "intersections": 23,
+          "affectedSamples": 14
+        },
+        "phase12": {
+          "intersections": 50,
+          "affectedSamples": 30
+        },
+        "phase13": {
+          "intersections": 82,
+          "affectedSamples": 48
+        },
+        "phase14": {
+          "intersections": 98,
+          "affectedSamples": 57
+        },
+        "phase15": {
+          "intersections": 85,
+          "affectedSamples": 49
+        },
+        "phase16": {
+          "intersections": 64,
+          "affectedSamples": 37
+        },
+        "phase17": {
+          "intersections": 36,
+          "affectedSamples": 21
+        },
+        "phase18": {
+          "intersections": 5,
+          "affectedSamples": 3
+        },
+        "total": {
+          "intersections": 1277,
+          "affectedSamples": 321
+        }
+      }
+    }
+  },
+  "changes": {
+    "vertices": 36,
+    "changedCorners": 216,
+    "joints": 0,
+    "maxWeightShift": 0.009434416890144348,
+    "maxmm": 1.3613771978611855,
+    "pose": {
+      "s": "phase14",
+      "build": 1,
+      "pt": [
+        0.002657129236030272,
+        0.8269000053405762,
+        0.035772190574985124
+      ]
+    }
+  },
+  "sourceSnapshots": {
+    "0.20.43": "4f81740d2720caeb954e048a9373ece6e8e59da6b15ea94fa125090552c42bf4",
+    "0.20.44": "25470115a805da11745ec2e7966c54d24ee156793fa712cf68e4aee104a63b3f"
+  }
+}

@@ -1,3 +1,9 @@
+# Hombros y cuello · v0.20.44
+
+Ejecutar las pruebas de [Caída de los hombros](../../specs/020-caida-hombros/README.md) y cotejar originales y resultados de la [Comparación en WebGL2](../../qa/shoulders-v02044/README.md). El control de WebGL2 lee el búfer de la camisa y la cazadora. Compara posiciones y normales de los hombros con la referencia CPU. Revisar los dos extremos de complexión, la luz lateral, el cuello de frente y la curva exterior al volante. Mantener por separado el resultado del juego y el de la mezcla lineal en editores.
+
+## Registro anterior
+
 # Giro y zancada · v0.20.43
 
 Ejecutar los barridos de [ropa en movimiento](../../specs/019-pliegues-en-movimiento/README.md) desde la raíz. El de la cazadora incluye ahora los cruces dentro de cada panel y las caras mixtas. Para comprobar el vaquero usar tanto `tests/check_player_hip.py` como `tests/check_player_jeans.py`. Contrastar los vértices del motor con `tests/player_shape_range.py` y mirar ambos tobillos durante la carrera en la [galería WebGL2](../../qa/steering-fit-v02043/README.md).

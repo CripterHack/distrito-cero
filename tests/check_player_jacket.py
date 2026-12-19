@@ -18,8 +18,8 @@ expected = list(range(-100, 101)) if sweep else [-100, -65, 0, 30, 70, 100]
 with subprocess.Popen(['node', geometry] + (['--sweep'] if sweep else []), stdout=subprocess.PIPE) as proc:
     data = json.loads(proc.stdout.readline())
     sleeves, torso, mixed = data['sleeves'], data['torso'], data['mixed']
-    assert (data['count'], len(sleeves), len(torso)) == (2797, 1576, 3514)
-    assert len(mixed) == 74
+    assert (data['count'], len(sleeves), len(torso)) == (2797, 1584, 3510)
+    assert len(mixed) == 70
     assert data['steering'] == [i/10 for i in range(-5, 6)]
     assert data['steps'] == expected and data['seats'] == [i/10 for i in range(11)]
     # No shared vertices between the two pure panels, so no adjacent pairs.

@@ -67,14 +67,14 @@ function pierces(p,q,[a,b,c]) {
   return v>0 && u+v<1 && t>0 && t<1;
 }
 const crosses = (a,b)=>a.some((p,i)=>pierces(p,a[(i+1)%3],b));
-function intersections(data,build,palette,seat) {
+function intersections(data,build,palette,seat,neck=0,drop=CharacterFit.drop()) {
   const faces = [], points = new Map();
   for (let i=0;i<data.length;i+=48) {
     const corners = [i,i+16,i+32];
     const face = corners.map(j=>{
       const id = key(data,j);
       if (!points.has(id)) {
-        const rest = CharacterFit.point(Appearance.shapePoint(data.subarray(j,j+3),54,build),CharacterFit.drop());
+        const rest = CharacterFit.point(Appearance.shapePoint(data.subarray(j,j+3),54,build,0,neck),drop);
         const p = ctx.DC.JacketFit.flex(rest,data.subarray(j+8,j+12),data.subarray(j+12,j+16),build,seat);
         points.set(id,palette ? DualQuaternion.transform(palette,p,data.subarray(j+8,j+12),data.subarray(j+12,j+16)) : p);
       }
@@ -99,8 +99,7 @@ function intersections(data,build,palette,seat) {
 }
 
 test('urban jacket keeps its panels and folds clear at the wheel and across builds and poses',()=>{
-  const jacket=fitted.slice();
-  ctx.DC.JacketFit.sleeves(jacket);
+  const jacket=ctx.DC.JacketFit.fit(original.slice());
   const actors = {bind:null,idle:poses.idle.actor,walk:poses.walk.actor,run:poses.run.actor,
                   crouch:poses.crouch.actor,seat:{seated:true,seatBlend:1}};
   for (const step of [4,6,7,8,9]) actors['sit'+step]={seated:true,seatBlend:step/10};
@@ -145,4 +144,116 @@ test('sleeve smoothing preserves the collar, cuffs, UVs and shared stitches',()=
     }
   }
   assert.ok(moved && reweighted);
+});
+
+const coat=fitted.slice();
+ctx.DC.JacketFit.sleeves(coat);
+// Reuse the original topology so the evaluated region cannot move out of the test.
+const zone=new Map(),links=new Map();
+for(let i=0;i<coat.length;i+=48){
+  const triangle=[i,i+16,i+32].map(j=>{
+    const id=key(coat,j);
+    if(!zone.has(id))zone.set(id,j);
+    return zone.get(id);
+  });
+  if(new Set(triangle).size<3)continue;
+  for(let j=0;j<3;j++){
+    const a=triangle[j],b=triangle[(j+1)%3];
+    if(Math.abs(coat[a])+Math.abs(coat[b])<=.304 || coat[a+1]+coat[b+1]<=2.80)continue;
+    const id=Math.min(a,b)+','+Math.max(a,b);
+    if(!links.has(id))links.set(id,[]);
+    links.get(id).push(triangle);
+  }
+}
+const shoulderEdges=Array.from(links.values()).filter(pair=>pair.length===2);
+const rounded=coat.slice();
+ctx.DC.JacketFit.shoulders(rounded);
+
+test('the urban sleeve tapers into the shoulder at both extremes of build',t=>{
+  for(const build of [-1,1]){
+    let outer=0;
+    for(const i of zone.values()){
+      const p=Array.from(rounded.subarray(i,i+3));
+      if(Math.abs(p[0])<=.24||p[1]<1.385||p[1]>1.49)continue;
+      const [x]=Appearance.shapePoint(p,54,build);
+      outer=Math.max(outer,Math.abs(x-p[0]));
+    }
+    t.diagnostic(`Build ${build}, maximum lateral displacement ${(outer*1000).toFixed(3)} mm`);
+    // Keep the outer cap within the 13 mm radial allowance of the upper sleeve.
+    assert.ok(outer>0 && outer<.013,'outer sleeve moves '+outer*1000+' mm');
+  }
+});
+
+test('the shoulder keeps a rounded profile at rest and at both steering locks',t=>{
+  assert.equal(shoulderEdges.length,416);
+  const actors=[{},...[-.5,0,.5].map(steerAngle=>{
+    const car={x:0,z:0,yaw:0,steerAngle};
+    return {...ctx.DC.carPoint(car,-.38,-.20),yaw:0,y:-.29,seated:true,seatBlend:1,handTargets:ctx.DC.VehicleCabin.hands(car)};
+  })];
+  for(const [i,actor] of actors.entries()){
+    const palette=DualQuaternion.pack(SkinRig.pose({...actor,neckDrop:CharacterFit.drop()},time).matrices);
+    for(const build of [-1,0,1]){
+      const point=i=>{
+        const p=Appearance.shapePoint(rounded.subarray(i,i+3),54,build);
+        return DualQuaternion.transform(palette,CharacterFit.point(p,CharacterFit.drop()),rounded.subarray(i+8,i+12),rounded.subarray(i+12,i+16));
+      };
+      const normal=triangle=>{
+        const [a,b,c]=triangle.map(point);
+        return cross(sub(b,a),sub(c,a));
+      };
+      const sharp=shoulderEdges.filter(pair=>{
+        const [a,b]=pair.map(normal);
+        return dot(a,b)<.5*Math.hypot(...a)*Math.hypot(...b);
+      });
+      t.diagnostic(`${['rest','left','centre','right'][i]}, build ${build}, ${sharp.length}/${shoulderEdges.length} edges above 60 degrees`);
+      // At least 96% of the upper shoulder edges should turn by at most 60°.
+      assert.ok(sharp.length<=.04*shoulderEdges.length,sharp.length+' sharp edges, build '+build);
+    }
+  }
+});
+
+test('the jacket collar stays open when turning the head in either direction',()=>{
+  const {lookYaw,lookPitch,lookRoll}=poses.neck.actor;
+  // The lining catches at a wider turn with the long neck, on the
+  // opposite side from the narrow front seam in the standard pose.
+  for(const [yaw,neck,length] of [[lookYaw,0,0],[.8,1,1],[.8,-1,1]]){
+    const neckDrop=CharacterFit.drop(length);
+    for(const direction of [1,-1]){
+      const actor={lookYaw:direction*yaw,lookPitch,lookRoll:direction*lookRoll,neckDrop};
+      const palette=DualQuaternion.pack(SkinRig.pose(actor,time).matrices);
+      for(const build of [0,-1,1]){
+        const count=intersections(rounded,build,palette,0,neck,neckDrop);
+        assert.equal(count,0,'crossings at build '+build+', neck '+neck+' and yaw '+actor.lookYaw);
+      }
+    }
+  }
+});
+
+test('shoulder shaping preserves the fastenings, sleeve ends and UV splits',()=>{
+  SkinRig.validate(rounded);
+  const shared=new Map(),seen=new Map();
+  const shirt=decode('shirt');
+  ctx.DC.JacketFit.frontSeam(shirt);
+  for(let i=0;i<shirt.length;i+=16)shared.set(key(shirt,i),i);
+  let top=0;
+  for(let i=0;i<rounded.length;i+=16){
+    top=Math.max(top,rounded[i+1]);
+    if(shared.has(key(original,i))){
+      const j=shared.get(key(original,i));
+      assert.deepEqual(rounded.subarray(i,i+8),coat.subarray(i,i+8));
+      assert.deepEqual(rounded.subarray(i+8,i+16),shirt.subarray(j+8,j+16));
+    }else if(coat[i+1]<=1.35){
+      assert.deepEqual(rounded.subarray(i,i+16),coat.subarray(i,i+16));
+    }
+    assert.deepEqual(rounded.subarray(i+6,i+8),coat.subarray(i+6,i+8));
+    assert.ok(Math.abs(Math.hypot(...rounded.subarray(i+3,i+6))-1)<.0001);
+    assert.ok(Math.hypot(...sub(rounded.subarray(i,i+3),coat.subarray(i,i+3)))<.016);
+    const id=key(coat,i),j=seen.get(id);
+    if(j===undefined)seen.set(id,i);
+    else{
+      assert.equal(key(rounded,i),key(rounded,j));
+      assert.deepEqual(rounded.subarray(i+8,i+16),rounded.subarray(j+8,j+16));
+    }
+  }
+  assert.ok(top>1.55 && top<1.56);
 });

@@ -45,7 +45,9 @@
     target=Math.min(total,(top-Math.atan((y-hip)/.095))/span);
     const fade=1-smooth(.985,1.013,y);
     front=fade*smooth(.77,.85,y)*smooth(.01,.065,z);
-    seam=.85*fade*smooth(.79,.86,y)*smooth(.005,.04,z);
+    // Stretch the front blend by 2 mm. A short transition pulls one side
+    // of the inseam through the other when the thighs swing apart.
+    seam=.85*fade*smooth(.79,.86,y)*smooth(.005,.042,z);
     radius=.05;
    }
    let thighs=total+front*(target-total);

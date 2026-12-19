@@ -52,10 +52,13 @@
  // Volume morphs leave wrists, finger bones and the soles untouched. Skeleton/IK lengths do not change.
  function shapePoint(point,mat,build=0,face=0,neck=0){
   let [x,y,z]=point;const smooth=(a,b,v)=>{let t=D.clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+  // Carry the urban sleeve axis up to the cap. Switching to the torso
+  // centre too early produced a second shoulder at maximum build.
+  const jacket=mat===54;
   if(mat===54||mat===55)mat=31;
   if(mat===56)mat=32;
   if(mat===31||mat===32||mat===3){
-   const body=smooth(.91,.98,y)*(1-smooth(1.40,1.49,y)),leg=(1-smooth(.79,.91,y))*smooth(.10,.24,y),arm=smooth(.17,.235,Math.abs(x))*smooth(.92,1.01,y)*(1-smooth(1.40,1.45,y));
+   const body=smooth(.91,.98,y)*(1-smooth(1.40,1.49,y)),leg=(1-smooth(.79,.91,y))*smooth(.10,.24,y),arm=smooth(.17,.235,Math.abs(x))*smooth(.92,1.01,y)*(1-(jacket?smooth(1.442,1.505,y):smooth(1.40,1.45,y)));
    const center=(arm*(.2637-(y-.885)*.072)+leg*.108*smooth(0,.04,Math.abs(x)))*Math.sign(x);
    const scale=1+build*(body*.14*(1-arm)+arm*.13+leg*.13);x=center+(x-center)*scale;z*=1+build*(body*.18+leg*.13);z+=build*.006*body*Math.exp(-Math.pow((y-1.10)/.12,2));
   }

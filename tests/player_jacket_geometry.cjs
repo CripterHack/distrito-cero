@@ -12,8 +12,7 @@ for (const name of ['core','character-fit','character-motion','skin-rig','dual-q
 }
 const {PlayerOutfitData,SkinRig,DualQuaternion,Appearance,CharacterFit,JacketFit} = ctx.DC;
 const data = PlayerOutfitData.decode(PlayerOutfitData.parts.find(p=>p.name==='jacket'));
-JacketFit.apply(data);
-JacketFit.sleeves(data);
+JacketFit.fit(data);
 
 // Weld UV splits only when the four influences agree. Keep mixed armhole
 // triangles as well as the two pure panels in jacket-fit.test.cjs.

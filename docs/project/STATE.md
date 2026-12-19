@@ -1,3 +1,13 @@
+# v0.20.44 · Hombros y cuello de la cazadora
+
+El corte urbano de Nómada reparte el movimiento de la manga entre el pecho, la clavícula y el brazo. Se ha rebajado el borde alto del cuello y se ha igualado la costura delantera con la camisa. En Aurora se ha corregido un cruce dentro del tiro del pantalón durante la carrera. Continúan disponibles todos los controles de personalización. El residente del Mercado conserva sus dos niveles de detalle.
+
+[DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto. Apuntar y recargar aún producen pliegues que se atraviesan. Quedan pruebas de movimiento en equipo físico y comparaciones del reparto.
+
+[Caída de los hombros](../../specs/020-caida-hombros/README.md) · [Comparación en WebGL2](../../qa/shoulders-v02044/README.md)
+
+## Registro anterior
+
 # v0.20.43 · Ropa al conducir y correr
 
 En Nómada se ha ampliado la comprobación del volante a las caras mixtas de la sisa y los pliegues de la propia manga. El panel derecho del vaquero fallaba también en el juego con algunas complexiones intermedias. En Aurora la rodilla flexiona en una franja más amplia y el forro acompaña al tobillo. Se mantienen los controles de aspecto, las partidas y los dos niveles del residente importado. [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto.
