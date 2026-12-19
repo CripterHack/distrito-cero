@@ -433,6 +433,7 @@
  uniform sampler2D uPlayerCoatColor;uniform sampler2D uPlayerCoatNormal;uniform sampler2D uPlayerCoatOrm;
  uniform vec2 uMarketPedBodyUV;uniform vec2 uMarketEyeOrigins[3];uniform vec4 uMarketGazeMap[2];uniform vec4 uMarketBlinkMap;uniform float uMarketLidSkinOffset;uniform vec2 uMarketEyeSurface;uniform sampler2D uMarketPedAtlas;uniform sampler2D uMercadoAtlas;uniform int uMercadoLoaded;
  uniform sampler2D uSkinAlbedo;uniform sampler2D uSkinNormal;uniform sampler2D uSkinRoughness;
+ uniform sampler2D uHandPigment;uniform bool uUseHandPigment;
  uniform float uStudio;uniform float uDaylight;uniform vec3 uEye;uniform vec3 uSun;uniform vec4 uLights[12];uniform vec3 uHeadPos;uniform vec3 uHeadDir;
  uniform sampler2D uShadow;uniform sampler2D uReflection;uniform sampler2D uSigns;uniform float uTime;uniform float uRain;uniform float uShadowTexel;uniform int uPass;uniform int uShadows;uniform int uLightCount;
  out vec4 frag;
@@ -822,6 +823,12 @@
   // Material-specific microstructure. Frequencies fade out with distance to avoid shimmer.
   float detailFade=1.-smoothstep(4.,16.,length(uEye-vWorld));
   if(detailMaterial(30)){
+   if(uUseHandPigment){
+    // Native HM08 UV, bottom-left origin. The forearm is a separate chart.
+    vec2 chart=(2048.*vUV-vec2(1158.,12.))/vec2(416.,400.);
+    float gain=(texture(uHandPigment,chart).r*255.-128.)/256.;
+    if(vUV.y<.20)base*=1.+gain;
+   }
    float sx=sign(vSurface.x),back=smoothstep(-.004,.012,sx*(vSurface.x-sx*.2637));
    float palm=(1.-back)*(1.-smoothstep(.01,.08,abs(vSurface.y-.84)));
    float pores=noise(vSurface.yz*560.),fine=noise(vSurface.yz*1300.);
@@ -1324,7 +1331,16 @@
      if(m.skinned&&!m.crowd&&m.palette)gl.uniformMatrix4fv(this.uniform(program,'uBones[0]'),false,m.palette);
      const o=this.renderOrigin||[0,0];gl.uniform3fv(this.uniform(program,'uChunkOffset'),batch.dynamic?[0,0,0]:[(batch.baseX||0)-o[0],0,(batch.baseZ||0)-o[1]]);
      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);for(let i=3;i<=6;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,64,(i-3)*16);gl.vertexAttribDivisor(i,1);}
-     gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,count);
+     // Only the high-detail skin batch has HM08 hand UVs. The two reduced
+     // meshes share material 30 but retain the earlier procedural geometry.
+     const hands=this.handDetailTexture&&m===this.meshes.hero_skin&&program===this.sceneProgram;
+     if(hands){
+      gl.activeTexture(gl.TEXTURE9);gl.bindTexture(gl.TEXTURE_2D,this.handDetailTexture);
+      gl.uniform1i(this.uniform(program,'uHandPigment'),9);
+      gl.uniform1i(this.uniform(program,'uUseHandPigment'),1);
+     }
+     try{gl.drawArraysInstanced(gl.TRIANGLES,0,m.count,count);}
+     finally{if(hands)gl.uniform1i(this.uniform(program,'uUseHandPigment'),0);}
     }
    };
     const meshes=Object.values(this.meshes),shadow=original===this.shadowProgram;

@@ -1,8 +1,8 @@
 /* Independent contact checks use real weighted skin triangles, not just IK pivots. */
 'use strict';
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-for(const n of ['core','world','frontier-world','police','simulation','dynamics','interactions','frontier-simulation','occupancy','appearance','character-fit','weapon-handling','equipment','equipment-simulation','character-motion','skin-rig','dual-quaternion','hero-asset'])vm.runInThisContext(fs.readFileSync('src/'+n+'.js','utf8'));
-const D=DC,part=D.HeroAsset.parts.find(p=>p.name==='skin'),data=Buffer.from(part.data,'base64');
+for(const n of ['core','world','frontier-world','police','simulation','dynamics','interactions','frontier-simulation','occupancy','appearance','character-fit','weapon-handling','equipment','equipment-simulation','character-motion','skin-rig','dual-quaternion','player-hands'])vm.runInThisContext(fs.readFileSync('src/'+n+'.js','utf8'));
+const D=DC,part=D.PlayerHands.skin,data=Buffer.from(part.data,'base64');
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),distance=(a,b)=>Math.hypot(...sub(a,b));
 function vertex(i){const j=i*24;return{p:[0,2,4].map(k=>data.readInt16LE(j+k)/1e4),j:[16,17,18,19].map(k=>data[j+k]),w:[20,21,22,23].map(k=>data[j+k]/255)};}
 function sample(k){const side=k==='R'?1:-1,o=[side*.20,.836,0],dir=[side,0,0];let hit=null;for(let i=0;i<part.vertices;i+=3){const tri=[vertex(i),vertex(i+1),vertex(i+2)];if(tri.some(v=>v.p[0]*side<.23))continue;const e1=sub(tri[1].p,tri[0].p),e2=sub(tri[2].p,tri[0].p),h=D.cross(dir,e2),det=D.dot(e1,h);if(Math.abs(det)<1e-9)continue;const v0=sub(o,tri[0].p),u=D.dot(v0,h)/det,q=D.cross(v0,e1),v=D.dot(dir,q)/det,t=D.dot(e2,q)/det;if(u<0||v<0||u+v>1||t<0)continue;if(!hit||t<hit.t)hit={tri,bary:[1-u-v,u,v],t};}a.ok(hit,'intersects '+k+' palm');return hit;}

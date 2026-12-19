@@ -1,3 +1,11 @@
+# Manos y muñecas · v0.20.47
+
+Volver a generar la mano desde el recorte, revisar geometría y articulación con los dos cargadores y verificar las dos exportaciones. Para distinguir una deformación de un cambio de gesto, comparar las matrices de los dedos y del resto del cuerpo por separado. Los resultados de v0.20.46 que medían los vértices de la antigua muñeca quedan como referencia histórica.
+
+[Manos y muñecas](../../specs/023-manos-anatomicas/README.md) · [Pruebas](../../specs/023-manos-anatomicas/evidence.md) · [Comparación en el juego](../../qa/hands-v02047/README.md)
+
+## Registro anterior
+
 # Cuello y puños · v0.20.46
 
 Ejecutar la [serie de poses y pruebas de geometría](../../specs/022-cuello-y-punos/evidence.md) con el HTML compilado. Revisar el borde posterior izquierdo al 2 % de la recarga y la base del pulgar junto a la boca de la manga. Distinguir los cruces entre caras de una misma prenda, los de la piel con el puño y el contacto con el equipo. Los resultados de la recarga no se extienden a la selección de otra arma. [Comparación en el motor](../../qa/collar-v02046/README.md).

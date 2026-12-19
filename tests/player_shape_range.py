@@ -1,7 +1,8 @@
 """Exercise the character sliders on the live player VAOs in a private WebGL2 page.
 
 The neutral bone palette isolates bind-space fitting. The measurements describe
-the sampled shapes. Separate posed draws check the actual trouser weights and jacket fold.
+the sampled shapes. Check the hand uploads against the contact-test source,
+then use posed draws to verify the trouser weights and jacket fold.
 """
 import argparse
 import hashlib
@@ -40,6 +41,10 @@ PROBE = r"""async matrix => {
    yaw:matrix.cameras['three-quarter'],light:'neutral',daylight:matrix.lights.neutral});
   check(result.storageUntouched&&result.liveSimulationUntouched,'Fixture side effect');
   check(r.dynamic.playerOutfit_jacket?.[15]===200,'Missing player jacket '+pose);
+  for(const name of ['skin','nails']){
+   const {key,material}=body(name), instance=r.dynamic[key];
+   check(instance?.[15]===200&&instance[7]===material,'Missing player '+name+' '+pose);
+  }
   if(phase)check(result.equipment?.phase===phase,'Wrong equipment phase '+pose);
   posed.push({pose,look,matrices:r.heroPalette.slice()});
  }
@@ -309,6 +314,27 @@ PROBE = r"""async matrix => {
   }else D.GarmentFit.hem(expected,name);
   check(expected.length===actual.length&&actual.every((x,i)=>x===expected[i]),'Incorrect VBO '+key);
  }
+ // The contact tests use the new LOD0 shell. Verify that the active player
+ // arrays bind that exact stream, including normals, UVs, joints and weights.
+ report.handVbos=[];
+ for(const name of ['skin','nails']){
+  const part=body(name), mesh=r.meshes[part.key], asset=D.PlayerHands[name];
+  check(part.material===asset.material&&part.vertices===asset.vertices&&mesh.count===asset.vertices,
+   'Incorrect player hand metadata '+name);
+  g.bindVertexArray(mesh.vao);
+  for(const loc of [0,1,2,7,8]){
+   check(g.getVertexAttrib(loc,g.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)===mesh.vbo,'Wrong hand buffer '+name);
+  }
+  const actual=source(mesh), expected=D.Realism.decode(asset);
+  check(g.getBufferParameter(g.ARRAY_BUFFER,g.BUFFER_SIZE)===expected.byteLength,'Wrong hand buffer size '+name);
+  let matchedCorners=0;
+  for(let i=0;i<actual.length;i+=16){
+   let k=0;
+   while(k<16&&actual[i+k]===expected[i+k])k++;
+   if(k===16)matchedCorners++;
+  }
+  report.handVbos.push({name,corners:mesh.count,matchedCorners});
+ }
  // Keep the measured cloth relief from the identity palette when comparing
  // the skinned legs. ShapePoint alone omits the transferred folds.
  const legRest=new Map([-1,0,1].map(build=>[build,draw(body('pants'),{...neutral,build})]));
@@ -394,6 +420,9 @@ def run(html):
 
 def verify(r):
     assert r['faceDraws'] == 5**4 + 16 + 201 + 201 and r['rigidDraws'] == 4 * 5**2
+    assert [p['name'] for p in r['handVbos']] == ['skin', 'nails']
+    for part in r['handVbos']:
+        assert part['matchedCorners'] == part['corners'] > 0, part
     # A 5 μm tolerance is 1/20 of the asset's 0.1 mm position increment.
     assert r['maxBendErrorMm'] < .005, r['maxBendErrorMm']
     # Agreement with a no-op CPU reference alone would hide a disabled correction.

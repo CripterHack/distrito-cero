@@ -1,0 +1,2589 @@
+{
+  "htmlSha256": "dd1663c913a7e70c0a33aaec20d5474adb0d5b1a2f8c9d9675dd838cdd67b49c",
+  "environment": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      230,
+      220
+    ],
+    "drawingBuffer": [
+      320,
+      264
+    ],
+    "quality": "high",
+    "browser": "156.0.8078.79"
+  },
+  "vertices": 2797,
+  "triangles": 5164,
+  "cuffVertices": 141,
+  "sharedVertices": 322,
+  "hands": {
+    "left": {
+      "samples": 413,
+      "exteriorPairs": 0,
+      "affected": {},
+      "liningRange": [
+        115,
+        130
+      ]
+    },
+    "right": {
+      "samples": 413,
+      "exteriorPairs": 0,
+      "affected": {},
+      "liningRange": [
+        118,
+        138
+      ]
+    }
+  },
+  "benchmark": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "a46f91896a37c6d994f9e75128700a06efd26ff777e5e0344d9346601ce931fd",
+    "samples": {
+      "neutral_idle": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_walk": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_run": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_brake": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_turn": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_crouch": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_air": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_seated": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_aim": {
+        "pairs": 0,
+        "maxShiftMm": 40.95534401480846,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_reload": {
+        "pairs": 0,
+        "maxShiftMm": 40.98018137254488,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_entry": {
+        "pairs": 0,
+        "maxShiftMm": 0.10350020750618555,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "neutral_neck": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_idle": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_walk": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_run": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_brake": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_turn": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_crouch": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_air": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_seated": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_aim": {
+        "pairs": 0,
+        "maxShiftMm": 36.31375161791032,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_reload": {
+        "pairs": 0,
+        "maxShiftMm": 36.98379741161379,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_entry": {
+        "pairs": 0,
+        "maxShiftMm": 0.09085508693967964,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "light_neck": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_idle": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_walk": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_run": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_brake": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_turn": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_crouch": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_air": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_seated": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_aim": {
+        "pairs": 0,
+        "maxShiftMm": 51.36289926225439,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_reload": {
+        "pairs": 0,
+        "maxShiftMm": 51.68648716169537,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_entry": {
+        "pairs": 0,
+        "maxShiftMm": 0.13826435849471838,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "robust_neck": {
+        "pairs": 0,
+        "maxShiftMm": 0.7863288923264456,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_idle": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_walk": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_run": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_brake": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_turn": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_crouch": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_air": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_seated": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_aim": {
+        "pairs": 0,
+        "maxShiftMm": 57.65552754601081,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_reload": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_entry": {
+        "pairs": 0,
+        "maxShiftMm": 0.16088200847738218,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extreme_neck": {
+        "pairs": 0,
+        "maxShiftMm": 6.7742249426259455,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "turns": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "29defaf5729809175be7bfac0d1c9b63767518c0e029a419faf8488e47a9de1b",
+    "samples": {
+      "t_-1_-1_-1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_-1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_-1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_-1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_-1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_-1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_-1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_-1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_-1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_0_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 6.7742249426259455,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 12.000000063754138,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 6.7742249426259455,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 12.000000063754138,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 6.7742249426259455,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_-1_1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 12.000000063754138,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_-1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_0_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 2.5962181347968896,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 10.380755111601792,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 2.5962181347968896,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 10.380755111601792,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 2.5962181347968896,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_0_1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 10.380755111601792,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_-1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_0_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 1.4018166005638701,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 1.4018166005638701,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_-1_1_1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 1.4018166005638701,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_-1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_0_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 6.7742249426259455,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 12.000000063754138,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 6.7742249426259455,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 12.000000063754138,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 6.7742249426259455,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_-1_1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 12.000000063754138,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_-1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_0_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 2.5962181347968896,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 10.380755111601795,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 2.5962181347968896,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 10.380755111601795,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 2.5962181347968896,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_0_1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 10.380755111601795,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_-1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_0_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_-1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_-1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_-1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 1.4018166005638701,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_0_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_0_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_0_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 1.4018166005638701,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_1_0.4": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_1_0.62": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "t_1_1_1_1_0.8": {
+        "pairs": 0,
+        "maxShiftMm": 1.4018166005638701,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "extra": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "28f5df0985f73ed3dfa2b151756b6f30cddc500339f7a32c4f2049d06214547d",
+    "samples": {
+      "extra_extreme_reload12": {
+        "pairs": 0,
+        "maxShiftMm": 57.3381327582645,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_extreme_reload25": {
+        "pairs": 0,
+        "maxShiftMm": 57.19546290973864,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_extreme_reload32": {
+        "pairs": 0,
+        "maxShiftMm": 57.19372712263635,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_extreme_reload52": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_extreme_reload72": {
+        "pairs": 0,
+        "maxShiftMm": 57.19433373364969,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_extreme_reload75": {
+        "pairs": 0,
+        "maxShiftMm": 57.19546290973864,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_extreme_reload92": {
+        "pairs": 0,
+        "maxShiftMm": 57.59400725004466,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_reload12": {
+        "pairs": 0,
+        "maxShiftMm": 40.836874402528565,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_reload25": {
+        "pairs": 0,
+        "maxShiftMm": 40.97712985920209,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_reload32": {
+        "pairs": 0,
+        "maxShiftMm": 40.98018137254488,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_reload52": {
+        "pairs": 0,
+        "maxShiftMm": 40.98018137254488,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_reload72": {
+        "pairs": 0,
+        "maxShiftMm": 40.979110266371116,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_reload75": {
+        "pairs": 0,
+        "maxShiftMm": 40.97712985920209,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_reload92": {
+        "pairs": 0,
+        "maxShiftMm": 40.76703071899696,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_minus100_aim": {
+        "pairs": 0,
+        "maxShiftMm": 35.80556886737114,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_plus35_aim": {
+        "pairs": 0,
+        "maxShiftMm": 45.49501679183331,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_turn_n085": {
+        "pairs": 0,
+        "maxShiftMm": 11.658430602509274,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_extreme_turn_n085": {
+        "pairs": 0,
+        "maxShiftMm": 12.000000651753089,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_neutral_turn_p085": {
+        "pairs": 0,
+        "maxShiftMm": 11.658430602509299,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "extra_extreme_turn_p085": {
+        "pairs": 0,
+        "maxShiftMm": 12.000000651753089,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "builds": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "07e3e936e2334d53bfffb0c98af843bc955078293d9d245dd42d72154724ecef",
+    "samples": {
+      "build-100_aim": {
+        "pairs": 0,
+        "maxShiftMm": 35.80556886737114,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-100_reload": {
+        "pairs": 0,
+        "maxShiftMm": 36.47846110852407,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-90_aim": {
+        "pairs": 0,
+        "maxShiftMm": 35.84241013649538,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-90_reload": {
+        "pairs": 0,
+        "maxShiftMm": 36.503815157900114,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-80_aim": {
+        "pairs": 0,
+        "maxShiftMm": 35.970942564033315,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-80_reload": {
+        "pairs": 0,
+        "maxShiftMm": 36.62134233275695,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-70_aim": {
+        "pairs": 0,
+        "maxShiftMm": 36.19161677603898,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-70_reload": {
+        "pairs": 0,
+        "maxShiftMm": 36.83144726872448,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-60_aim": {
+        "pairs": 0,
+        "maxShiftMm": 36.5051761866048,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-60_reload": {
+        "pairs": 0,
+        "maxShiftMm": 37.1348191582711,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-50_aim": {
+        "pairs": 0,
+        "maxShiftMm": 36.91263246533144,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-50_reload": {
+        "pairs": 0,
+        "maxShiftMm": 37.532407220447126,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-40_aim": {
+        "pairs": 0,
+        "maxShiftMm": 37.41624739588431,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-40_reload": {
+        "pairs": 0,
+        "maxShiftMm": 38.02538398476218,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-30_aim": {
+        "pairs": 0,
+        "maxShiftMm": 38.13640714445847,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-30_reload": {
+        "pairs": 0,
+        "maxShiftMm": 38.61510956110914,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-20_aim": {
+        "pairs": 0,
+        "maxShiftMm": 38.96624679099274,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-20_reload": {
+        "pairs": 0,
+        "maxShiftMm": 39.3030827720035,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-10_aim": {
+        "pairs": 0,
+        "maxShiftMm": 39.90586113455211,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build-10_reload": {
+        "pairs": 0,
+        "maxShiftMm": 40.090892893104005,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build0_aim": {
+        "pairs": 0,
+        "maxShiftMm": 40.95534401480846,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build0_reload": {
+        "pairs": 0,
+        "maxShiftMm": 40.98018137254488,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build10_aim": {
+        "pairs": 0,
+        "maxShiftMm": 42.11478462453563,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build10_reload": {
+        "pairs": 0,
+        "maxShiftMm": 41.972588805160036,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build20_aim": {
+        "pairs": 0,
+        "maxShiftMm": 43.38427316035417,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build20_reload": {
+        "pairs": 0,
+        "maxShiftMm": 43.06972181608528,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build30_aim": {
+        "pairs": 0,
+        "maxShiftMm": 44.76388858408114,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build30_reload": {
+        "pairs": 0,
+        "maxShiftMm": 44.27311859688469,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build40_aim": {
+        "pairs": 0,
+        "maxShiftMm": 46.25370454909391,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build40_reload": {
+        "pairs": 0,
+        "maxShiftMm": 45.72761409884685,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build50_aim": {
+        "pairs": 0,
+        "maxShiftMm": 47.85378549352686,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build50_reload": {
+        "pairs": 0,
+        "maxShiftMm": 47.33925942813014,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build60_aim": {
+        "pairs": 0,
+        "maxShiftMm": 49.564189699002604,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build60_reload": {
+        "pairs": 0,
+        "maxShiftMm": 49.0612253584048,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build70_aim": {
+        "pairs": 0,
+        "maxShiftMm": 51.38496282326383,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build70_reload": {
+        "pairs": 0,
+        "maxShiftMm": 51.68648822148684,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build80_aim": {
+        "pairs": 0,
+        "maxShiftMm": 53.316147872995174,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build80_reload": {
+        "pairs": 0,
+        "maxShiftMm": 54.74083603896355,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build90_aim": {
+        "pairs": 0,
+        "maxShiftMm": 55.357775395747204,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build90_reload": {
+        "pairs": 0,
+        "maxShiftMm": 57.64603274308765,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build100_aim": {
+        "pairs": 0,
+        "maxShiftMm": 57.50987472952418,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "build100_reload": {
+        "pairs": 0,
+        "maxShiftMm": 60.14150063108487,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "mixed": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "85e1610dbb23f6b216d665f5cdafd21f0dd2e3618e42cb90b8cba03247cc5617",
+    "samples": {
+      "mixed_neck-100_reload": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "mixed_neck-50_reload": {
+        "pairs": 0,
+        "maxShiftMm": 60.141501557545915,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "mixed_neck0_reload": {
+        "pairs": 0,
+        "maxShiftMm": 60.14150063108487,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "mixed_neck50_reload": {
+        "pairs": 0,
+        "maxShiftMm": 60.14149931323936,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "mixed_neck100_reload": {
+        "pairs": 0,
+        "maxShiftMm": 60.14150123912963,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "mixed_build99_aim": {
+        "pairs": 0,
+        "maxShiftMm": 57.315651027781136,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "mixed_build99_reload": {
+        "pairs": 0,
+        "maxShiftMm": 59.91773942985229,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "mixed_build100_aim": {
+        "pairs": 0,
+        "maxShiftMm": 57.53585315613316,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "mixed_build100_reload": {
+        "pairs": 0,
+        "maxShiftMm": 60.141499677612146,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "nomada": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "7d9997aee80e096cd43e8181b5d7c2142761fa003f67e473d0b5aff40f44255f",
+    "samples": {
+      "nomada_reload02.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.44572210441522,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload04.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.49851006373987,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload07.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.56487694385674,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload09.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.674215474704525,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload12.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.80466457563864,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload14.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.910470056796896,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload17.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.934826088127686,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload19.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.9378101243196,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload22.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94059985449403,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload24.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94304114456283,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload27.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.9449800427891,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload29.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.946258372586286,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload32.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload34.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload37.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload39.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload42.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload44.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload47.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload49.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload52.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload54.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload57.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload59.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload62.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload64.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload67.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.94671786695607,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload69.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94654882823487,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload72.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.945579371890915,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload74.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.94388658527441,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload77.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.9416246705379,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload79.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.93895706386548,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload82.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.93603087279999,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload84.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.88856792029816,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload87.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.78344233711946,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload89.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.6676310790116,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload92.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.570245947882235,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload94.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.49829526983669,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload97.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.44957862563562,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "nomada_reload99.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.462409249315,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "maximum": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "309459c83a018ab649d16e5846bd761f1345a4e7ac7a2df40bfebd81e7d243df",
+    "samples": {
+      "maximum_reload02.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.3614165820804,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload04.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.308269531283855,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload07.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.38861457281012,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload09.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.479646639295424,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload12.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.3381327582645,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload14.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.22478137145909,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload17.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.20007548166997,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload19.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.198484486934596,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload22.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.19699781162413,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload24.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.19569082373743,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload27.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.194655581341756,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload29.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.19397183373629,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload32.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.19372712263635,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload34.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.19372712263635,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload37.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.19372712263635,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload39.5": {
+        "pairs": 0,
+        "maxShiftMm": 58.75095416003859,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload42.0": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload44.5": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload47.0": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload49.5": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload52.0": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload54.5": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload57.0": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload59.5": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload62.0": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload64.5": {
+        "pairs": 0,
+        "maxShiftMm": 60.141498279291184,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload67.0": {
+        "pairs": 0,
+        "maxShiftMm": 59.787939910438965,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload69.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.19381697535482,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload72.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.19433373364969,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload74.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.19523982338525,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload77.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.19644777320801,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload79.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.197871819855415,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload82.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.1994321464609,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload84.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.24918868918726,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload87.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.36193975079704,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload89.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.48751029544795,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload92.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.59400725004466,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload94.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.67254722833063,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload97.0": {
+        "pairs": 0,
+        "maxShiftMm": 57.70581218755754,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "maximum_reload99.5": {
+        "pairs": 0,
+        "maxShiftMm": 57.38466677334454,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "squat": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "ddab83bcfa778a71f1174448e395839fe033338a51b354da129bae3ffd853565",
+    "samples": {
+      "squat_reload02.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.535715492805274,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload04.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.56476110668091,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload07.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.450724295789485,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload09.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.46010210915965,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload12.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.50476187432108,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload14.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.57418081076837,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload17.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.593498804856935,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload19.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.5978863926594,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload22.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.60130048155533,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload24.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.60428775656149,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload27.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.606658565770616,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload29.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.60821826790351,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload32.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload34.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload37.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload39.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload42.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload44.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload47.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload49.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload52.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload54.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload57.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload59.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload62.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload64.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload67.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.608783660658865,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload69.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.60857665410283,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload72.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.60738893171553,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload74.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.60531576708082,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload77.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.602555268379824,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload79.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.599290366842396,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload82.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.595489440198875,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload84.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.561541764803735,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload87.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.49247444082086,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload89.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.46247587944343,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload92.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.505019240406185,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload94.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.526713937669825,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload97.0": {
+        "pairs": 0,
+        "maxShiftMm": 38.53787541875666,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "squat_reload99.5": {
+        "pairs": 0,
+        "maxShiftMm": 38.51907473669515,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "wheel": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "22b335c15eeadc84bc8009890c463caa18812fa6c20f6934b737983664622735",
+    "samples": {
+      "wheel_-1_-0.5": {
+        "pairs": 0,
+        "maxShiftMm": 12.825940727816834,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "wheel_-1_0": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "wheel_-1_0.5": {
+        "pairs": 0,
+        "maxShiftMm": 12.825940727816834,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "wheel_0_-0.5": {
+        "pairs": 0,
+        "maxShiftMm": 14.899400902659286,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "wheel_0_0": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "wheel_0_0.5": {
+        "pairs": 0,
+        "maxShiftMm": 14.899400902659286,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "wheel_1_-0.5": {
+        "pairs": 0,
+        "maxShiftMm": 21.53745847615619,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "wheel_1_0": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "wheel_1_0.5": {
+        "pairs": 0,
+        "maxShiftMm": 21.53745847615619,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  },
+  "bind": {
+    "pairs": 0,
+    "affected": 0,
+    "palettesSha256": "8dbf0a66e0e790fcfb2f124f1db3e7ce6edabc8a7f83232e51b82095dff47e1a",
+    "samples": {
+      "bind_-1": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "bind_0": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      },
+      "bind_1": {
+        "pairs": 0,
+        "maxShiftMm": 0,
+        "maxCuffMm": 0,
+        "maxStitchMm": 0
+      }
+    }
+  }
+}

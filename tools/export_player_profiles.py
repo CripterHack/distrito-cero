@@ -44,6 +44,14 @@ def decode_bake(encoded, *, keep_coverage=False):
     return pixels
 
 
+def hand_albedo(texels, tint):
+    # R8 encodes gain around the player's linear tint. Keep lighting and pores out of base colour.
+    gain = 1 + (texels.astype(np.float64) - 128) / 256
+    linear = np.clip(gain[..., None] * np.asarray(tint), 0, 1)
+    srgb = np.where(linear <= 0.0031308, linear * 12.92, 1.055 * linear ** (1 / 2.4) - 0.055)
+    return np.rint(srgb * 255).astype(np.uint8)
+
+
 def brow_rgba(pattern):
     # WebGL stores linear reflectance and coverage from the bottom row; glTF base colour is sRGB.
     native = np.frombuffer(base64.b64decode(pattern["rg"]), np.uint8)
@@ -233,6 +241,14 @@ class PlayerDocument(SkinnedDocument):
                     "metallicFactor": 0.32 if mat == 3 else 0,
                 }
             }
+            if mat == 30 and baked is not None:
+                ref = self.texture("Manos · pigmento del perfil", png(baked))
+                samplers = self.doc["samplers"]
+                self.doc["textures"][ref["index"]]["sampler"] = len(samplers)
+                samplers.append({**samplers[0], "wrapS": 33071, "wrapT": 33071})
+                m["pbrMetallicRoughness"].update(
+                    baseColorFactor=[1, 1, 1, 1], baseColorTexture={**ref, "texCoord": 1}
+                )
             if mat == 33:
                 m["doubleSided"] = True
                 # Older HTML carries the original procedural silhouette.
@@ -294,6 +310,11 @@ class PlayerDocument(SkinnedDocument):
             "JOINTS_0": self.accessor(joints, "VEC4", 5121, 34962),
             "WEIGHTS_0": self.accessor(weights, "VEC4", 5126, 34962),
         }
+        if part["material"] == 30 and baked is not None:
+            # Keep TEXCOORD_0 in HM08 space. The forearm UVs outside the hand
+            # chart clamp to the neutral perimeter, just as in the native shader.
+            chart = (uv * 2048 - [1158, 1636]) / [416, 400]
+            attributes["TEXCOORD_1"] = self.accessor(chart, "VEC2", 5126, 34962)
         primitive = {
             "attributes": attributes,
             "indices": self.accessor(
@@ -370,6 +391,11 @@ def export(project, html, output, mikk, neutral_file=None):
                     groom = part["material"] in (46, 47)
                     if fitted or groom or part["material"] in (40, 41, 54, 55, 56, 57):
                         baked = decode_bake(page.evaluate("k=>readProfileColor(k)", part["key"]), keep_coverage=groom)
+                    if part["key"] == "hero_skin":
+                        packed = page.evaluate("readProfileHand()")
+                        if packed is not None:
+                            texels = np.frombuffer(base64.b64decode(packed, validate=True), np.uint8)
+                            baked = hand_albedo(texels.reshape(400, 416)[::-1], part["color"])
                     if part["material"] == 33:
                         brow = page.evaluate("readProfileBrow()")
                         if brow is not None:

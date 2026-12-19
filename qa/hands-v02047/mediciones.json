@@ -1,0 +1,3273 @@
+{
+  "environment": {
+    "browser": "156.0.8078.79",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      610,
+      520
+    ],
+    "drawingBuffer": [
+      732,
+      624
+    ],
+    "quality": "high"
+  },
+  "seed": 1337,
+  "time": 1.25,
+  "htmlSha256": {
+    "0.20.46": "d90688d8fa7062a672632d39c407cc421de7f45a7c3f8d018a22f6ab32ff2748",
+    "0.20.47": "804fb452b5db40f2c168d838d5308cba7c4d033fdffce4d2517bbfa11771b150"
+  },
+  "profiles": {
+    "nomada": {
+      "version": 1,
+      "outfit": 0,
+      "skin": 1,
+      "hair": 1,
+      "coat": 0,
+      "pants": 0,
+      "eyes": 1,
+      "hairStyle": 0,
+      "build": -0.25,
+      "face": -0.24,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "aurora": {
+      "version": 1,
+      "outfit": 1,
+      "skin": 5,
+      "hair": 5,
+      "coat": 6,
+      "pants": 2,
+      "eyes": 3,
+      "hairStyle": 2,
+      "build": -0.1,
+      "face": -0.65,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    }
+  },
+  "pigmentSha256": "54db96f6ce4d5d25fa124a1b9f9828ad38ab2ac05abf3f80549d46115d1eb1d4",
+  "cropBoxes": {
+    "conjunto": [
+      151,
+      8,
+      581,
+      608
+    ],
+    "reposoL": [
+      212,
+      10,
+      572,
+      610
+    ],
+    "reposoR": [
+      141,
+      10,
+      501,
+      610
+    ],
+    "apuntarL": [
+      60,
+      6,
+      660,
+      462
+    ],
+    "apuntarR": [
+      48,
+      66,
+      648,
+      522
+    ],
+    "apoyoL": [
+      78,
+      118,
+      678,
+      510
+    ],
+    "agarreR": [
+      22,
+      84,
+      622,
+      540
+    ],
+    "palmaL": [
+      48,
+      46,
+      648,
+      502
+    ],
+    "cargaL32": [
+      65,
+      64,
+      665,
+      520
+    ],
+    "cargaL42": [
+      65,
+      64,
+      665,
+      520
+    ],
+    "cargaL52": [
+      65,
+      64,
+      665,
+      520
+    ],
+    "cargaL67": [
+      65,
+      64,
+      665,
+      520
+    ],
+    "cargaL72": [
+      65,
+      64,
+      665,
+      520
+    ]
+  },
+  "controlBoxes": {
+    "conjunto": [
+      313,
+      44,
+      412,
+      142
+    ],
+    "reposoL": [
+      24,
+      94,
+      89,
+      155
+    ],
+    "reposoR": [
+      638,
+      72,
+      700,
+      151
+    ],
+    "apuntarL": [
+      49,
+      26,
+      133,
+      75
+    ],
+    "apuntarR": [
+      29,
+      18,
+      112,
+      67
+    ],
+    "apoyoL": [
+      544,
+      92,
+      642,
+      163
+    ],
+    "agarreR": [
+      34,
+      28,
+      141,
+      82
+    ],
+    "palmaL": [
+      48,
+      50,
+      126,
+      103
+    ],
+    "cargaL32": [
+      641,
+      19,
+      704,
+      72
+    ],
+    "cargaL42": [
+      641,
+      19,
+      704,
+      72
+    ],
+    "cargaL52": [
+      641,
+      19,
+      704,
+      72
+    ],
+    "cargaL67": [
+      641,
+      19,
+      704,
+      72
+    ],
+    "cargaL72": [
+      641,
+      19,
+      704,
+      72
+    ]
+  },
+  "frames": {
+    "nomada_conjunto": {
+      "profile": "nomada",
+      "view": "conjunto",
+      "sample": {
+        "label": "Reposo",
+        "scene": "studio",
+        "actor": {}
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          -0.19627249712766415,
+          1.204,
+          1.9711781889365987
+        ],
+        "target": [
+          0,
+          1.192,
+          0.015
+        ],
+        "fov": 0.62
+      },
+      "equipment": null,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "69de5068272a9e8411503b2a128e907f823217515390a1aa92e964c022911f2f",
+        "2e3116e29566b07fb6d6b2f7762e61f817d13015d58dd1d56cc6e028d7d1c3f2"
+      ],
+      "changedBones": [
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bodySha256": "57deca65d9f647dd3d3aee1f2a82bd4b2220b012b6a3ebbad2f896ba389dd68c",
+      "fingersSha256": [
+        "65f61cbad1d7fbcdf7e024cfe57beb72dbaa2e09a9b5e5b530921be2744f999f",
+        "8818910b41ff387bc5d735f9d5b0475310646caf241ec79865450ccc9c965a43"
+      ],
+      "pngSha256": [
+        "5300890e04427c07b99b22599abbf22ffbaec5b365d6c368ffc47dc28ed6701e",
+        "2fd22cf2c11cf98d4d356d98f71c846d68662838650c026765b68a9a37bbef8e"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 179,
+        "pixelsOver8": 3642
+      },
+      "maxRgb": 179,
+      "pixelsOver8": 3642
+    },
+    "nomada_reposoL": {
+      "profile": "nomada",
+      "view": "reposoL",
+      "sample": {
+        "label": "Reposo",
+        "scene": "studio",
+        "actor": {}
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          -0.6339079220453905,
+          0.869,
+          0.08921338256320868
+        ],
+        "target": [
+          -0.275,
+          0.824,
+          0.042
+        ],
+        "fov": 0.62
+      },
+      "equipment": null,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "69de5068272a9e8411503b2a128e907f823217515390a1aa92e964c022911f2f",
+        "2e3116e29566b07fb6d6b2f7762e61f817d13015d58dd1d56cc6e028d7d1c3f2"
+      ],
+      "changedBones": [
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bodySha256": "57deca65d9f647dd3d3aee1f2a82bd4b2220b012b6a3ebbad2f896ba389dd68c",
+      "fingersSha256": [
+        "65f61cbad1d7fbcdf7e024cfe57beb72dbaa2e09a9b5e5b530921be2744f999f",
+        "8818910b41ff387bc5d735f9d5b0475310646caf241ec79865450ccc9c965a43"
+      ],
+      "pngSha256": [
+        "db52c515fad666246ef8de3afc9474592868590aef2db2971ae18e3ee73320bd",
+        "d799646fda2a59528c08fdf4b0409e53b3ecfa1ac2e566bc0d9242c25f30a81e"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 186,
+        "pixelsOver8": 73326
+      },
+      "maxRgb": 186,
+      "pixelsOver8": 73948
+    },
+    "nomada_reposoR": {
+      "profile": "nomada",
+      "view": "reposoR",
+      "sample": {
+        "label": "Reposo",
+        "scene": "studio",
+        "actor": {}
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          0.6218017414246995,
+          0.869,
+          0.1457909058867679
+        ],
+        "target": [
+          0.275,
+          0.824,
+          0.042
+        ],
+        "fov": 0.62
+      },
+      "equipment": null,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "69de5068272a9e8411503b2a128e907f823217515390a1aa92e964c022911f2f",
+        "2e3116e29566b07fb6d6b2f7762e61f817d13015d58dd1d56cc6e028d7d1c3f2"
+      ],
+      "changedBones": [
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bodySha256": "57deca65d9f647dd3d3aee1f2a82bd4b2220b012b6a3ebbad2f896ba389dd68c",
+      "fingersSha256": [
+        "65f61cbad1d7fbcdf7e024cfe57beb72dbaa2e09a9b5e5b530921be2744f999f",
+        "8818910b41ff387bc5d735f9d5b0475310646caf241ec79865450ccc9c965a43"
+      ],
+      "pngSha256": [
+        "52a3888c26ca0a4e7f894855e633ffdd9286866e1133215842f1c5ebdffa82fd",
+        "40511f2365661c97f5a0d749408444ac801865f1a598b73812a5eeedb43db373"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 181,
+        "pixelsOver8": 69164
+      },
+      "maxRgb": 181,
+      "pixelsOver8": 69993
+    },
+    "nomada_apuntarL": {
+      "profile": "nomada",
+      "view": "apuntarL",
+      "sample": {
+        "label": "Apuntado de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 1
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          4.009689426503175,
+          1.135,
+          36.7149796591913
+        ],
+        "target": [
+          4.109,
+          1.428,
+          36.553
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Apuntar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": 0.6943672481933925,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 1.224,
+            "orientationError": 0
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.136707441573776,
+            "y": 1.424186928661729,
+            "z": 36.297129689880244,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.102707441573776,
+            "y": 1.484186928661729,
+            "z": 36.55112968988024,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "3bbbf7f7c93b9c7450319b05164b8381947d325fa42d033e6f959e8cdbe81ee9",
+        "3bbbf7f7c93b9c7450319b05164b8381947d325fa42d033e6f959e8cdbe81ee9"
+      ],
+      "changedBones": [],
+      "bodySha256": "f82443a1d5fef46cd281d0d65df347b9878dea8338250cdea12675f12cc140db",
+      "fingersSha256": [
+        "0a2a3b27f23f40ed842b45305ce20bf6b53fb37b543bd8c28e3d3a2c68dfad8f",
+        "0a2a3b27f23f40ed842b45305ce20bf6b53fb37b543bd8c28e3d3a2c68dfad8f"
+      ],
+      "pngSha256": [
+        "47ca05cc2bfa41f01917ef53eea534a540f745fadd9c5e3ef5a296de5edaa5a3",
+        "2861c023ab2b46b3fe462e07e578d1ff221913f59c1a70760799ca188c1f6dff"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 229,
+        "pixelsOver8": 86864
+      },
+      "maxRgb": 229,
+      "pixelsOver8": 91406
+    },
+    "nomada_apuntarR": {
+      "profile": "nomada",
+      "view": "apuntarR",
+      "sample": {
+        "label": "Apuntado de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 1
+      },
+      "light": "side",
+      "daylight": 0.14,
+      "camera": {
+        "eye": [
+          4.473693686605588,
+          1.348,
+          36.2673504899786
+        ],
+        "target": [
+          4.151,
+          1.383,
+          36.306
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Apuntar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": 0.6943672481933925,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 1.224,
+            "orientationError": 0
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.136707441573776,
+            "y": 1.424186928661729,
+            "z": 36.297129689880244,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.102707441573776,
+            "y": 1.484186928661729,
+            "z": 36.55112968988024,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "3bbbf7f7c93b9c7450319b05164b8381947d325fa42d033e6f959e8cdbe81ee9",
+        "3bbbf7f7c93b9c7450319b05164b8381947d325fa42d033e6f959e8cdbe81ee9"
+      ],
+      "changedBones": [],
+      "bodySha256": "f82443a1d5fef46cd281d0d65df347b9878dea8338250cdea12675f12cc140db",
+      "fingersSha256": [
+        "0a2a3b27f23f40ed842b45305ce20bf6b53fb37b543bd8c28e3d3a2c68dfad8f",
+        "0a2a3b27f23f40ed842b45305ce20bf6b53fb37b543bd8c28e3d3a2c68dfad8f"
+      ],
+      "pngSha256": [
+        "6792866dc1dd1c4eb2690e4263a01c474af6881988b32f7151e7251ce9820d6c",
+        "bf9538307513766e9be30e7a481516cf5a084834d1b02555d79a5f2936679ded"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 227,
+        "pixelsOver8": 77962
+      },
+      "maxRgb": 227,
+      "pixelsOver8": 85123
+    },
+    "nomada_apoyoL": {
+      "profile": "nomada",
+      "view": "apoyoL",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.7863580221929607,
+          1.1589999999999998,
+          36.80519739514743
+        ],
+        "target": [
+          4.062,
+          1.281,
+          36.548
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": 0.8829645249084405,
+            "orientationError": 1.1102230246251565e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 1.1435809565179769,
+            "orientationError": 5.551115123125783e-17
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.0960670147742695,
+            "y": 1.3502497714748114,
+            "z": 36.30168284304468,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.061987948560538,
+            "y": 1.33720872146237,
+            "z": 36.56233692081937,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "bfe0d0566444ee230509b426ee73a3865f8f5daf5e3216f5dcf3980df341249b",
+        "bfe0d0566444ee230509b426ee73a3865f8f5daf5e3216f5dcf3980df341249b"
+      ],
+      "changedBones": [],
+      "bodySha256": "d52085f862a156d45cf8d339f282057e1dda4f3e4efedb55a8697faecd9958a5",
+      "fingersSha256": [
+        "2ab011ab02e52f2c952259efbb577ae6dc7d854bf36c7345d9e6b1bcbe73ab31",
+        "2ab011ab02e52f2c952259efbb577ae6dc7d854bf36c7345d9e6b1bcbe73ab31"
+      ],
+      "pngSha256": [
+        "70d28de16656f23bef7e155b5d528fc25099a064be1106129340a6db09684aee",
+        "10fdf2558f9c489665df0f39259149416d6f0629b16763b843a6d24d0e04d34a"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 214,
+        "pixelsOver8": 48850
+      },
+      "maxRgb": 214,
+      "pixelsOver8": 48850
+    },
+    "nomada_agarreR": {
+      "profile": "nomada",
+      "view": "agarreR",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.52
+      },
+      "light": "side",
+      "daylight": 0.14,
+      "camera": {
+        "eye": [
+          4.404986573940101,
+          1.209,
+          36.28308247678379
+        ],
+        "target": [
+          4.088,
+          1.25,
+          36.286
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.6596795369322924,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9450627383479719,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.071809347666104,
+            "y": 1.2906634042954888,
+            "z": 36.28472601648486,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9428030942350776,
+            "y": 1.0091688828460408,
+            "z": 36.31592024582036,
+            "local": [
+              -0.0574634334805185,
+              -0.3486693607204629,
+              0.145
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.025,
+            -0.211,
+            0.025
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.23
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "eff5992eabe82dfecf3f608ed73f5b4973f1ebd85252b110fb3ffc595bf970f7",
+        "eff5992eabe82dfecf3f608ed73f5b4973f1ebd85252b110fb3ffc595bf970f7"
+      ],
+      "changedBones": [],
+      "bodySha256": "31d2049ab64b9f806c6fec9d80a8263e7ebb87382ec2a67c36a21aef34817828",
+      "fingersSha256": [
+        "6618d43c52f9731310640d0a541405d034ddcbefe5cbe1b53e5b9641d9c827c5",
+        "6618d43c52f9731310640d0a541405d034ddcbefe5cbe1b53e5b9641d9c827c5"
+      ],
+      "pngSha256": [
+        "6411b6a4fa07805614918cc1d6fdc89f50e5c5d7bc7aa8931eacd2901e6a124e",
+        "3d8ab8596159e6764d06418efd72ac61a498184976177db320f4b826574a70db"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 231,
+        "pixelsOver8": 82523
+      },
+      "maxRgb": 231,
+      "pixelsOver8": 84048
+    },
+    "nomada_palmaL": {
+      "profile": "nomada",
+      "view": "palmaL",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.52
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.886588928543862,
+          0.7809999999999999,
+          36.60273881069638
+        ],
+        "target": [
+          3.946,
+          0.963,
+          36.324
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.6596795369322924,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9450627383479719,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.071809347666104,
+            "y": 1.2906634042954888,
+            "z": 36.28472601648486,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9428030942350776,
+            "y": 1.0091688828460408,
+            "z": 36.31592024582036,
+            "local": [
+              -0.0574634334805185,
+              -0.3486693607204629,
+              0.145
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.025,
+            -0.211,
+            0.025
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.23
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "eff5992eabe82dfecf3f608ed73f5b4973f1ebd85252b110fb3ffc595bf970f7",
+        "eff5992eabe82dfecf3f608ed73f5b4973f1ebd85252b110fb3ffc595bf970f7"
+      ],
+      "changedBones": [],
+      "bodySha256": "31d2049ab64b9f806c6fec9d80a8263e7ebb87382ec2a67c36a21aef34817828",
+      "fingersSha256": [
+        "6618d43c52f9731310640d0a541405d034ddcbefe5cbe1b53e5b9641d9c827c5",
+        "6618d43c52f9731310640d0a541405d034ddcbefe5cbe1b53e5b9641d9c827c5"
+      ],
+      "pngSha256": [
+        "87427350c56e76814f5638d73c3cc2a24b32300fae4045f02d3890c6d66fd056",
+        "5adae594175b4aa0a9d21ff4f2dfc641bec4998568e3b1f87a5459c2d2060cd1"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 222,
+        "pixelsOver8": 48450
+      },
+      "maxRgb": 222,
+      "pixelsOver8": 53529
+    },
+    "nomada_cargaL32": {
+      "profile": "nomada",
+      "view": "cargaL32",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.32
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.643949860435097,
+          1.211,
+          36.42616118998278
+        ],
+        "target": [
+          3.96,
+          1.11,
+          36.391
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.8656760912568645,
+            "orientationError": 1.1102230246251565e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9450627383479719,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.071809347666104,
+            "y": 1.2906634042954888,
+            "z": 36.28472601648486,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9862542181801635,
+            "y": 1.161201502551056,
+            "z": 36.38210438099936,
+            "local": [
+              -0.03565254077783699,
+              -0.17991707013254848,
+              0.1242826942703018
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0042826942703018,
+            -0.036145939641347186,
+            0.0042826942703018
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.03940078728677656
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "c262961152c6913ab9735e8faf5606d9ba500fccba70ad64a3f8dd482c347f8e",
+        "c262961152c6913ab9735e8faf5606d9ba500fccba70ad64a3f8dd482c347f8e"
+      ],
+      "changedBones": [],
+      "bodySha256": "0678707b1d9ebabfabad45b7128b436b09a400771cd74a0529f692b4422f31d3",
+      "fingersSha256": [
+        "01de616d571d040debdc09c9285b9c5661dd8e5ecff3762ee0d64093a290c176",
+        "01de616d571d040debdc09c9285b9c5661dd8e5ecff3762ee0d64093a290c176"
+      ],
+      "pngSha256": [
+        "3fb8f3b1657a6225c2e1405377dee4ce90d8719cdfec9e3f991714e0b0a3f01d",
+        "a7375d4c82f9d7930b178371408d4d662ba5b4f37e685c1ee0444ed9b64e85fe"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 210,
+        "pixelsOver8": 71763
+      },
+      "maxRgb": 210,
+      "pixelsOver8": 74536
+    },
+    "nomada_cargaL42": {
+      "profile": "nomada",
+      "view": "cargaL42",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.42
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.6179498604350973,
+          1.082,
+          36.36916118998278
+        ],
+        "target": [
+          3.934,
+          0.981,
+          36.334
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.6917463520010486,
+            "orientationError": 1.1188630228279524e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9450627383479719,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.071809347666104,
+            "y": 1.2906634042954888,
+            "z": 36.28472601648486,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9487262716649165,
+            "y": 1.0301393168901474,
+            "z": 36.3250437046058,
+            "local": [
+              -0.05452448812304256,
+              -0.32540398753472577,
+              0.14214244058900713
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.022142440589007134,
+            -0.18688219857122018,
+            0.022142440589007134
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.20371045341886562
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "88f77ce341cf07e43555b7e7f15968c26b26df4b1006c97e9345a50a0c2e6fc9",
+        "88f77ce341cf07e43555b7e7f15968c26b26df4b1006c97e9345a50a0c2e6fc9"
+      ],
+      "changedBones": [],
+      "bodySha256": "cab389f57f36c769f0f746f5eca722da0f0ea10f08ec108778b8f52cc4a9e041",
+      "fingersSha256": [
+        "39af32686341481b303c7d35a5fbb13a09e17959f1d5307b0f5c2b68d919689d",
+        "39af32686341481b303c7d35a5fbb13a09e17959f1d5307b0f5c2b68d919689d"
+      ],
+      "pngSha256": [
+        "85c5f7a5f9de89208a97aec1b370e88a21d0679240e0d3336f2e51d76869b848",
+        "eb999f5b7e4d826310f259ed11fcce2edad1e9fea1c33fcfd57122c4bfb274b4"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 200,
+        "pixelsOver8": 72599
+      },
+      "maxRgb": 200,
+      "pixelsOver8": 72625
+    },
+    "nomada_cargaL52": {
+      "profile": "nomada",
+      "view": "cargaL52",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.52
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.610949860435097,
+          1.062,
+          36.35516118998278
+        ],
+        "target": [
+          3.927,
+          0.961,
+          36.32
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.6596795369322924,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9450627383479719,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.071809347666104,
+            "y": 1.2906634042954888,
+            "z": 36.28472601648486,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9428030942350776,
+            "y": 1.0091688828460408,
+            "z": 36.31592024582036,
+            "local": [
+              -0.0574634334805185,
+              -0.3486693607204629,
+              0.145
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.025,
+            -0.211,
+            0.025
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.23
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "eff5992eabe82dfecf3f608ed73f5b4973f1ebd85252b110fb3ffc595bf970f7",
+        "eff5992eabe82dfecf3f608ed73f5b4973f1ebd85252b110fb3ffc595bf970f7"
+      ],
+      "changedBones": [],
+      "bodySha256": "31d2049ab64b9f806c6fec9d80a8263e7ebb87382ec2a67c36a21aef34817828",
+      "fingersSha256": [
+        "6618d43c52f9731310640d0a541405d034ddcbefe5cbe1b53e5b9641d9c827c5",
+        "6618d43c52f9731310640d0a541405d034ddcbefe5cbe1b53e5b9641d9c827c5"
+      ],
+      "pngSha256": [
+        "1531830643d06191d018fe8b565dad4fd0d5d2e53f2ff4d1715914588352b13e",
+        "20835804f5eaa1929717d2b25f32012a4f386d32b072781d890bfe5755c265e9"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 201,
+        "pixelsOver8": 71158
+      },
+      "maxRgb": 201,
+      "pixelsOver8": 71159
+    },
+    "nomada_cargaL67": {
+      "profile": "nomada",
+      "view": "cargaL67",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.67
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.6219498604350973,
+          1.095,
+          36.375161189982784
+        ],
+        "target": [
+          3.938,
+          0.994,
+          36.34
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.7116687674930368,
+            "orientationError": 1.1188630228279524e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9450627383479719,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.071809347666104,
+            "y": 1.2906634042954888,
+            "z": 36.28472601648486,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.952589190920034,
+            "y": 1.0437723779510844,
+            "z": 36.33097583216267,
+            "local": [
+              -0.05260176348712549,
+              -0.3102770469877473,
+              0.1402846364883402
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.020284636488340186,
+            -0.17120233196159115,
+            0.020284636488340186
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.1866186556927297
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "628c64f534635874b75c375dd11fa5901250e91218b2c20a25fc15350407f197",
+        "628c64f534635874b75c375dd11fa5901250e91218b2c20a25fc15350407f197"
+      ],
+      "changedBones": [],
+      "bodySha256": "e9f36b2b3199d758a17aee4c12b0f2cc8d543a1e607443bd7762eaacc001bcc4",
+      "fingersSha256": [
+        "332e1efaa09124ff3a02ef0de37788b56c17148f1fb93a2b51be136df648467f",
+        "332e1efaa09124ff3a02ef0de37788b56c17148f1fb93a2b51be136df648467f"
+      ],
+      "pngSha256": [
+        "6a3a28e626b60a6926d97c3fc1bdc0e89f9373fa611930389cc4e56840df00d5",
+        "069098707d35717659c4cbfaea509131f3bf4791ee806a57321788146bbba008"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 199,
+        "pixelsOver8": 72948
+      },
+      "maxRgb": 199,
+      "pixelsOver8": 72984
+    },
+    "nomada_cargaL72": {
+      "profile": "nomada",
+      "view": "cargaL72",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.72
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.636949860435097,
+          1.174,
+          36.40116118998278
+        ],
+        "target": [
+          3.953,
+          1.073,
+          36.366
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.8086556759344956,
+            "orientationError": 2.2247786310271853e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9443623904329738,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.071773500858718,
+            "y": 1.2905786363885592,
+            "z": 36.28488238068819,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.973212673974306,
+            "y": 1.116036934893043,
+            "z": 36.36262595290947,
+            "local": [
+              -0.042240414718900374,
+              -0.22997434360042235,
+              0.1304252400548697
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.010425240054869698,
+            -0.08798902606310025,
+            0.010425240054869698
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.09591220850480121
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "a7b7a515ae599d06b07c1330f0c703bd450fe8fb80050f9569399d53fa594f4f",
+        "a7b7a515ae599d06b07c1330f0c703bd450fe8fb80050f9569399d53fa594f4f"
+      ],
+      "changedBones": [],
+      "bodySha256": "8d0ed1e9d5f32329b3cfebf6fc8286e17ac73c573f9d4b5bea26b8d67e5a43b6",
+      "fingersSha256": [
+        "cb41c7ba12071d0268e2b3ec95fa8af90c00d03054a4c2cca3635c53ed1a071a",
+        "cb41c7ba12071d0268e2b3ec95fa8af90c00d03054a4c2cca3635c53ed1a071a"
+      ],
+      "pngSha256": [
+        "c94eb851b1236d45d3123814595e70599afea4a0ecadf20706ccacbcbc97ccea",
+        "e5d9051d621daac52c19eeb3e1a2c046e6dcd1dec6ff0155fd2eb5b5e0ade34b"
+      ],
+      "triangles": [
+        55004,
+        53826
+      ],
+      "drawBatches": [
+        13,
+        13
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 207,
+        "pixelsOver8": 70565
+      },
+      "maxRgb": 207,
+      "pixelsOver8": 70565
+    },
+    "aurora_conjunto": {
+      "profile": "aurora",
+      "view": "conjunto",
+      "sample": {
+        "label": "Reposo",
+        "scene": "studio",
+        "actor": {}
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          -0.19627249712766415,
+          1.204,
+          1.9711781889365987
+        ],
+        "target": [
+          0,
+          1.192,
+          0.015
+        ],
+        "fov": 0.62
+      },
+      "equipment": null,
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "69de5068272a9e8411503b2a128e907f823217515390a1aa92e964c022911f2f",
+        "2e3116e29566b07fb6d6b2f7762e61f817d13015d58dd1d56cc6e028d7d1c3f2"
+      ],
+      "changedBones": [
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bodySha256": "57deca65d9f647dd3d3aee1f2a82bd4b2220b012b6a3ebbad2f896ba389dd68c",
+      "fingersSha256": [
+        "65f61cbad1d7fbcdf7e024cfe57beb72dbaa2e09a9b5e5b530921be2744f999f",
+        "8818910b41ff387bc5d735f9d5b0475310646caf241ec79865450ccc9c965a43"
+      ],
+      "pngSha256": [
+        "ca86e33c526e90ca3aed5f1ad8c2f857a1c05caf5c10f02c7a25de505b8fff73",
+        "6cfb6e889ca3785344d41f89ae5642699fe76a4d922b8c15b12e117ea1cd98d2"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 183,
+        "pixelsOver8": 2508
+      },
+      "maxRgb": 183,
+      "pixelsOver8": 2508
+    },
+    "aurora_reposoL": {
+      "profile": "aurora",
+      "view": "reposoL",
+      "sample": {
+        "label": "Reposo",
+        "scene": "studio",
+        "actor": {}
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          -0.6339079220453905,
+          0.869,
+          0.08921338256320868
+        ],
+        "target": [
+          -0.275,
+          0.824,
+          0.042
+        ],
+        "fov": 0.62
+      },
+      "equipment": null,
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "69de5068272a9e8411503b2a128e907f823217515390a1aa92e964c022911f2f",
+        "2e3116e29566b07fb6d6b2f7762e61f817d13015d58dd1d56cc6e028d7d1c3f2"
+      ],
+      "changedBones": [
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bodySha256": "57deca65d9f647dd3d3aee1f2a82bd4b2220b012b6a3ebbad2f896ba389dd68c",
+      "fingersSha256": [
+        "65f61cbad1d7fbcdf7e024cfe57beb72dbaa2e09a9b5e5b530921be2744f999f",
+        "8818910b41ff387bc5d735f9d5b0475310646caf241ec79865450ccc9c965a43"
+      ],
+      "pngSha256": [
+        "0720f13e536c84acc761d6f82d31edb9d6e21f4f0e3c4594d45ba77b31d85458",
+        "bd1675cf905c75c901f3e1de0aa9c645df1ab5b70e2fdd61243cc8e159651fff"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 200,
+        "pixelsOver8": 48768
+      },
+      "maxRgb": 200,
+      "pixelsOver8": 48790
+    },
+    "aurora_reposoR": {
+      "profile": "aurora",
+      "view": "reposoR",
+      "sample": {
+        "label": "Reposo",
+        "scene": "studio",
+        "actor": {}
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          0.6218017414246995,
+          0.869,
+          0.1457909058867679
+        ],
+        "target": [
+          0.275,
+          0.824,
+          0.042
+        ],
+        "fov": 0.62
+      },
+      "equipment": null,
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "69de5068272a9e8411503b2a128e907f823217515390a1aa92e964c022911f2f",
+        "2e3116e29566b07fb6d6b2f7762e61f817d13015d58dd1d56cc6e028d7d1c3f2"
+      ],
+      "changedBones": [
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bodySha256": "57deca65d9f647dd3d3aee1f2a82bd4b2220b012b6a3ebbad2f896ba389dd68c",
+      "fingersSha256": [
+        "65f61cbad1d7fbcdf7e024cfe57beb72dbaa2e09a9b5e5b530921be2744f999f",
+        "8818910b41ff387bc5d735f9d5b0475310646caf241ec79865450ccc9c965a43"
+      ],
+      "pngSha256": [
+        "117d941908bc48779799b30adae02e5321beabde1c2fd9b5c5b14f7786c4c28f",
+        "a1598ae0d93c42db3bc01311e54d72ca425f342b30606d77fa2873947a275397"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 198,
+        "pixelsOver8": 51355
+      },
+      "maxRgb": 198,
+      "pixelsOver8": 51695
+    },
+    "aurora_apuntarL": {
+      "profile": "aurora",
+      "view": "apuntarL",
+      "sample": {
+        "label": "Apuntado de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 1
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          4.009689426503175,
+          1.135,
+          36.7149796591913
+        ],
+        "target": [
+          4.109,
+          1.428,
+          36.553
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Apuntar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": 0.6965442391179841,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 1.224,
+            "orientationError": 0
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.136707441573776,
+            "y": 1.4241980375221217,
+            "z": 36.29792582487505,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.102707441573776,
+            "y": 1.4841980375221218,
+            "z": 36.55192582487505,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "3b75413bd3772017c9513ba9f21c23438b07d35ac38aba6b0e00356ccca5edfc",
+        "3b75413bd3772017c9513ba9f21c23438b07d35ac38aba6b0e00356ccca5edfc"
+      ],
+      "changedBones": [],
+      "bodySha256": "d752a02d74426e30866d6872261b16d45d540fd2e18055843e05e147bcff21af",
+      "fingersSha256": [
+        "d9ef65b3f3868a6eb346ebb89a754c26e55106766f57484d4bf8f66047faa959",
+        "d9ef65b3f3868a6eb346ebb89a754c26e55106766f57484d4bf8f66047faa959"
+      ],
+      "pngSha256": [
+        "83acddd5937193a77e5c75b604f5acbb7aed215d06f696d22314a8f97307f9f5",
+        "d7f24ef0a7458edb5bc6712cc3f592f6e3300476786919f4c93527fe94751a74"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 239,
+        "pixelsOver8": 77735
+      },
+      "maxRgb": 239,
+      "pixelsOver8": 80040
+    },
+    "aurora_apuntarR": {
+      "profile": "aurora",
+      "view": "apuntarR",
+      "sample": {
+        "label": "Apuntado de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 1
+      },
+      "light": "side",
+      "daylight": 0.14,
+      "camera": {
+        "eye": [
+          4.473693686605588,
+          1.348,
+          36.2673504899786
+        ],
+        "target": [
+          4.151,
+          1.383,
+          36.306
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Apuntar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": 0.6965442391179841,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 1.224,
+            "orientationError": 0
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.136707441573776,
+            "y": 1.4241980375221217,
+            "z": 36.29792582487505,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.102707441573776,
+            "y": 1.4841980375221218,
+            "z": 36.55192582487505,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "3b75413bd3772017c9513ba9f21c23438b07d35ac38aba6b0e00356ccca5edfc",
+        "3b75413bd3772017c9513ba9f21c23438b07d35ac38aba6b0e00356ccca5edfc"
+      ],
+      "changedBones": [],
+      "bodySha256": "d752a02d74426e30866d6872261b16d45d540fd2e18055843e05e147bcff21af",
+      "fingersSha256": [
+        "d9ef65b3f3868a6eb346ebb89a754c26e55106766f57484d4bf8f66047faa959",
+        "d9ef65b3f3868a6eb346ebb89a754c26e55106766f57484d4bf8f66047faa959"
+      ],
+      "pngSha256": [
+        "6f9430c1c9953a79558e281097c0cfac0e54a678b5896c39ae7da0628d1095d9",
+        "ed2c0234e4058b2e23515478d6c1c9bce99e06401dbff653fcc77a91f9b7f303"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 230,
+        "pixelsOver8": 71471
+      },
+      "maxRgb": 230,
+      "pixelsOver8": 77223
+    },
+    "aurora_apoyoL": {
+      "profile": "aurora",
+      "view": "apoyoL",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.7863580221929607,
+          1.1589999999999998,
+          36.80519739514743
+        ],
+        "target": [
+          4.062,
+          1.281,
+          36.548
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": 0.8828009571570734,
+            "orientationError": 1.1102230246251565e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 1.1442343622353255,
+            "orientationError": 5.551115123125783e-17
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.096240314233718,
+            "y": 1.3503944058217094,
+            "z": 36.30162953261379,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.0621612480199865,
+            "y": 1.337353355809268,
+            "z": 36.56228361038848,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "3b06e3f5f017691495e1196b8272a120fda3705b5af9b200a4b79fe4468d4d38",
+        "3b06e3f5f017691495e1196b8272a120fda3705b5af9b200a4b79fe4468d4d38"
+      ],
+      "changedBones": [],
+      "bodySha256": "e431dfdcb14cc97f7230d5d501523eda803c63e14001fc69a0927510237fbbec",
+      "fingersSha256": [
+        "3eb19b67e906fde2b64f3a7bfde9dd3d733c2783b9744f661f0caff62ed55cd3",
+        "3eb19b67e906fde2b64f3a7bfde9dd3d733c2783b9744f661f0caff62ed55cd3"
+      ],
+      "pngSha256": [
+        "2fa42d4dbdca4932ebf948dc94c9d4ecadb778e7dd51456605ea168bc2943886",
+        "6d5df46d5295f79ac264855fcfc22a18f8a066577f30a57f4864be3eecbf374e"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 225,
+        "pixelsOver8": 35636
+      },
+      "maxRgb": 225,
+      "pixelsOver8": 35729
+    },
+    "aurora_agarreR": {
+      "profile": "aurora",
+      "view": "agarreR",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.52
+      },
+      "light": "side",
+      "daylight": 0.14,
+      "camera": {
+        "eye": [
+          4.404986573940101,
+          1.209,
+          36.28308247678379
+        ],
+        "target": [
+          4.088,
+          1.25,
+          36.286
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.6587554835004855,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9414162930771628,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.07235808108333,
+            "y": 1.2906567903583819,
+            "z": 36.28553345748865,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9433518276523034,
+            "y": 1.009162268908934,
+            "z": 36.316727686824144,
+            "local": [
+              -0.0574634334805185,
+              -0.3486693607204629,
+              0.145
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.025,
+            -0.211,
+            0.025
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.23
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "d1721f8dac24bcc1bdf3ea557e87bc405078864b44bd441a17260d500ba9f349",
+        "d1721f8dac24bcc1bdf3ea557e87bc405078864b44bd441a17260d500ba9f349"
+      ],
+      "changedBones": [],
+      "bodySha256": "8731d482ec8b555ac41407a5d2f68cfd34341975bf576421fc1474ff3eab6375",
+      "fingersSha256": [
+        "ae9252caf17938eaf0c67410e257247f10452a8b723ffa4202192797a984674f",
+        "ae9252caf17938eaf0c67410e257247f10452a8b723ffa4202192797a984674f"
+      ],
+      "pngSha256": [
+        "6cb65ce59222ba3c0331626122bdace85189f52f4b1e781b977759b06bd7367b",
+        "4d091c17cb0aebf63bd900c9babb81b768da1478ce28cbde436dcd2cefe4bdf9"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 235,
+        "pixelsOver8": 83663
+      },
+      "maxRgb": 235,
+      "pixelsOver8": 86690
+    },
+    "aurora_palmaL": {
+      "profile": "aurora",
+      "view": "palmaL",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.52
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.886588928543862,
+          0.7809999999999999,
+          36.60273881069638
+        ],
+        "target": [
+          3.946,
+          0.963,
+          36.324
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.6587554835004855,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9414162930771628,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.07235808108333,
+            "y": 1.2906567903583819,
+            "z": 36.28553345748865,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9433518276523034,
+            "y": 1.009162268908934,
+            "z": 36.316727686824144,
+            "local": [
+              -0.0574634334805185,
+              -0.3486693607204629,
+              0.145
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.025,
+            -0.211,
+            0.025
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.23
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "d1721f8dac24bcc1bdf3ea557e87bc405078864b44bd441a17260d500ba9f349",
+        "d1721f8dac24bcc1bdf3ea557e87bc405078864b44bd441a17260d500ba9f349"
+      ],
+      "changedBones": [],
+      "bodySha256": "8731d482ec8b555ac41407a5d2f68cfd34341975bf576421fc1474ff3eab6375",
+      "fingersSha256": [
+        "ae9252caf17938eaf0c67410e257247f10452a8b723ffa4202192797a984674f",
+        "ae9252caf17938eaf0c67410e257247f10452a8b723ffa4202192797a984674f"
+      ],
+      "pngSha256": [
+        "ac6cc74777b15fa7005fcd034152c0389ce23ab45ebbcc3799e16cb231cae14a",
+        "8f69fe064e6be2a1228a96fbf435af6e3bf10d62b6e23d05ab4f786bc8c88873"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 232,
+        "pixelsOver8": 38774
+      },
+      "maxRgb": 232,
+      "pixelsOver8": 41271
+    },
+    "aurora_cargaL32": {
+      "profile": "aurora",
+      "view": "cargaL32",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.32
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.643949860435097,
+          1.211,
+          36.42616118998278
+        ],
+        "target": [
+          3.96,
+          1.11,
+          36.391
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.8638703508487995,
+            "orientationError": 1.1102230246251565e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9414162930771628,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.07235808108333,
+            "y": 1.2906567903583819,
+            "z": 36.28553345748865,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9868029515973893,
+            "y": 1.1611948886139491,
+            "z": 36.382911822003145,
+            "local": [
+              -0.03565254077783699,
+              -0.17991707013254848,
+              0.1242826942703018
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0042826942703018,
+            -0.036145939641347186,
+            0.0042826942703018
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.03940078728677656
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "58bbc31c58c9cd881affed13b130e0d27cee5eb62a79211978e54c5d2d972b78",
+        "58bbc31c58c9cd881affed13b130e0d27cee5eb62a79211978e54c5d2d972b78"
+      ],
+      "changedBones": [],
+      "bodySha256": "9db40e13f09bad3d8128d1c1e9801e31ef4fa9eaedbc14c5846152df4131e5a0",
+      "fingersSha256": [
+        "160151ba7ee1deedc3a3c70ad64fec55842b0cb80257942b7f28724cb65a781b",
+        "160151ba7ee1deedc3a3c70ad64fec55842b0cb80257942b7f28724cb65a781b"
+      ],
+      "pngSha256": [
+        "ce3d1ee5e1495d7fee9cc1caeaf845d49b79d21ec58f2aca2014a8169bc8ca4b",
+        "d8fdfa9062eaa77de0e0352de721e0123bd7265f4f958a6da3da7347a459040e"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 218,
+        "pixelsOver8": 66226
+      },
+      "maxRgb": 218,
+      "pixelsOver8": 69675
+    },
+    "aurora_cargaL42": {
+      "profile": "aurora",
+      "view": "cargaL42",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.42
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.6179498604350973,
+          1.082,
+          36.36916118998278
+        ],
+        "target": [
+          3.934,
+          0.981,
+          36.334
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.6907519646005866,
+            "orientationError": 1.1188630228279524e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9414162930771628,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.07235808108333,
+            "y": 1.2906567903583819,
+            "z": 36.28553345748865,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9492750050821424,
+            "y": 1.0301327029530405,
+            "z": 36.32585114560958,
+            "local": [
+              -0.05452448812304256,
+              -0.32540398753472577,
+              0.14214244058900713
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.022142440589007134,
+            -0.18688219857122018,
+            0.022142440589007134
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.20371045341886562
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "5550bcf1e75697a39950b1b9037dde6282fb16a5e66b5e1d260cf6315c5791d9",
+        "5550bcf1e75697a39950b1b9037dde6282fb16a5e66b5e1d260cf6315c5791d9"
+      ],
+      "changedBones": [],
+      "bodySha256": "fb0ef5d4f7d77aa6b9826f88a549a992840bac3779f6d89a980889d79c2e25fa",
+      "fingersSha256": [
+        "06dda29ae5f0c40c86e147133c4edccd08803ac78ee61f195c75ab43843a6dd2",
+        "06dda29ae5f0c40c86e147133c4edccd08803ac78ee61f195c75ab43843a6dd2"
+      ],
+      "pngSha256": [
+        "444a799a69f6600a5faf6fc3f6217345f86c97dce45b5e4e014620d2ca7f2e1a",
+        "215da43c1e1be71acae6c765242f87644d2ce6805b08d6e1d42be30a4e147c12"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 207,
+        "pixelsOver8": 62286
+      },
+      "maxRgb": 207,
+      "pixelsOver8": 64032
+    },
+    "aurora_cargaL52": {
+      "profile": "aurora",
+      "view": "cargaL52",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.52
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.610949860435097,
+          1.062,
+          36.35516118998278
+        ],
+        "target": [
+          3.927,
+          0.961,
+          36.32
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.6587554835004855,
+            "orientationError": 0
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9414162930771628,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.07235808108333,
+            "y": 1.2906567903583819,
+            "z": 36.28553345748865,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9433518276523034,
+            "y": 1.009162268908934,
+            "z": 36.316727686824144,
+            "local": [
+              -0.0574634334805185,
+              -0.3486693607204629,
+              0.145
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.025,
+            -0.211,
+            0.025
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.23
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "d1721f8dac24bcc1bdf3ea557e87bc405078864b44bd441a17260d500ba9f349",
+        "d1721f8dac24bcc1bdf3ea557e87bc405078864b44bd441a17260d500ba9f349"
+      ],
+      "changedBones": [],
+      "bodySha256": "8731d482ec8b555ac41407a5d2f68cfd34341975bf576421fc1474ff3eab6375",
+      "fingersSha256": [
+        "ae9252caf17938eaf0c67410e257247f10452a8b723ffa4202192797a984674f",
+        "ae9252caf17938eaf0c67410e257247f10452a8b723ffa4202192797a984674f"
+      ],
+      "pngSha256": [
+        "70a9da03ad0a714eb1651be589d377c3ff9e6beb1bc864c655226816e68e082f",
+        "205870f48f8634e57ab83fcdc3418cdb3af8f62829c84e46491b6fa4e285c500"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 206,
+        "pixelsOver8": 60728
+      },
+      "maxRgb": 206,
+      "pixelsOver8": 61891
+    },
+    "aurora_cargaL67": {
+      "profile": "aurora",
+      "view": "cargaL67",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.67
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.6219498604350973,
+          1.095,
+          36.375161189982784
+        ],
+        "target": [
+          3.938,
+          0.994,
+          36.34
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.7106198947208938,
+            "orientationError": 1.1188630228279524e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9414162930771628,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.07235808108333,
+            "y": 1.2906567903583819,
+            "z": 36.28553345748865,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.95313792433726,
+            "y": 1.0437657640139775,
+            "z": 36.33178327316646,
+            "local": [
+              -0.05260176348712549,
+              -0.3102770469877473,
+              0.1402846364883402
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.020284636488340186,
+            -0.17120233196159115,
+            0.020284636488340186
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.1866186556927297
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "cb2a3791800d150e6678570b702a598e3d499ed4200bfc7b0d779ef43e73add3",
+        "cb2a3791800d150e6678570b702a598e3d499ed4200bfc7b0d779ef43e73add3"
+      ],
+      "changedBones": [],
+      "bodySha256": "f17d1c4d3b2b9274ee8a8407beee7262889b5213a877e1da06dc0d923affdf31",
+      "fingersSha256": [
+        "230e12a5d7e0dfd5c9d3c9fba7db67f97c5f225b398ae5026134007781fd4b39",
+        "230e12a5d7e0dfd5c9d3c9fba7db67f97c5f225b398ae5026134007781fd4b39"
+      ],
+      "pngSha256": [
+        "f7037f979abea162cc779f045319fb5b7ed85b6403a145bb8ea5c99fca019259",
+        "ea1c2535d78afa3f515cf559a843f767e91c5b3038cb079207b7bb7534a3ffaf"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 207,
+        "pixelsOver8": 62948
+      },
+      "maxRgb": 207,
+      "pixelsOver8": 64949
+    },
+    "aurora_cargaL72": {
+      "profile": "aurora",
+      "view": "cargaL72",
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.72
+      },
+      "light": "neutral",
+      "daylight": 0.5,
+      "camera": {
+        "eye": [
+          3.636949860435097,
+          1.174,
+          36.40116118998278
+        ],
+        "target": [
+          3.953,
+          1.073,
+          36.366
+        ],
+        "fov": 0.62
+      },
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "contacts": {
+          "L": {
+            "reachError": 0,
+            "twist": -0.8072062471685566,
+            "orientationError": 2.2247786310271853e-16
+          },
+          "R": {
+            "reachError": 0,
+            "twist": 0.9407172218886712,
+            "orientationError": 1.1188630228279524e-16
+          }
+        },
+        "palms": {
+          "R": {
+            "x": 4.072321568127501,
+            "y": 1.2905715870222785,
+            "z": 36.28568956780153,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 3.9737607412430886,
+            "y": 1.1160298855267623,
+            "z": 36.36343314002281,
+            "local": [
+              -0.042240414718900374,
+              -0.22997434360042235,
+              0.1304252400548697
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.010425240054869698,
+            -0.08798902606310025,
+            0.010425240054869698
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.09591220850480121
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": true
+        }
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "rootY": -0.0070000000000000045,
+      "paletteSha256": [
+        "dc6aa7e91bbcdcf0ce2d5f7bcbbd4468a006425473126dc2e94c2fd27e652ef8",
+        "dc6aa7e91bbcdcf0ce2d5f7bcbbd4468a006425473126dc2e94c2fd27e652ef8"
+      ],
+      "changedBones": [],
+      "bodySha256": "99a1903499c4f5abfe250908acae50690606823df6184cd6ff9f326bcafb2809",
+      "fingersSha256": [
+        "86d3a35c3b282791f103a7aa7383bee41abe84b3fb5d3603ed09dae86ceb14c8",
+        "86d3a35c3b282791f103a7aa7383bee41abe84b3fb5d3603ed09dae86ceb14c8"
+      ],
+      "pngSha256": [
+        "052d9f584ad8465f47d2da6e9cb1eb2ddee401e84d0e1684711c95161bddaf7d",
+        "e89907f15a2bd675733b5ed63e0815be328239fcb8db5fdc2b9636d50eeacc17"
+      ],
+      "triangles": [
+        89347,
+        88169
+      ],
+      "drawBatches": [
+        14,
+        14
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "crop": {
+        "maxRgb": 215,
+        "pixelsOver8": 66192
+      },
+      "maxRgb": 215,
+      "pixelsOver8": 66213
+    }
+  }
+}

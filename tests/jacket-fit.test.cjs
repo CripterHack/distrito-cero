@@ -16,14 +16,14 @@ const original = decode('jacket'), fitted = original.slice();
 ctx.DC.JacketFit.apply(fitted);
 const key = (data,i)=>data.subarray(i,i+3).join(',');
 
-test('urban jacket keeps cuffs, shoulder line, shared seams, UVs and skinning',()=>{
+test('urban jacket panel adjustment keeps cuffs, shoulder line, shared seams, UVs and skinning',()=>{
   const shared = new Set();
   for (const part of ['shirt','jeans']) {
     const data = decode(part);
     for (let i=0;i<data.length;i+=16) shared.add(key(data,i));
   }
-  // Hands reach y=.9087 in bind space. Protect the whole triangle at the cuff,
-  // including its higher corners that lie outside the skin's vertical range.
+  // Keep the panel adjustment out of the cuff. The separate fitting step
+  // recovers its three loops from the original geometry and skinning.
   for (let i=0;i<original.length;i+=48) {
     if (Math.min(original[i+1],original[i+17],original[i+33])<.91) {
       assert.deepEqual(fitted.subarray(i,i+48),original.subarray(i,i+48));
@@ -278,4 +278,48 @@ test('a turning torso gives the low sleeve room without moving the cuffs or shar
     if(d>.005)moved++;
   }
   assert.ok(moved>30,'the inside of the forearm must clear the rotating side panel');
+});
+
+test('urban cuffs keep both seams welded and form an open, rounded hem',t=>{
+  const jacket=ctx.DC.JacketFit.fit(original.slice()), seen=new Map();
+  SkinRig.validate(jacket);
+  const edges=new Map();
+  let faces=0,joins=0,minArea=Infinity,maxBend=0;
+  for(let i=0;i<original.length;i+=48){
+    const corners=[i,i+16,i+32];
+    // Select from the donor so a distorted triangle cannot escape the test.
+    if(corners.every(j=>original[j+1]>.91))continue;
+    const [a,b,c]=corners.map(j=>{
+      const id=key(original,j);
+      assert.deepEqual(jacket.subarray(j+6,j+8),original.subarray(j+6,j+8));
+      assert.ok(Math.abs(Math.hypot(...jacket.subarray(j+3,j+6))-1)<1e-4);
+      if(seen.has(id)){
+        const k=seen.get(id);
+        assert.equal(key(jacket,j),key(jacket,k));
+        assert.deepEqual(jacket.subarray(j+8,j+16),jacket.subarray(k+8,k+16));
+      }else seen.set(id,j);
+      return jacket.subarray(j,j+3);
+    });
+    const n=cross(sub(b,a),sub(c,a));
+    const radial=[(a[0]+b[0]+c[0])/3-Math.sign(a[0])*.2637,0,(a[2]+b[2]+c[2])/3];
+    // At least 10 mm² and outward winding even on the underside of the hem.
+    const size=Math.hypot(...n), area=.5*size*1e6;
+    assert.ok(area>10 && dot(radial,n)>0,'folded cuff at '+i/48);
+    const normal=n.map(x=>x/size);
+    minArea=Math.min(minArea,area);
+    for(let j=0;j<3;j++){
+      const u=seen.get(key(original,corners[j])),v=seen.get(key(original,corners[(j+1)%3]));
+      const id=Math.min(u,v)+','+Math.max(u,v);
+      if(edges.has(id)){
+        const cosine=Math.min(1,Math.max(-1,dot(normal,edges.get(id))));
+        maxBend=Math.max(maxBend,Math.acos(cosine)*180/Math.PI);
+        joins++;
+      }else edges.set(id,normal);
+    }
+    faces++;
+  }
+  t.diagnostic('Minimum area '+minArea.toFixed(3)+' mm², maximum bend '+maxBend.toFixed(1)+'°');
+  assert.equal(faces,259);
+  assert.equal(joins,357);
+  assert.ok(maxBend<65,'sharp edge at the wrist');
 });

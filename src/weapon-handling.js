@@ -124,7 +124,7 @@
   primary:{opposition:[-0.7,0.265461,0.347585],flexion:[0.810589,0.8,0.764]},
   fore:{opposition:[-0.7,0.146495,0.381539],flexion:[-0.4,0.768448,0.714]},
   magazine:{opposition:[-0.288832,0.524227,0.129151],flexion:[0.130342,0.775,0.267843]},
-  pistolMagazine:{opposition:[0.8,-0.372308,0.344674],flexion:[1,0.8,0.8]}
+  pistolMagazine:{opposition:[-.20543,.144,.15925],flexion:[.13311,.58514,.50884]}
  });
  // The support hand wraps the dominant fingers on short props, not the same
  // empty volume as the main grip. Calibrated offline against skin and opposing

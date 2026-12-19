@@ -1,3 +1,13 @@
+# v0.20.47 · Manos y muñecas del jugador
+
+Nómada y Aurora comparten manos nuevas en primer plano. Cada dedo tiene su propia superficie hasta la comisura y la uña comparte el borde y la deformación con la piel. Los dos cortes reparten el giro de la muñeca entre mano y antebrazo. En el urbano también se rehace el borde de la manga. Cambian el cierre de los dedos en reposo y la oposición del pulgar al tomar el cargador de la pistola. Se mantienen los controles del creador, las partidas y el esqueleto de 49 huesos.
+
+[DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto. Faltan la flexión extrema de las muñecas, contactos entre manos y objetos, y el cambio de arma. Los modelos de distancia y el residente del Mercado conservan sus recursos anteriores.
+
+[Manos y muñecas](../../specs/023-manos-anatomicas/README.md) · [Pruebas](../../specs/023-manos-anatomicas/evidence.md) · [Comparación en el juego](../../qa/hands-v02047/README.md)
+
+## Registro anterior
+
 # v0.20.46 · Cuello de la cazadora y salida de las manos
 
 Los dos cortes comparten la nueva transición de la muñeca a la palma. La cazadora urbana mantiene separado el borde posterior izquierdo del cuello al iniciar la recarga de Nómada. Se ajustan los vértices durante la preparación de las mallas de alta resolución del jugador y la piel compartida con los peatones genéricos cercanos, con los mismos controles, esqueleto y animaciones. El residente del Mercado se conserva como referencia.

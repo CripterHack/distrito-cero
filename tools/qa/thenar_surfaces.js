@@ -4,7 +4,9 @@
 (function(global){
 'use strict';
 const D=global.DC,R=D.SkinRig,F=global.DC_FINGER_QA;
-const part=D.HeroAsset.parts.find(p=>p.name==='skin'),raw=Uint8Array.from(atob(part.data),c=>c.charCodeAt(0)),view=new DataView(raw.buffer),samples={};
+// Pin the mirrored LOD0 cohort independently of the current weights and ordering.
+const expectedPerSide=353;
+const part=D.PlayerHands.skin,raw=Uint8Array.from(atob(part.data),c=>c.charCodeAt(0)),view=new DataView(raw.buffer),samples={};
 for(const side of['L','R']){
  const wx=R.bones[R.ids['hand'+side]][2][0],out=[],seen=new Set();
  for(let i=0;i<part.vertices;i++){
@@ -31,5 +33,5 @@ function stats(s,side,key,rendered=null){
  for(const v of samples[side]){const p=localPoint(s,m,q,dq,v,key),d=F.shapeSDF(p,F.shapes[key]);if(d<0)inside++;if(d<min){min=d;worst={bind:v.p,local:p};}}
  return{samples:samples[side].length,min,inside,worst};
 }
-global.DC_THENAR_QA={samples,stats,localPoint};
+global.DC_THENAR_QA={expectedPerSide,samples,stats,localPoint};
 })(globalThis);

@@ -1,4 +1,4 @@
-/* Fit the two authored trouser cuts in bind space, once per mesh upload. */
+/* Fit the authored garments in bind space, once per mesh upload. */
 'use strict';
 (function(D){
  function smooth(a,b,x){
@@ -108,9 +108,27 @@
   }
   return data;
  }
+ // The fitted cuff used to follow the palm almost rigidly. Spread the
+ // wrist rotation over the lower sleeve so its wall clears the forearm.
+ // Keep the same two bones, with the dominant influence first for DQ.
+ function cuffWeights(data){
+  for(let i=0;i<data.length;i+=16){
+   const x=data[i],y=data[i+1];
+   // The cuff trim shares a material with the trousers. Some hip
+   // vertices are just as far from the centre as the sleeve.
+   const hand=x<0?7:13,a=data[i+8],b=data[i+9];
+   if(y>=.960||!((a===hand&&b===hand-1)||(b===hand&&a===hand-1)))continue;
+   const weight=1-smooth(.830,.970,y);
+   data[i+8]=weight>=.5?hand:hand-1;
+   data[i+9]=weight>=.5?hand-1:hand;
+   data[i+12]=Math.max(weight,1-weight);
+   data[i+13]=1-data[i+12];
+  }
+ }
  // The fitted jacket is closed at Y=.963. Its hem sits on the waistband
  // (top Y=1.025). Stop below the pocket piping and leave sleeves untouched.
  function hem(data,part){
+  if(part==='jacket'||part==='pants')cuffWeights(data);
   for(let i=0;i<data.length;i+=16){
    const x=data[i],y=data[i+1],z=data[i+2],r=Math.abs(x);
    if(y<.96||y>=1.084||r>.18)continue;

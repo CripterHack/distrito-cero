@@ -42,38 +42,6 @@
    }
   }
  }
- // The palm and wrist volumes meet in a narrow pinch. Build up the back of
- // each hand toward the cuff, leaving the gripping surface and digits in place.
- // The thumb side tucks under the raised front edge of the cuff.
- function fitWrists(data){
-  const tuck=.0048;
-  const ramp=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
-  const smooth=t=>t*t*(3-2*t), slope=t=>6*t*(1-t);
-  for(let i=0;i<data.length;i+=16){
-   const y=data[i+1];
-   if(y<=.845)continue;
-   const x=data[i],z=data[i+2],side=Math.sign(x);
-   const edge=ramp(.003,.018,Math.abs(z));
-   const low=ramp(.845,.868,y-.019*smooth(edge)),high=ramp(.888,.905,y);
-   const back=ramp(-.009,.012,Math.abs(x)-.2637);
-   const rise=ramp(.862,.880,y),front=ramp(.002,.024,z);
-   const band=smooth(low)*(1-smooth(high));
-   if(!(band*back||rise*front))continue;
-   const width=side*.0085*smooth(back);
-   data[i]+=width*band;
-   data[i+2]-=tuck*smooth(rise)*smooth(front);
-   // Inverse transpose of the two offsets, with Y left unchanged.
-   const lift=width*slope(low)/.023*(1-smooth(high));
-   const dx=1+.0085*slope(back)/.021*band;
-   const dy=lift-width*smooth(low)*slope(high)/.017;
-   const dz=-lift*.019*slope(edge)/.015*Math.sign(z);
-   const zy=-tuck*slope(rise)/.018*smooth(front);
-   const zz=1-tuck*smooth(rise)*slope(front)/.022;
-   const nx=data[i+3]/dx,nz=(data[i+5]-dz*nx)/zz,ny=data[i+4]-dy*nx-zy*nz;
-   const length=Math.hypot(nx,ny,nz);
-   data[i+3]=nx/length;data[i+4]=ny/length;data[i+5]=nz/length;
-  }
- }
  function decode(part,portrait=true){
   const raw=atob(part.data),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
   if(bytes.length!==part.vertices*24)throw new Error('Corrupt hero asset size');
@@ -86,7 +54,6 @@
    for(let j=0;j<4;j++){out[o+8+j]=view.getUint8(b+16+j);out[o+12+j]=view.getUint8(b+20+j)/255;}
   }
   if(portrait&&(part.name==='eye'||part.name==='iris'||part.name==='pupil'))fitEyes(out,part.name);
-  if(portrait&&part.name==='skin')fitWrists(out);
   D.SkinRig.validate(out);return out;
  }
  // Interpolate the two measured radial sections with a periodic cubic B-spline.
@@ -149,7 +116,9 @@
    }
    // Missing optional vertex arrays (including authoring VAOs) are neutral.
    this.gl.vertexAttrib4f(11,0,0,0,0);
-   for(const part of D.HeroAsset.parts){
+   for(const source of D.HeroAsset.parts){
+    // Keep the original cluster input for distance LODs in CastRenderer.
+    const part=D.PlayerHands?.[source.name]||source;
     const data=decode(part),key='hero_'+part.name;
     if(part.name==='face')fitFace(data);
     if(part.name==='pants'){D.GarmentFit.jeans(data,false);D.GarmentFit.knees(data);D.GarmentFit.lining(data);}
@@ -163,8 +132,40 @@
     }
     this.meshes[key]=m;this.static[key]=[];this.dynamic[key]=[];this.heroParts.push({...part,data:undefined,key});
    }
-   this.humanTextures={};this.humanTextureStatus={loaded:0,failed:0,bytes:0};this.humanReady=this.loadHumanTextures();
+   this.humanTextures={};this.humanTextureStatus={loaded:0,failed:0,bytes:0};
+   this.handDetailReady=this.loadHandDetail();
+   this.humanReady=Promise.all([this.loadHumanTextures(),this.handDetailReady]).then(([maps])=>maps);
    this.visualStats={heroTriangles:this.heroParts.reduce((s,p)=>s+p.vertices/3,0),heroParts:this.heroParts.length,bones:D.SkinRig.bones.length,nativeRecipe:true};
+  }
+  loadHandDetail(){
+   const source=D.HandDetail,g=this.gl;
+   if(!source||!D.PlayerHands?.skin)return Promise.resolve(false);
+   return new Promise(resolve=>{
+    const image=new Image();
+    image.onerror=()=>resolve(false);
+    image.onload=()=>{
+     if(this.disposed||this.resources.disposed||g.isContextLost()||
+        image.width!==source.width||image.height!==source.height){resolve(false);return;}
+     const active=g.getParameter(g.ACTIVE_TEXTURE),flip=g.getParameter(g.UNPACK_FLIP_Y_WEBGL);
+     g.activeTexture(g.TEXTURE9);
+     const previous=g.getParameter(g.TEXTURE_BINDING_2D),texture=g.createTexture();
+     try{
+      if(!texture){resolve(false);return;}
+      g.bindTexture(g.TEXTURE_2D,texture);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);
+      g.texImage2D(g.TEXTURE_2D,0,g.R8,g.RED,g.UNSIGNED_BYTE,image);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);
+      g.generateMipmap(g.TEXTURE_2D);
+      this.handDetailTexture=texture;resolve(true);
+     }catch{
+      g.deleteTexture(texture);resolve(false);
+     }finally{
+      g.bindTexture(g.TEXTURE_2D,previous);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,flip);g.activeTexture(active);
+     }
+    };
+    image.src=source.uri;
+   });
   }
   loadHumanTextures(){
    const g=this.gl;
