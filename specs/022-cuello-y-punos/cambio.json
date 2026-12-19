@@ -1,0 +1,135 @@
+{
+  "versions": [
+    "0.20.45",
+    "0.20.46"
+  ],
+  "jacketFitSha256": [
+    "d522458122222881f3eabbd81b60b55a4d7b63cdc1f386ae0ea7a848fc6bb0e6",
+    "6267d6d799af8c7c412a19e7b7ca3c9074f62fc2d70451e212c417459af63312"
+  ],
+  "profile": "nomada",
+  "build": -0.25,
+  "pitch": 0,
+  "clock": "Node, MotionTracker, 49 bones, DQ, Blender BVH, 5164 triangles",
+  "bank": {
+    "startPercent": 2,
+    "stepPercent": 2.5,
+    "aim": 0.2,
+    "sceneSeconds": 1.25
+  },
+  "swap": {
+    "from": "rifle",
+    "to": "pistol",
+    "hz": 60,
+    "ticks": [
+      0,
+      60
+    ],
+    "reloadTicksBeforeSelection": 52,
+    "reloadTicksTotal": 114
+  },
+  "groups": {
+    "reloadStanding": {
+      "samples": 40,
+      "palettesSha256": "936aad0280f4b2b6722aecd134e4489599c0b35c7686ac0d8b87d3728297cd17",
+      "pairs": [
+        1,
+        0
+      ],
+      "affected": [
+        1,
+        0
+      ],
+      "nearCollar": [
+        1,
+        0
+      ],
+      "differentSamples": 1
+    },
+    "reloadCrouch": {
+      "samples": 40,
+      "palettesSha256": "4ffcece6d8474d137f1d492ffc6d80e5cb58b2fbd1b680ad80f95f23762e6504",
+      "pairs": [
+        0,
+        0
+      ],
+      "affected": [
+        0,
+        0
+      ],
+      "nearCollar": [
+        0,
+        0
+      ],
+      "differentSamples": 0
+    },
+    "swapStandingFromAim": {
+      "samples": 61,
+      "palettesSha256": "8df6d593a79f6d16fd19a6e4c1c12d41dc5a1866d2d4b673c8a6e4310c737aac",
+      "pairs": [
+        6341,
+        6341
+      ],
+      "affected": [
+        23,
+        23
+      ],
+      "nearCollar": [
+        0,
+        0
+      ],
+      "differentSamples": 0
+    },
+    "swapStandingFromReload": {
+      "samples": 61,
+      "palettesSha256": "f47b9c6696caefd546964227328b44b60c942508aa78534c66656abd571dd85a",
+      "pairs": [
+        12438,
+        12438
+      ],
+      "affected": [
+        61,
+        61
+      ],
+      "nearCollar": [
+        0,
+        0
+      ],
+      "differentSamples": 0
+    },
+    "swapCrouchedFromAim": {
+      "samples": 61,
+      "palettesSha256": "26b6e2dc6c158bbaad0c83e833a8ad8f3fc8ae54543f3bb28b04f0fdddca07c9",
+      "pairs": [
+        5653,
+        5653
+      ],
+      "affected": [
+        22,
+        22
+      ],
+      "nearCollar": [
+        0,
+        0
+      ],
+      "differentSamples": 0
+    },
+    "swapCrouchedFromReload": {
+      "samples": 61,
+      "palettesSha256": "404de9e462fda706aef092afe236678cbf7fdd80e0b08578488ba0341b7ca915",
+      "pairs": [
+        9030,
+        9030
+      ],
+      "affected": [
+        43,
+        43
+      ],
+      "nearCollar": [
+        0,
+        0
+      ],
+      "differentSamples": 0
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Unión de las prendas con las manos y el cuello · v0.20.46
+
+El decodificador de piel que comparten el jugador y los peatones genéricos cercanos ensancha el dorso y recoge el lado del pulgar. La preparación de la cazadora separa el pliegue posterior del cuello de su forro. Las coordenadas fuente se conservan para reproducir los cambios. Las mallas del residente del Mercado, las texturas, el catálogo y los materiales se mantienen. [Cuello y puños](../../specs/022-cuello-y-punos/README.md) · [Comparación en el motor](../../qa/collar-v02046/README.md)
+
 ## Movimiento del corte urbano · v0.20.45
 
 El ajuste de la cazadora de Nómada lee las rotaciones y traslaciones del esqueleto existente. Solo actúa en el material 54 del jugador. Se conservan las mallas, los UV, las texturas y las acciones de los perfiles editables de v0.20.44. La galería muestra también el residente del Mercado a su lado, con iluminación compartida. [Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md) · [Sisa y codo en WebGL2](../../qa/sleeves-v02045/README.md)

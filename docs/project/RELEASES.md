@@ -12,6 +12,12 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Cuello y puños v0.20.46
+
+Comparar las huellas del HTML, las paletas y las tomas del motor. Revisar en la exportación la piel de los dos perfiles y la cazadora de Nómada frente a v0.20.45. Verificar pesos, índices, UV, animaciones y los dos niveles del residente. Se mantienen los esquemas de guardado y apariencia.
+
+[Cuello y puños](../../specs/022-cuello-y-punos/README.md) · [Comparación en el motor](../../qa/collar-v02046/README.md)
+
 ## Mangas en movimiento v0.20.45
 
 Contrastar el HTML con la huella de las capturas, las paletas de poses y el informe de WebGL2. Comparar las mallas de los cuatro GLB con v0.20.44 y comprobar los datos de autoría. El cambio es una corrección de tela en el motor. Los esquemas de partida y de apariencia se conservan.

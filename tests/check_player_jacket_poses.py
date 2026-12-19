@@ -1,6 +1,6 @@
-"""Check all urban jacket faces in 48 staged poses and 162 neck turns.
+"""Check the urban jacket in 210 base samples and optional sets (40 reload phases with --nomada).
 
-Run python3 tests/check_player_jacket_poses.py --extra --builds --mixed --out artifacts/poses.json
+Run python3 tests/check_player_jacket_poses.py --extra --builds --mixed --nomada --out artifacts/poses.json
 with the current build, Playwright, Chromium and Blender. Uses the game's CPU DQ
 reference, not a collision check against other garments, equipment or skin.
 """
@@ -15,7 +15,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-CAPTURE = r"""async ({matrix,extra,builds,mixed}) => {
+CAPTURE = r"""async ({matrix,extra,builds,mixed,nomada}) => {
  const {DC:D, DC_APP:app, DCCharacterBenchmark:stage}=window;
  const r=app.renderer, g=r.gl, fit=D.JacketFit;
  app.stopFrame();qaStopFrames();window.requestAnimationFrame=()=>0;
@@ -116,6 +116,14 @@ CAPTURE = r"""async ({matrix,extra,builds,mixed}) => {
    staged('mixed_build'+step+'_'+pose,{...matrix.profiles.light,build:step/100},pose);
   }
  }
+ if(nomada){
+  // Match the factory preset and chronological palette order of specs/021.
+  for(let i=0;i<40;i++){
+   const phase=2+2.5*i;
+   const key='nomada_reload'+phase.toFixed(1).padStart(4,'0');
+   staged(key,preset,'reload',{...matrix.poses.reload,reload:phase/100});
+  }
+ }
  for(const side of [-1,1])for(const length of [-1,0,1])for(const build of [-1,0,1]){
   const neckDrop=D.CharacterFit.drop(length);
   for(const neck of [-1,0,1])for(const yaw of [.4,.62,.8]){
@@ -128,7 +136,7 @@ CAPTURE = r"""async ({matrix,extra,builds,mixed}) => {
 }"""
 
 
-def capture(html, extra, builds, mixed):
+def capture(html, extra, builds, mixed, nomada):
     from playwright.sync_api import sync_playwright
     from character_benchmark import FIX
     from tools.qa.character_matrix import load_matrix
@@ -142,7 +150,7 @@ def capture(html, extra, builds, mixed):
         page.set_content(html.decode().replace('<script>', '<script>'+FIX, 1), timeout=180000)
         page.wait_for_function('!!window.DC_APP', polling=50, timeout=180000)
         page.add_script_tag(path=ROOT/'tools/qa/character_stage.js')
-        data = page.evaluate(CAPTURE, dict(matrix=matrix, extra=extra, builds=builds, mixed=mixed))
+        data = page.evaluate(CAPTURE, dict(matrix=matrix, extra=extra, builds=builds, mixed=mixed, nomada=nomada))
         data['env']['browser'] = browser.version
         assert not errors, errors
     return data
@@ -175,9 +183,11 @@ def main():
                         help='Also stage aim and reload for 21 evenly spaced builds.')
     parser.add_argument('--mixed', action='store_true',
                         help='Check high builds with the light profile and five neck lengths.')
+    parser.add_argument('--nomada', action='store_true',
+                        help='Check 40 rifle reload phases with the original Nómada preset.')
     args = parser.parse_args()
     html = args.html.read_bytes()
-    data = capture(html, args.extra, args.builds, args.mixed)
+    data = capture(html, args.extra, args.builds, args.mixed, args.nomada)
     report = dict(htmlSha256=hashlib.sha256(html).hexdigest(), environment=data.pop('env'),
                   vertices=data['count'], triangles=len(data['faces']),
                   cuffVertices=data.pop('cuffCount'), sharedVertices=data.pop('sharedCount'))
@@ -195,8 +205,10 @@ def main():
         expected_counts['builds'] = 42
     if args.mixed:
         expected_counts['mixed'] = 9
+    if args.nomada:
+        expected_counts['nomada'] = 40
     groups = {label: {} for label in expected_counts}
-    prefixes = {'t_': 'turns', 'extra_': 'extra', 'build': 'builds', 'mixed_': 'mixed'}
+    prefixes = {'t_': 'turns', 'extra_': 'extra', 'build': 'builds', 'mixed_': 'mixed', 'nomada_': 'nomada'}
     for name, n in counts.items():
         label = next((v for k, v in prefixes.items() if name.startswith(k)), 'benchmark')
         groups[label][name] = n

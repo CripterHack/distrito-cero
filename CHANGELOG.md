@@ -1,3 +1,9 @@
+# v0.20.46 · Barrio del Mercado · 2026-12-19
+
+- Se corrige el cruce de la costura trasera del cuello de Nómada al iniciar la recarga del fusil.
+- Se suaviza la transición entre palma y antebrazo en los dos cortes de ropa. La base del pulgar izquierdo queda bajo el puño urbano en las poses revisadas. Se mantienen los controles del creador, el agarre de los dedos y las partidas.
+- Se amplían las pruebas de recarga y se registra el problema pendiente al cambiar del fusil a la pistola. [Galería](qa/collar-v02046/README.md) · [Mediciones](specs/022-cuello-y-punos/evidence.md).
+
 # v0.20.45 · Barrio del Mercado · 2026-12-19
 
 - Las mangas de la cazadora urbana se separan del costado y conservan el borde de los puños en su sitio al apuntar y recargar. Con la complexión alta, el antebrazo deja paso al torso en los giros amplios.

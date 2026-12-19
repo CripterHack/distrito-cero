@@ -50,11 +50,11 @@ function unchangedMeshHash(renderer,lod){
 }
 const sourceBefore='df11a1ce85b35ea16c288d4380661af0f69fa318a321c86cbae039382daaec4b';
 const built=fixture();
-// Frozen from the 137c913 constructor. Hash every unchanged part, including
-// names, vertex counts and ordering. The reduced eyes still use the original
-// decode, so only LOD0 eye buffers belong to the deliberate portrait update.
+// Hash every unchanged part, including names, vertex counts and ordering.
+// LOD0 from 4082220 with the wrist skin split out below. LOD1/2 retain
+// their frozen aggregates because their eyes and skin use the raw decode.
 const unchangedMeshes = [
- '337519b48084243be3afd4f21d06ece61de184e0cf4a9ea2079635ea7b8da05e',
+ 'b25d157d4f7cfa0722df7dbb8179434fbb8c3d862174a9ab56e26ae129c0b85d',
  'cc18b9aa5eb71bb8f75ec98d2cbc50f43fd67ee85c7e6740f130acc141ee8fe1',
  '03d34cd004ebcb63457d6a6bc5c1fc4b74a6a72775c00e6282c4ba6fe839d48b',
 ];
@@ -63,6 +63,8 @@ const legacyJacket = '3d7125a498abde6def16c410be2e4b768cc20a0faa866de94a7c278972
 // checks brow clearance. Pin their resulting GPU buffers and budgets as well.
 const portraitUpdates = [
  {
+  // player-wrist.test.cjs verifies the fit, contact, topology and finger positions.
+  skin: [17770, 'b7574c6005797072341c958dc268a206afd7fc4cbd35e2c5ffd97896b58d236d'],
   hair: [96, '77774a9fafdb0f5f5f1ee51268c4964199c58e0cfcdad88d5605b5f268959cec'],
   eye: [2176, 'b6a1fd6d0bb5d66df4ad32f563ecb148e08a72747c243e7d2c827121043370fd'],
   iris: [1664, 'ddc7f910a23182761c26cfca79646f81683ef5a3d2a9717e38f74a36288afe69'],
@@ -77,7 +79,7 @@ const portraitUpdates = [
 ];
 // The tapered brow retains 14 additional triangles at LOD1 and 6 at LOD2.
 const triangleBudgets = [77467, 16822, 9129];
-test('the six updated brow and ocular meshes match their fitted buffers and budgets',()=>{
+test('the updated brow, ocular and wrist meshes match their fitted buffers and budgets',()=>{
  for(const [lod, updates] of portraitUpdates.entries()){
   for(const [name,[triangles,sha]] of Object.entries(updates)){
    const p=part(built.renderer,lod,name);

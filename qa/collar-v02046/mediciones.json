@@ -1,0 +1,2370 @@
+{
+  "environment": {
+    "browser": "156.0.8078.79",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      610,
+      520
+    ],
+    "drawingBuffer": [
+      732,
+      624
+    ],
+    "quality": "high"
+  },
+  "seed": 1337,
+  "time": 1.25,
+  "htmlSha256": {
+    "0.20.45": "ff5be38e4919989df1a9fa8eafb69fa2a726373bb1a1ef89d016cff889b938b3",
+    "0.20.46": "d90688d8fa7062a672632d39c407cc421de7f45a7c3f8d018a22f6ab32ff2748"
+  },
+  "cropBoxes": {
+    "cuello": [
+      78,
+      199,
+      590,
+      415
+    ],
+    "apoyo": [
+      162,
+      288,
+      674,
+      612
+    ]
+  },
+  "controlBoxes": {
+    "cuello": [
+      146,
+      33,
+      214,
+      95
+    ],
+    "dorso": [
+      239,
+      125,
+      299,
+      187
+    ],
+    "apoyo": [
+      566,
+      230,
+      633,
+      262
+    ],
+    "frente": [
+      45,
+      20,
+      117,
+      83
+    ]
+  },
+  "detailBoxes": {
+    "nomada_dorso_2": [
+      86,
+      164,
+      598,
+      386
+    ],
+    "nomada_frente_2": [
+      149,
+      280,
+      661,
+      502
+    ],
+    "light_apoyo_2": [
+      188,
+      244,
+      700,
+      466
+    ],
+    "extreme_apoyo_2": [
+      188,
+      244,
+      700,
+      466
+    ],
+    "aurora_apoyo_2": [
+      188,
+      244,
+      700,
+      466
+    ]
+  },
+  "profiles": {
+    "nomada": {
+      "version": 1,
+      "outfit": 0,
+      "skin": 1,
+      "hair": 1,
+      "coat": 0,
+      "pants": 0,
+      "eyes": 1,
+      "hairStyle": 0,
+      "build": -0.25,
+      "face": -0.24,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "extreme": {
+      "version": 1,
+      "outfit": 0,
+      "skin": 1,
+      "hair": 1,
+      "coat": 0,
+      "pants": 0,
+      "eyes": 1,
+      "hairStyle": 0,
+      "build": 1,
+      "face": 1,
+      "neck": 1,
+      "neckLength": -1,
+      "hairVolume": 1,
+      "browMatch": true
+    },
+    "light": {
+      "version": 1,
+      "outfit": 0,
+      "skin": 1,
+      "hair": 1,
+      "coat": 0,
+      "pants": 0,
+      "eyes": 1,
+      "hairStyle": 0,
+      "build": -0.65,
+      "face": -0.3,
+      "neck": -0.35,
+      "neckLength": -0.2,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "aurora": {
+      "version": 1,
+      "outfit": 1,
+      "skin": 5,
+      "hair": 5,
+      "coat": 6,
+      "pants": 2,
+      "eyes": 3,
+      "hairStyle": 2,
+      "build": -0.1,
+      "face": -0.65,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    }
+  },
+  "frames": {
+    "nomada_cuello_2": {
+      "profile": "nomada",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.0960670147742695,
+            "y": 1.3502497714748114,
+            "z": 36.30168284304468,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.061987948560538,
+            "y": 1.33720872146237,
+            "z": 36.56233692081937,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6505284405631393,
+          1.685,
+          35.57311845861731
+        ],
+        "target": [
+          3.86,
+          1.455,
+          36.005
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "bfe0d0566444ee230509b426ee73a3865f8f5daf5e3216f5dcf3980df341249b",
+      "pngSha256": [
+        "929657cd84570aa4ca10d1a28ad0adec5fd0de21153cb4d61f203b7735f4fb4b",
+        "b8e14f2cfd195fe2c64e5a8a337c3aa43bf5da40b98443fd554ae7c749f1c1ab"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 55,
+      "pixelsOver8": 623,
+      "crop": {
+        "maxRgb": 55,
+        "pixelsOver8": 623
+      }
+    },
+    "nomada_cuello_4.5": {
+      "profile": "nomada",
+      "percent": 4.5,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.045
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.093150631606582,
+            "y": 1.3408629523083426,
+            "z": 36.299288674933564,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.058542287168248,
+            "y": 1.3187905645060416,
+            "z": 36.5592638125755,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6505284405631393,
+          1.685,
+          35.57311845861731
+        ],
+        "target": [
+          3.86,
+          1.455,
+          36.005
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "909b339f6cedc27a26274515e48962f85f6ec3a289da0b6197b31470bee8f55b",
+      "pngSha256": [
+        "fa22e1d5063872056208766876a6cb80509e148e6c00d6c1e3ce056bb5aa6aea",
+        "2c9b2d31303801fc064b606f9f2fc1d3be69e512eb4acb3726a570e958443296"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 55,
+      "pixelsOver8": 645,
+      "crop": {
+        "maxRgb": 55,
+        "pixelsOver8": 645
+      }
+    },
+    "nomada_cuello_7": {
+      "profile": "nomada",
+      "percent": 7.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.07
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.088572580653642,
+            "y": 1.3270523220341703,
+            "z": 36.29702222296132,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.051132385184601,
+            "y": 1.2898576260531607,
+            "z": 36.54941671705067,
+            "local": [
+              -0.0042626645762740495,
+              -0.05141932601695917,
+              0.2193101030024107
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6505284405631393,
+          1.685,
+          35.57311845861731
+        ],
+        "target": [
+          3.86,
+          1.455,
+          36.005
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "796f539e6dcdd253e2ffc7d496c2847429614e3261a8cf0bb8320200e929d4f0",
+      "pngSha256": [
+        "a1e0eb74f1d1aa11914d86176f7a49106716c4705664794c194acbe1ef14d40a",
+        "2de758b8deff4644242950e870a7aa36b66cd37d31867cd835ab8943073804cf"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 50,
+      "pixelsOver8": 716,
+      "crop": {
+        "maxRgb": 50,
+        "pixelsOver8": 716
+      }
+    },
+    "nomada_cuello_9.5": {
+      "profile": "nomada",
+      "percent": 9.5,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.095
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.082512848442605,
+            "y": 1.3120002393949883,
+            "z": 36.29406606586832,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.038796852699629,
+            "y": 1.2564518078563904,
+            "z": 36.527714013314444,
+            "local": [
+              -0.007578634164432976,
+              -0.0630252195755154,
+              0.20699364453210609
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6505284405631393,
+          1.685,
+          35.57311845861731
+        ],
+        "target": [
+          3.86,
+          1.455,
+          36.005
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "b693b9928b627f8477764b8db97c9d1e624cd5207639f40f6dbe0d5df432da32",
+      "pngSha256": [
+        "facfb0b45a0dbe80b81eb6ede7751205d510a1eec84dd102f0aed0b993dccdf4",
+        "874cf62b260c298d4e9162673491eaa8170803a404254f36ad8ea70cdf2884a5"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 125,
+      "pixelsOver8": 762,
+      "crop": {
+        "maxRgb": 125,
+        "pixelsOver8": 762
+      }
+    },
+    "nomada_cuello_12": {
+      "profile": "nomada",
+      "percent": 12.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.12
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.076411767010467,
+            "y": 1.2989878174137115,
+            "z": 36.29052726271036,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.024337593726457,
+            "y": 1.2271050896928792,
+            "z": 36.49792892897253,
+            "local": [
+              -0.01223987255348202,
+              -0.07933955393718707,
+              0.18968047337278107
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6505284405631393,
+          1.685,
+          35.57311845861731
+        ],
+        "target": [
+          3.86,
+          1.455,
+          36.005
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "cd66927e868898c4917969b0ae54a44fb006f40c9a6e3da3fce6cdafe87518c3",
+      "pngSha256": [
+        "2c797f4c08ee8511e66c488687591543b0b214bb6d0460115fefc7ec25091fc1",
+        "9d9557f567f35139ad50282c14e95f61ea2d5be05ba16fdc9795ae6fdf241e0a"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 53,
+      "pixelsOver8": 717,
+      "crop": {
+        "maxRgb": 53,
+        "pixelsOver8": 717
+      }
+    },
+    "nomada_dorso_2": {
+      "profile": "nomada",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.0960670147742695,
+            "y": 1.3502497714748114,
+            "z": 36.30168284304468,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.061987948560538,
+            "y": 1.33720872146237,
+            "z": 36.56233692081937,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.4002736967696094,
+          1.83,
+          35.1909556842995
+        ],
+        "target": [
+          3.89,
+          1.48,
+          36.005
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "bfe0d0566444ee230509b426ee73a3865f8f5daf5e3216f5dcf3980df341249b",
+      "pngSha256": [
+        "929dbced46922f68ad04766e5c4daa50a629ac179434eb6ff869bfc468b98e52",
+        "cf914e2aab18d79a5af84f4d0fa50121d9d0f0e6699e7f1daca9194798bf29ea"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 25,
+      "pixelsOver8": 103,
+      "detail": {
+        "maxRgb": 25,
+        "pixelsOver8": 103
+      }
+    },
+    "nomada_apoyo_2": {
+      "profile": "nomada",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.0960670147742695,
+            "y": 1.3502497714748114,
+            "z": 36.30168284304468,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.061987948560538,
+            "y": 1.33720872146237,
+            "z": 36.56233692081937,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6684955154592336,
+          1.1600000000000001,
+          36.85138628758011
+        ],
+        "target": [
+          4.02,
+          1.32,
+          36.51
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "bfe0d0566444ee230509b426ee73a3865f8f5daf5e3216f5dcf3980df341249b",
+      "pngSha256": [
+        "77afe756ea2316098850784207e53ab4449056d7c509b6ba4b1edcd9a3422d6a",
+        "44716b9ba16fb69eca15d8f23f9089bd7255d94ce53a72d98390976fccf31f55"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 183,
+      "pixelsOver8": 3763,
+      "crop": {
+        "maxRgb": 183,
+        "pixelsOver8": 3763
+      }
+    },
+    "nomada_apoyo_4.5": {
+      "profile": "nomada",
+      "percent": 4.5,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.045
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.093150631606582,
+            "y": 1.3408629523083426,
+            "z": 36.299288674933564,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.058542287168248,
+            "y": 1.3187905645060416,
+            "z": 36.5592638125755,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6684955154592336,
+          1.1600000000000001,
+          36.85138628758011
+        ],
+        "target": [
+          4.02,
+          1.32,
+          36.51
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "909b339f6cedc27a26274515e48962f85f6ec3a289da0b6197b31470bee8f55b",
+      "pngSha256": [
+        "a9538efaf702b432f191a55077613ace2a97736c15ca2b742a9b646e977e5308",
+        "4302592a7a691c28dca53a9bde4a4b89bfa6bc0271f19a3c99fadd4c789bcb2b"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 189,
+      "pixelsOver8": 3708,
+      "crop": {
+        "maxRgb": 189,
+        "pixelsOver8": 3708
+      }
+    },
+    "nomada_apoyo_7": {
+      "profile": "nomada",
+      "percent": 7.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.07
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.088572580653642,
+            "y": 1.3270523220341703,
+            "z": 36.29702222296132,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.051132385184601,
+            "y": 1.2898576260531607,
+            "z": 36.54941671705067,
+            "local": [
+              -0.0042626645762740495,
+              -0.05141932601695917,
+              0.2193101030024107
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6684955154592336,
+          1.1600000000000001,
+          36.85138628758011
+        ],
+        "target": [
+          4.02,
+          1.32,
+          36.51
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "796f539e6dcdd253e2ffc7d496c2847429614e3261a8cf0bb8320200e929d4f0",
+      "pngSha256": [
+        "564102521c6a42dc1e8a7ad91d0fd8cba8826599dfd66cd07df06584f09cb9f3",
+        "440573a76dbfc4bbe98d38482f75faf5db9c8590710519eb2dfe9cc4bf2e0521"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 197,
+      "pixelsOver8": 3514,
+      "crop": {
+        "maxRgb": 197,
+        "pixelsOver8": 3514
+      }
+    },
+    "nomada_apoyo_9.5": {
+      "profile": "nomada",
+      "percent": 9.5,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.095
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.082512848442605,
+            "y": 1.3120002393949883,
+            "z": 36.29406606586832,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.038796852699629,
+            "y": 1.2564518078563904,
+            "z": 36.527714013314444,
+            "local": [
+              -0.007578634164432976,
+              -0.0630252195755154,
+              0.20699364453210609
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6684955154592336,
+          1.1600000000000001,
+          36.85138628758011
+        ],
+        "target": [
+          4.02,
+          1.32,
+          36.51
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "b693b9928b627f8477764b8db97c9d1e624cd5207639f40f6dbe0d5df432da32",
+      "pngSha256": [
+        "159f7f48ebd986277d06ee9a2cc241b1ad791d4eea6e4f80dc347d051b2626d7",
+        "8b7707ba43eff6ec20caf8d3cd7bd60bca9a5face7281c68f87d41be7b18f8e0"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 203,
+      "pixelsOver8": 3224,
+      "crop": {
+        "maxRgb": 203,
+        "pixelsOver8": 3224
+      }
+    },
+    "nomada_apoyo_12": {
+      "profile": "nomada",
+      "percent": 12.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.12
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.076411767010467,
+            "y": 1.2989878174137115,
+            "z": 36.29052726271036,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.024337593726457,
+            "y": 1.2271050896928792,
+            "z": 36.49792892897253,
+            "local": [
+              -0.01223987255348202,
+              -0.07933955393718707,
+              0.18968047337278107
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6684955154592336,
+          1.1600000000000001,
+          36.85138628758011
+        ],
+        "target": [
+          4.02,
+          1.32,
+          36.51
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "cd66927e868898c4917969b0ae54a44fb006f40c9a6e3da3fce6cdafe87518c3",
+      "pngSha256": [
+        "114c27ea1e20cd4d1e6c30f4f54f62f230377729d16d91f96f1ca13deef7e743",
+        "8bcd39914c68445e33564aa173d7525d0054052ebddb24efba99da103fa694b9"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 217,
+      "pixelsOver8": 2702,
+      "crop": {
+        "maxRgb": 217,
+        "pixelsOver8": 2702
+      }
+    },
+    "nomada_frente_2": {
+      "profile": "nomada",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.0960670147742695,
+            "y": 1.3502497714748114,
+            "z": 36.30168284304468,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.061987948560538,
+            "y": 1.33720872146237,
+            "z": 36.56233692081937,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6692391683229197,
+          1.3900000000000001,
+          37.04723563385547
+        ],
+        "target": [
+          4.02,
+          1.34,
+          36.5
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "bfe0d0566444ee230509b426ee73a3865f8f5daf5e3216f5dcf3980df341249b",
+      "pngSha256": [
+        "2a68795eca1632a785704ffa3a0f0377357056329ee9a28c433a7fd25f655e44",
+        "b42dfe1f433feec647975b8c0174be89a28e9715e79306424096c1670ceb0f37"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 209,
+      "pixelsOver8": 1280,
+      "detail": {
+        "maxRgb": 209,
+        "pixelsOver8": 1278
+      }
+    },
+    "extreme_cuello_2": {
+      "profile": "extreme",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.095938348485544,
+            "y": 1.351127528810866,
+            "z": 36.299216217220284,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.061859282271812,
+            "y": 1.3380864787984246,
+            "z": 36.55987029499497,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6505284405631393,
+          1.685,
+          35.57311845861731
+        ],
+        "target": [
+          3.86,
+          1.455,
+          36.005
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "3de01ceed2b760d82ac192344ebfbb3ff913954dbfd07e18bfc3ca25c92608f0",
+      "pngSha256": [
+        "b6218165f6a4c395129048eaabc0ab2ea69ea6bd56b4187825cecce56bd9509c",
+        "0c1b4c07de6116f3274efb38e1b92400a800336a0057e44b7ce1ebb56fa58dbd"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 60,
+      "pixelsOver8": 1044,
+      "crop": {
+        "maxRgb": 60,
+        "pixelsOver8": 1044
+      }
+    },
+    "extreme_apoyo_2": {
+      "profile": "extreme",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.095938348485544,
+            "y": 1.351127528810866,
+            "z": 36.299216217220284,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.061859282271812,
+            "y": 1.3380864787984246,
+            "z": 36.55987029499497,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6684955154592336,
+          1.1600000000000001,
+          36.85138628758011
+        ],
+        "target": [
+          4.02,
+          1.32,
+          36.51
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "3de01ceed2b760d82ac192344ebfbb3ff913954dbfd07e18bfc3ca25c92608f0",
+      "pngSha256": [
+        "18c7c6b2a9af94b2057878dff839816dc16b3fdedb66253d9993fe159402e8f1",
+        "dfe29c542d4522188313d22e2ed6077a1120fd56d1a2c0fae855828d1309dcf2"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 180,
+      "pixelsOver8": 3094,
+      "crop": {
+        "maxRgb": 180,
+        "pixelsOver8": 3094
+      },
+      "detail": {
+        "maxRgb": 180,
+        "pixelsOver8": 3094
+      }
+    },
+    "extreme_frente_2": {
+      "profile": "extreme",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.095938348485544,
+            "y": 1.351127528810866,
+            "z": 36.299216217220284,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.061859282271812,
+            "y": 1.3380864787984246,
+            "z": 36.55987029499497,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6692391683229197,
+          1.3900000000000001,
+          37.04723563385547
+        ],
+        "target": [
+          4.02,
+          1.34,
+          36.5
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "3de01ceed2b760d82ac192344ebfbb3ff913954dbfd07e18bfc3ca25c92608f0",
+      "pngSha256": [
+        "5998c23172b6b8cd1a2eeef6d91257a7aa6501e24dd3b1c84618081176886abb",
+        "139a6f8f02f287212a9e8730e1861833a20865db4254c8a85081fbc2edbe840e"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 201,
+      "pixelsOver8": 995
+    },
+    "light_cuello_2": {
+      "profile": "light",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.093792418258427,
+            "y": 1.350026441124557,
+            "z": 36.29935302841536,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.059713352044695,
+            "y": 1.3369853911121157,
+            "z": 36.56000710619005,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6505284405631393,
+          1.685,
+          35.57311845861731
+        ],
+        "target": [
+          3.86,
+          1.455,
+          36.005
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "bda6eff3123e6f3050ddfe1c10c861c5a341ef28e62cb51e6931766d18c4ed4e",
+      "pngSha256": [
+        "7e097cda3a49e628bd005f82adbc96e9c66adee9d068e40d4d9c3177624e8c84",
+        "bf2a7fcdb9440b6eb3ff92677b7375d6e5791df18f2625587027ceecffc370db"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 61,
+      "pixelsOver8": 644,
+      "crop": {
+        "maxRgb": 61,
+        "pixelsOver8": 644
+      }
+    },
+    "light_apoyo_2": {
+      "profile": "light",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.093792418258427,
+            "y": 1.350026441124557,
+            "z": 36.29935302841536,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.059713352044695,
+            "y": 1.3369853911121157,
+            "z": 36.56000710619005,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6684955154592336,
+          1.1600000000000001,
+          36.85138628758011
+        ],
+        "target": [
+          4.02,
+          1.32,
+          36.51
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "bda6eff3123e6f3050ddfe1c10c861c5a341ef28e62cb51e6931766d18c4ed4e",
+      "pngSha256": [
+        "d7652b1517c54d987a9a282400d8e7e6b2ec0ced151dd30c62982837586342e0",
+        "15de3f4825d0e862d10dca1b942e302609c8ecfa62e2a775208f2771e58b7c98"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 184,
+      "pixelsOver8": 3865,
+      "crop": {
+        "maxRgb": 184,
+        "pixelsOver8": 3865
+      },
+      "detail": {
+        "maxRgb": 184,
+        "pixelsOver8": 3865
+      }
+    },
+    "light_frente_2": {
+      "profile": "light",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.093792418258427,
+            "y": 1.350026441124557,
+            "z": 36.29935302841536,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.059713352044695,
+            "y": 1.3369853911121157,
+            "z": 36.56000710619005,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6692391683229197,
+          1.3900000000000001,
+          37.04723563385547
+        ],
+        "target": [
+          4.02,
+          1.34,
+          36.5
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "bda6eff3123e6f3050ddfe1c10c861c5a341ef28e62cb51e6931766d18c4ed4e",
+      "pngSha256": [
+        "527af07588f54de5c83bbb8ba312c33a9c9daf38c6eb679fd16daa40eaf89c28",
+        "bf463e7a8f57be68feab54e447fa8b903f17b20ae98308e3b9a79971c521234a"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 211,
+      "pixelsOver8": 1327
+    },
+    "aurora_apoyo_2": {
+      "profile": "aurora",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.096240314233718,
+            "y": 1.3503944058217094,
+            "z": 36.30162953261379,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.0621612480199865,
+            "y": 1.337353355809268,
+            "z": 36.56228361038848,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6684955154592336,
+          1.1600000000000001,
+          36.85138628758011
+        ],
+        "target": [
+          4.02,
+          1.32,
+          36.51
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "3b06e3f5f017691495e1196b8272a120fda3705b5af9b200a4b79fe4468d4d38",
+      "pngSha256": [
+        "af8dba4d4ced646173c86762c0336e153307f5a3c6d35ca7b85a7d2e1c7b54fc",
+        "378e9a28f95c612dbbbde5b12ffce1de387220cbc1a5ab72ec21ced23a7c9eab"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 177,
+      "pixelsOver8": 1039,
+      "crop": {
+        "maxRgb": 177,
+        "pixelsOver8": 1039
+      },
+      "detail": {
+        "maxRgb": 177,
+        "pixelsOver8": 1039
+      }
+    },
+    "aurora_frente_2": {
+      "profile": "aurora",
+      "percent": 2.0,
+      "sample": {
+        "label": "Recarga de fusil",
+        "scene": "game",
+        "actor": {},
+        "weapon": "rifle",
+        "aim": 0.2,
+        "reload": 0.02
+      },
+      "daylight": 0.5,
+      "equipment": {
+        "selected": "rifle",
+        "phase": "Recargar",
+        "palms": {
+          "R": {
+            "x": 4.096240314233718,
+            "y": 1.3503944058217094,
+            "z": 36.30162953261379,
+            "local": [
+              0.031,
+              -0.107,
+              -0.03
+            ]
+          },
+          "L": {
+            "x": 4.0621612480199865,
+            "y": 1.337353355809268,
+            "z": 36.56228361038848,
+            "local": [
+              -0.003,
+              -0.047,
+              0.224
+            ]
+          }
+        },
+        "magazine": {
+          "offset": [
+            -0.0,
+            -0.0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.0
+          ],
+          "pivot": [
+            0,
+            -0.135,
+            0.12
+          ],
+          "surface": [
+            -0.031,
+            -0.145,
+            0.12
+          ],
+          "attachedToHand": false
+        }
+      },
+      "rootY": -0.0070000000000000045,
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ],
+      "camera": {
+        "eye": [
+          3.6692391683229197,
+          1.3900000000000001,
+          37.04723563385547
+        ],
+        "target": [
+          4.02,
+          1.34,
+          36.5
+        ],
+        "fov": 0.62
+      },
+      "paletteSha256": "3b06e3f5f017691495e1196b8272a120fda3705b5af9b200a4b79fe4468d4d38",
+      "pngSha256": [
+        "6591363a3f5f54ff3a36da687bd4a285f2ab96481783e3a6650c4b5066f1196b",
+        "00a733bedb1454799f1361722469dec8a80f2e710994f415cbdc2159ad53cfdb"
+      ],
+      "control": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      },
+      "maxRgb": 181,
+      "pixelsOver8": 286
+    }
+  },
+  "cast": {
+    "cropBox": [
+      568,
+      438,
+      1080,
+      624
+    ],
+    "residentBox": [
+      64,
+      30,
+      461,
+      624
+    ],
+    "faceBox": [
+      726,
+      88,
+      910,
+      230
+    ],
+    "legacyFaceBox": [
+      726,
+      88,
+      910,
+      246
+    ],
+    "seamBoxes": {
+      "collar": [
+        670,
+        230,
+        920,
+        288
+      ],
+      "screenLeftCuff": [
+        620,
+        520,
+        746,
+        616
+      ],
+      "screenRightCuff": [
+        910,
+        520,
+        1045,
+        616
+      ]
+    },
+    "environment": {
+      "seed": 1337,
+      "actor": "ped:38",
+      "actorOrigin": [
+        155.5,
+        130
+      ],
+      "workshop": [
+        168,
+        96
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        1080,
+        624
+      ],
+      "quality": "high"
+    },
+    "frames": {
+      "frente": {
+        "pngSha256": [
+          "2cceca0244edb8e7f373d9daa342c0ac436ae6f84bf09a2e2ea245529eba0f12",
+          "753324c651de0cbd5e094cc2bf387f0b305cf982f6f1b9b03b98bf696241b3aa"
+        ],
+        "resident": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "face": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "legacyFace": {
+          "maxRgb": 26,
+          "pixelsOver8": 11
+        },
+        "seams": {
+          "collar": {
+            "maxRgb": 26,
+            "pixelsOver8": 11
+          },
+          "screenLeftCuff": {
+            "maxRgb": 135,
+            "pixelsOver8": 156
+          },
+          "screenRightCuff": {
+            "maxRgb": 58,
+            "pixelsOver8": 31
+          }
+        },
+        "outsideSeams": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "crop": {
+          "maxRgb": 135,
+          "pixelsOver8": 187
+        },
+        "maxRgb": 135,
+        "pixelsOver8": 198
+      },
+      "giro": {
+        "pngSha256": [
+          "3228d2a28a636a1a04bc873d2dcc584bae01fdcb1430f95b163b483f961470b3",
+          "06a8fed814ef9bb90b27fbf6304984661eeef24938e2435eeb51c985963e4ad2"
+        ],
+        "resident": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "face": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "legacyFace": {
+          "maxRgb": 18,
+          "pixelsOver8": 5
+        },
+        "seams": {
+          "collar": {
+            "maxRgb": 18,
+            "pixelsOver8": 5
+          },
+          "screenLeftCuff": {
+            "maxRgb": 140,
+            "pixelsOver8": 128
+          },
+          "screenRightCuff": {
+            "maxRgb": 76,
+            "pixelsOver8": 88
+          }
+        },
+        "outsideSeams": {
+          "maxRgb": 0,
+          "pixelsOver8": 0
+        },
+        "crop": {
+          "maxRgb": 140,
+          "pixelsOver8": 216
+        },
+        "maxRgb": 140,
+        "pixelsOver8": 221
+      }
+    },
+    "shot": {
+      "eye": [
+        156.06,
+        1.576,
+        150.99
+      ],
+      "target": [
+        156.06,
+        1.496,
+        149
+      ],
+      "fov": 0.595
+    },
+    "geometry": {
+      "player": [
+        "groom_0_0_locks",
+        "groom_0_0_root",
+        "hero_eye",
+        "hero_face",
+        "hero_hair",
+        "hero_iris",
+        "hero_nails",
+        "hero_pupil",
+        "hero_skin",
+        "playerOutfit_jacket",
+        "playerOutfit_jeans",
+        "playerOutfit_shirt",
+        "playerOutfit_shoes"
+      ],
+      "resident": [
+        "marketPed0"
+      ]
+    },
+    "shaderPrograms": {
+      "player": [
+        0
+      ],
+      "resident": [
+        0
+      ]
+    },
+    "visits": {
+      "player": 1,
+      "resident": 1
+    },
+    "time": 22.216666666666686,
+    "player": [
+      156.62,
+      149,
+      0,
+      0,
+      0
+    ],
+    "resident": [
+      155.5,
+      149,
+      0,
+      118.18671555160446,
+      7.543030733359046e-07
+    ],
+    "look": {
+      "version": 1,
+      "outfit": 0,
+      "skin": 1,
+      "hair": 1,
+      "coat": 0,
+      "pants": 0,
+      "eyes": 1,
+      "hairStyle": 0,
+      "build": 1,
+      "face": 0,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "light": {
+      "sun": [
+        -0.5199565291404724,
+        0.7563004493713379,
+        0.39705774188041687
+      ],
+      "day": 0.8299999833106995,
+      "eye": [
+        156.05999755859375,
+        1.5759999752044678,
+        150.99000549316406
+      ],
+      "lamps": [
+        144.47999572753906,
+        7.599999904632568,
+        155.5,
+        1,
+        144.47999572753906,
+        7.599999904632568,
+        180.5,
+        1,
+        155.5,
+        7.599999904632568,
+        189,
+        1,
+        155.5,
+        7.599999904632568,
+        105,
+        0,
+        180.5,
+        7.599999904632568,
+        189,
+        1,
+        180.5,
+        7.599999904632568,
+        105,
+        0,
+        144.47999572753906,
+        7.599999904632568,
+        96.5,
+        0,
+        96.5,
+        7.599999904632568,
+        189,
+        0,
+        228.47999572753906,
+        7.599999904632568,
+        155.5,
+        0,
+        96.5,
+        7.599999904632568,
+        105,
+        1,
+        144.47999572753906,
+        7.599999904632568,
+        71.5,
+        0,
+        228.47999572753906,
+        7.599999904632568,
+        180.5,
+        0
+      ],
+      "shadowVP": [
+        0.0055173966102302074,
+        0.005464392714202404,
+        0.00297969370149076,
+        0,
+        0,
+        0.005947494879364967,
+        -0.004334100056439638,
+        0,
+        0.0072251614183187485,
+        -0.0041728089563548565,
+        -0.002275402657687664,
+        0,
+        -1.9300377368927002,
+        -0.2348695546388626,
+        -0.15959122776985168,
+        1
+      ]
+    }
+  }
+}

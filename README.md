@@ -1,6 +1,6 @@
 # Distrito Cero
 
-Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.45 · Barrio del Mercado (`0.20.45`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
+Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.46 · Barrio del Mercado (`0.20.46`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
 
 El proyecto es un prototipo integrado en desarrollo. La dirección artística busca realismo, pero **no se presenta como un juego AAA terminado ni como fotorrealista**.
 
@@ -18,6 +18,8 @@ Abrir `http://127.0.0.1:8080`. También se puede abrir `index.html` directamente
 No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 son los objetivos del entorno de integración continua. Las dependencias de `requirements-dev.txt` son exclusivamente de autoría y pruebas.
 
 ## Estado jugable
+
+En v0.20.46 la cazadora urbana conserva el pliegue detrás del cuello al levantar el brazo para recargar. En ambos cortes, la muñeca gana volumen junto al puño y el dorso de la mano se une al antebrazo de forma más gradual. [Antes y después](qa/collar-v02046/README.md) · [Alcance y mediciones](specs/022-cuello-y-punos/evidence.md).
 
 En v0.20.45 la cazadora urbana deja espacio al antebrazo cuando la mano se acerca al pecho. La tela se recoge en el interior del codo. Con la complexión alta, la manga se aparta del costado al girar el tronco. [Comparación con la versión anterior](qa/sleeves-v02045/README.md) · [Alcance y pruebas](specs/021-mangas-en-movimiento/README.md).
 
