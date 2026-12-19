@@ -1,5 +1,7 @@
 # Modelos editables del jugador
 
+En v0.20.45 el ajuste de sisa y codo se calcula con la postura del jugador después de la deformación por cuaterniones duales. Los GLB conservan las mallas de reposo y los pesos de v0.20.44. Al abrirlos en un editor glTF se necesita reproducir ese paso adicional para obtener la holgura que muestra el juego. [Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md).
+
 En v0.20.44 Nómada incorpora las nuevas posiciones, normales y pesos de la cazadora y el ajuste de una puntada compartida con la camisa. En Aurora cambian los pesos del tiro. Para comparar con el juego hay que usar la misma pose y la deformación por cuaterniones duales. Algunos visores glTF usan mezcla lineal y todavía muestran cruces al sentarse o correr. [Caída de los hombros](../../specs/020-caida-hombros/README.md).
 
 En v0.20.43 el GLB de Nómada lleva la sisa suavizada, la nueva transición del codo y los pesos del panel derecho del vaquero. El de Aurora incluye los pesos de rodilla y forro. Los visores glTF pueden usar deformación lineal. El juego usa cuaterniones duales y conserva la corrección para sentarse con los brazos libres. El giro con objetivos de mano se comprueba en el motor. [Pliegues en movimiento](../../specs/019-pliegues-en-movimiento/README.md) · [Giro y zancada](../../qa/steering-fit-v02043/README.md).

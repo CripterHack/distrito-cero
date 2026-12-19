@@ -12,6 +12,12 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Mangas en movimiento v0.20.45
+
+Contrastar el HTML con la huella de las capturas, las paletas de poses y el informe de WebGL2. Comparar las mallas de los cuatro GLB con v0.20.44 y comprobar los datos de autoría. El cambio es una corrección de tela en el motor. Los esquemas de partida y de apariencia se conservan.
+
+[Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md) · [Sisa y codo en WebGL2](../../qa/sleeves-v02045/README.md)
+
 ## Hombros y cuello v0.20.44
 
 Comprobar la huella del HTML en la serie de WebGL2 y validar los perfiles generados por el flujo de autoría del mismo commit. Los cambios se limitan a cazadora y camisa de Nómada y pantalón de Aurora. Confirmar que los dos niveles del residente permanecen iguales al descontar la etiqueta de versión. Sin migración de partida.

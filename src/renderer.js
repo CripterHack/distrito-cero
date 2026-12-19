@@ -18,7 +18,7 @@
  out vec4 vShadow; out vec4 vReflection; flat out int vMaterial; flat out float vSeed; flat out float vDetail;
  mat4 crowdBone(int joint){int row=clamp(int(iExtra.w+.5)-200,0,127),x=joint*4;return mat4(texelFetch(uCrowdBones,ivec2(x,row),0),texelFetch(uCrowdBones,ivec2(x+1,row),0),texelFetch(uCrowdBones,ivec2(x+2,row),0),texelFetch(uCrowdBones,ivec2(x+3,row),0));}
  vec3 rotateQuaternion(vec4 r,vec3 p){return p+2.*cross(r.xyz,cross(r.xyz,p)+r.w*p);}
- void deformDual(inout vec3 p,inout vec3 n){
+ vec4 deformDual(inout vec3 p,inout vec3 n){
   int row=clamp(int(iExtra.w+.5)-200,0,127);
   vec4 reference=texelFetch(uCrowdDuals,ivec2(int(aJoints.x)*2,row),0);
   vec4 realQ=vec4(0.),dualQ=vec4(0.);
@@ -29,6 +29,7 @@
   float l=max(length(realQ),1e-8);realQ/=l;dualQ/=l;dualQ-=realQ*dot(realQ,dualQ);
   vec3 translation=2.*(realQ.w*dualQ.xyz-dualQ.w*realQ.xyz+cross(realQ.xyz,dualQ.xyz));
   p=rotateQuaternion(realQ,p)+translation;n=normalize(rotateQuaternion(realQ,n));
+  return realQ;
  }
  float fittedNeckWeight(float y){float t=clamp(y-1.447,0.,.103);return t<.008?t*t/(2.*.008*.095):t>.095?1.-(.103-t)*(.103-t)/(2.*.008*.095):(t-.004)/.095;}
  float fittedNeckSlope(float y){float t=y-1.447;return t<=0.||t>=.103?0.:t<.008?t/(.008*.095):t>.095?(.103-t)/(.008*.095):1./.095;}
@@ -77,6 +78,82 @@
   float dy=offset*(shapeSlope(1.06,1.21,p.y)*down-up*shapeSlope(1.32,1.395,p.y));
   p.x+=offset*up*down;
   n=normalize(vec3(n.x,(1.+dx)*n.y-dy*n.x,(1.+dx)*n.z));
+ }
+ // Only the urban player jacket uses this field, after skinning. Reconstruct
+ // the moving chest and elbow from the same palette as the player (row 0).
+ vec4 playerRotation(int bone){return texelFetch(uCrowdDuals,ivec2(bone*2,0),0);}
+ vec3 playerTranslation(int bone,vec4 q){
+  vec4 d=texelFetch(uCrowdDuals,ivec2(bone*2+1,0),0);
+  return 2.*(q.w*d.xyz-d.w*q.xyz+cross(q.xyz,d.xyz));
+ }
+ void jacketMotion(inout vec3 p,inout vec3 n,vec4 skin,float build){
+  float y=aPosition.y,r=abs(aPosition.x),side=sign(aPosition.x);
+  if(y<=.91||y>=1.47)return;
+  bool placket=r<=.115;
+  if(placket&&(side<=0.||build>=-.5))return;
+  int joint=side<0.?5:11;
+  vec4 chest=playerRotation(2),upper=playerRotation(joint),lower=playerRotation(joint+1);
+  vec3 across=rotateQuaternion(chest,vec3(1,0,0)),forward=rotateQuaternion(chest,vec3(0,0,1));
+  vec3 origin=playerTranslation(2,chest);
+  vec3 elbow=playerTranslation(joint,upper)+rotateQuaternion(upper,vec3(side*.2538,1.135,0));
+  vec3 wrist=playerTranslation(joint+1,lower)+rotateQuaternion(lower,vec3(side*.2637,.885,0));
+  float reach=smoothstep(.035,.08,dot(forward,elbow-origin))*
+    (1.-smoothstep(.254,.31,abs(dot(across,elbow-origin))))*
+    (1.-smoothstep(.165,.265,abs(dot(across,wrist-origin))));
+  float yaw=dot(across,rotateQuaternion(playerRotation(1),vec3(0,0,1)));
+  float turn=.012*smoothstep(.12,.21,side*yaw)*smoothstep(.35,1.,build);
+  if(reach==0.&&turn==0.)return;
+  if(placket){
+   vec3 size=vec3(.008,.04,.016),q=(aPosition-vec3(.070,1.116,.184))/size;
+   float t=1.-dot(q,q);
+   if(t<=0.)return;
+   float tuck=.0006*reach*smoothstep(.5,1.,-build);
+   p-=forward*tuck*t*t;
+   vec3 g=rotateQuaternion(skin,4.*tuck*t*q/size);
+   n=normalize((1.+dot(g,forward))*n-dot(n,forward)*g);
+   return;
+  }
+  float arm=0.;
+  for(int i=0;i<4;i++){
+   int bone=int(aJoints[i]);
+   if((bone>=5&&bone<=7)||(bone>=11&&bone<=13))arm+=aWeights[i];
+  }
+  float ease=.3*(1.+build)*(1.+build)-.2;
+  float ribs=(1.-arm)*smoothstep(.115,.18,r);
+  float twist=turn*arm*smoothstep(.92,1.015,y)*(1.-smoothstep(1.19,1.32,y));
+  float low=min(1.,(y-.91)/.12),high=1.-smoothstep(1.275,1.47,y);
+  float lift=reach*low*high,front=smoothstep(-.07,.05,aPosition.z);
+  vec3 f=rotateQuaternion(lower,normalize(vec3(side*.0099,-.25,0)));
+  float carry=.008*smoothstep(.35,1.,build)*smoothstep(0.,.3,-dot(f,rotateQuaternion(chest,vec3(0,1,0))));
+  vec3 inset=across*side*(.015+.007*ease)+forward*(.012+.006*ease)*front;
+  vec3 shift=arm*(across*side*(.031+.013*ease)+forward*(.020+.013*ease+carry))-ribs*inset;
+
+  // Differentiate the cloth offsets along the skinned bind axes. As with
+  // skinning itself the interpolated bone weights are locally constant.
+  float twistY=turn*arm*(shapeSlope(.92,1.015,y)-shapeSlope(1.19,1.32,y));
+  float liftY=reach*((y<1.03?1./.12:0.)-shapeSlope(1.275,1.47,y));
+  vec3 dx=-lift*(1.-arm)*side*shapeSlope(.115,.18,r)*inset;
+  vec3 dy=across*side*twistY+shift*liftY;
+  vec3 dz=-lift*ribs*forward*(.012+.006*ease)*shapeSlope(-.07,.05,aPosition.z);
+  mat3 jac=mat3(1.);
+  float h=y-1.135;
+  if(reach>0.&&arm>.2&&abs(h)<.20){
+   vec3 u=rotateQuaternion(upper,normalize(vec3(-side*.0423,.30,0)));
+   float angle=dot(u,f);
+   if(angle>.08){
+    vec3 inside=normalize(u+f),axis=(u-f)/max(length(u-f),1e-8);
+    float depth=dot(p-elbow,inside),fade=1.-smoothstep(.075,.20,abs(h));
+    float k=reach*.14*smoothstep(.2,.7,arm)*smoothstep(.08,.32,angle);
+    p+=axis*k*h*fade*smoothstep(0.,.08,depth);
+    dy+=axis*k*(fade-abs(h)*shapeSlope(.075,.20,abs(h)))*smoothstep(0.,.08,depth);
+    jac+=outerProduct(axis,inside)*(k*h*fade*shapeSlope(0.,.08,depth));
+   }
+  }
+  p+=across*side*twist+lift*shift;
+  jac+=outerProduct(dx,rotateQuaternion(skin,vec3(1,0,0)))+
+       outerProduct(dy,rotateQuaternion(skin,vec3(0,1,0)))+
+       outerProduct(dz,rotateQuaternion(skin,vec3(0,0,1)));
+  n=normalize(cross(jac[1],jac[2])*n.x+cross(jac[2],jac[0])*n.y+cross(jac[0],jac[1])*n.z);
  }
  // Neck and neckline share a deformation mask. Jacobian cofactors preserve normals
  // across tapering transitions, rather than treating the whole neck as one scale.
@@ -266,7 +343,8 @@
     bool hairPart=humanMaterial==46||humanMaterial==47;
     float w=hairPart?1.:fittedNeckWeight(position.y),slope=hairPart?0.:fittedNeckSlope(position.y);
     normal=normalize(vec3(normal.x,normal.y/max(.1,1.-drop*slope),normal.z));position.y-=drop*w;
-    deformDual(position,normal);
+    vec4 skin=deformDual(position,normal);
+    if(iExtra.w==200.&&humanMaterial==54)jacketMotion(position,normal,skin,vLook.x);
    }
    else{mat4 skin=uBones[int(aJoints.x)]*aWeights.x+uBones[int(aJoints.y)]*aWeights.y+uBones[int(aJoints.z)]*aWeights.z+uBones[int(aJoints.w)]*aWeights.w;position=(skin*vec4(position,1.)).xyz;normal=normalize(mat3(skin)*normal);}
   }

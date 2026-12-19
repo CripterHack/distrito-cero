@@ -1,3 +1,9 @@
+# Mangas en movimiento · v0.20.45
+
+La prueba de [Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md) captura las paletas del juego y usa Blender para medir los cruces de la cazadora. El ensayo de WebGL2 contrasta la posición de los vértices con la referencia de CPU. Revisar además la continuidad en el codo, el interior de la sisa y el costado en las cinco fases de la [galería](../../qa/sleeves-v02045/README.md). El barrido de volante sigue las dos correcciones de la prenda, antes y después del esqueleto.
+
+## Registro anterior
+
 # Hombros y cuello · v0.20.44
 
 Ejecutar las pruebas de [Caída de los hombros](../../specs/020-caida-hombros/README.md) y cotejar originales y resultados de la [Comparación en WebGL2](../../qa/shoulders-v02044/README.md). El control de WebGL2 lee el búfer de la camisa y la cazadora. Compara posiciones y normales de los hombros con la referencia CPU. Revisar los dos extremos de complexión, la luz lateral, el cuello de frente y la curva exterior al volante. Mantener por separado el resultado del juego y el de la mezcla lineal en editores.

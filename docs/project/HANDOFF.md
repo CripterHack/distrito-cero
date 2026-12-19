@@ -1,3 +1,13 @@
+# Continuación · v0.20.45 · Mangas en movimiento
+
+Para continuar DC-005, localizar primero el [par de caras del cuello de Nómada](../../specs/021-mangas-en-movimiento/nomada.json) que se cruzan al 2 % de la recarga con el perfil de fábrica. Revisar la manga durante el cambio de equipo y la recarga en cuclillas, además del contacto de las manos con el volante al pasar por el centro. Distinguir los cruces internos de la prenda del contacto con el cuerpo y con objetos. El barrido del fusil cubre muestras determinadas de la acción. Faltan la revisión libre en GPU física, el cambio de detalle de los residentes y la aceptación artística del conjunto.
+
+Usar las pruebas de pose y de WebGL2 de esta versión. Conservar las de asiento, volante, cuello, tiro y rodilla. Para editar los GLB tener en cuenta que la corrección posterior a la animación pertenece al motor. Las observaciones sobre mezcla lineal del pantalón de Aurora de v0.20.44 siguen vigentes.
+
+[Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md) · [Sisa y codo en WebGL2](../../qa/sleeves-v02045/README.md)
+
+## Registro anterior
+
 # Continuación · v0.20.44 · Ajuste de la cazadora
 
 Para continuar DC-005, empezar por la sisa al apuntar y recargar. Reproducir las dos poses con equipo y comparar con el residente bajo la misma iluminación. En el perfil ancho aún se percibe una arista exterior y una sombra marcada bajo el brazo. Comprobar también el giro más amplio con cuello y complexión en sus extremos. No trasladar al juego los resultados de un visor glTF con mezcla lineal.

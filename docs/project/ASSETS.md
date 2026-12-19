@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Movimiento del corte urbano · v0.20.45
+
+El ajuste de la cazadora de Nómada lee las rotaciones y traslaciones del esqueleto existente. Solo actúa en el material 54 del jugador. Se conservan las mallas, los UV, las texturas y las acciones de los perfiles editables de v0.20.44. La galería muestra también el residente del Mercado a su lado, con iluminación compartida. [Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md) · [Sisa y codo en WebGL2](../../qa/sleeves-v02045/README.md)
+
 ## Hombros y cuello · v0.20.44
 
 La forma de la cazadora y los pesos de las dos prendas urbanas se ajustan al cargar las mallas. La complexión se aplica después, con la misma transición en CPU y en el sombreador del material 54. El pantalón entallado cambia en la parte delantera del tiro. Se conservan los mapas, los UV, el esqueleto de 49 huesos y las fuentes originales de los tres personajes. [Caída de los hombros](../../specs/020-caida-hombros/README.md) · [Comparación en WebGL2](../../qa/shoulders-v02044/README.md)

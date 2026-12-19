@@ -2,7 +2,7 @@
 
 ## Prioridad actual del reparto
 
-Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [serie de hombros y cuello](../../qa/shoulders-v02044/README.md) para revisar la sisa con los brazos elevados. Comprobar además la transición de detalle de los peatones. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
+Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [serie de sisa y codo](../../qa/sleeves-v02045/README.md) como referencia al probar otras posturas y el contacto con el equipo. Comprobar además la transición de detalle de los peatones. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
 
 ## Estrategia
 
