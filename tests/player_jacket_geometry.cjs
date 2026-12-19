@@ -7,16 +7,17 @@ const {time} = require('./benchmarks/characters.json');
 
 const ctx = vm.createContext({atob, Math, DC:{Simulation:class {}}});
 for (const name of ['core','character-fit','character-motion','skin-rig','dual-quaternion',
-                    'appearance','player-outfit-data','jacket-fit']) {
+                    'occupancy','appearance','player-outfit-data','jacket-fit']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../src',name+'.js'),'utf8'),ctx);
 }
 const {PlayerOutfitData,SkinRig,DualQuaternion,Appearance,CharacterFit,JacketFit} = ctx.DC;
 const data = PlayerOutfitData.decode(PlayerOutfitData.parts.find(p=>p.name==='jacket'));
 JacketFit.apply(data);
+JacketFit.sleeves(data);
 
-// Weld UV splits only when the four influences agree. Match the two panels in
-// jacket-fit.test.cjs, excluding mixed shoulder faces and repeated corners.
-const vertices = [], ids = new Map(), sleeves = [], torso = [];
+// Weld UV splits only when the four influences agree. Keep mixed armhole
+// triangles as well as the two pure panels in jacket-fit.test.cjs.
+const vertices = [], ids = new Map(), sleeves = [], torso = [], mixed = [];
 for (let i=0;i<data.length;i+=48) {
   const face = [i,i+16,i+32].map(j=>{
     const point = data.subarray(j,j+3), key = point.join(',');
@@ -35,27 +36,38 @@ for (let i=0;i<data.length;i+=48) {
   if (new Set(face).size!==3) continue;
   const arms = face.filter(j=>vertices[j].arm).length;
   if (arms===3) sleeves.push(face);
-  if (arms===0) torso.push(face);
+  else if (arms===0) torso.push(face);
+  else mixed.push(face);
 }
 
 const seats = Array.from({length:11},(_,i)=>i/10);
+const steering = Array.from({length:11},(_,i)=>(i-5)/10);
 const steps = process.argv.includes('--sweep') ? Array.from({length:201},(_,i)=>i-100) : [-100,-65,0,30,70,100];
-const palettes = seats.map(seatBlend=>{
-  const actor = {seated:true,seatBlend,neckDrop:CharacterFit.drop()};
-  return DualQuaternion.pack(SkinRig.pose(actor,time).matrices);
-});
-// One JSON header followed by XYZ float32 frames in build, seat, vertex order.
+const actors = seats.map(seatBlend=>({seated:true,seatBlend}));
+for (const steerAngle of steering) {
+  const car = {x:0,z:0,yaw:0,steerAngle};
+  actors.push({...ctx.DC.carPoint(car,-.38,-.20),yaw:0,y:-.29,seated:true,seatBlend:1,
+               handTargets:ctx.DC.VehicleCabin.hands(car)});
+}
+const neckDrop = CharacterFit.drop();
+const poses = actors.map(actor=>({
+  palette:DualQuaternion.pack(SkinRig.pose({...actor,neckDrop},time).matrices),
+  // The wheel solver opens the elbows, so the free-arm fold stays off.
+  flex:actor.handTargets ? 0 : actor.seatBlend,
+}));
+// One JSON header followed by XYZ float32 frames in build, pose, vertex order.
 // Evaluate every sample with the real CPU functions. The corrective is nonlinear
 // in both controls, so interpolating endpoints would miss intermediate folds.
-fs.writeFileSync(1,JSON.stringify({count:vertices.length,sleeves,torso,steps,seats})+'\n');
+fs.writeFileSync(1,JSON.stringify({count:vertices.length,sleeves,torso,mixed,steps,seats,steering})+'\n');
 for (const step of steps) {
   const build = step/100;
-  const shaped = vertices.map(v=>Appearance.shapePoint(v.point,54,build));
-  for (const [i,seat] of seats.entries()) {
+  // Cervical fitting acts above Y=1.447, outside the jacket fold.
+  const shaped = vertices.map(v=>CharacterFit.point(Appearance.shapePoint(v.point,54,build),neckDrop));
+  for (const {palette,flex} of poses) {
     const frame = new Float32Array(vertices.length*3);
     for (const [j,{joints,weights}] of vertices.entries()) {
-      const p = JacketFit.flex(shaped[j],joints,weights,build,seat);
-      frame.set(DualQuaternion.transform(palettes[i],p,joints,weights),j*3);
+      const p = flex ? JacketFit.flex(shaped[j],joints,weights,build,flex) : shaped[j];
+      frame.set(DualQuaternion.transform(palette,p,joints,weights),j*3);
     }
     fs.writeFileSync(1,frame);
   }

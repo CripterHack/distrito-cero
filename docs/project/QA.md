@@ -1,3 +1,7 @@
+# Giro y zancada · v0.20.43
+
+Ejecutar los barridos de [ropa en movimiento](../../specs/019-pliegues-en-movimiento/README.md) desde la raíz. El de la cazadora incluye ahora los cruces dentro de cada panel y las caras mixtas. Para comprobar el vaquero usar tanto `tests/check_player_hip.py` como `tests/check_player_jeans.py`. Contrastar los vértices del motor con `tests/player_shape_range.py` y mirar ambos tobillos durante la carrera en la [galería WebGL2](../../qa/steering-fit-v02043/README.md).
+
 # Corte urbano · v0.20.42
 
 Para repetir la flexión, ejecutar `blender -b -t 1 --python-exit-code 1 -P tests/check_player_jacket.py -- --sweep`. Compara 1.576 triángulos de manga con 3.514 de torso en once pasos de asiento y 201 valores de complexión. La prueba de Node incluye también el volante. `tests/player_shape_range.py` compara la posición de la tela de la cazadora y los vaqueros en GPU y CPU. La prueba de reflejo requiere la serie de PNG de la galería, sin recomprimir.

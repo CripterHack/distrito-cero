@@ -54,6 +54,13 @@
     // the knee rises. Borrow up to 15% from the pelvis inside a 21 mm patch.
     const follow=1-smooth(.012,.021,Math.hypot(x+.187,y-.9095,z-.0045));
     thighs+=follow*Math.min(.15,1-fixed-thighs);
+   }else if(urban&&x>.17){
+    // The long triangle below the right pocket buckles as the knee rises.
+    // Let its upper edge follow the thigh and ease the pull at the lower end.
+    const pocket=smooth(.902,.923,y)*(1-smooth(.954,.975,y))*(1-smooth(.002,.011,Math.abs(z-.025)));
+    const leg=smooth(.816,.836,y)*(1-smooth(.877,.901,y))*(1-smooth(.007,.017,Math.abs(z-.006)));
+    thighs+=pocket*Math.min(.25-.06*smooth(.924,.953,y),1-fixed-thighs);
+    thighs-=leg*Math.min(.065+.025*smooth(.838,.876,y),thighs);
    }
    const share=right/total+seam*(smooth(-radius,radius,x)-right/total);
    if(thighs===total&&share===right/total)continue;
@@ -64,6 +71,38 @@
    data[i+12]=thighs*(rightFirst?share:1-share);
    data[i+13]=thighs*(rightFirst?1-share:share);
    data[i+14]=Math.max(0,1-fixed-thighs);data[i+15]=fixed;
+  }
+  return data;
+ }
+ // Keep the stronger influence first as the DQ reference at every UV split.
+ function blendJoint(data,i,upper,amount){
+  const first=amount>=.5;
+  data[i+8]=first?upper:upper+1;data[i+9]=first?upper+1:upper;
+  data[i+12]=first?amount:1-amount;data[i+13]=1-data[i+12];
+ }
+ // The rigid inner tube poked through the ankle in long strides. Match the
+ // shin profile of the outer fabric, preserving the row inside the shoe.
+ function lining(data){
+  for(let i=0;i<data.length;i+=16){
+   const y=data[i+1],foot=data[i]<0?10:16;
+   if(y<=.095||y>=.165||data[i+8]!==foot||data[i+12]!==1)continue;
+   blendJoint(data,i,foot-1,smooth(.09,.20,y));
+  }
+  return data;
+ }
+ // The fitted knee used to put the whole bend into a 16 cm strip.
+ // Spread it over 16 cm on either side of the .495 m hinge, with zero
+ // slope where the fabric meets the rigid thigh and shin panels.
+ function knees(data){
+  for(let i=0;i<data.length;i+=16){
+   const y=data[i+1];
+   if(y<=.335||y>=.655)continue;
+   // At the right front seam a 0.075 mm² triangle has two corners only
+   // 1.1 mm apart. Sample the lower corner 0.7 mm higher to keep it
+   // facing out even on the near pedestrian mesh without cloth relief.
+   const x=data[i],seam=x>0&&Math.hypot(x-.1525,y-.5139,data[i+2]-.0446)<.0003;
+   const thigh=x<0?8:14,amount=smooth(.335,.655,seam?y+.0007:y);
+   blendJoint(data,i,thigh,amount);
   }
   return data;
  }
@@ -87,5 +126,5 @@
    data[i+3]=nx/len;data[i+4]=ny/len;data[i+5]=nz/len;
   }
  }
- D.GarmentFit=Object.freeze({jeans,hem});
+ D.GarmentFit=Object.freeze({jeans,knees,lining,hem});
 })(DC);

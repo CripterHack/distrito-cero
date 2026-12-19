@@ -1,3 +1,7 @@
+# v0.20.43 · Ropa en movimiento
+
+En **Pausa → Editar personaje → Vestuario → Corte** elige **Urbano** y prueba a girar el volante a ambos lados. Para observar la rodilla y el tobillo, elige **Entallado**, un pantalón claro y alterna entre carrera y cuclillas. Repite con distintas complexiones. La [galería de movimiento](../../qa/steering-fit-v02043/README.md) muestra también el giro del brazo sin la puerta delante.
+
 # v0.20.42 · Comprobar el corte urbano
 
 Desde **Pausa → Editar personaje → Vestuario → Corte** elige **Urbano**. Sube **Complexión** a +100, vuelve a la calle y entra en un coche. Observa el hueco bajo el brazo al adelantar las manos y el pliegue del vaquero sobre la cadera izquierda. Repite con complexión media y con −100. La [secuencia del estudio](../../qa/urban-fit-v02042/README.md) permite mirar el mismo gesto sin la puerta delante.

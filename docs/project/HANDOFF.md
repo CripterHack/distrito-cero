@@ -1,3 +1,15 @@
+# Continuación · v0.20.43 · Pliegues en movimiento
+
+En el corte urbano, conservar el barrido completo de sisa y codo al volante. La holgura del costado al sentarse con manos libres sigue siendo exclusiva del motor. La arista del hombro y los reflejos sobre la sisa aún se marcan en los acercamientos de perfil. Revisar el contorno y las normales bajo luz de calle antes de modificar el material compartido.
+
+En el corte entallado revisar a continuación el pliegue superior entre el muslo elevado y el bajo de la prenda de punto. Comparar carrera y cuclillas de perfil y desde atrás. Distinguir el contacto entre prendas de un cruce dentro del propio pantalón.
+
+Para [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) queda la revisión de las doce poses junto al residente con luz de calle y medir el coste en GPU física. Incluir el cambio de detalle de los peatones nativos que comparten el pantalón entallado.
+
+[Pliegues en movimiento](../../specs/019-pliegues-en-movimiento/README.md) · [Giro y zancada](../../qa/steering-fit-v02043/README.md)
+
+## Registro anterior
+
 # Continuación · v0.20.42 · Pliegues en flexión
 
 En Nómada, la prueba de manga y costado cubre los paneles separados por articulación dominante. Revisar ahora las caras mixtas de la sisa y la parte interior de la manga al girar el volante a ambos topes. Usar la posición del asiento con y sin objetivos de mano. La corrección de holgura se reserva a la segunda postura. Comprobar por separado el contacto que persiste en la cadera derecha del vaquero con deformación lineal en visores glTF. El juego usa cuaterniones duales.

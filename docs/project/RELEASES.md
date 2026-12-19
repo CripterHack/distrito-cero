@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Pliegues en movimiento v0.20.43
+
+Correcciones en sisa, codo, cadera derecha, rodillas y forro de tobillo. Se conserva el esquema de partidas y el esqueleto de 49 huesos. [Pliegues en movimiento](../../specs/019-pliegues-en-movimiento/README.md) · [Giro y zancada](../../qa/steering-fit-v02043/README.md).
+
 ## Holgura del corte urbano v0.20.42
 
 La manga acompaña el gesto de sentarse, se estabiliza el lateral del pantalón y se suaviza el reflejo de la cazadora. Se conserva el esquema de partidas. Para comparar con v0.20.41 usar la misma cámara y el mismo valor de complexión. [Holgura del corte urbano](../../specs/018-holgura-urbana/README.md) · [Secuencia de asiento](../../qa/urban-fit-v02042/README.md).

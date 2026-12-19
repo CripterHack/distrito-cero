@@ -57,5 +57,59 @@
    data[i+3]=nx/length;data[i+4]=ny/length;data[i+5]=nz/length;
   }
  }
- D.JacketFit=Object.freeze({apply,flex});
+ // Relax a single ring of neighbours over the armhole. The imported panels
+ // have folds even at rest. A simultaneous pass across UV splits keeps the
+ // original seam, shading normals and shoulder silhouette.
+ function sleeves(data){
+  // At steering lock the narrow elbow blend rolls the inner sleeve over
+  // itself. Spread the bend around the joint at Y=1.135 over 12 cm below and 11.5 cm above.
+  for(let i=0;i<data.length;i+=16){
+   const y=data[i+1];
+   if(y<=1.015||y>=1.25)continue;
+   const upper=data[i]<0?5:11,forearm=upper+1;
+   let total=0;
+   for(let j=i+8;j<i+12;j++)if(data[j]===upper||data[j]===forearm)total+=data[j+4];
+   if(total<.99999)continue;
+   const radius=y<1.135?.12:.115;
+   const weight=smooth(1.135-radius,1.135+radius,y);
+   data[i+8]=weight>=.5?upper:forearm;data[i+9]=weight>=.5?forearm:upper;
+   data[i+10]=data[i+11]=0;
+   data[i+12]=Math.max(weight,1-weight);data[i+13]=1-data[i+12];
+   data[i+14]=data[i+15]=0;
+  }
+  const points=new Map();
+  function vertex(i){
+   const x=data[i],y=data[i+1],z=data[i+2],id=x+','+y+','+z;
+   let p=points.get(id);
+   if(!p){
+    const r=Math.abs(x);
+    const shoulder=smooth(1.225,1.287,y)*(1-smooth(1.46,1.498,y))*
+               smooth(.134,.165,r)*(1-smooth(.272,.311,r));
+    // Ease the short crease at the inner elbow without rounding off the
+    // outside. Measure the bone weights above before moving the cloth.
+    const elbow=armWeight(data,data,i+8,4)*smooth(1.12,1.16,y)*(1-smooth(1.19,1.225,y))*smooth(.01,.042,z)*
+                smooth(.18,.206,r)*(1-smooth(.24,.265,r));
+    p={x,y,z,band:.5*shoulder+.08*elbow,corners:[],neighbours:new Set()};
+    points.set(id,p);
+   }
+   p.corners.push(i);
+   return p;
+  }
+  for(let i=0;i<data.length;i+=48){
+   if(Math.max(data[i+1],data[i+17],data[i+33])<=1.12)continue;
+   if(Math.max(Math.abs(data[i]),Math.abs(data[i+16]),Math.abs(data[i+32]))<=.134)continue;
+   const face=[vertex(i),vertex(i+16),vertex(i+32)];
+   for(const p of face)if(p.band)for(const q of face)if(q!==p)p.neighbours.add(q);
+  }
+  for(const p of points.values()){
+   if(!p.band||!p.neighbours.size)continue;
+   let dx=0,dy=0,dz=0;
+   for(const q of p.neighbours){dx+=q.x-p.x;dy+=q.y-p.y;dz+=q.z-p.z;}
+   const scale=Math.min(p.band/p.neighbours.size,.0075/Math.max(1e-8,Math.hypot(dx,dy,dz)));
+   for(const i of p.corners){
+    data[i]=p.x+scale*dx;data[i+1]=p.y+scale*dy;data[i+2]=p.z+scale*dz;
+   }
+  }
+ }
+ D.JacketFit=Object.freeze({apply,sleeves,flex});
 })(DC);

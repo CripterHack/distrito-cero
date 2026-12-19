@@ -1,3 +1,7 @@
+# v0.20.43 · Barrio del Mercado · 2026-12-19
+
+La cazadora urbana forma una curva más continua en el hombro y el codo al conducir. El panel derecho del vaquero conserva su orientación al elevar el muslo. En el pantalón entallado se ha suavizado el pliegue de la rodilla y corregido la marca del forro que asomaba por encima del calzado al dar una zancada. [Antes y después](qa/steering-fit-v02043/README.md) · [Detalles técnicos](specs/019-pliegues-en-movimiento/README.md).
+
 # v0.20.42 · Barrio del Mercado · 2026-12-13
 
 La cazadora urbana cede al adelantar los brazos para sentarse. La holgura se adapta a la complexión del jugador. Se corrigieron un pliegue invertido junto al bolsillo izquierdo del vaquero y el reflejo que dibujaba una raya clara bajo la chaqueta. [Secuencia del cambio](qa/urban-fit-v02042/README.md) · [Detalles técnicos](specs/018-holgura-urbana/README.md).

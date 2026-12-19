@@ -1,0 +1,1554 @@
+{
+  "environment": {
+    "browser": "156.0.8078.79",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      610,
+      520
+    ],
+    "drawingBuffer": [
+      732,
+      624
+    ],
+    "quality": "high"
+  },
+  "htmlSha256": {
+    "0.20.42": "dd2eb60a97b368bc202ef832a0dda27051f97458321da958f25a6d4c3d76a7d5",
+    "0.20.43": "56ee255725334f2f8428347abdd3ef6d5080178399927a56a527929563d66928"
+  },
+  "backgroundBoxes": {
+    "default": [
+      8,
+      8,
+      20,
+      20
+    ],
+    "cadera": [
+      700,
+      586,
+      722,
+      612
+    ]
+  },
+  "detailBoxes": {
+    "nomada_-1_izquierda": [
+      24,
+      125,
+      624,
+      389
+    ],
+    "nomada_-1_derecha": [
+      102,
+      125,
+      702,
+      389
+    ],
+    "nomada_1_libre": [
+      66,
+      15,
+      666,
+      279
+    ],
+    "nomada_0.2_cadera": [
+      66,
+      78,
+      666,
+      342
+    ],
+    "aurora_1_run": [
+      60,
+      126,
+      660,
+      390
+    ],
+    "aurora_-1_crouch": [
+      60,
+      227,
+      660,
+      491
+    ],
+    "aurora_1_paso1": [
+      134,
+      420,
+      334,
+      508
+    ],
+    "aurora_1_paso5": [
+      398,
+      420,
+      598,
+      508
+    ]
+  },
+  "portraitBox": [
+    307,
+    14,
+    425,
+    199
+  ],
+  "ankleBoxes": {
+    "paso1": [
+      220,
+      448,
+      248,
+      476
+    ],
+    "paso5": [
+      484,
+      448,
+      512,
+      476
+    ]
+  },
+  "profiles": {
+    "nomada_1": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": 1,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ]
+    },
+    "nomada_0": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": 0,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ]
+    },
+    "nomada_-1": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": -1,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ]
+    },
+    "nomada_0.3": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": 0.3,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ]
+    },
+    "nomada_0.2": {
+      "look": {
+        "version": 1,
+        "outfit": 0,
+        "skin": 1,
+        "hair": 1,
+        "coat": 0,
+        "pants": 0,
+        "eyes": 1,
+        "hairStyle": 0,
+        "build": 0.2,
+        "face": -0.24,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "parts": [
+        "playerOutfit_jeans",
+        "playerOutfit_jacket"
+      ]
+    },
+    "aurora_1": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 3,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": 1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ]
+    },
+    "aurora_-1": {
+      "look": {
+        "version": 1,
+        "outfit": 1,
+        "skin": 5,
+        "hair": 5,
+        "coat": 6,
+        "pants": 3,
+        "eyes": 3,
+        "hairStyle": 2,
+        "build": -1,
+        "face": -0.65,
+        "neck": 0,
+        "neckLength": 0,
+        "hairVolume": 0,
+        "browMatch": true
+      },
+      "parts": [
+        "hero_pants",
+        "hero_jacket"
+      ]
+    }
+  },
+  "poses": {
+    "giro0": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          0,
+          0.733,
+          1.54
+        ],
+        "target": [
+          0,
+          0.973,
+          0.19
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "af8b78f126135ec85dc70fdf203c6b63ee841ba2a14a681a13ce7ce324522420",
+      "steerAngle": -0.5,
+      "hands": {
+        "L": {
+          "x": -0.1329600095375325,
+          "z": 0.3927992918688139,
+          "y": 1.0904558840758984
+        },
+        "R": {
+          "x": 0.1329600095375325,
+          "z": 0.4672007081311861,
+          "y": 0.9475441159241017
+        }
+      },
+      "errorMm": {
+        "L": 2.1865953680873284e-05,
+        "R": 5.831764635159196e-05
+      }
+    },
+    "giro1": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          0,
+          0.733,
+          1.54
+        ],
+        "target": [
+          0,
+          0.973,
+          0.19
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "daa32274f6d41e26ca948814531e5159192eace25372cb25be1d76a32517dda3",
+      "steerAngle": -0.42,
+      "hands": {
+        "L": {
+          "x": -0.13720261941857237,
+          "z": 0.39597688997386643,
+          "y": 1.0843522883853614
+        },
+        "R": {
+          "x": 0.13720261941857237,
+          "z": 0.46402311002613356,
+          "y": 0.9536477116146386
+        }
+      },
+      "errorMm": {
+        "L": 3.452222268374422e-05,
+        "R": 5.0254053638479214e-05
+      }
+    },
+    "giro2": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          0,
+          0.733,
+          1.54
+        ],
+        "target": [
+          0,
+          0.973,
+          0.19
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "6f7956327b40a568e97e34a746e45ba3b44c5746646ea862da62a2c3c96507e6",
+      "steerAngle": -0.21,
+      "hands": {
+        "L": {
+          "x": -0.15196440584620163,
+          "z": 0.4123850311490757,
+          "y": 1.0528351938832319
+        },
+        "R": {
+          "x": 0.1519644058462017,
+          "z": 0.4476149688509243,
+          "y": 0.985164806116768
+        }
+      },
+      "errorMm": {
+        "L": 2.4805130933058616e-05,
+        "R": 3.0190334650706222e-05
+      }
+    },
+    "giro3": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          0,
+          0.733,
+          1.54
+        ],
+        "target": [
+          0,
+          0.973,
+          0.19
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "4e246d360da0c2137c60725f9feaf51fe4fc7d96c85394d18565386a1b66b009",
+      "steerAngle": 0,
+      "hands": {
+        "L": {
+          "x": -0.15700000000000003,
+          "z": 0.43,
+          "y": 1.019
+        },
+        "R": {
+          "x": 0.157,
+          "z": 0.43,
+          "y": 1.019
+        }
+      },
+      "errorMm": {
+        "L": 3.745133969969723e-05,
+        "R": 3.7451339705101876e-05
+      }
+    },
+    "giro4": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          0,
+          0.733,
+          1.54
+        ],
+        "target": [
+          0,
+          0.973,
+          0.19
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "45f3841d2066019a63482555829838d342773c48251b26d47686a87482cbb926",
+      "steerAngle": 0.21,
+      "hands": {
+        "L": {
+          "x": -0.15196440584620163,
+          "z": 0.4476149688509243,
+          "y": 0.985164806116768
+        },
+        "R": {
+          "x": 0.1519644058462017,
+          "z": 0.4123850311490757,
+          "y": 1.0528351938832319
+        }
+      },
+      "errorMm": {
+        "L": 3.019033461827766e-05,
+        "R": 2.480513092714862e-05
+      }
+    },
+    "giro5": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          0,
+          0.733,
+          1.54
+        ],
+        "target": [
+          0,
+          0.973,
+          0.19
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "ccb79bf530323d610ea70f8a60feaf2cc66aeb037d8c225f333732b14813ff05",
+      "steerAngle": 0.42,
+      "hands": {
+        "L": {
+          "x": -0.13720261941857237,
+          "z": 0.46402311002613356,
+          "y": 0.9536477116146386
+        },
+        "R": {
+          "x": 0.13720261941857237,
+          "z": 0.39597688997386643,
+          "y": 1.0843522883853614
+        }
+      },
+      "errorMm": {
+        "L": 5.0254053638479214e-05,
+        "R": 3.452222268374422e-05
+      }
+    },
+    "giro6": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          0,
+          0.733,
+          1.54
+        ],
+        "target": [
+          0,
+          0.973,
+          0.19
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "4ba83514bd26e1dedf234e92ff322fce22c24405db8031a43a891555d3c2e1ac",
+      "steerAngle": 0.5,
+      "hands": {
+        "L": {
+          "x": -0.1329600095375325,
+          "z": 0.4672007081311861,
+          "y": 0.9475441159241017
+        },
+        "R": {
+          "x": 0.1329600095375325,
+          "z": 0.3927992918688139,
+          "y": 1.0904558840758984
+        }
+      },
+      "errorMm": {
+        "L": 5.831764635159196e-05,
+        "R": 2.1865953680873284e-05
+      }
+    },
+    "izquierda": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          -0.9173277599618235,
+          0.8480000000000001,
+          0.5955298780885782
+        ],
+        "target": [
+          0,
+          1.098,
+          0.185
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "af8b78f126135ec85dc70fdf203c6b63ee841ba2a14a681a13ce7ce324522420",
+      "steerAngle": -0.5,
+      "hands": {
+        "L": {
+          "x": -0.1329600095375325,
+          "z": 0.3927992918688139,
+          "y": 1.0904558840758984
+        },
+        "R": {
+          "x": 0.1329600095375325,
+          "z": 0.4672007081311861,
+          "y": 0.9475441159241017
+        }
+      },
+      "errorMm": {
+        "L": 2.1865953680873284e-05,
+        "R": 5.831764635159196e-05
+      }
+    },
+    "derecha": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1,
+        "y": -0.29,
+        "moveSpeed": 0,
+        "crouch": 0
+      },
+      "camera": {
+        "eye": [
+          0.9173277599618235,
+          0.8480000000000001,
+          0.5955298780885782
+        ],
+        "target": [
+          0,
+          1.098,
+          0.185
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.29,
+      "paletteSha256": "4ba83514bd26e1dedf234e92ff322fce22c24405db8031a43a891555d3c2e1ac",
+      "steerAngle": 0.5,
+      "hands": {
+        "L": {
+          "x": -0.1329600095375325,
+          "z": 0.4672007081311861,
+          "y": 0.9475441159241017
+        },
+        "R": {
+          "x": 0.1329600095375325,
+          "z": 0.3927992918688139,
+          "y": 1.0904558840758984
+        }
+      },
+      "errorMm": {
+        "L": 5.831764635159196e-05,
+        "R": 2.1865953680873284e-05
+      }
+    },
+    "libre": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1
+      },
+      "camera": {
+        "eye": [
+          0,
+          1.185,
+          1.255
+        ],
+        "target": [
+          0,
+          1.145,
+          0.065
+        ],
+        "fov": 0.62
+      },
+      "rootY": 0,
+      "paletteSha256": "08220b851504bdc10626962db1934f4462f61f0e056e5948919e8ceb7d48f528"
+    },
+    "axila": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1
+      },
+      "camera": {
+        "eye": [
+          0.9201324317557575,
+          0.87,
+          -0.16878149687522004
+        ],
+        "target": [
+          0,
+          1.22,
+          0.105
+        ],
+        "fov": 0.62
+      },
+      "rootY": 0,
+      "paletteSha256": "08220b851504bdc10626962db1934f4462f61f0e056e5948919e8ceb7d48f528"
+    },
+    "cadera": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "seated": true,
+        "seatBlend": 1
+      },
+      "camera": {
+        "eye": [
+          0.6483717412926354,
+          0.885,
+          0.09097918108400689
+        ],
+        "target": [
+          0,
+          0.92,
+          0.045
+        ],
+        "fov": 0.62
+      },
+      "rootY": 0,
+      "paletteSha256": "08220b851504bdc10626962db1934f4462f61f0e056e5948919e8ceb7d48f528"
+    },
+    "run": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 1.1,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          0.6693667703615714,
+          0.54,
+          -0.5642558384551574
+        ],
+        "target": [
+          0,
+          0.545,
+          0.212
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0688981252118785,
+      "paletteSha256": "b879a404e28342f4ba9115351649944c190e8f219e54d1eef93a2ab0db145dc2"
+    },
+    "crouch": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "crouch": 1
+      },
+      "camera": {
+        "eye": [
+          0.6073278989622063,
+          0.39,
+          -0.5193101753788258
+        ],
+        "target": [
+          0,
+          0.48,
+          0.185
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21788548230124347,
+      "paletteSha256": "570675fdd48f8d377170f98c71394b4c4714e8e6479ceaac57468da6568ad568"
+    },
+    "paso0": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 0.39269908169872414,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          1.3226185430791415e-16,
+          0.535,
+          -0.8880000000000001
+        ],
+        "target": [
+          0,
+          0.545,
+          0.192
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.05092085479642077,
+      "paletteSha256": "fcac185ff4dd3372f66bcbbe8c997a98e75e41573509b327dd4ddddba9704677"
+    },
+    "paso1": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 1.1780972450961724,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          1.3226185430791415e-16,
+          0.535,
+          -0.8880000000000001
+        ],
+        "target": [
+          0,
+          0.545,
+          0.192
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.07087982726983039,
+      "paletteSha256": "f5ab4bed000f266f5080153458b2d4ecf777623fdeba6c11adc9bf621d0d7a27"
+    },
+    "paso2": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 1.9634954084936207,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          1.3226185430791415e-16,
+          0.535,
+          -0.8880000000000001
+        ],
+        "target": [
+          0,
+          0.545,
+          0.192
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.08898819147811701,
+      "paletteSha256": "a3e904072ac91fb42ad67561d735c36f5cb68a4a42efaef23087619f3d31c4c2"
+    },
+    "paso3": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 2.748893571891069,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          1.3226185430791415e-16,
+          0.535,
+          -0.8880000000000001
+        ],
+        "target": [
+          0,
+          0.545,
+          0.192
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.10037592567095707,
+      "paletteSha256": "26b729892544fd9cbf4c537898ce4be7ab917817057d49db04c8eda7fdc21d3a"
+    },
+    "paso4": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 3.5342917352885173,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          1.3226185430791415e-16,
+          0.535,
+          -0.8880000000000001
+        ],
+        "target": [
+          0,
+          0.545,
+          0.192
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.05092085479642092,
+      "paletteSha256": "9e74861c5b4c06756abad3ab45d2421cdf69ba9ce0a420caa211d6c3355c4aee"
+    },
+    "paso5": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 4.319689898685965,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          1.3226185430791415e-16,
+          0.535,
+          -0.8880000000000001
+        ],
+        "target": [
+          0,
+          0.545,
+          0.192
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.07087982726983064,
+      "paletteSha256": "2b765e5bc588a8e8135117097dfc6182dc0bbb7d006d68f1ad254318ece102a2"
+    },
+    "paso6": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 5.105088062083414,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          1.3226185430791415e-16,
+          0.535,
+          -0.8880000000000001
+        ],
+        "target": [
+          0,
+          0.545,
+          0.192
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0889881914781174,
+      "paletteSha256": "4f7e4d7fbfef6bf334bb3c026f1e61ef93a0fdc71ce5c92bf2425077ef5b25b1"
+    },
+    "paso7": {
+      "time": 1.25,
+      "daylight": 0.5,
+      "actor": {
+        "moveSpeed": 6.1,
+        "walk": 5.890486225480862,
+        "sprintBlend": 1
+      },
+      "camera": {
+        "eye": [
+          1.3226185430791415e-16,
+          0.535,
+          -0.8880000000000001
+        ],
+        "target": [
+          0,
+          0.545,
+          0.192
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.10037592567095749,
+      "paletteSha256": "846e5ee6d81251f579f4523ddcc04e63b99a0aab74eab11c455620ddeb41058f"
+    }
+  },
+  "frames": {
+    "nomada_1_giro0": {
+      "pngSha256": [
+        "126f859f057572d038cb20d530d3763f32d129639e617f966edbf521876d2784",
+        "a68e70fc3289e9521ba028ff8162c94b78d07ca8bf86142c06cf8f03f8a8d043"
+      ],
+      "maxRgb": 155,
+      "pixelsOver8": 12677,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_1_giro1": {
+      "pngSha256": [
+        "addaa67e1470d00d377e9135e1adbbdae9c6f32cc933ec357dfc7333f9b192be",
+        "0748b27800d7315e5aa5b9cfe6218e60d736eb9938eb7b1e212f38286fd6c1aa"
+      ],
+      "maxRgb": 162,
+      "pixelsOver8": 12524,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_1_giro2": {
+      "pngSha256": [
+        "5498ea274d5a3a60ad5c6371950b1c8577da8a7eca9bce0c9171e3a3c4cf939e",
+        "3e7b9853777ada3bad900ed0943166bdf8de8fec774c223802073af7117f8d91"
+      ],
+      "maxRgb": 161,
+      "pixelsOver8": 12491,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_1_giro3": {
+      "pngSha256": [
+        "ac605434ad6d7d18ea89076583402542895449fc4766bafbaf1f70de07e95512",
+        "8ff7d4be0f4e97bb7acaad046cb3d98f60afb6c892ae5906c3b2ffca0cef2305"
+      ],
+      "maxRgb": 174,
+      "pixelsOver8": 12562,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_1_giro4": {
+      "pngSha256": [
+        "9dc70a3bc4ee45d466032bd8d4ff349ce0261b461ad0563b8636c25a3012d925",
+        "d22430f3d006f571c4c334056d033adbbd420931f32588cabbb696c962692e67"
+      ],
+      "maxRgb": 144,
+      "pixelsOver8": 12017,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_1_giro5": {
+      "pngSha256": [
+        "68dddd5f8da0871e9acdb27c045f813c57da57e2b84fee20a5cc329bb809bbe8",
+        "034522c2d2ef9a64d72adc4ea2cbfd6f1fbb27e7222ff9b3ab1150d05ee6ace6"
+      ],
+      "maxRgb": 120,
+      "pixelsOver8": 12644,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_1_giro6": {
+      "pngSha256": [
+        "d11b60ed3972d811fb072adc2bba4e31633190f7a54526a89fd7e076d5965986",
+        "280fba86959cd535c4957a0de8455b21bef6cc3485e9b283a0711186babaffe1"
+      ],
+      "maxRgb": 124,
+      "pixelsOver8": 12797,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_1_izquierda": {
+      "pngSha256": [
+        "e53f393e02090576fcdea8d75819ff72f10f2ddeb08556105002d26d1e8c5030",
+        "9357f1cd3657938ef767f3c8e83087d8bad70682ef57acf1c30f4f561b0abc0e"
+      ],
+      "maxRgb": 166,
+      "pixelsOver8": 39288
+    },
+    "nomada_1_derecha": {
+      "pngSha256": [
+        "a91f49fba157fe705cdebdd43489e38bebabfe99d47eaf6cc99fad024c415891",
+        "9aa5dfffc4a3aeb26d258303a16abb76c0354a0d7db1a44e529d1b3c6617a8e4"
+      ],
+      "maxRgb": 170,
+      "pixelsOver8": 44458
+    },
+    "nomada_1_libre": {
+      "pngSha256": [
+        "a37601879fbbc7c82f97b2633183b36f69d347d1f1db9131fda60eb4a66727b6",
+        "7f4959fbaa989919657fc8cc6e0e9f3d9f9b6d5b5a13ee843ed51f847860acff"
+      ],
+      "maxRgb": 141,
+      "pixelsOver8": 12497,
+      "detail": {
+        "maxRgb": 141,
+        "pixelsOver8": 12497
+      }
+    },
+    "nomada_1_axila": {
+      "pngSha256": [
+        "2b7d99f5647a83dce9446cfdd0fc4d9f18309bc54657a3a708edd3bb704df84b",
+        "33036ecbaa7d310a8ae8934d4380e3f35a6acba42fd86f754a8c2fa097573742"
+      ],
+      "maxRgb": 180,
+      "pixelsOver8": 22572
+    },
+    "nomada_1_cadera": {
+      "pngSha256": [
+        "9f95b94a12ad2948c0942e622a1f052aca80b6e67adf419c22d71508bb039f36",
+        "7fffbf8985d2851c60c5908f1b1c789858119b48a6684a03b47e55b08ff86131"
+      ],
+      "maxRgb": 115,
+      "pixelsOver8": 10492
+    },
+    "nomada_0_giro0": {
+      "pngSha256": [
+        "3eb8d01958d5728966782ab5207a2c36a972f07975073c613c7f88aa03729c9b",
+        "15fe2c9a8feea2d83d60c1ac6d584e96ba47db1cc253894005562514f4fe7770"
+      ],
+      "maxRgb": 160,
+      "pixelsOver8": 11317,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_0_giro1": {
+      "pngSha256": [
+        "8ecf0bab6c0587ea4dc061106427ea8fc53277ba80fdb132289932cf20b1b0a2",
+        "ca941da51884f4ab1a4b4b8fef24cbb5d4f79995e9e419090f9118b99ad2d807"
+      ],
+      "maxRgb": 166,
+      "pixelsOver8": 11353,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_0_giro2": {
+      "pngSha256": [
+        "97b412d6580da348e54d9ecaa11690319707c1d0045b70a9ffae84393fa6c022",
+        "5f6bd79dea83bdc5eda4490c8ec47e4fd5a791406fe10b80bac81bcf590ddf3f"
+      ],
+      "maxRgb": 167,
+      "pixelsOver8": 11427,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_0_giro3": {
+      "pngSha256": [
+        "0273af348fe7e1d821b3d4d7d04f4f9b767c13aa54c8056aeea677ff089acbc7",
+        "4143aa3d2467b4afd506a32108d79603f2cdc324cc08c5d4c4b5d3d155220d54"
+      ],
+      "maxRgb": 153,
+      "pixelsOver8": 10482,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_0_giro4": {
+      "pngSha256": [
+        "e8134e49159c6c22efbdbb0a5917088bf78d8dd0c292baf5061d006640fda422",
+        "76d3dd5b9676f7f9624cee4b9bfb4f643c7588429bf3ceb8520d1b798b635983"
+      ],
+      "maxRgb": 133,
+      "pixelsOver8": 10767,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_0_giro5": {
+      "pngSha256": [
+        "357e48005318300be0ac0deee061ffbee15d3d0728e8582bc2741cc9116d1599",
+        "cde452c5dff2e2b487d39f5d8d5ba5d7634d3f606dfe37043753baee3a4c1707"
+      ],
+      "maxRgb": 138,
+      "pixelsOver8": 11479,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_0_giro6": {
+      "pngSha256": [
+        "ac62365bc8058a06ca2bcfbf0863b47baabef4607543701f61b94848d6bb567d",
+        "813964c18c8a97f51e7ad82f9fb60ead24a58f7279248c717020dfd8b5947428"
+      ],
+      "maxRgb": 130,
+      "pixelsOver8": 11506,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_0_izquierda": {
+      "pngSha256": [
+        "4ea85ffd1c7b9ed77877f9d3b6a436aea968d1c154cb6acefec3637e151e6f3b",
+        "d82718f9f9c7387f4cad3f1b488849970ab9ec1ffe86deedef463d2f38cd6d8c"
+      ],
+      "maxRgb": 180,
+      "pixelsOver8": 35479
+    },
+    "nomada_0_derecha": {
+      "pngSha256": [
+        "8acf825b0d38701989423022c5ff6559cc3f844e1af764c53c963ad51ac776a4",
+        "a08e4de144353bcca52cc24769204c2132264791bf4f764fc0b41eefe845fdfb"
+      ],
+      "maxRgb": 175,
+      "pixelsOver8": 36881
+    },
+    "nomada_0_libre": {
+      "pngSha256": [
+        "064b58b5a536489d94be9be46a25c898300b1a30e9deb52f993a61bb4c982091",
+        "aad185a43c2fc5b27e8e2116a22eec16ce36bfba08ce87a7aa3c9be4bdcf01e4"
+      ],
+      "maxRgb": 103,
+      "pixelsOver8": 12472
+    },
+    "nomada_0_axila": {
+      "pngSha256": [
+        "fa45ceaebd44c8dc5581507f299de72b39595f25d25cbd601db113c282b06949",
+        "73c963120bb3b8b932ae53bbf46183524471ce35ce60e0c7680ec7da2a720694"
+      ],
+      "maxRgb": 181,
+      "pixelsOver8": 19611
+    },
+    "nomada_0_cadera": {
+      "pngSha256": [
+        "dd55e8a7b32d6ed6bfbc737697f78650b94057123757724a5fd1d083f7a964d7",
+        "e5df46737db7ec182236326be436206bae6a1aec68baa28ab34b2138b60679ba"
+      ],
+      "maxRgb": 121,
+      "pixelsOver8": 10660
+    },
+    "nomada_-1_giro0": {
+      "pngSha256": [
+        "f889521bd54c025bc380f99247b12fed03184ddd19e7bc94692b80347d17b7bb",
+        "dfc74692668853203cc0f0046934255578ab6c003cca0fafd7e2573566a07a3b"
+      ],
+      "maxRgb": 158,
+      "pixelsOver8": 10606,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_-1_giro1": {
+      "pngSha256": [
+        "ec4726269d6dc3dcfc2a0957157e7c3f1368fa6d56c3617c58d8f1acc6a32584",
+        "c6c446f1e8629593fa8840dc61af76cca4b4453f721673c6bbc853bf057d1ae6"
+      ],
+      "maxRgb": 160,
+      "pixelsOver8": 10676,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_-1_giro2": {
+      "pngSha256": [
+        "6d3500dec837a70bdc00fde1357ca6a524b7a4d6c16424b073fcb36643045573",
+        "e5afe96cdbb85189a70832a5cbc35f8525e9b7a18915686eb234b32bfbed8a16"
+      ],
+      "maxRgb": 152,
+      "pixelsOver8": 9990,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_-1_giro3": {
+      "pngSha256": [
+        "08bb9bef329fb98459cda70c9449c4bbc6bc81633d1841ae0da79c1f3603fd32",
+        "1d89bd2647187eb32d565e094049aebbf4802aa1f7a0026a5fda229865469f5e"
+      ],
+      "maxRgb": 188,
+      "pixelsOver8": 9338,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_-1_giro4": {
+      "pngSha256": [
+        "6ca56999e564a2a8ef96b8f04195a50d2a7fa58df362ac59b04b3f6137f0d850",
+        "72b3e608d4996f4bcb92842ff8fff3669f4f7d0980b723c3d74846b4e5d57d07"
+      ],
+      "maxRgb": 166,
+      "pixelsOver8": 9767,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_-1_giro5": {
+      "pngSha256": [
+        "4c4e4e62fa7983a05df595cec5bbc1ffed3db56ab320d934d792adda6d63651f",
+        "582f775b9f804cc48ea47f029141b995a2cf8b6f83b79c31675ab74626726021"
+      ],
+      "maxRgb": 138,
+      "pixelsOver8": 10492,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_-1_giro6": {
+      "pngSha256": [
+        "7ab9dd4ef24487da417d80226a17314f410454a5acd1496dc0491c273423ea80",
+        "9fd9508835751a3cbc134d7c552730f8dea92d0fd757695e056e76eed1aee3d2"
+      ],
+      "maxRgb": 141,
+      "pixelsOver8": 10586,
+      "portrait": {
+        "maxRgb": 0,
+        "pixelsOver8": 0
+      }
+    },
+    "nomada_-1_izquierda": {
+      "pngSha256": [
+        "f967a3a61e63bf334328e176e4ce80c8653f14dbb73857b1fa9beb4aa783095b",
+        "b280e21e8da33c6d832db202ecc2cfee25bba7451e6657626ab05d45b974e50e"
+      ],
+      "maxRgb": 180,
+      "pixelsOver8": 31398,
+      "detail": {
+        "maxRgb": 180,
+        "pixelsOver8": 27449
+      }
+    },
+    "nomada_-1_derecha": {
+      "pngSha256": [
+        "71a11b08f5213401498077d03becef37b592b4592b2a0f2fd726c36f61a190b6",
+        "e27fc4b39acbede3ce4a5a0b0e4207cbdceeb1ed43aa71e7aef0cc3c29edd3b5"
+      ],
+      "maxRgb": 176,
+      "pixelsOver8": 30963,
+      "detail": {
+        "maxRgb": 133,
+        "pixelsOver8": 27284
+      }
+    },
+    "nomada_-1_libre": {
+      "pngSha256": [
+        "349e8aff75f41d9b9f98b7ac3b907f41c711dfaaf229b15de993bc2ce55f2476",
+        "4f4d7759d7d742f4c7b60ff728b00702ee8fe9574536b31d8188e49f8518a14f"
+      ],
+      "maxRgb": 102,
+      "pixelsOver8": 13558
+    },
+    "nomada_-1_axila": {
+      "pngSha256": [
+        "6724ddd308cdbd2a6287eaa4ceeab97bcf2a3799f9ab481544a6ac5538a452b6",
+        "d07378d713e008901d22bb30f6a622e1ab462e793fc7fcb6e44ea901c3542b1b"
+      ],
+      "maxRgb": 182,
+      "pixelsOver8": 17706
+    },
+    "nomada_-1_cadera": {
+      "pngSha256": [
+        "08a0939c5f633aa2b873c6ce560ae75aaceb3803ec12b7117568a004c8deee6f",
+        "331e5ad3fef8ec7d894118e68108f272e69f5314f0c8c6a393949dd93b561697"
+      ],
+      "maxRgb": 126,
+      "pixelsOver8": 10012
+    },
+    "nomada_0.3_cadera": {
+      "pngSha256": [
+        "397a4ad71daa54799a60d47275809d588963d0ba61eda8ecfef999cb59ab04a9",
+        "6a1cf2650bebc951acf9e47ebc997b4ea4be4a64a0f647028361da834606c04d"
+      ],
+      "maxRgb": 118,
+      "pixelsOver8": 10501
+    },
+    "nomada_0.2_cadera": {
+      "pngSha256": [
+        "fe89352c52e651ac91506465d13975598a05d226f8fd72c2f8176f54cdd813c9",
+        "e5e08e35031cb0657e0cc8ec43c162d7170315f61525f40dd989f99eb503e604"
+      ],
+      "maxRgb": 122,
+      "pixelsOver8": 10463,
+      "detail": {
+        "maxRgb": 122,
+        "pixelsOver8": 10365
+      }
+    },
+    "aurora_1_run": {
+      "pngSha256": [
+        "3c7f74efc20f87975ee86ac475a29e38080dd59c7d490edc9c910bd7a9c7a0b8",
+        "acf048d9da742363b20fc8d6bb063e92b3958cd060ab9f7604a11568b3ab8507"
+      ],
+      "maxRgb": 162,
+      "pixelsOver8": 26027,
+      "detail": {
+        "maxRgb": 162,
+        "pixelsOver8": 18384
+      }
+    },
+    "aurora_1_crouch": {
+      "pngSha256": [
+        "b41cbf49cbe822398cea2b6467516f95a1bd991958cd44900531354cdfeda958",
+        "a1ee24fc90e6a925aaf6af56637b7a8ccbf844225cd5b41710b2fdaced4c60c8"
+      ],
+      "maxRgb": 163,
+      "pixelsOver8": 33225
+    },
+    "aurora_1_paso0": {
+      "pngSha256": [
+        "b1eae06f7485f71925e3a3f19d99d5817d0b1977e9e2334cb210187873016d86",
+        "7d3dd2af5067c13d1601a87014b73fb2d110a3882f8b9ca86b29e28132a67399"
+      ],
+      "maxRgb": 133,
+      "pixelsOver8": 12878
+    },
+    "aurora_1_paso1": {
+      "pngSha256": [
+        "11983dc51ff3a9c7aaca52f3ea8733ef06260b940a03d22bd3b29949b9062c51",
+        "e8b2e13f77787eaacf568e268ea7480b664456c8f13e7d61a919837ff0462ae0"
+      ],
+      "maxRgb": 149,
+      "pixelsOver8": 19219,
+      "detail": {
+        "maxRgb": 82,
+        "pixelsOver8": 478
+      },
+      "ankleRowJump": [
+        54.72034,
+        0.67061
+      ]
+    },
+    "aurora_1_paso2": {
+      "pngSha256": [
+        "02ee67563e9135de92e7400fb2dab42c19161ebf2a6046f5e11f6a5025952170",
+        "947df636524457862ab923ca6caf8db1dabdad3fc743eb75759959a523bd1cfc"
+      ],
+      "maxRgb": 122,
+      "pixelsOver8": 22687
+    },
+    "aurora_1_paso3": {
+      "pngSha256": [
+        "3395fea2af804142986269d5bc6c56525e493822def8b55139b1140f44d626d1",
+        "4e10c8c408b3ec2649ea7d4b724ce645f9df8cfff0aaf0b7e19f1bebedffaded"
+      ],
+      "maxRgb": 134,
+      "pixelsOver8": 16868
+    },
+    "aurora_1_paso4": {
+      "pngSha256": [
+        "c93a1ea4330d098b6faea9f803061fca7d00956dc3fdd0d8d00577d8ee526fc8",
+        "4e1c31ee06121c641d88ce15c7cc584bec63f6be1f6cfd4f1d5d2d2ac024968b"
+      ],
+      "maxRgb": 153,
+      "pixelsOver8": 13477
+    },
+    "aurora_1_paso5": {
+      "pngSha256": [
+        "ab69d6d1da4648a093b99c7d7482d90dbe0ef3d26f38ac6a2de1d6822668687e",
+        "02d6d7d11a9e03a67fdabba410ef7c07c89fa3a49ed7a5aef3a10aa5a4022b8a"
+      ],
+      "maxRgb": 151,
+      "pixelsOver8": 18975,
+      "detail": {
+        "maxRgb": 91,
+        "pixelsOver8": 534
+      },
+      "ankleRowJump": [
+        34.24741,
+        1.31153
+      ]
+    },
+    "aurora_1_paso6": {
+      "pngSha256": [
+        "107c8a3a6ddb58ec610ff02a001abb8877b1638a278c90ead64dc1e3c0d5a4d8",
+        "61f12aa1b9e2c860077797b457c13213ef13d8d18903a1ffb30c86dc4eb21a1d"
+      ],
+      "maxRgb": 149,
+      "pixelsOver8": 22531
+    },
+    "aurora_1_paso7": {
+      "pngSha256": [
+        "9314831349cb7dda43c235b548d3c1164ca112d269ab9ecbfbdc5a3b0f84a5c9",
+        "420a30a9a865489075e02d5c8969e473d2254b708297490e200294db12b758a1"
+      ],
+      "maxRgb": 138,
+      "pixelsOver8": 16069
+    },
+    "aurora_-1_run": {
+      "pngSha256": [
+        "08dbb59ea171202cfc3a316133f71b320b3a4b273412141b8f145bcab83c4f74",
+        "b9df9303f99d44d4ee10e91b005dfed15d89e511a84649065f5816891b2fe724"
+      ],
+      "maxRgb": 162,
+      "pixelsOver8": 22914
+    },
+    "aurora_-1_crouch": {
+      "pngSha256": [
+        "d55da747d73de3e8653ec8198415916669f459a3333c04cdedbb8bd3f86dd29f",
+        "7c302a5213001db9d8d7d4a87c845b27f506b98d6600d51b5f7a20c9006c5499"
+      ],
+      "maxRgb": 161,
+      "pixelsOver8": 30617,
+      "detail": {
+        "maxRgb": 161,
+        "pixelsOver8": 27617
+      }
+    },
+    "aurora_-1_paso0": {
+      "pngSha256": [
+        "05449ee0c1ca2ec67b7197574b210af3644c6398591611de4c7f51769a52934a",
+        "df59dd0256afa02fa3cc4e460886339b591c70d3d9637ba5d23ebce2b17aef94"
+      ],
+      "maxRgb": 125,
+      "pixelsOver8": 10810
+    },
+    "aurora_-1_paso1": {
+      "pngSha256": [
+        "77da632ab931d1a6ea247b00c1d57cd8fe739cc427721b98f1e2f9bf753ea47a",
+        "026754899a79cb90583d976548d9c5cb1884e9e3e41c86911f88131849cc603c"
+      ],
+      "maxRgb": 153,
+      "pixelsOver8": 14578,
+      "ankleRowJump": [
+        38.33489,
+        0.88088
+      ]
+    },
+    "aurora_-1_paso2": {
+      "pngSha256": [
+        "c5395b7356ab6892e14196bb1475f6029e2564b0407ae4361cf785ab62106147",
+        "4910724a20af03d8a6c5623f8cc481f69cb429142ad4c73820e2815557625083"
+      ],
+      "maxRgb": 145,
+      "pixelsOver8": 17572
+    },
+    "aurora_-1_paso3": {
+      "pngSha256": [
+        "9a8419ea11b2ebd989344755648eb48dc9148583e6cf47e66cbc85a12630eed3",
+        "16719672eeb16d71a4dfbcd49e81705042169e436e9ac719925c8b2ec4f3755b"
+      ],
+      "maxRgb": 123,
+      "pixelsOver8": 14371
+    },
+    "aurora_-1_paso4": {
+      "pngSha256": [
+        "042114cabe3c70ad5f02fe0abfee060e327e2b5b9b4ceb527a29759f92032ad8",
+        "94b9286809b965c9b2c49cc1c0ae8bcda37ffbc89f834014770e3efed68b30ad"
+      ],
+      "maxRgb": 150,
+      "pixelsOver8": 10986
+    },
+    "aurora_-1_paso5": {
+      "pngSha256": [
+        "76ded839119dc5db342fa7528ec24f0c15c82c4a40731507c2198cd3ea821d51",
+        "f8d08557ee96dce77c62bfd9d2e38fdd05e9b0ceee4c38b2b4cb7e2fade32c38"
+      ],
+      "maxRgb": 153,
+      "pixelsOver8": 14900,
+      "ankleRowJump": [
+        35.39439,
+        1.91361
+      ]
+    },
+    "aurora_-1_paso6": {
+      "pngSha256": [
+        "4d8299be84c72993e3555a656c3f723d067c2ffe10d86def47837e215aa2bc30",
+        "d0163868f54ba17e8fe31e0a139abbeb017d60f957fa7c77707fd577a46306e8"
+      ],
+      "maxRgb": 151,
+      "pixelsOver8": 17301
+    },
+    "aurora_-1_paso7": {
+      "pngSha256": [
+        "484ad15959bf5062be01de87002ba8e68a25b3879596168d095783e3fd599790",
+        "d0c818fcb2af83a3ed163d0d157e5704095a7a69c450688ba163a40534a2f1d1"
+      ],
+      "maxRgb": 136,
+      "pixelsOver8": 14267
+    }
+  }
+}

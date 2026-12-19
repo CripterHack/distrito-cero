@@ -267,32 +267,43 @@ PROBE = r"""async () => {
   const src=(urban?D.PlayerOutfitData:D.HeroAsset).parts.find(p=>p.name===name);
   const expected=urban?D.PlayerOutfitData.decode(src):D.Realism.decode(src);
   if(name==='pants'||name==='jeans')D.GarmentFit.jeans(expected,urban);
+  if(name==='pants'){D.GarmentFit.knees(expected);D.GarmentFit.lining(expected);}
   if(urban){
-   if(name==='jacket')D.JacketFit.apply(expected);
+   if(name==='jacket'){D.JacketFit.apply(expected);D.JacketFit.sleeves(expected);}
    for(let i=7;i<expected.length;i+=16)expected[i]=1-expected[i];
   }else D.GarmentFit.hem(expected,name);
   check(expected.length===actual.length&&actual.every((x,i)=>x===expected[i]),'Incorrect VBO '+key);
  }
+ // Keep the measured cloth relief from the identity palette when comparing
+ // the skinned legs. ShapePoint alone omits the transferred folds.
+ const legRest=new Map([-1,0,1].map(build=>[build,draw(body('pants'),{...neutral,build})]));
  report.maxBendErrorMm=0;
- for(const actor of [{seated:true,seatBlend:.8},{seated:true,seatBlend:1},{moveSpeed:6.1,walk:Math.PI/2}]){
+ const steering=[-.5,-.24,.5].map(steerAngle=>{
+  const car={x:0,z:0,yaw:0,steerAngle};
+  return {...D.carPoint(car,-.38,-.20),yaw:0,y:-.29,seated:true,seatBlend:1,handTargets:D.VehicleCabin.hands(car)};
+ });
+ for(const actor of [...steering,{moveSpeed:6.1,walk:1.1,sprintBlend:1},{crouch:1},{seated:true,seatBlend:.8},{seated:true,seatBlend:1},{moveSpeed:6.1,walk:Math.PI/2}]){
   const rig=D.SkinRig.pose({...actor,neckDrop:D.CharacterFit.drop()},1.25);
   D.DualQuaternion.pack(rig.matrices,palette,0);
   g.activeTexture(g.TEXTURE0+8);
   g.texSubImage2D(g.TEXTURE_2D,0,0,0,palette.length/4,1,g.RGBA,g.FLOAT,palette);
   g.activeTexture(g.TEXTURE0+9);
   for(const part of [body('pants'),urbanPart('jeans'),urbanPart('jacket')]){
+   const jacket=part.material===54;
+   if(actor.handTargets&&!jacket)continue;
    const src=source(r.meshes[part.key]);
    for(const build of [-1,0,1]){
-    const seat=actor.seatBlend||0, jacket=part.material===54;
+    const seat=actor.handTargets?0:actor.seatBlend||0;
     const out=draw(part,{...neutral,build},1,seat);
     for(let i=0;i<src.length;i+=16){
-     // Stay below the collar morph, and above the trouser knee relief.
-     if(jacket ? src[i+1]>1.42 : src[i+1]<=.67||src[i+1]>1.025)continue;
+     // Use the measured surface across the knee and gathered ankle.
+     const leg=part.material===32&&src[i+1]>.09&&src[i+1]<=.67;
+     if(!jacket&&!leg&&(src[i+1]<=.67||src[i+1]>1.025))continue;
      const joints=src.subarray(i+8,i+12),weights=src.subarray(i+12,i+16);
-     const rest=A.shapePoint(src.subarray(i,i+3),part.material,build);
-     const p=jacket?D.JacketFit.flex(rest,joints,weights,build,seat):rest;
-     const q=D.DualQuaternion.transform(palette,p,joints,weights);
      const k=i/16*6;
+     const rest=leg?legRest.get(build).subarray(k,k+3):A.shapePoint(src.subarray(i,i+3),part.material,build);
+     const p=jacket?D.CharacterFit.point(D.JacketFit.flex(rest,joints,weights,build,seat),D.CharacterFit.drop()):rest;
+     const q=D.DualQuaternion.transform(palette,p,joints,weights);
      report.maxBendErrorMm=Math.max(report.maxBendErrorMm,
         1000*Math.hypot(q[0]-out[k],q[1]-out[k+1],q[2]-out[k+2]));
     }

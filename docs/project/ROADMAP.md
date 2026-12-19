@@ -2,7 +2,7 @@
 
 ## Prioridad actual del reparto
 
-Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [flexión del urbano](../../specs/018-holgura-urbana/README.md) de v0.20.42 como referencia al revisar la sisa al volante y la rodilla del entallado. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
+Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [serie de giro y zancada](../../qa/steering-fit-v02043/README.md) de v0.20.43 al revisar el contacto del muslo con la prenda de punto y la transición de detalle de los peatones. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
 
 ## Estrategia
 

@@ -1,6 +1,6 @@
 # Distrito Cero
 
-Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.42 · Barrio del Mercado (`0.20.42`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
+Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.43 · Barrio del Mercado (`0.20.43`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
 
 El proyecto es un prototipo integrado en desarrollo. La dirección artística busca realismo, pero **no se presenta como un juego AAA terminado ni como fotorrealista**.
 
@@ -18,6 +18,8 @@ Abrir `http://127.0.0.1:8080`. También se puede abrir `index.html` directamente
 No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 son los objetivos del entorno de integración continua. Las dependencias de `requirements-dev.txt` son exclusivamente de autoría y pruebas.
 
 ## Estado jugable
+
+En v0.20.43 la manga de la cazadora acompaña el giro del volante y el vaquero cede sobre la cadera derecha. En el corte entallado, la tela se dobla sobre ambas rodillas y el forro se queda dentro de la pernera al correr. [Comparación de las dos versiones](qa/steering-fit-v02043/README.md) · [Pruebas y límites](specs/019-pliegues-en-movimiento/README.md).
 
 En v0.20.42 la cazadora urbana deja espacio al brazo al subir al coche. El vaquero acompaña el giro de la cadera izquierda. Al mirar la espalda, el bajo recoge un reflejo más suave. [Antes y después](qa/urban-fit-v02042/README.md) · [Pruebas y límites](specs/018-holgura-urbana/README.md).
 

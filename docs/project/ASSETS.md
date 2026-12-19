@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Sisa, cadera y pernera · v0.20.43
+
+Las mallas del jugador se preparan con el mismo código al cargar el juego y al exportar. El cambio del entallado alcanza también al detalle cercano de los peatones nativos que usan esa prenda. Se mantienen intactos los originales del residente de Higgsfield y Tripo. [Perfiles editables](../../assets/mercado-20261126/jugador-portatil.md) · [Pliegues en movimiento](../../specs/019-pliegues-en-movimiento/README.md).
+
 ## Costado y sisa · v0.20.42
 
 La cazadora reutiliza el material 54 del conjunto derivado del residente de Higgsfield y Tripo. La flexión se calcula en WebGL a partir de los pesos existentes, de la postura y de la complexión. Sólo cambian los pesos del vaquero en el modelo exportado. [Perfiles editables](../../assets/mercado-20261126/jugador-portatil.md) · [Holgura del corte urbano](../../specs/018-holgura-urbana/README.md).
