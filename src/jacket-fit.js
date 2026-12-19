@@ -255,10 +255,83 @@
    }
   }
  }
+ // The wrist has three existing loops. Keep the inner return buried in
+ // the hand, roll the hem over the joint and ease it into the forearm.
+ function cuffs(data){
+  const points=new Map();
+  function vertex(i){
+   const x=data[i],y=data[i+1],z=data[i+2],id=x+','+y+','+z;
+   if(!points.has(id)){
+    const hand=x<0?7:13;
+    // The donor's hand weights distinguish the return and the lip. The
+    // third loop is their outer neighbour, even where the UV chart splits.
+    const ring=data[i+8]===hand?(data[i+12]===1?0:1):3;
+    const dx=Math.abs(x)-.2637;
+    // The inner loop already follows an 11 × 17 mm ellipse centred at Z = -1 mm.
+    const angle=ring===0?Math.atan2((z+.001)/.017,dx/.011):Math.atan2(z,dx);
+    points.set(id,{x,y,z,hand,ring,angle,near:new Set(),copies:[]});
+   }
+   const p=points.get(id);
+   p.copies.push(i);
+   return p;
+  }
+  for(let i=0;i<data.length;i+=48){
+   if(Math.min(data[i+1],data[i+17],data[i+33])>.91)continue;
+   const face=[vertex(i),vertex(i+16),vertex(i+32)];
+   for(const p of face)for(const q of face)if(q!==p)p.near.add(q);
+  }
+  for(const p of points.values())if(p.ring===1){
+   for(const q of p.near)if(q.ring===3)q.ring=2;
+  }
+  // Relax spacing along each loop, with signed angles across the -π seam.
+  for(let k=0;k<3;k++){
+   for(const p of points.values()){
+    if(p.ring===3)continue;
+    p.next=p.angle;
+    for(const q of p.near)if(q.ring===p.ring){
+     const d=q.angle-p.angle;
+     p.next+=.25*Math.atan2(Math.sin(d),Math.cos(d));
+    }
+   }
+   for(const p of points.values())if(p.ring<3)p.angle=p.next;
+  }
+  // Ellipse radii, height, hand weight, outward normal component.
+  const profile=[
+   [.011,.017,.884,1,.03],
+   [.027,.033,.887,.62,.62],
+   [.031,.036,.893,.49,1],
+   [.036,.040,.908,.35,1]
+  ];
+  for(let i=0;i<data.length;i+=16){
+   const y=data[i+1];
+   if(y<=.91||y>=.939)continue;
+   // Spread the last third of the bend over the next 31 mm of sleeve.
+   const h=.35*(.939-y)/.031;
+   data[i+9]=data[i+8]+1;
+   data[i+12]=1-h;data[i+13]=h;
+  }
+  for(const p of points.values()){
+   if(p.y>.91)continue;
+   const [rx,rz,y,h,out]=profile[p.ring];
+   const side=Math.sign(p.x),c=side*Math.cos(p.angle),s=Math.sin(p.angle);
+   const back=p.ring===3 ? .38 : 0;
+   const x=(1-back)*(side*.2637+rx*c)+back*p.x,z=(1-back)*rz*s+back*p.z;
+   const nx=c*rz,nz=s*rx,scale=out/Math.hypot(nx,nz);
+   for(const i of p.copies){
+    data[i]=x;data[i+1]=y;data[i+2]=z;
+    data[i+3]=nx*scale;data[i+4]=-Math.sqrt(1-out*out);data[i+5]=nz*scale;
+    data[i+8]=h>=.5?p.hand:p.hand-1;
+    data[i+9]=h===1?0:h>=.5?p.hand-1:p.hand;
+    data[i+12]=Math.max(h,1-h);data[i+13]=1-data[i+12];
+   }
+  }
+ }
+
  function fit(data){
   apply(data);
   sleeves(data);
   shoulders(data);
+  cuffs(data);
   return data;
  }
  // Pose-space cloth correction, in metres. This is the CPU reference for

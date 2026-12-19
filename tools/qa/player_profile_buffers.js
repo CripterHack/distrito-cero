@@ -127,6 +127,26 @@ async ({preset, outfit, appearance})=>{
   for(let i=0;i<pixels.length;i+=8192)packed+=String.fromCharCode(...pixels.subarray(i,i+8192));
   return {width,height,rg:btoa(packed)};
  };
+ window.readProfileHand=()=>{
+  if(!D.HandDetail)return null; // Earlier profiles use an untextured skin material.
+  if(!r.handDetailTexture||r.meshes.hero_skin.count!==D.PlayerHands?.skin?.vertices)
+   throw Error('Missing native hand texture or geometry');
+  const {width,height}=D.HandDetail,pixels=new Uint8Array(width*height*4);
+  const previous=g.getParameter(g.READ_FRAMEBUFFER_BINDING),fb=g.createFramebuffer();
+  try{
+   g.bindFramebuffer(g.READ_FRAMEBUFFER,fb);
+   g.framebufferTexture2D(g.READ_FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,r.handDetailTexture,0);
+   if(g.checkFramebufferStatus(g.READ_FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)
+    throw Error('Incomplete hand pigment buffer');
+   g.readPixels(0,0,width,height,g.RGBA,g.UNSIGNED_BYTE,pixels);
+   if(g.isContextLost()||g.getError()!==g.NO_ERROR)throw Error('Hand pigment capture failed');
+  }finally{
+   g.bindFramebuffer(g.READ_FRAMEBUFFER,previous);g.deleteFramebuffer(fb);
+  }
+  let packed='';
+  for(let i=0;i<pixels.length;i+=4)packed+=String.fromCharCode(pixels[i]);
+  return btoa(packed);
+ };
  window.setFittedChart=(key,encoded)=>{
   const raw=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),uv=new Uint16Array(raw.buffer);
   const chart=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,chart);g.bufferData(g.ARRAY_BUFFER,uv,g.STATIC_DRAW);

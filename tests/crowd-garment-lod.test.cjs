@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const assert=require('node:assert/strict'),{test}=require('node:test');
 const root=path.resolve(__dirname,'..');
-for(const name of ['core','character-fit','character-motion','skin-rig','dual-quaternion','hero-asset','hair-geometry','crowd-geometry','graphics-resources','renderer'])
+for(const name of ['core','character-fit','character-motion','skin-rig','dual-quaternion','hero-asset','player-hands','hair-geometry','crowd-geometry','graphics-resources','renderer'])
  vm.runInThisContext(fs.readFileSync(path.join(root,'src',name+'.js'),'utf8'));
 const NativeRenderer=DC.Renderer;
 vm.runInThisContext(fs.readFileSync(path.join(root,'src/realism-renderer.js'),'utf8'));
@@ -26,7 +26,7 @@ function fixture(){
    this.gl=gl;this.resources=new DC.GLResources(gl);this.disposed=false;this.uniforms=new Map();
    this.heroPalette=DC.SkinRig.rest();this.heroParts=[];this.meshes={};this.static={};this.dynamic={};this.assetParts=[];this.visualStats={};
    this.quality='balanced';this.world={crates:[]};this.renderOrigin=[1000,2000];
-   for(const part of DC.HeroAsset.parts){const key='hero_'+part.name;this.meshes[key]=this.createSkinMesh(DC.Realism.decode(part));this.static[key]=[];this.dynamic[key]=[];this.heroParts.push({...part,data:undefined,key});}
+   for(const source of DC.HeroAsset.parts){const part=DC.PlayerHands[source.name]||source,key='hero_'+part.name;this.meshes[key]=this.createSkinMesh(DC.Realism.decode(part));this.static[key]=[];this.dynamic[key]=[];this.heroParts.push({...part,data:undefined,key});}
    for(const key of ['body','smoke']){this.meshes[key]=this.createSkinMesh(new Float32Array());this.static[key]=[];this.dynamic[key]=[];}
   }
   createSkinMesh(data){const mesh=NativeSkin.prototype.createSkinMesh.call(this,data);mesh.data=data;creations.push(mesh);return mesh;}
@@ -51,10 +51,10 @@ function unchangedMeshHash(renderer,lod){
 const sourceBefore='df11a1ce85b35ea16c288d4380661af0f69fa318a321c86cbae039382daaec4b';
 const built=fixture();
 // Hash every unchanged part, including names, vertex counts and ordering.
-// LOD0 from 4082220 with the wrist skin split out below. LOD1/2 retain
+// LOD0 from c34ed88 with the hands and nails split out below. LOD1/2 retain
 // their frozen aggregates because their eyes and skin use the raw decode.
 const unchangedMeshes = [
- 'b25d157d4f7cfa0722df7dbb8179434fbb8c3d862174a9ab56e26ae129c0b85d',
+ '27127ecdc09691f663762df3ae2e5310704127e35bc647f8d551b3f5ab405698',
  'cc18b9aa5eb71bb8f75ec98d2cbc50f43fd67ee85c7e6740f130acc141ee8fe1',
  '03d34cd004ebcb63457d6a6bc5c1fc4b74a6a72775c00e6282c4ba6fe839d48b',
 ];
@@ -63,8 +63,9 @@ const legacyJacket = '3d7125a498abde6def16c410be2e4b768cc20a0faa866de94a7c278972
 // checks brow clearance. Pin their resulting GPU buffers and budgets as well.
 const portraitUpdates = [
  {
-  // player-wrist.test.cjs verifies the fit, contact, topology and finger positions.
-  skin: [17770, 'b7574c6005797072341c958dc268a206afd7fc4cbd35e2c5ffd97896b58d236d'],
+  // player-hands.test.cjs and player-wrist.test.cjs check fit, skin and nail continuity.
+  nails: [608, 'a2fc7937e74ec9d778ff88a6938d1db1cc7a4c5d4e22d136f02c66379fe51516'],
+  skin: [16584, '29ceecc4c1c3123bcb107bf93358fb296427cbe57139e06ce94fa445e81d0da2'],
   hair: [96, '77774a9fafdb0f5f5f1ee51268c4964199c58e0cfcdad88d5605b5f268959cec'],
   eye: [2176, 'b6a1fd6d0bb5d66df4ad32f563ecb148e08a72747c243e7d2c827121043370fd'],
   iris: [1664, 'ddc7f910a23182761c26cfca79646f81683ef5a3d2a9717e38f74a36288afe69'],
@@ -78,8 +79,8 @@ const portraitUpdates = [
  },
 ];
 // The tapered brow retains 14 additional triangles at LOD1 and 6 at LOD2.
-const triangleBudgets = [77467, 16822, 9129];
-test('the updated brow, ocular and wrist meshes match their fitted buffers and budgets',()=>{
+const triangleBudgets = [76289, 16822, 9129];
+test('the updated brow, ocular, hand and nail meshes match their fitted buffers and budgets',()=>{
  for(const [lod, updates] of portraitUpdates.entries()){
   for(const [name,[triangles,sha]] of Object.entries(updates)){
    const p=part(built.renderer,lod,name);

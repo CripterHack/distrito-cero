@@ -1,0 +1,49 @@
+{
+  "license": "CC0 · MakeHuman HM08 and adult target, Aksel Skin by Mindfront",
+  "credit": "See assets/ATTRIBUTION-v09.md for original sources and license terms.",
+  "recipe": "tools/prepare_hand_detail.py",
+  "inputSha256": {
+    "base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "adult.target": "70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5",
+    "Aksel_Skin_diffuse.png": "268ee6d1ea9665f8050d040c7b47971884428628021418ae52f68912859f5e60"
+  },
+  "sha256": "54db96f6ce4d5d25fa124a1b9f9828ad38ab2ac05abf3f80549d46115d1eb1d4",
+  "bytes": 38904,
+  "originTopLeftPx": [
+    1158,
+    1636
+  ],
+  "originBottomLeftPx": [
+    1158,
+    12
+  ],
+  "sizePx": [
+    416,
+    400
+  ],
+  "sourcePx": [
+    2048,
+    2048
+  ],
+  "neutral": 128,
+  "pigmentDivisor": 256,
+  "dorsalContrast": 0.6,
+  "quads": 1598,
+  "chartTexels": 59211,
+  "wristEdges": 20,
+  "splitEdgePairs": 208,
+  "gainMean": 1.00006419,
+  "gainStd": 0.06176044,
+  "gainPercentiles0_5_50_95_100": [
+    0.74609375,
+    0.8984375,
+    0.99609375,
+    1.1015625,
+    1.2421875
+  ],
+  "pairedBilinearDifferencesP95_Max": [
+    0.00342588,
+    0.01180391
+  ],
+  "wristBilinearMaxError": 0.0
+}

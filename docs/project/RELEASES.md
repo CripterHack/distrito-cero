@@ -12,6 +12,12 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Manos y muñecas v0.20.47
+
+Ejecutar `python3 tools/author_player_hands.py --check` y las pruebas de piel y uñas. En los dos GLB comprobar la textura de la mano y sus pesos. Comparar la recarga con el mismo encuadre y distinguir el cambio intencional de gesto en reposo de cualquier cambio en el resto del cuerpo.
+
+[Manos y muñecas](../../specs/023-manos-anatomicas/README.md) · [Pruebas](../../specs/023-manos-anatomicas/evidence.md) · [Comparación en el juego](../../qa/hands-v02047/README.md)
+
 ## Cuello y puños v0.20.46
 
 Comparar las huellas del HTML, las paletas y las tomas del motor. Revisar en la exportación la piel de los dos perfiles y la cazadora de Nómada frente a v0.20.45. Verificar pesos, índices, UV, animaciones y los dos niveles del residente. Se mantienen los esquemas de guardado y apariencia.

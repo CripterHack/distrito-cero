@@ -2,7 +2,8 @@
 
 Run python3 tests/check_player_jacket_poses.py --extra --builds --mixed --nomada --out artifacts/poses.json
 with the current build, Playwright, Chromium and Blender. Uses the game's CPU DQ
-reference, not a collision check against other garments, equipment or skin.
+reference. Add --hands to check both cuffs against their own skin and nails,
+including the rolled hem. This excludes equipment and the rest of the body.
 """
 import argparse
 import base64
@@ -15,7 +16,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-CAPTURE = r"""async ({matrix,extra,builds,mixed,nomada}) => {
+CAPTURE = r"""async ({matrix,extra,builds,mixed,nomada,hands}) => {
  const {DC:D, DC_APP:app, DCCharacterBenchmark:stage}=window;
  const r=app.renderer, g=r.gl, fit=D.JacketFit;
  app.stopFrame();qaStopFrames();window.requestAnimationFrame=()=>0;
@@ -48,6 +49,33 @@ CAPTURE = r"""async ({matrix,extra,builds,mixed,nomada}) => {
   if(new Set(face).size===3)faces.push(face);
  }
  const frames={}, shifts={}, palettes={};
+ const handPoints=[], contact={frames:{},sides:[{hand:[],exterior:[],lining:[]},{hand:[],exterior:[],lining:[]}]};
+ if(hands){
+  const skinIds=new Map();
+  for(const mesh of [r.meshes.hero_skin,r.meshes.hero_nails]){
+   const skin=source(mesh);
+   for(let i=0;i<skin.length;i+=48){
+    const face=[i,i+16,i+32].map(j=>{
+     const id=skin.subarray(j,j+3).join(',');
+     if(!skinIds.has(id)){
+      skinIds.set(id,handPoints.length);
+      handPoints.push({p:skin.subarray(j,j+3),j:skin.subarray(j+8,j+12),w:skin.subarray(j+12,j+16)});
+     }
+     return skinIds.get(id);
+    });
+    contact.sides[skin[i]<0?0:1].hand.push(face);
+   }
+  }
+  for(const face of faces){
+   if(face.every(i=>vertices[i].point[1]>.958))continue;
+   const left=vertices[face[0]].point[0]<0;
+   // Only the inward return touches the wrist intentionally. Identify its
+   // boundary by the full hand weight. Check the rolled lip as exterior.
+   const lining=face.some(i=>vertices[i].joints[0]===(left?7:13)&&vertices[i].weights[0]===1);
+   const side=contact.sides[left?0:1];
+   (lining?side.lining:side.exterior).push(face);
+  }
+ }
  const cuffCount=vertices.filter(v=>v.point[1]<=.91).length;
  const sharedCount=vertices.filter(v=>v.shared).length;
  // The v0.20.44 reference predates the post-skin corrective.
@@ -71,6 +99,11 @@ CAPTURE = r"""async ({matrix,extra,builds,mixed,nomada}) => {
    if(shared)maxStitchMm=Math.max(maxStitchMm,shift);
    coords.set(final,3*i);
   });
+  if(hands){
+   const skin=new Float32Array(handPoints.length*3);
+   handPoints.forEach(({p,j,w},i)=>skin.set(D.DualQuaternion.transform(palette,p,j,w),3*i));
+   contact.frames[name]=btoa(String.fromCharCode(...new Uint8Array(skin.buffer)));
+  }
   shifts[name]={maxShiftMm,maxCuffMm,maxStitchMm};
   frames[name]=btoa(String.fromCharCode(...new Uint8Array(coords.buffer)));
  }
@@ -132,11 +165,27 @@ CAPTURE = r"""async ({matrix,extra,builds,mixed,nomada}) => {
    sample(key,D.SkinRig.pose(actor,matrix.time).matrices,build,neck,neckDrop);
   }
  }
- return {env,count:vertices.length,faces,frames,cuffCount,sharedCount,shifts,palettes};
+ if(hands){
+  for(const crouch of [0,1])for(let i=0;i<40;i++){
+   const phase=2+2.5*i;
+   const key=(crouch?'squat_':'maximum_')+'reload'+phase.toFixed(1).padStart(4,'0');
+   staged(key,crouch?preset:matrix.profiles.extreme,'reload',{...matrix.poses.reload,reload:phase/100,actor:{crouch}});
+  }
+  for(const build of [-1,0,1]){
+   sample('bind_'+build,D.SkinRig.rest(),build,0,D.CharacterFit.drop());
+   for(const steerAngle of [-.5,0,.5]){
+    const car={x:0,z:0,yaw:0,steerAngle};
+    const actor={...D.carPoint(car,-.38,-.20),yaw:0,y:-.29,seated:true,seatBlend:1,
+                 handTargets:D.VehicleCabin.hands(car)};
+    sample('wheel_'+build+'_'+steerAngle,D.SkinRig.pose(actor,matrix.time).matrices,build,0,D.CharacterFit.drop());
+   }
+  }
+ }
+ return {env,count:vertices.length,faces,frames,cuffCount,sharedCount,shifts,palettes,contact:hands?contact:null};
 }"""
 
 
-def capture(html, extra, builds, mixed, nomada):
+def capture(html, extra, builds, mixed, nomada, hands=False):
     from playwright.sync_api import sync_playwright
     from character_benchmark import FIX
     from tools.qa.character_matrix import load_matrix
@@ -150,7 +199,7 @@ def capture(html, extra, builds, mixed, nomada):
         page.set_content(html.decode().replace('<script>', '<script>'+FIX, 1), timeout=180000)
         page.wait_for_function('!!window.DC_APP', polling=50, timeout=180000)
         page.add_script_tag(path=ROOT/'tools/qa/character_stage.js')
-        data = page.evaluate(CAPTURE, dict(matrix=matrix, extra=extra, builds=builds, mixed=mixed, nomada=nomada))
+        data = page.evaluate(CAPTURE, dict(matrix=matrix, extra=extra, builds=builds, mixed=mixed, nomada=nomada, hands=hands))
         data['env']['browser'] = browser.version
         assert not errors, errors
     return data
@@ -165,11 +214,30 @@ def check_geometry():
     assert (data['count'], len(faces)) == (2797, 5164)
     corners = [set(face) for face in faces]
     counts = {}
+    contact = data.get('contact')
+    pairs = {}
+    if contact:
+        assert [(len(s['exterior']), len(s['lining'])) for s in contact['sides']] == [(126, 40), (202, 48)]
+        assert contact['frames'].keys() == data['frames'].keys()
     for name, raw in data['frames'].items():
         xyz = np.frombuffer(base64.b64decode(raw), dtype='<f4').reshape(data['count'], 3)
         assert np.isfinite(xyz).all(), name
         tree = BVHTree.FromPolygons(xyz.tolist(), faces, all_triangles=True)
         counts[name] = sum(1 for a, b in tree.overlap(tree) if a < b and corners[a].isdisjoint(faces[b]))
+        if contact:
+            skin = np.frombuffer(base64.b64decode(contact['frames'][name]), dtype='<f4').reshape(-1, 3)
+            assert np.isfinite(skin).all(), name
+            hand_vertices = skin.tolist()
+            cloth_vertices = xyz.tolist()
+            pairs[name] = {}
+            for label, side in zip(('left', 'right'), contact['sides']):
+                hand = BVHTree.FromPolygons(hand_vertices, side['hand'], all_triangles=True)
+                hits = {}
+                for part in ('exterior', 'lining'):
+                    cloth = BVHTree.FromPolygons(cloth_vertices, side[part], all_triangles=True)
+                    hits[part] = len(hand.overlap(cloth))
+                pairs[name][label] = hits
+    print('HANDS '+json.dumps(pairs), flush=True)
     print('PAIRS '+json.dumps(counts), flush=True)
 
 
@@ -185,9 +253,11 @@ def main():
                         help='Check high builds with the light profile and five neck lengths.')
     parser.add_argument('--nomada', action='store_true',
                         help='Check 40 rifle reload phases with the original Nómada preset.')
+    parser.add_argument('--hands', action='store_true',
+                        help='Also check both hands against the urban cuffs in all poses and 92 additional samples.')
     args = parser.parse_args()
     html = args.html.read_bytes()
-    data = capture(html, args.extra, args.builds, args.mixed, args.nomada)
+    data = capture(html, args.extra, args.builds, args.mixed, args.nomada, args.hands)
     report = dict(htmlSha256=hashlib.sha256(html).hexdigest(), environment=data.pop('env'),
                   vertices=data['count'], triangles=len(data['faces']),
                   cuffVertices=data.pop('cuffCount'), sharedVertices=data.pop('sharedCount'))
@@ -209,6 +279,21 @@ def main():
         expected_counts['nomada'] = 40
     groups = {label: {} for label in expected_counts}
     prefixes = {'t_': 'turns', 'extra_': 'extra', 'build': 'builds', 'mixed_': 'mixed', 'nomada_': 'nomada'}
+    if args.hands:
+        contacts = json.loads(next(line[6:] for line in res.stdout.splitlines() if line.startswith('HANDS ')))
+        assert counts.keys() == contacts.keys()
+        for label, count in [('maximum', 40), ('squat', 40), ('wheel', 9), ('bind', 3)]:
+            expected_counts[label] = count
+            prefixes[label+'_'] = label
+            groups[label] = {}
+        report['hands'] = {}
+        for label in ('left', 'right'):
+            exterior = {name: row[label]['exterior'] for name, row in contacts.items() if row[label]['exterior']}
+            lining = [row[label]['lining'] for row in contacts.values()]
+            report['hands'][label] = dict(samples=len(contacts), exteriorPairs=sum(exterior.values()),
+                                          affected=exterior, liningRange=[min(lining), max(lining)])
+            print(label, 'cuff', len(contacts), 'samples,', sum(exterior.values()), 'exterior pairs,',
+                  min(lining), 'to', max(lining), 'lining pairs per sample')
     for name, n in counts.items():
         label = next((v for k, v in prefixes.items() if name.startswith(k)), 'benchmark')
         groups[label][name] = n
@@ -223,6 +308,10 @@ def main():
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2)+'\n')
+    if args.hands:
+        for label, hand in report['hands'].items():
+            assert hand['liningRange'][0] > 0, (label, 'wrist detached from lining')
+            assert not hand['affected'], (label, hand['affected'])
     assert report['cuffVertices'] == 141 and report['sharedVertices'] == 322
     assert max(row['maxStitchMm'] for row in shifts.values()) < 1e-5
     assert max(row['maxCuffMm'] for row in shifts.values()) < 1e-5

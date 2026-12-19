@@ -1,3 +1,15 @@
+# Continuación · v0.20.47 · Manos y muñecas
+
+Para modificar la mano, partir del [recorte HM08](../../assets/anatomy-source/hands.md). El ajuste de volumen de muñeca de v0.20.46 ya no se aplica a la malla. Los controles de contacto tienen que leer la misma piel que se dibuja. En el nivel cercano se comparte la geometría entre el jugador y los peatones genéricos.
+
+En el corte entallado, la pieza de ribete se almacena en `pants`. Al modificar el giro de la muñeca hay que comprobar ambas capas de tela en `tests/fitted-wrist.test.cjs` y las tres tomas de Aurora. El [ensayo con las dos capas](../../specs/023-manos-anatomicas/punos.md) localiza contactos residuales de tela en el borde del ribete con complexiones altas.
+
+El siguiente caso de [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) es el giro extremo al utilizar prismáticos. Comprobar también el [cambio del fusil a la pistola](../../specs/022-cuello-y-punos/cambio.json) y el contacto con las superficies de los objetos. El barrido de cada mano por separado no descarta cruces con la otra.
+
+[Manos y muñecas](../../specs/023-manos-anatomicas/README.md) · [Pruebas](../../specs/023-manos-anatomicas/evidence.md) · [Comparación en el juego](../../qa/hands-v02047/README.md)
+
+## Registro anterior
+
 # Continuación · v0.20.46 · Cuello y puños
 
 El inicio de recarga de Nómada queda incluido en la regresión de la cazadora con la opción `--nomada`. Las 40 fases de pie y las 40 en cuclillas se comprobaron por separado. Mantener los ensayos de cuello, muñeca, sisa, volante y asiento. Las correcciones en reposo se exportan con los modelos. Las de las mangas durante la animación siguen dependiendo del motor.

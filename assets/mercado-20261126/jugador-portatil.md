@@ -1,5 +1,7 @@
 # Modelos editables del jugador
 
+Desde v0.20.47, los dos perfiles exportan las nuevas superficies de piel y uñas y el mapa de pigmento de la mano. El tono de cada perfil se incorpora al PNG. Ambos perfiles incluyen los pesos revisados de la manga. En Aurora, el ribete está en la malla `pants` y comparte el giro con la tela de `jacket`. Nómada también incorpora el nuevo borde del puño. Los clips del GLB son los de la biblioteca de autoría. Los cambios de gesto que calcula el juego en vivo se revisan en la [galería en WebGL](../../qa/hands-v02047/README.md). [Fuentes y reproducción](../anatomy-source/hands.md).
+
 En v0.20.46 la malla de piel de ambos perfiles incluye el volumen corregido de la muñeca. La cazadora de Nómada incorpora el ajuste del borde posterior del cuello. Ambos cambios se aplican en reposo. Se conservan el esqueleto, los pesos, los UV y las acciones. Las correcciones de tela que dependen de la postura siguen requiriendo el paso de deformación del motor. [Cuello y puños](../../specs/022-cuello-y-punos/README.md).
 
 En v0.20.45 el ajuste de sisa y codo se calcula con la postura del jugador después de la deformación por cuaterniones duales. Los GLB conservan las mallas de reposo y los pesos de v0.20.44. Al abrirlos en un editor glTF se necesita reproducir ese paso adicional para obtener la holgura que muestra el juego. [Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md).

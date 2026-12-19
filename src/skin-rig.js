@@ -58,7 +58,7 @@
   if(n.handGrips?.[k])return n.handGrips[k];
   const grip=n.handTargets?.[k]?.grip??n.grip;
   const explicit=Number.isFinite(grip),seated=D.clamp(n.seatBlend??(n.seated?1:0),0,1),carry=!!n.carry,reach=n.reach||0;
-  const amount=D.clamp(explicit?grip:seated>.1?.61:carry?.70:reach>.1?.43:.13+(n.sprintBlend||0)*.18,0,1);
+  const amount=D.clamp(explicit?grip:seated>.1?.61:carry?.70:reach>.1?.43:.23+(n.sprintBlend||0)*.14,0,1);
   const style=explicit?'manual':seated>.1?'wheel':carry?'carry':reach>.1?'reach':'relaxed';
   const patterns={manual:[1,1,1,1,1],wheel:[.94,1.05,1.08,1.06,.79],carry:[.75,.90,.98,1.02,.78],reach:[.66,.80,.94,1,.65],relaxed:[.70,1,1.18,1.38,.75]};
   const f={};for(const [j,name]of ['index','middle','ring','little','thumb'].entries()){

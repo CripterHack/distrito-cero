@@ -10,8 +10,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from export_player_profiles import PlayerDocument, brow_rgba, decode_bake, fitted_chart
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from export_player_profiles import PlayerDocument, brow_rgba, decode_bake, fitted_chart, hand_albedo
 
 
 class PlayerProfileExport(unittest.TestCase):
@@ -132,6 +133,67 @@ class PlayerProfileExport(unittest.TestCase):
         self.assertEqual(
             set(primitive["attributes"]), {"POSITION", "NORMAL", "TEXCOORD_0", "JOINTS_0", "WEIGHTS_0"}
         )
+
+
+class HandDetail(unittest.TestCase):
+    def test_neutral_gain_preserves_profile_tint_over_the_wrist(self):
+        texels = np.asarray(Image.open(ROOT / "assets/hand-detail/pigment.png"))
+        self.assertEqual(texels.shape, (400, 416))
+        self.assertTrue((texels[[0, -1], :] == 128).all())
+        self.assertTrue((texels[:, [0, -1]] == 128).all())
+        for tint in ([.52, .31, .18], [.125, .063, .031]):
+            baked = hand_albedo(texels, tint)
+            x = baked / 255
+            linear = np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055)**2.4)
+            expected = np.array(tint) * (1 + (texels[..., None].astype(float) - 128) / 256)
+            np.testing.assert_allclose(linear, expected, atol=.004)
+
+    def test_only_textured_skin_has_a_second_uv_set_and_clamped_sampler(self):
+        for use_map in (False, True):
+            writer = PlayerDocument.__new__(PlayerDocument)
+            writer.doc = {"bufferViews": [], "accessors": [], "materials": [], "images": [],
+                          "textures": [], "meshes": [], "nodes": [], "scenes": [{"nodes": []}],
+                          "samplers": [{"wrapS": 10497, "wrapT": 33071}]}
+            writer.binary = bytearray()
+            writer.cached_textures = {}
+            rows = np.zeros((3, 16), dtype="<f4")
+            rows[:, :2] = [[0, 0], [1, 0], [0, 1]]
+            rows[:, 5] = rows[:, 12] = 1
+            rows[:, 6:8] = [[.64, .122], [.63, .125], [.75, .82]]
+            part = {"name": "skin", "key": "hero_skin", "vertices": 3, "material": 30,
+                    "color": [.34, .25, .19]}
+            texels = np.asarray(Image.open(ROOT / "assets/hand-detail/pigment.png"))
+            baked = hand_albedo(texels, part["color"]) if use_map else None
+            writer.add(part, rows.tobytes(), None, baked)
+            doc = writer.doc
+            attrs = doc["meshes"][0]["primitives"][0]["attributes"]
+            pbr = doc["materials"][0]["pbrMetallicRoughness"]
+
+            def read(index):
+                view = doc["bufferViews"][index]
+                start = view.get("byteOffset", 0)
+                return writer.binary[start:start + view["byteLength"]]
+
+            def uv(index):
+                acc = doc["accessors"][attrs["TEXCOORD_" + str(index)]]
+                return np.frombuffer(read(acc["bufferView"]), "<f4").reshape(-1, 2)
+
+            original = rows[[0, 2, 1], 6:8].copy()
+            original[:, 1] = 1 - original[:, 1]
+            np.testing.assert_array_equal(uv(0), original)
+            self.assertEqual("TEXCOORD_1" in attrs, use_map)
+            self.assertEqual("baseColorTexture" in pbr, use_map)
+            if use_map:
+                expected = (original * 2048 - [1158, 1636]) / [416, 400]
+                np.testing.assert_allclose(uv(1), expected, atol=1e-6)
+                ref = pbr["baseColorTexture"]
+                self.assertEqual(ref["texCoord"], 1)
+                tex = doc["textures"][ref["index"]]
+                sampler = doc["samplers"][tex["sampler"]]
+                self.assertEqual((sampler["wrapS"], sampler["wrapT"]), (33071, 33071))
+                self.assertEqual(doc["samplers"][0]["wrapS"], 10497)
+                raw = read(doc["images"][tex["source"]]["bufferView"])
+                np.testing.assert_array_equal(np.array(Image.open(io.BytesIO(raw))), baked)
 
 
 if __name__ == "__main__":

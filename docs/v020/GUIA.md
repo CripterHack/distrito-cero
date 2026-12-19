@@ -1,3 +1,9 @@
+# v0.20.47 · Revisar las manos
+
+Con **Nómada**, deja los brazos en reposo y observa cómo se recogen el anular y el meñique. Apunta con el fusil y recarga. Sigue el pulgar de la mano de apoyo, la base del índice y la entrada de la muñeca en la manga. Repite con la pistola y fíjate en la orientación del pulgar al tomar el cargador. Con **Aurora**, compara los mismos gestos en el corte entallado.
+
+[Comparación en el juego](../../qa/hands-v02047/README.md)
+
 # v0.20.46 · Revisar cuello y muñecas
 
 Con **Nómada** y el corte **Urbano**, observa desde atrás el borde izquierdo del cuello justo cuando levanta el brazo para recargar el fusil. Fíjate en el lado del pulgar de la mano de apoyo cuando la manga se acerca al cargador. Repite la acción agachado. En **Pausa → Editar personaje → Vestuario → Corte**, cambia a **Entallado** y compara la transición entre la mano y el antebrazo.

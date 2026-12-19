@@ -1,5 +1,5 @@
 """Prepared WebGL evidence of the full palm/thumb band. Storage fixture, not FPS.
-An explicit baseline HTML records the original failing measurements for comparison.
+Comparison HTML must expose the same DC.PlayerHands mesh contract.
 """
 from pathlib import Path
 from datetime import datetime, timezone
@@ -31,13 +31,29 @@ try:
     const m=qaThenarMount,palm=m.palmContacts[c.side],offset=m.direction([c.side==='R'?.19:-.19,-.19,.23]);r.camera.target=[palm.x,palm.y-.012,palm.z+.015];r.camera.eye=r.camera.target.map((v,i)=>v+offset[i]);DC_MANUAL_FRAMES.draw(a);
     const q={matrices:r.heroPalette,rootY:r.motionDebug.rootY,scale:1},rendered={mount:qaThenarMount,pose:q};return{surface:DC_THENAR_QA.stats(s,c.side,c.key,rendered),frame:r.frame,contacts:r.equipmentStats.contacts,camera:{eye:r.camera.eye.slice(),target:r.camera.target.slice()}};}''',{'item':item,'side':side,'key':key,'progress':progress,'crouch':crouch})
    name=f'{item}-{side}-{key}-c{crouch}';cases.append({'name':name,**v});ck(name+' full thenar band remains outside the prop within 1 mm tolerance',v['surface']['min']>-.001);p.screenshot(path=str(O/(name+'.png')))
-  ck('Fixed surface cohort includes the same 806 left and 803 right vertices',p.evaluate('DC_THENAR_QA.samples.L.length===806&&DC_THENAR_QA.samples.R.length===803'))
+  ck('Both full-resolution hands retain the fixed surface cohort',p.evaluate('''()=>{
+   const {samples,expectedPerSide}=DC_THENAR_QA;
+   return samples.L.length===expectedPerSide&&samples.R.length===expectedPerSide;
+  }'''))
   ck('All inspected palms preserve reachable original contact targets',all(v['contacts'] and all(c['reachError']<.012 for c in v['contacts'].values())for v in cases))
   p.evaluate('''()=>{const a=DC_APP,s=a.sim;s.equipWeapon('rifle');DC.WeaponHandling.beginEquip(s);s.equipment.handling.ready=1;s.player.crouch=0;s.equipment.aiming=true;s.equipment.aimWeight=1;s.equipment.reloading=0;s.equipment.ammo.rifle.loaded=4;window.reserveBefore=s.equipment.ammo.rifle.reserve;s.reloadWeapon();window.lastPalm=null;window.maxPalmStep=0;}''')
   for block in range(12):
-   p.evaluate('''()=>{const a=DC_APP,s=a.sim;for(let i=0;i<15;i++){s.time+=1/60;s.equipmentStep(1/60,{aim:true});const m=DC.Equipment.mount(s),q=DC.SkinRig.pose(DC.WeaponHandling.actor(s.player,m,s.equipment),s.time),dq=DC.DualQuaternion.pack(q.matrices),v=DC_THENAR_QA.samples.L[400];const point=DC.DualQuaternion.transform(dq,v.p,v.j,v.w);if(lastPalm)maxPalmStep=Math.max(maxPalmStep,Math.hypot(...point.map((v,k)=>v-lastPalm[k])));lastPalm=point;}DC_MANUAL_FRAMES.draw(a);}''')
+   p.evaluate('''()=>{
+    const a=DC_APP,s=a.sim;
+    for(let i=0;i<15;i++){
+     s.time+=1/60;s.equipmentStep(1/60,{aim:true});
+     const m=DC.Equipment.mount(s),q=DC.SkinRig.pose(DC.WeaponHandling.actor(s.player,m,s.equipment),s.time);
+     const dq=DC.DualQuaternion.pack(q.matrices);
+     const palm=DC_THENAR_QA.samples.L.map(v=>DC.DualQuaternion.transform(dq,v.p,v.j,v.w));
+     if(lastPalm)for(const [j,p] of palm.entries()){
+      maxPalmStep=Math.max(maxPalmStep,Math.hypot(...p.map((v,k)=>v-lastPalm[j][k])));
+     }
+     lastPalm=palm;
+    }
+    DC_MANUAL_FRAMES.draw(a);
+   }''')
    if block in[0,2,4,6,11]:p.screenshot(path=str(O/f'reload-{block:02}.png'))
-  ck('Settled native reload retains continuous sampled surface travel',p.evaluate('maxPalmStep<.035'))
+  ck('Settled native reload retains continuous motion across the full support band',p.evaluate('maxPalmStep<.035'))
   ck('Reload keeps the original single ammunition transfer',p.evaluate('DC_APP.sim.equipment.reloading===0&&DC_APP.sim.equipment.ammo.rifle.loaded===30&&DC_APP.sim.equipment.ammo.rifle.reserve===reserveBefore-26'))
   css.evaluate('(e)=>e.remove()');p.evaluate('DC_APP.setMode("play")');p.keyboard.press('Tab');p.wait_for_function('DC_APP.mode==="arsenal"')
   ck('Equipment selector still overlays and pauses the scene',p.evaluate('getComputedStyle(document.getElementById("arsenal")).backgroundColor.startsWith("rgba")'))

@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Manos del jugador · v0.20.47
+
+La [fuente anatómica y el pigmento](../../assets/anatomy-source/hands.md) provienen de HM08 y Aksel Skin. La silueta y los pesos se reconstruyen sin red. Al crear los búferes de primer plano, `PlayerHands` sustituye a `skin` y `nails`. Los datos de `HeroAsset` siguen alimentando los niveles lejanos. El residente del Mercado conserva su malla y animación Higgsfield. [Manos y muñecas](../../specs/023-manos-anatomicas/README.md).
+
 ## Unión de las prendas con las manos y el cuello · v0.20.46
 
 El decodificador de piel que comparten el jugador y los peatones genéricos cercanos ensancha el dorso y recoge el lado del pulgar. La preparación de la cazadora separa el pliegue posterior del cuello de su forro. Las coordenadas fuente se conservan para reproducir los cambios. Las mallas del residente del Mercado, las texturas, el catálogo y los materiales se mantienen. [Cuello y puños](../../specs/022-cuello-y-punos/README.md) · [Comparación en el motor](../../qa/collar-v02046/README.md)

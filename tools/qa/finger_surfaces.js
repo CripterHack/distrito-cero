@@ -10,7 +10,7 @@ function shapeSDF(p,shape){
  return Math.hypot(Math.max(cross,0),Math.max(cap,0))+Math.min(Math.max(cross,cap),0);
 }
 const shapes={grip:{kind:'grip',p:[0,-.11,-.016],s:[.060,.17,.08]},fore:{kind:'box',p:[0,-.005,.31],s:[.09,.08,.20]},magazine:{kind:'box',p:[0,-.135,.12],s:[.058,.18,.095]},pistolMagazine:{kind:'box',p:[0,-.18,-.016],s:[.056,.08,.072]}};
-const part=D.HeroAsset.parts.find(p=>p.name==='skin'),raw=Uint8Array.from(atob(part.data),c=>c.charCodeAt(0)),view=new DataView(raw.buffer),samples={};
+const part=D.PlayerHands.skin,raw=Uint8Array.from(atob(part.data),c=>c.charCodeAt(0)),view=new DataView(raw.buffer),samples={};
 for(const side of['L','R'])for(const f of R.fingers[side]){
  const ix=f.bones.map(n=>R.ids[n]),out=[],seen=new Set();for(let i=0;i<part.vertices;i++){const b=i*24,j=[16,17,18,19].map(k=>raw[b+k]),w=[20,21,22,23].map(k=>raw[b+k]/255);if(w.reduce((s,v,k)=>s+(ix.includes(j[k])?v:0),0)<.75)continue;
  const p=[0,2,4].map(k=>view.getInt16(b+k,true)/1e4),key=p.join();if(seen.has(key))continue;seen.add(key);out.push({p,j,w});}

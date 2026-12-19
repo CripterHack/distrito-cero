@@ -1,3 +1,9 @@
+# v0.20.47 · Barrio del Mercado · 2026-12-19
+
+- Se reconstruyen las manos de primer plano del jugador. La nueva malla separa los dedos, une las uñas a las puntas y conserva el tono elegido en el creador.
+- Se corrige cómo giran los puños de los dos cortes de ropa al mover la muñeca. Se corrigen el pliegue de la base del pulgar al recargar, el gesto al sujetar el cargador de la pistola y la rigidez de los dedos en reposo.
+- Se incluyen [capturas comparables](qa/hands-v02047/README.md) y [pruebas de articulación](specs/023-manos-anatomicas/evidence.md).
+
 # v0.20.46 · Barrio del Mercado · 2026-12-19
 
 - Se corrige el cruce de la costura trasera del cuello de Nómada al iniciar la recarga del fusil.
