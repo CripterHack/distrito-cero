@@ -1,3 +1,11 @@
+# Recarga de pistola · v0.20.48
+
+Ejecutar `node --test tests/pistol-reload-clearance.test.cjs`. Comprobar las dos manos y el cargador en guardia baja, durante la extracción y al volver al agarre. Incluir el disparo y la transferencia de munición con el personaje en movimiento.
+
+Repetir el [barrido de geometría](../../specs/024-recarga-pistola/geometria.md) y la [comparación de movimiento](../../specs/024-recarga-pistola/evidence.md). Revisar en la [galería](../../qa/reload-v02048/README.md) la abertura entre la cintura y la mano a mitad de la acción y el retorno de los dedos al arma. La cámara frontal sola puede ocultar el fallo.
+
+## Registro anterior
+
 # Manos y muñecas · v0.20.47
 
 Volver a generar la mano desde el recorte, revisar geometría y articulación con los dos cargadores y verificar las dos exportaciones. Para distinguir una deformación de un cambio de gesto, comparar las matrices de los dedos y del resto del cuerpo por separado. Los resultados de v0.20.46 que medían los vértices de la antigua muñeca quedan como referencia histórica.

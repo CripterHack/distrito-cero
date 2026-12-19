@@ -139,7 +139,7 @@
  function spring(x,v,omega,dt){const b=v+omega*x,d=Math.exp(-omega*dt);return[(x+b*dt)*d,(v-omega*b*dt)*d];}
  function beginEquip(sim,handoff=null){const e=sim.equipment;const h=e.handling={item:e.selected,serial:e.shotSerial||0,kick:0,velocity:0,ready:0,rifleAim:0,longarmAim:0,triggerWeight:0,lagYaw:0,lagPitch:0,velYaw:0,velPitch:0,lastYaw:sim.player.yaw||0,lastPitch:e.pitch||0};if(handoff)h.handoff=handoff;return h;}
  // A short presentation-only handover reuses this mount and the existing IK.
- // Gameplay still calls mount() without a handover (including firing origins).
+ // Gameplay reads the original trace through shotOrigin(), without a handover.
  const HANDOFF_SECONDS=.40,RELOAD_HANDOFF_SECONDS=.60,SIDEARM_HANDOFF_SECONDS=.90;
  const ease=x=>{x=clamp(x,0,1);return clamp(x*x*x*(x*(x*6-15)+10),0,1);};
  function present(sim,actorOverride=null){
@@ -205,7 +205,10 @@
   if(profile(e.selected).dock||m.coordination){a.weaponPose.rifle=m.coordination||0;a.lookRoll=-.30*(m.coordination||0);}
   return a;
  }
- function mount(sim,actorOverride=null,handover=null){
+ // The visual low guard has more clearance than the original gameplay trace.
+ // Both use the same frame calculation. Never move a hit or an obstruction check.
+ function shotOrigin(sim){return mount(sim,null,null,true).muzzle;}
+ function mount(sim,actorOverride=null,handover=null,forShot=false){
   const p=actorOverride||sim.player,e=sim.equipment,w=D.Equipment.get(e.selected)||D.Equipment.get('unarmed'),spec=profile(w.id),family=spec.family;
   const u=handover?clamp(handover.age/(handover.duration||HANDOFF_SECONDS),0,1):1,weight=ease(u);
   const blend=(key,target)=>handover?lerp(handover[key],target,weight):target;
@@ -229,13 +232,34 @@
   const gait=clamp(speed/4,0,1)*(1-aim*.90)*(1-reload),sway=Math.sin(phase)*.007*gait;
   const inertia={yaw:(state?.lagYaw||0)*(1-aim*.7),pitch:(state?.lagPitch||0)*(1-aim*.7)};
   const eye=1.670-(D.CharacterFit?.drop(sim.appearance?.neckLength)||.045);
+  const pistol=w.id==='pistol'&&!forShot;
+  // The detached piece and its hand share this frame. Bring it forward before
+  // extraction, then recover the same low guard after seating the magazine.
+  const pull=sm(.27,.46,t)*(1-sm(.62,.80,t));
+  // Fade the eye constraint over that same arc. Independent curves make
+  // the support hand snap upward at high elevation on the way back.
+  const lift=pistol?sm(0,.27,t)*(1-sm(.73,1,t)):0;
   const pos=[optic?0:sidearm?.045:melee||thrown?.22:.12,
    (p.y||0)+(optic?lerp(1.27,eye-.012,aim):melee||thrown?1.06:lerp(1.285,sidearm?1.505:1.37,aim))-(p.crouch||0)*.22,
    optic?lerp(.22,.135,aim):sidearm?lerp(.24,.515,aim):melee||thrown?.22:lerp(.145,.235,aim)];
-  pos[0]+=sway;pos[1]+=Math.sin(time*1.47)*.0014+Math.cos(phase*2)*.003*gait-(1-ready)*.06-reload*(sidearm?.11:.035);
-  pos[2]-=kick*(heavy?.023:.012)+reload*(sidearm?.11:.075)+(1-ready)*.05;
+  pos[0]+=sway;
+  const bob=Math.sin(time*1.47)*.0014+Math.cos(phase*2)*.003*gait-(1-ready)*.06;
   const yaw=(p.yaw||0)+blend('yaw',sway*.3+inertia.yaw);
-  const pitch=blend('pitch',(optic?(e.pitch||0)*aim:melee?-.30+kick*.9:thrown?-.26+kick*1.2:lerp(-.34,e.pitch||0,aim))+kick*(heavy?.050:.035)-reload*.25-(1-ready)*(dock?.08:.18)+inertia.pitch);
+  const carry=optic?(e.pitch||0)*aim:melee?-.30+kick*.9:thrown?-.26+kick*1.2:lerp(-.34,e.pitch||0,aim);
+  let tilt;
+  if(pistol){
+   const chest=(p.y||0)+1.345-(p.crouch||0)*.22;
+   pos[1]=lerp(pos[1]+bob,chest+.050*aim+.012*pull,lift);
+   const guard=lerp(.386,.515,aim)-.010*(1-ready);
+   pos[2]=lerp(guard,.385+.020*aim+.012*pull,lift)-kick*.012;
+   const level=-.075+aim*(clamp(e.pitch||0,-.075,.42)-.09);
+   tilt=lerp(carry-(1-ready)*.07,level,lift)+kick*.035;
+  }else{
+   pos[1]+=bob-reload*(sidearm?.11:.035);
+   pos[2]-=kick*(heavy?.023:.012)+reload*(sidearm?.11:.075)+(1-ready)*.05;
+   tilt=carry+kick*(heavy?.050:.035)-reload*.25-(1-ready)*(dock?.08:.18);
+  }
+  const pitch=blend('pitch',tilt+inertia.pitch);
   const roll=blend('roll',reload*(sidearm?-.22:-.14)+Math.sin(phase+.35)*.014*gait);
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(-pitch),sx=Math.sin(-pitch),cz=Math.cos(roll),sz=Math.sin(roll);
   function oriented(q,a,b){const x=q[0],y=q[1]*a-q[2]*b,z=q[1]*b+q[2]*a,xx=x*cz-y*sz,yy=x*sz+y*cz;return[xx*cy+z*sy,yy,-xx*sy+z*cy];}
@@ -264,11 +288,17 @@
    const quietPitch=pitch-kick*.035,qa=Math.cos(-quietPitch),qb=Math.sin(-quietPitch),quiet=q=>oriented(q,qa,qb);
    const localAxis=D.normalize(sub(ref.front,ref.rear)),axis=quiet(localAxis),rear=add(origin,quiet(ref.rear));
    const delta=sub(eye,rear),along=D.dot(delta,axis),offset=sub(delta,axis.map(v=>v*along)),length=Math.hypot(...offset);
-   const weight=sm(.12,.95,aim)*sm(.15,1,ready)*(1-reload);
+   const weight=sm(.12,.95,aim)*sm(.15,1,ready)*(1-(pistol?lift:reload));
    const scale=weight*Math.min(1,.22/Math.max(length,1e-9));
    const pivotDelta=sub(quiet(PRIMARY.p),direction(PRIMARY.p));
    const correction=add(offset.map(v=>v*scale),pivotDelta.map(v=>v*weight));
    origin=add(origin,correction);
+   // With the view pitched fully down the seated base can touch a broad
+   // shirt. Slide along the sight line, retaining its transverse alignment.
+   if(pistol&&pitch<-.45){
+    const clearance=.055*sm(.45,.75,-pitch)*(1-lift);
+    origin=add(origin,axis.map(v=>v*clearance));
+   }
    sighting={eye,axis:direction(localAxis),weight,requested:length,applied:length*scale,correction,recoilAngle:kick*.035};
   }
   const stock=[0,-.012,-.238],shoulderTarget=add(shoulders.R,[.010*c+.024*s,-.040,-.010*s+.024*c]);
@@ -302,7 +332,6 @@
    const q=handover.origin,from=[(p.x||0)+q[0]*c+q[2]*s,(p.y||0)+q[1],(p.z||0)-q[0]*s+q[2]*c];
    origin=mix(from,origin,weight);
   }
-  const pull=sm(.27,.46,t)*(1-sm(.62,.80,t));
   const detached=spec.reload==='magazine'&&e.reloading>0;
   // Cache fitting must use the new prop's canonical surface, never the old
   // magazine retained below for presentation during the first half of a swap.
@@ -442,5 +471,5 @@
    phase:handover?'Cambiar equipo':reload?'Recargar':optic?(aim>.5?'Observar':'Transportar'):kick>.12?(melee?'Golpear':thrown?'Lanzar':'Recuperar'):aim>.5?'Apuntar':'Guardia baja',
    muzzle:point(0,.012,w.length||.3),supportLocal:support?.p.slice()||null};
  }
- D.WeaponHandling=Object.freeze({profile,step,beginEquip,mount,present,captureSwitch,actor,palmLandmark,contactFitStats});
+ D.WeaponHandling=Object.freeze({profile,step,beginEquip,mount,shotOrigin,present,captureSwitch,actor,palmLandmark,contactFitStats});
 })(DC);

@@ -40,7 +40,7 @@
    if((w.kind==='rocket'||w.kind==='grenade')&&this.weaponProjectiles.length>=24){e.cooldown=.2;return false;}
    if(w.mag)e.ammo[w.id].loaded--;e.shots=Math.min(1e9,e.shots+1);e.shotSerial++;e.cooldown=w.interval||.5;e.recoil=1;e.lastShot=this.time;
    if(w.kind==='emp'){this.pulseEMP();this.reportWeapon(w);this.emit('sound','emp');return true;}
-   const {ray,hit}=this.aimTrace(w.range),m=E.mount(this),point=hit?.point||E.endpoint(ray.origin,ray.direction,w.range);let origin=m.muzzle;
+   const {ray,hit}=this.aimTrace(w.range),point=hit?.point||E.endpoint(ray.origin,ray.direction,w.range);let origin=D.WeaponHandling.shotOrigin(this);
    let direction=D.normalize(point.map((v,i)=>v-origin[i]));
    if(w.kind==='melee'){origin=[this.player.x,(this.player.y||0)+1.08,this.player.z];direction=D.normalize([ray.direction[0],0,ray.direction[2]]);}
    // The entire shoulder-to-muzzle path must be clear before a shot can emerge.

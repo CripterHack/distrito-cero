@@ -1,3 +1,9 @@
+# v0.20.48 · Barrio del Mercado · 2026-12-19
+
+- La mano izquierda y el cargador dejan de hundirse en la cintura al recargar la pistola. Se adelanta la guardia baja y se levanta el arma antes de extraer la pieza.
+- La mano derecha acompaña el movimiento y la izquierda dobla menos la muñeca. Se conservan la duración, la munición y el origen de los disparos.
+- Se incluyen [vistas comparables de Nómada y Aurora](qa/reload-v02048/README.md) y [pruebas de contacto con la ropa](specs/024-recarga-pistola/geometria.md).
+
 # v0.20.47 · Barrio del Mercado · 2026-12-19
 
 - Se reconstruyen las manos de primer plano del jugador. La nueva malla separa los dedos, une las uñas a las puntas y conserva el tono elegido en el creador.

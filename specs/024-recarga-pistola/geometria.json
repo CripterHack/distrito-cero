@@ -1,0 +1,2948 @@
+{
+  "blender": "4.3.2",
+  "item": "pistol",
+  "ready": 1,
+  "time": 1.25,
+  "at52Columns": [
+    "intersectingPairs",
+    "pointsBetween"
+  ],
+  "profiles": [
+    {
+      "preset": "nomada",
+      "outfit": 0,
+      "build": -0.25
+    },
+    {
+      "preset": "aurora",
+      "outfit": 1,
+      "build": -0.1
+    },
+    {
+      "preset": "nomada",
+      "outfit": 0,
+      "build": -1
+    },
+    {
+      "preset": "nomada",
+      "outfit": 0,
+      "build": 1
+    },
+    {
+      "preset": "aurora",
+      "outfit": 1,
+      "build": -1
+    },
+    {
+      "preset": "aurora",
+      "outfit": 1,
+      "build": 1
+    }
+  ],
+  "stances": [
+    0,
+    1
+  ],
+  "aims": [
+    0,
+    0.2,
+    1
+  ],
+  "pitch": 0,
+  "phases": [
+    0,
+    2.0,
+    4.5,
+    7.0,
+    9.5,
+    12.0,
+    14.5,
+    17.0,
+    19.5,
+    22.0,
+    24.5,
+    27.0,
+    29.5,
+    32.0,
+    34.5,
+    37.0,
+    39.5,
+    42.0,
+    44.5,
+    47.0,
+    49.5,
+    52.0,
+    54.5,
+    57.0,
+    59.5,
+    62.0,
+    64.5,
+    67.0,
+    69.5,
+    72.0,
+    74.5,
+    77.0,
+    79.5,
+    82.0,
+    84.5,
+    87.0,
+    89.5,
+    92.0,
+    94.5,
+    97.0,
+    99.5,
+    100
+  ],
+  "baseline": {
+    "htmlSha256": "804fb452b5db40f2c168d838d5308cba7c4d033fdffce4d2517bbfa11771b150",
+    "handlingSha256": "1b7fabbcad5bcfbfb0b7f8576a072e8515eee40c0b93096c85bccd79a802324a",
+    "topology": {
+      "Lskin": [
+        4211,
+        8292
+      ],
+      "Rskin": [
+        4211,
+        8292
+      ],
+      "Lnails": [
+        215,
+        304
+      ],
+      "Rnails": [
+        215,
+        304
+      ],
+      "0jeans": [
+        360,
+        578
+      ],
+      "0jacket": [
+        1569,
+        2639
+      ],
+      "0shirt": [
+        651,
+        870
+      ],
+      "1pants": [
+        3900,
+        7475
+      ],
+      "1jacket": [
+        4691,
+        9101
+      ],
+      "magazine": [
+        36,
+        12
+      ]
+    },
+    "results": [
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "d1ff50b92ab165cd6eca51a4ddcaec819bc4c8a5654a277f8ac333153c5bf764",
+        "magazineSha256": "ff970c250d2340ef66c6a881fbadceb820101506037e162a2ff075a35d537f69",
+        "at52PaletteSha256": "bdc2393ee96fbb5441d4aa5b166213cc6ecb6bbceb1450f9b550b18148c19bab",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 42,
+          "magazine": 42
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            165,
+            3939
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            22,
+            22
+          ],
+          "Rskin/jacket": [
+            17,
+            1573
+          ],
+          "Rnails/jacket": [
+            0,
+            16
+          ],
+          "Rskin/shirt": [
+            40,
+            0
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "55d3c876f8b5b7cd9f056c92eee963a459ff2c715783a144257935094dca55bb",
+        "magazineSha256": "e4560ee66aaa5b1956482627ac050acc042c537fb49f4d8c3c04b3ffded8716a",
+        "at52PaletteSha256": "fd5f0f94be781831c48f474e72f2f753faad4d29c134586900788a7c09f3d07f",
+        "failures": 39,
+        "byPart": {
+          "L": 37,
+          "R": 39,
+          "magazine": 30
+        },
+        "affected": [
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            0,
+            4211
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            373,
+            1495
+          ],
+          "Rnails/jacket": [
+            0,
+            21
+          ],
+          "Rskin/shirt": [
+            143,
+            49
+          ],
+          "Rnails/shirt": [
+            0,
+            6
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "43f62f7612fe6a1119993af8fe4b06d29e4a184e517b097c8c9e9cc84bcfde5b",
+        "magazineSha256": "a120121cda33cda32f445b04f0b6bd168cee61cc38f0c1d1ded5b729c5c400ac",
+        "at52PaletteSha256": "4227a4da3f5d01284e0899a4f987162ae2396f063bcdde9e91529c8b09215eb0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "93dda4e9180e598b59ecff4b23a1f33f626882a08aaf2495b9d5dd1c7eedd126",
+        "magazineSha256": "5562c74582aa1fed93109c6e6dc81cc3de762cb7a6e6191896f62b4c6755a645",
+        "at52PaletteSha256": "49e1733f71752e370407d2fead7afa9ce0925de75fe6221e4c3cba719b783162",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 42,
+          "magazine": 42
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            282,
+            3566
+          ],
+          "Lnails/jeans": [
+            23,
+            162
+          ],
+          "magazine/jeans": [
+            15,
+            18
+          ],
+          "Rskin/jacket": [
+            0,
+            1497
+          ],
+          "Rnails/jacket": [
+            0,
+            8
+          ],
+          "Rskin/shirt": [
+            72,
+            0
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "2c59bedc511923a7723d94097bac59ab7b7ee35156364815365420699dc61cfb",
+        "magazineSha256": "18a5c84a17f2113a03eb25428b1f296e02a28025c0cd74a93bb7eb85d95a8e7a",
+        "at52PaletteSha256": "46e31946a3affb446a8b3523bf5f4e3dcf32f9b6962b3b5bd0abf131076fe591",
+        "failures": 39,
+        "byPart": {
+          "L": 37,
+          "R": 39,
+          "magazine": 37
+        },
+        "affected": [
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            0,
+            4211
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            367,
+            1403
+          ],
+          "Rnails/jacket": [
+            0,
+            24
+          ],
+          "Rskin/shirt": [
+            123,
+            49
+          ],
+          "Rnails/shirt": [
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "565f13ce2fe992f159b8d4d2ba088443124b8d5c0ab9056c37b29a3e9ae1d0ba",
+        "magazineSha256": "cb15de7511c979c48e188c910d83ec4571e3f4a1929eca053387538676d5519f",
+        "at52PaletteSha256": "9764c4478ff91366bfb48a72613041bdb739b3c8136e0e730d26ab824c635e89",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "d1ff50b92ab165cd6eca51a4ddcaec819bc4c8a5654a277f8ac333153c5bf764",
+        "magazineSha256": "ff970c250d2340ef66c6a881fbadceb820101506037e162a2ff075a35d537f69",
+        "at52PaletteSha256": "bdc2393ee96fbb5441d4aa5b166213cc6ecb6bbceb1450f9b550b18148c19bab",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 37,
+          "magazine": 37
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            127,
+            4025
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "Rskin/pants": [
+            67,
+            1
+          ],
+          "Rnails/pants": [
+            31,
+            3
+          ],
+          "magazine/pants": [
+            57,
+            22
+          ],
+          "Rskin/jacket": [
+            404,
+            2902
+          ],
+          "Rnails/jacket": [
+            12,
+            152
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "55d3c876f8b5b7cd9f056c92eee963a459ff2c715783a144257935094dca55bb",
+        "magazineSha256": "e4560ee66aaa5b1956482627ac050acc042c537fb49f4d8c3c04b3ffded8716a",
+        "at52PaletteSha256": "fd5f0f94be781831c48f474e72f2f753faad4d29c134586900788a7c09f3d07f",
+        "failures": 35,
+        "byPart": {
+          "L": 35,
+          "R": 33,
+          "magazine": 33
+        },
+        "affected": [
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            0,
+            4211
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "Rskin/pants": [
+            9,
+            0
+          ],
+          "magazine/pants": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            159,
+            626
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "43f62f7612fe6a1119993af8fe4b06d29e4a184e517b097c8c9e9cc84bcfde5b",
+        "magazineSha256": "a120121cda33cda32f445b04f0b6bd168cee61cc38f0c1d1ded5b729c5c400ac",
+        "at52PaletteSha256": "4227a4da3f5d01284e0899a4f987162ae2396f063bcdde9e91529c8b09215eb0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "93dda4e9180e598b59ecff4b23a1f33f626882a08aaf2495b9d5dd1c7eedd126",
+        "magazineSha256": "5562c74582aa1fed93109c6e6dc81cc3de762cb7a6e6191896f62b4c6755a645",
+        "at52PaletteSha256": "49e1733f71752e370407d2fead7afa9ce0925de75fe6221e4c3cba719b783162",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 39,
+          "magazine": 37
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            208,
+            3928
+          ],
+          "Lnails/pants": [
+            17,
+            202
+          ],
+          "Rskin/pants": [
+            80,
+            3
+          ],
+          "magazine/pants": [
+            48,
+            22
+          ],
+          "Rskin/jacket": [
+            406,
+            2529
+          ],
+          "Rnails/jacket": [
+            15,
+            99
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "2c59bedc511923a7723d94097bac59ab7b7ee35156364815365420699dc61cfb",
+        "magazineSha256": "18a5c84a17f2113a03eb25428b1f296e02a28025c0cd74a93bb7eb85d95a8e7a",
+        "at52PaletteSha256": "46e31946a3affb446a8b3523bf5f4e3dcf32f9b6962b3b5bd0abf131076fe591",
+        "failures": 35,
+        "byPart": {
+          "L": 35,
+          "R": 33,
+          "magazine": 33
+        },
+        "affected": [
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            0,
+            4211
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "Rskin/pants": [
+            21,
+            0
+          ],
+          "magazine/pants": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            156,
+            658
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "565f13ce2fe992f159b8d4d2ba088443124b8d5c0ab9056c37b29a3e9ae1d0ba",
+        "magazineSha256": "cb15de7511c979c48e188c910d83ec4571e3f4a1929eca053387538676d5519f",
+        "at52PaletteSha256": "9764c4478ff91366bfb48a72613041bdb739b3c8136e0e730d26ab824c635e89",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "d1ff50b92ab165cd6eca51a4ddcaec819bc4c8a5654a277f8ac333153c5bf764",
+        "magazineSha256": "ff970c250d2340ef66c6a881fbadceb820101506037e162a2ff075a35d537f69",
+        "at52PaletteSha256": "bdc2393ee96fbb5441d4aa5b166213cc6ecb6bbceb1450f9b550b18148c19bab",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 42,
+          "magazine": 42
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            187,
+            3774
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            22,
+            22
+          ],
+          "Rskin/jacket": [
+            195,
+            2054
+          ],
+          "Rnails/jacket": [
+            0,
+            35
+          ],
+          "Rskin/shirt": [
+            64,
+            12
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "55d3c876f8b5b7cd9f056c92eee963a459ff2c715783a144257935094dca55bb",
+        "magazineSha256": "e4560ee66aaa5b1956482627ac050acc042c537fb49f4d8c3c04b3ffded8716a",
+        "at52PaletteSha256": "fd5f0f94be781831c48f474e72f2f753faad4d29c134586900788a7c09f3d07f",
+        "failures": 35,
+        "byPart": {
+          "L": 35,
+          "R": 35,
+          "magazine": 35
+        },
+        "affected": [
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            0,
+            4211
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            485,
+            1108
+          ],
+          "Rskin/shirt": [
+            63,
+            43
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "43f62f7612fe6a1119993af8fe4b06d29e4a184e517b097c8c9e9cc84bcfde5b",
+        "magazineSha256": "a120121cda33cda32f445b04f0b6bd168cee61cc38f0c1d1ded5b729c5c400ac",
+        "at52PaletteSha256": "4227a4da3f5d01284e0899a4f987162ae2396f063bcdde9e91529c8b09215eb0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "93dda4e9180e598b59ecff4b23a1f33f626882a08aaf2495b9d5dd1c7eedd126",
+        "magazineSha256": "5562c74582aa1fed93109c6e6dc81cc3de762cb7a6e6191896f62b4c6755a645",
+        "at52PaletteSha256": "49e1733f71752e370407d2fead7afa9ce0925de75fe6221e4c3cba719b783162",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 42,
+          "magazine": 42
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            236,
+            3275
+          ],
+          "Lnails/jeans": [
+            16,
+            138
+          ],
+          "magazine/jeans": [
+            15,
+            18
+          ],
+          "Rskin/jacket": [
+            195,
+            1796
+          ],
+          "Rnails/jacket": [
+            0,
+            31
+          ],
+          "Rskin/shirt": [
+            105,
+            22
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "2c59bedc511923a7723d94097bac59ab7b7ee35156364815365420699dc61cfb",
+        "magazineSha256": "18a5c84a17f2113a03eb25428b1f296e02a28025c0cd74a93bb7eb85d95a8e7a",
+        "at52PaletteSha256": "46e31946a3affb446a8b3523bf5f4e3dcf32f9b6962b3b5bd0abf131076fe591",
+        "failures": 37,
+        "byPart": {
+          "L": 35,
+          "R": 37,
+          "magazine": 35
+        },
+        "affected": [
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            0,
+            4211
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            554,
+            1065
+          ],
+          "Rnails/jacket": [
+            6,
+            3
+          ],
+          "Rskin/shirt": [
+            66,
+            45
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "565f13ce2fe992f159b8d4d2ba088443124b8d5c0ab9056c37b29a3e9ae1d0ba",
+        "magazineSha256": "cb15de7511c979c48e188c910d83ec4571e3f4a1929eca053387538676d5519f",
+        "at52PaletteSha256": "9764c4478ff91366bfb48a72613041bdb739b3c8136e0e730d26ab824c635e89",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "d1ff50b92ab165cd6eca51a4ddcaec819bc4c8a5654a277f8ac333153c5bf764",
+        "magazineSha256": "ff970c250d2340ef66c6a881fbadceb820101506037e162a2ff075a35d537f69",
+        "at52PaletteSha256": "bdc2393ee96fbb5441d4aa5b166213cc6ecb6bbceb1450f9b550b18148c19bab",
+        "failures": 42,
+        "byPart": {
+          "L": 41,
+          "R": 42,
+          "magazine": 40
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            94,
+            4106
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            20,
+            26
+          ],
+          "Rskin/jacket": [
+            0,
+            997
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "55d3c876f8b5b7cd9f056c92eee963a459ff2c715783a144257935094dca55bb",
+        "magazineSha256": "e4560ee66aaa5b1956482627ac050acc042c537fb49f4d8c3c04b3ffded8716a",
+        "at52PaletteSha256": "fd5f0f94be781831c48f474e72f2f753faad4d29c134586900788a7c09f3d07f",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 42,
+          "magazine": 32
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            0,
+            4211
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            17,
+            799
+          ],
+          "Rskin/shirt": [
+            75,
+            5
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "43f62f7612fe6a1119993af8fe4b06d29e4a184e517b097c8c9e9cc84bcfde5b",
+        "magazineSha256": "a120121cda33cda32f445b04f0b6bd168cee61cc38f0c1d1ded5b729c5c400ac",
+        "at52PaletteSha256": "4227a4da3f5d01284e0899a4f987162ae2396f063bcdde9e91529c8b09215eb0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "93dda4e9180e598b59ecff4b23a1f33f626882a08aaf2495b9d5dd1c7eedd126",
+        "magazineSha256": "5562c74582aa1fed93109c6e6dc81cc3de762cb7a6e6191896f62b4c6755a645",
+        "at52PaletteSha256": "49e1733f71752e370407d2fead7afa9ce0925de75fe6221e4c3cba719b783162",
+        "failures": 42,
+        "byPart": {
+          "L": 41,
+          "R": 42,
+          "magazine": 40
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            171,
+            3866
+          ],
+          "Lnails/jeans": [
+            0,
+            170
+          ],
+          "magazine/jeans": [
+            15,
+            22
+          ],
+          "Rskin/jacket": [
+            0,
+            781
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "2c59bedc511923a7723d94097bac59ab7b7ee35156364815365420699dc61cfb",
+        "magazineSha256": "18a5c84a17f2113a03eb25428b1f296e02a28025c0cd74a93bb7eb85d95a8e7a",
+        "at52PaletteSha256": "46e31946a3affb446a8b3523bf5f4e3dcf32f9b6962b3b5bd0abf131076fe591",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 42,
+          "magazine": 42
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/jeans": [
+            0,
+            4211
+          ],
+          "Lnails/jeans": [
+            0,
+            215
+          ],
+          "magazine/jeans": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            0,
+            932
+          ],
+          "Rskin/shirt": [
+            51,
+            0
+          ]
+        }
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "565f13ce2fe992f159b8d4d2ba088443124b8d5c0ab9056c37b29a3e9ae1d0ba",
+        "magazineSha256": "cb15de7511c979c48e188c910d83ec4571e3f4a1929eca053387538676d5519f",
+        "at52PaletteSha256": "9764c4478ff91366bfb48a72613041bdb739b3c8136e0e730d26ab824c635e89",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "d1ff50b92ab165cd6eca51a4ddcaec819bc4c8a5654a277f8ac333153c5bf764",
+        "magazineSha256": "ff970c250d2340ef66c6a881fbadceb820101506037e162a2ff075a35d537f69",
+        "at52PaletteSha256": "bdc2393ee96fbb5441d4aa5b166213cc6ecb6bbceb1450f9b550b18148c19bab",
+        "failures": 37,
+        "byPart": {
+          "L": 37,
+          "R": 35,
+          "magazine": 35
+        },
+        "affected": [
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            130,
+            3972
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "Rskin/pants": [
+            97,
+            2
+          ],
+          "magazine/pants": [
+            60,
+            22
+          ],
+          "Rskin/jacket": [
+            268,
+            1599
+          ],
+          "Rnails/jacket": [
+            0,
+            45
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "55d3c876f8b5b7cd9f056c92eee963a459ff2c715783a144257935094dca55bb",
+        "magazineSha256": "e4560ee66aaa5b1956482627ac050acc042c537fb49f4d8c3c04b3ffded8716a",
+        "at52PaletteSha256": "fd5f0f94be781831c48f474e72f2f753faad4d29c134586900788a7c09f3d07f",
+        "failures": 33,
+        "byPart": {
+          "L": 33,
+          "R": 31,
+          "magazine": 31
+        },
+        "affected": [
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            0,
+            4211
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "magazine/pants": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            131,
+            260
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "43f62f7612fe6a1119993af8fe4b06d29e4a184e517b097c8c9e9cc84bcfde5b",
+        "magazineSha256": "a120121cda33cda32f445b04f0b6bd168cee61cc38f0c1d1ded5b729c5c400ac",
+        "at52PaletteSha256": "4227a4da3f5d01284e0899a4f987162ae2396f063bcdde9e91529c8b09215eb0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "93dda4e9180e598b59ecff4b23a1f33f626882a08aaf2495b9d5dd1c7eedd126",
+        "magazineSha256": "5562c74582aa1fed93109c6e6dc81cc3de762cb7a6e6191896f62b4c6755a645",
+        "at52PaletteSha256": "49e1733f71752e370407d2fead7afa9ce0925de75fe6221e4c3cba719b783162",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 35,
+          "magazine": 35
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            220,
+            3736
+          ],
+          "Lnails/pants": [
+            18,
+            186
+          ],
+          "Rskin/pants": [
+            37,
+            0
+          ],
+          "magazine/pants": [
+            50,
+            22
+          ],
+          "Rskin/jacket": [
+            273,
+            1344
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "2c59bedc511923a7723d94097bac59ab7b7ee35156364815365420699dc61cfb",
+        "magazineSha256": "18a5c84a17f2113a03eb25428b1f296e02a28025c0cd74a93bb7eb85d95a8e7a",
+        "at52PaletteSha256": "46e31946a3affb446a8b3523bf5f4e3dcf32f9b6962b3b5bd0abf131076fe591",
+        "failures": 33,
+        "byPart": {
+          "L": 33,
+          "R": 31,
+          "magazine": 31
+        },
+        "affected": [
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            0,
+            4211
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "magazine/pants": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            154,
+            304
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "565f13ce2fe992f159b8d4d2ba088443124b8d5c0ab9056c37b29a3e9ae1d0ba",
+        "magazineSha256": "cb15de7511c979c48e188c910d83ec4571e3f4a1929eca053387538676d5519f",
+        "at52PaletteSha256": "9764c4478ff91366bfb48a72613041bdb739b3c8136e0e730d26ab824c635e89",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "d1ff50b92ab165cd6eca51a4ddcaec819bc4c8a5654a277f8ac333153c5bf764",
+        "magazineSha256": "ff970c250d2340ef66c6a881fbadceb820101506037e162a2ff075a35d537f69",
+        "at52PaletteSha256": "bdc2393ee96fbb5441d4aa5b166213cc6ecb6bbceb1450f9b550b18148c19bab",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 42,
+          "magazine": 42
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            124,
+            4088
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "magazine/pants": [
+            60,
+            26
+          ],
+          "Rskin/jacket": [
+            80,
+            3833
+          ],
+          "Rnails/jacket": [
+            0,
+            170
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "55d3c876f8b5b7cd9f056c92eee963a459ff2c715783a144257935094dca55bb",
+        "magazineSha256": "e4560ee66aaa5b1956482627ac050acc042c537fb49f4d8c3c04b3ffded8716a",
+        "at52PaletteSha256": "fd5f0f94be781831c48f474e72f2f753faad4d29c134586900788a7c09f3d07f",
+        "failures": 37,
+        "byPart": {
+          "L": 37,
+          "R": 35,
+          "magazine": 35
+        },
+        "affected": [
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            0,
+            4211
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "Rskin/pants": [
+            23,
+            0
+          ],
+          "magazine/pants": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            233,
+            1129
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "43f62f7612fe6a1119993af8fe4b06d29e4a184e517b097c8c9e9cc84bcfde5b",
+        "magazineSha256": "a120121cda33cda32f445b04f0b6bd168cee61cc38f0c1d1ded5b729c5c400ac",
+        "at52PaletteSha256": "4227a4da3f5d01284e0899a4f987162ae2396f063bcdde9e91529c8b09215eb0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "93dda4e9180e598b59ecff4b23a1f33f626882a08aaf2495b9d5dd1c7eedd126",
+        "magazineSha256": "5562c74582aa1fed93109c6e6dc81cc3de762cb7a6e6191896f62b4c6755a645",
+        "at52PaletteSha256": "49e1733f71752e370407d2fead7afa9ce0925de75fe6221e4c3cba719b783162",
+        "failures": 42,
+        "byPart": {
+          "L": 42,
+          "R": 42,
+          "magazine": 42
+        },
+        "affected": [
+          "0",
+          "2",
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97",
+          "99.5",
+          "100"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            138,
+            4116
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "magazine/pants": [
+            44,
+            22
+          ],
+          "Rskin/jacket": [
+            64,
+            3761
+          ],
+          "Rnails/jacket": [
+            0,
+            170
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "2c59bedc511923a7723d94097bac59ab7b7ee35156364815365420699dc61cfb",
+        "magazineSha256": "18a5c84a17f2113a03eb25428b1f296e02a28025c0cd74a93bb7eb85d95a8e7a",
+        "at52PaletteSha256": "46e31946a3affb446a8b3523bf5f4e3dcf32f9b6962b3b5bd0abf131076fe591",
+        "failures": 38,
+        "byPart": {
+          "L": 38,
+          "R": 35,
+          "magazine": 35
+        },
+        "affected": [
+          "4.5",
+          "7",
+          "9.5",
+          "12",
+          "14.5",
+          "17",
+          "19.5",
+          "22",
+          "24.5",
+          "27",
+          "29.5",
+          "32",
+          "34.5",
+          "37",
+          "39.5",
+          "42",
+          "44.5",
+          "47",
+          "49.5",
+          "52",
+          "54.5",
+          "57",
+          "59.5",
+          "62",
+          "64.5",
+          "67",
+          "69.5",
+          "72",
+          "74.5",
+          "77",
+          "79.5",
+          "82",
+          "84.5",
+          "87",
+          "89.5",
+          "92",
+          "94.5",
+          "97"
+        ],
+        "at52": {
+          "Lskin/pants": [
+            0,
+            4211
+          ],
+          "Lnails/pants": [
+            0,
+            215
+          ],
+          "Rskin/pants": [
+            13,
+            0
+          ],
+          "magazine/pants": [
+            0,
+            36
+          ],
+          "Rskin/jacket": [
+            231,
+            1124
+          ]
+        }
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "565f13ce2fe992f159b8d4d2ba088443124b8d5c0ab9056c37b29a3e9ae1d0ba",
+        "magazineSha256": "cb15de7511c979c48e188c910d83ec4571e3f4a1929eca053387538676d5519f",
+        "at52PaletteSha256": "9764c4478ff91366bfb48a72613041bdb739b3c8136e0e730d26ab824c635e89",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      }
+    ]
+  },
+  "current": {
+    "htmlSha256": "232a8705827bb8219640e1856acd74f795837ca1867b463fb72f055dfb2ba959",
+    "handlingSha256": "0d1cb3d7a8f4dce1925aa8a2fd806e178b055a5a29c8785c8142c2750e972d0a",
+    "topology": {
+      "Lskin": [
+        4211,
+        8292
+      ],
+      "Rskin": [
+        4211,
+        8292
+      ],
+      "Lnails": [
+        215,
+        304
+      ],
+      "Rnails": [
+        215,
+        304
+      ],
+      "0jeans": [
+        360,
+        578
+      ],
+      "0jacket": [
+        1569,
+        2639
+      ],
+      "0shirt": [
+        651,
+        870
+      ],
+      "1pants": [
+        3900,
+        7475
+      ],
+      "1jacket": [
+        4691,
+        9101
+      ],
+      "magazine": [
+        36,
+        12
+      ]
+    },
+    "results": [
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "8726ec51e6f16245142f15257a17c4d48f71b6ef1eae6aa4f5698a9832e29e59",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "6ae03508b9ad5ad1f7505853c19ccd6456c6a1201283f901c3dce752dfbb4bcd",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "fd828fb9cbc1c1e0c98c5fa862b0b4319b2a498594ca928f94c7e043449cd8ef",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "b2765bb7a8caca1eaea14d694850e25f825c8417a501cd54c0dfaf64ee744e1f",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "ac6d97b2494c41ed9e3369d6ffaf97c421f51327868427a9ef5e73b32f7a64d3",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "93cc5c2605e93a5734b43da2772193d20730a1dd2c74c069000cf823610d041d",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "3e6ed141dd68440c5110e191a23dbbd4c9ece2d744266fe6b9ec47ccf3c6a803",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "af023d03e131617d537bd3cb05af1d913297209f1ce6cf1a34ff80b3aa36743e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "0167962d765bc75f31aec691aefcea43457f74d2fb3f20dfa186c66881479777",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "1f138c3c5333c67643a631b878c1138fabdd9a36220e0d036545087fe75169ac",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "11555d70537e392a565dc7a2dc36c5b1df1e90cf363afd38e29dc3fcc1aba326",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "3cb7cc1031772afa3940bd468485a7217a1a944e77acf11bed4867581e0368b9",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "8726ec51e6f16245142f15257a17c4d48f71b6ef1eae6aa4f5698a9832e29e59",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "6ae03508b9ad5ad1f7505853c19ccd6456c6a1201283f901c3dce752dfbb4bcd",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "fd828fb9cbc1c1e0c98c5fa862b0b4319b2a498594ca928f94c7e043449cd8ef",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "b2765bb7a8caca1eaea14d694850e25f825c8417a501cd54c0dfaf64ee744e1f",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "ac6d97b2494c41ed9e3369d6ffaf97c421f51327868427a9ef5e73b32f7a64d3",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "93cc5c2605e93a5734b43da2772193d20730a1dd2c74c069000cf823610d041d",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "3e6ed141dd68440c5110e191a23dbbd4c9ece2d744266fe6b9ec47ccf3c6a803",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "af023d03e131617d537bd3cb05af1d913297209f1ce6cf1a34ff80b3aa36743e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "0167962d765bc75f31aec691aefcea43457f74d2fb3f20dfa186c66881479777",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "1f138c3c5333c67643a631b878c1138fabdd9a36220e0d036545087fe75169ac",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "11555d70537e392a565dc7a2dc36c5b1df1e90cf363afd38e29dc3fcc1aba326",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "3cb7cc1031772afa3940bd468485a7217a1a944e77acf11bed4867581e0368b9",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "8726ec51e6f16245142f15257a17c4d48f71b6ef1eae6aa4f5698a9832e29e59",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "6ae03508b9ad5ad1f7505853c19ccd6456c6a1201283f901c3dce752dfbb4bcd",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "fd828fb9cbc1c1e0c98c5fa862b0b4319b2a498594ca928f94c7e043449cd8ef",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "b2765bb7a8caca1eaea14d694850e25f825c8417a501cd54c0dfaf64ee744e1f",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "ac6d97b2494c41ed9e3369d6ffaf97c421f51327868427a9ef5e73b32f7a64d3",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "93cc5c2605e93a5734b43da2772193d20730a1dd2c74c069000cf823610d041d",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "3e6ed141dd68440c5110e191a23dbbd4c9ece2d744266fe6b9ec47ccf3c6a803",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "af023d03e131617d537bd3cb05af1d913297209f1ce6cf1a34ff80b3aa36743e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "0167962d765bc75f31aec691aefcea43457f74d2fb3f20dfa186c66881479777",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "1f138c3c5333c67643a631b878c1138fabdd9a36220e0d036545087fe75169ac",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "11555d70537e392a565dc7a2dc36c5b1df1e90cf363afd38e29dc3fcc1aba326",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "3cb7cc1031772afa3940bd468485a7217a1a944e77acf11bed4867581e0368b9",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "8726ec51e6f16245142f15257a17c4d48f71b6ef1eae6aa4f5698a9832e29e59",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "6ae03508b9ad5ad1f7505853c19ccd6456c6a1201283f901c3dce752dfbb4bcd",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "fd828fb9cbc1c1e0c98c5fa862b0b4319b2a498594ca928f94c7e043449cd8ef",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "b2765bb7a8caca1eaea14d694850e25f825c8417a501cd54c0dfaf64ee744e1f",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "ac6d97b2494c41ed9e3369d6ffaf97c421f51327868427a9ef5e73b32f7a64d3",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "93cc5c2605e93a5734b43da2772193d20730a1dd2c74c069000cf823610d041d",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "3e6ed141dd68440c5110e191a23dbbd4c9ece2d744266fe6b9ec47ccf3c6a803",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "af023d03e131617d537bd3cb05af1d913297209f1ce6cf1a34ff80b3aa36743e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "0167962d765bc75f31aec691aefcea43457f74d2fb3f20dfa186c66881479777",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "1f138c3c5333c67643a631b878c1138fabdd9a36220e0d036545087fe75169ac",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "11555d70537e392a565dc7a2dc36c5b1df1e90cf363afd38e29dc3fcc1aba326",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "3cb7cc1031772afa3940bd468485a7217a1a944e77acf11bed4867581e0368b9",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "8726ec51e6f16245142f15257a17c4d48f71b6ef1eae6aa4f5698a9832e29e59",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "6ae03508b9ad5ad1f7505853c19ccd6456c6a1201283f901c3dce752dfbb4bcd",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "fd828fb9cbc1c1e0c98c5fa862b0b4319b2a498594ca928f94c7e043449cd8ef",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "b2765bb7a8caca1eaea14d694850e25f825c8417a501cd54c0dfaf64ee744e1f",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "ac6d97b2494c41ed9e3369d6ffaf97c421f51327868427a9ef5e73b32f7a64d3",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "93cc5c2605e93a5734b43da2772193d20730a1dd2c74c069000cf823610d041d",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "3e6ed141dd68440c5110e191a23dbbd4c9ece2d744266fe6b9ec47ccf3c6a803",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "af023d03e131617d537bd3cb05af1d913297209f1ce6cf1a34ff80b3aa36743e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "0167962d765bc75f31aec691aefcea43457f74d2fb3f20dfa186c66881479777",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "1f138c3c5333c67643a631b878c1138fabdd9a36220e0d036545087fe75169ac",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "11555d70537e392a565dc7a2dc36c5b1df1e90cf363afd38e29dc3fcc1aba326",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "3cb7cc1031772afa3940bd468485a7217a1a944e77acf11bed4867581e0368b9",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "8726ec51e6f16245142f15257a17c4d48f71b6ef1eae6aa4f5698a9832e29e59",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "6ae03508b9ad5ad1f7505853c19ccd6456c6a1201283f901c3dce752dfbb4bcd",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "fd828fb9cbc1c1e0c98c5fa862b0b4319b2a498594ca928f94c7e043449cd8ef",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "b2765bb7a8caca1eaea14d694850e25f825c8417a501cd54c0dfaf64ee744e1f",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "ac6d97b2494c41ed9e3369d6ffaf97c421f51327868427a9ef5e73b32f7a64d3",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "93cc5c2605e93a5734b43da2772193d20730a1dd2c74c069000cf823610d041d",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "3e6ed141dd68440c5110e191a23dbbd4c9ece2d744266fe6b9ec47ccf3c6a803",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "af023d03e131617d537bd3cb05af1d913297209f1ce6cf1a34ff80b3aa36743e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "0167962d765bc75f31aec691aefcea43457f74d2fb3f20dfa186c66881479777",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "1f138c3c5333c67643a631b878c1138fabdd9a36220e0d036545087fe75169ac",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "11555d70537e392a565dc7a2dc36c5b1df1e90cf363afd38e29dc3fcc1aba326",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "3cb7cc1031772afa3940bd468485a7217a1a944e77acf11bed4867581e0368b9",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      }
+    ]
+  }
+}

@@ -1,3 +1,13 @@
+# v0.20.48 · Recarga de la pistola
+
+Nómada y Aurora adelantan las manos en guardia baja y levantan la pistola antes de extraer el cargador. El movimiento utiliza el esqueleto de 49 huesos de v0.20.47 y conserva los controles del creador. La [comparación lateral](../../qa/reload-v02048/README.md) permite ver el hueco entre la cintura y la mano de apoyo.
+
+De 1.512 posturas horizontales, 944 presentaban algún cruce o pieza dentro de la ropa. La [serie corregida](../../specs/024-recarga-pistola/geometria.md) queda en cero, también en 504 muestras adicionales con la vista baja. El ensayo se limita al tronco y a las fases descritas.
+
+[DC-009 y DC-010](https://github.com/CripterHack/distrito-cero/issues/6) siguen en curso. Falta revisar la cancelación y el cambio de familia de arma. [DC-005](https://github.com/CripterHack/distrito-cero/issues/5) conserva los pendientes de muñeca, dedos y contacto con otros objetos.
+
+## Registro anterior
+
 # v0.20.47 · Manos y muñecas del jugador
 
 Nómada y Aurora comparten manos nuevas en primer plano. Cada dedo tiene su propia superficie hasta la comisura y la uña comparte el borde y la deformación con la piel. Los dos cortes reparten el giro de la muñeca entre mano y antebrazo. En el urbano también se rehace el borde de la manga. Cambian el cierre de los dedos en reposo y la oposición del pulgar al tomar el cargador de la pistola. Se mantienen los controles del creador, las partidas y el esqueleto de 49 huesos.

@@ -1,3 +1,9 @@
+# v0.20.48 · Revisar la recarga de la pistola
+
+Elige **Nómada**, equipa la pistola y dispara un tiro. Suelta el apuntado y recarga. Sigue el puño izquierdo al retirar el cargador. Debe quedar espacio entre la mano y la cintura hasta que vuelva a sujetar la pistola. Repite en cuclillas y con **Aurora**. Prueba también a apuntar hacia el suelo con la complexión al máximo.
+
+La [comparación frontal y lateral](../../qa/reload-v02048/README.md) detiene la acción al 52 % y muestra el recorrido a cámara lenta.
+
 # v0.20.47 · Revisar las manos
 
 Con **Nómada**, deja los brazos en reposo y observa cómo se recogen el anular y el meñique. Apunta con el fusil y recarga. Sigue el pulgar de la mano de apoyo, la base del índice y la entrada de la muñeca en la manga. Repite con la pistola y fíjate en la orientación del pulgar al tomar el cargador. Con **Aurora**, compara los mismos gestos en el corte entallado.
