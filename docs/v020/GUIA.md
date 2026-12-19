@@ -1,3 +1,9 @@
+# v0.20.45 · Revisar las mangas
+
+En **Pausa → Editar personaje → Vestuario → Corte** elige **Urbano**. Observa la unión entre el hombro y el pecho al levantar los brazos. Al recargar, fíjate en el espacio entre el costado y el antebrazo y en el pliegue interior del codo. Compara esos puntos con la complexión baja y alta.
+
+[Sisa y codo en WebGL2](../../qa/sleeves-v02045/README.md)
+
 # v0.20.44 · Cómo comprobar el ajuste de la ropa
 
 En **Pausa → Editar personaje → Vestuario → Corte**, elige **Urbano**. Compara el hombro de perfil con la complexión al mínimo y al máximo. Fíjate en la curva entre el cuello y la manga bajo la luz de la calle y al girar el volante. En **Entallado**, prueba una carrera con la complexión baja y observa la parte delantera del pantalón durante la zancada.

@@ -1,3 +1,13 @@
+# v0.20.45 · Mangas al apuntar, recargar y girar
+
+El corte urbano del jugador adapta por separado cada manga al acercar los brazos al pecho. El ajuste sigue la orientación del tronco y la posición de los codos y las muñecas. La malla de reposo, las paletas de animación, el residente y los controles del creador se mantienen. La corrección se aplica en WebGL2 después de la deformación del esqueleto.
+
+[DC-005](https://github.com/CripterHack/distrito-cero/issues/5) sigue abierto. Hay un cruce previo en la unión de cuello y hombro de Nómada al 2 % de la recarga. Hay que revisar el contacto con la piel y el equipo, otras animaciones y la transición de detalle durante el juego libre.
+
+[Mangas en movimiento](../../specs/021-mangas-en-movimiento/README.md) · [Sisa y codo en WebGL2](../../qa/sleeves-v02045/README.md)
+
+## Registro anterior
+
 # v0.20.44 · Hombros y cuello de la cazadora
 
 El corte urbano de Nómada reparte el movimiento de la manga entre el pecho, la clavícula y el brazo. Se ha rebajado el borde alto del cuello y se ha igualado la costura delantera con la camisa. En Aurora se ha corregido un cruce dentro del tiro del pantalón durante la carrera. Continúan disponibles todos los controles de personalización. El residente del Mercado conserva sus dos niveles de detalle.

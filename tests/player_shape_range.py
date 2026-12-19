@@ -15,7 +15,7 @@ from qa_support import launch_options
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROBE = r"""async () => {
+PROBE = r"""async matrix => {
  const D=DC, r=DC_APP.renderer, g=r.gl, A=D.Appearance;
  DC_APP.stopFrame();qaStopFrames();await r.humanReady;
  const check=(ok,message)=>{if(!ok)throw Error(message);};
@@ -30,6 +30,28 @@ PROBE = r"""async () => {
  const styles=A.hairstyles.map((_,i)=>r.getHairParts(i,0));
  const part=body('face'), face=r.meshes[part.key];
  check(part.material===40&&face.count>0&&face.count%3===0,'Unexpected face mesh');
+
+ // Capture the real player palettes before transform feedback takes over the
+ // instance attributes. Weapon handling and head turns can both close the armhole.
+ DCCharacterBenchmark.init();
+ const posed=[];
+ function capture(pose,look,sample,phase){
+  const result=DCCharacterBenchmark.applyCase({pose,look,sample,time:matrix.time,
+   yaw:matrix.cameras['three-quarter'],light:'neutral',daylight:matrix.lights.neutral});
+  check(result.storageUntouched&&result.liveSimulationUntouched,'Fixture side effect');
+  check(r.dynamic.playerOutfit_jacket?.[15]===200,'Missing player jacket '+pose);
+  if(phase)check(result.equipment?.phase===phase,'Wrong equipment phase '+pose);
+  posed.push({pose,look,matrices:r.heroPalette.slice()});
+ }
+ const extreme={...neutral,...matrix.profiles.extreme};
+ for(const look of [neutral,extreme]){
+  capture('aim',look,matrix.poses.aim,'Apuntar');
+  capture('reload',look,matrix.poses.reload,'Recargar');
+ }
+ for(const sign of [-1,1]){
+  const neck=matrix.poses.neck;
+  capture('turn'+sign,extreme,{...neck,actor:{...neck.actor,lookYaw:sign*.8,lookRoll:sign*.03}});
+ }
 
  // Reuse the exact vertex shader object and player vertex arrays. Replace
  // only the instance attributes with one character at the origin, slot 0.
@@ -228,6 +250,17 @@ PROBE = r"""async () => {
  // VBO and a central-difference Jacobian on both seams and the sleeve caps.
  const urbanPart=name=>r.playerOutfitParts.find(p=>p.name===name);
  const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ function transformedNormal(n,epsilon,at){
+  const cols=[0,1,2].map(axis=>{
+   const high=at(axis,epsilon),low=at(axis,-epsilon);
+   return high.map((x,k)=>(x-low[k])/(2*epsilon));
+  });
+  const cof=cols.map((_,k)=>cross3(cols[(k+1)%3],cols[(k+2)%3]));
+  const normal=[0,1,2].map(k=>cof.reduce((sum,c,t)=>sum+n[t]*c[k],0));
+  const size=Math.hypot(...normal);
+  return normal.map(v=>v/size);
+ }
+ const jacketRest=new Map();
  for(const p of [body('pants'),urbanPart('jeans'),urbanPart('jacket')]){
   const jacket=p.material===54;
   const mesh=r.meshes[p.key], src=source(mesh);
@@ -240,24 +273,21 @@ PROBE = r"""async () => {
   const seam={material:p.material,corners:selected.length,maxPositionErrorMm:0,maxNormalError:0};
   for(const build of values){
    const data=draw(p,{...neutral,build}),epsilon=.00001;
+   if(jacket)jacketRest.set(build,data);
    const shape=v=>{
     const point=A.shapePoint(v,p.material,build,0,0);
     return jacket?D.CharacterFit.point(point,D.CharacterFit.drop()):point;
    };
    for(const i of selected){
     const xyz=Array.from(src.subarray(i*16,i*16+3)),position=shape(xyz);
-    const cols=[0,1,2].map(axis=>{
-     const a=xyz.slice(),b=xyz.slice();
-     a[axis]+=epsilon;b[axis]-=epsilon;
-     const high=shape(a),low=shape(b);
-     return high.map((x,k)=>(x-low[k])/(2*epsilon));
+    const normal=transformedNormal(src.subarray(i*16+3,i*16+6),epsilon,(axis,h)=>{
+     const v=xyz.slice();
+     v[axis]+=h;
+     return shape(v);
     });
-    const cof=cols.map((_,k)=>cross3(cols[(k+1)%3],cols[(k+2)%3]));
-    const normal=[0,1,2].map(k=>cof.reduce((sum,c,t)=>sum+src[i*16+3+t]*c[k],0));
-    const size=Math.hypot(...normal);
     for(let k=0;k<3;k++){
      seam.maxPositionErrorMm=Math.max(seam.maxPositionErrorMm,1000*Math.abs(data[6*i+k]-position[k]));
-     seam.maxNormalError=Math.max(seam.maxNormalError,Math.abs(data[6*i+k+3]-normal[k]/size));
+     seam.maxNormalError=Math.max(seam.maxNormalError,Math.abs(data[6*i+k+3]-normal[k]));
     }
    }
   }
@@ -283,38 +313,66 @@ PROBE = r"""async () => {
  // the skinned legs. ShapePoint alone omits the transferred folds.
  const legRest=new Map([-1,0,1].map(build=>[build,draw(body('pants'),{...neutral,build})]));
  report.maxBendErrorMm=0;
+ report.jacketMotion=[];
  const steering=[-.5,-.24,.5].map(steerAngle=>{
   const car={x:0,z:0,yaw:0,steerAngle};
   return {...D.carPoint(car,-.38,-.20),yaw:0,y:-.29,seated:true,seatBlend:1,handTargets:D.VehicleCabin.hands(car)};
  });
- for(const actor of [...steering,{moveSpeed:6.1,walk:1.1,sprintBlend:1},{crouch:1},{seated:true,seatBlend:.8},{seated:true,seatBlend:1},{moveSpeed:6.1,walk:Math.PI/2}]){
-  const rig=D.SkinRig.pose({...actor,neckDrop:D.CharacterFit.drop()},1.25);
-  D.DualQuaternion.pack(rig.matrices,palette,0);
+ function checkRig(matrices,looks,{pose,handTargets,seatBlend=0}){
+  const seat=handTargets?0:seatBlend;
+  const deltaMm=(v,out,k)=>1000*Math.hypot(v[0]-out[k],v[1]-out[k+1],v[2]-out[k+2]);
+  D.DualQuaternion.pack(matrices,palette,0);
   g.activeTexture(g.TEXTURE0+8);
   g.texSubImage2D(g.TEXTURE_2D,0,0,0,palette.length/4,1,g.RGBA,g.FLOAT,palette);
   g.activeTexture(g.TEXTURE0+9);
   for(const part of [body('pants'),urbanPart('jeans'),urbanPart('jacket')]){
    const jacket=part.material===54;
-   if(actor.handTargets&&!jacket)continue;
+   if((pose||handTargets)&&!jacket)continue;
    const src=source(r.meshes[part.key]);
-   for(const build of [-1,0,1]){
-    const seat=actor.handTargets?0:actor.seatBlend||0;
-    const out=draw(part,{...neutral,build},1,seat);
+   for(const look of looks){
+    const {build,face,neck,neckLength}=look;
+    const out=draw(part,look,1,seat);
+    const controls=jacket&&D.JacketFit.pose(matrices,build);
+    let errorMm=0,travelMm=0,normalCorners=0,normalError=0;
     for(let i=0;i<src.length;i+=16){
      // Use the measured surface across the knee and gathered ankle.
      const leg=part.material===32&&src[i+1]>.09&&src[i+1]<=.67;
      if(!jacket&&!leg&&(src[i+1]<=.67||src[i+1]>1.025))continue;
      const joints=src.subarray(i+8,i+12),weights=src.subarray(i+12,i+16);
      const k=i/16*6;
-     const rest=leg?legRest.get(build).subarray(k,k+3):A.shapePoint(src.subarray(i,i+3),part.material,build);
-     const p=jacket?D.CharacterFit.point(D.JacketFit.flex(rest,joints,weights,build,seat),D.CharacterFit.drop()):rest;
-     const q=D.DualQuaternion.transform(palette,p,joints,weights);
-     report.maxBendErrorMm=Math.max(report.maxBendErrorMm,
-        1000*Math.hypot(q[0]-out[k],q[1]-out[k+1],q[2]-out[k+2]));
+     const bind=src.subarray(i,i+3);
+     const rest=leg?legRest.get(build).subarray(k,k+3):A.shapePoint(bind,part.material,build,face,neck);
+     const p=jacket?D.CharacterFit.point(D.JacketFit.flex(rest,joints,weights,build,seat),D.CharacterFit.drop(neckLength)):rest;
+     const skin=D.DualQuaternion.transform(palette,p,joints,weights);
+     if(pose)travelMm=Math.max(travelMm,deltaMm(skin,out,k));
+     const q=jacket?D.JacketFit.motion(controls,skin,bind,joints,weights):skin;
+     errorMm=Math.max(errorMm,deltaMm(q,out,k));
+     // Reuse the unposed normal below the neck masks. Avoid the two
+     // slope changes of the cuff taper and sample every 31st corner.
+     const y=bind[1],eps=.000001;
+     if(pose&&i%(31*16)===0&&y>.91+eps&&y<1.446&&Math.abs(y-1.03)>eps){
+      const n=jacketRest.get(build).subarray(k+3,k+6);
+      const expected=transformedNormal(n,eps,(axis,h)=>{
+       // Differentiate along the skinned bind axes with fixed weights.
+       const v=p.slice(),b=Array.from(bind);
+       v[axis]+=h;b[axis]+=h;
+       const s=D.DualQuaternion.transform(palette,v,joints,weights);
+       return D.JacketFit.motion(controls,s,b,joints,weights);
+      });
+      for(let a=0;a<3;a++)normalError=Math.max(normalError,Math.abs(expected[a]-out[k+3+a]));
+      normalCorners++;
+     }
     }
+    if(pose)report.jacketMotion.push({pose,build,travelMm,errorMm,normalCorners,normalError});
+    report.maxBendErrorMm=Math.max(report.maxBendErrorMm,errorMm);
    }
   }
  }
+ for(const actor of [...steering,{moveSpeed:6.1,walk:1.1,sprintBlend:1},{crouch:1},{seated:true,seatBlend:.8},{seated:true,seatBlend:1},{moveSpeed:6.1,walk:Math.PI/2}]){
+  const rig=D.SkinRig.pose({...actor,neckDrop:D.CharacterFit.drop()},matrix.time);
+  checkRig(rig.matrices,[-1,0,1].map(build=>({...neutral,build})),actor);
+ }
+ for(const {matrices,look,pose} of posed)checkRig(matrices,[look],{pose});
  return report;
 }"""
 
@@ -328,7 +386,8 @@ def run(html):
         window.requestAnimationFrame=fn=>request(t=>{if(!window.DC_APP)fn(t);});})();'''
         page.set_content(raw.decode().replace('<script>', '<script>'+FIX+freeze, 1), timeout=180000)
         page.wait_for_function('!!window.DC_APP', polling=50, timeout=180000)
-        result = page.evaluate(PROBE)
+        page.add_script_tag(content=(ROOT/'tools/qa/character_stage.js').read_text())
+        result = page.evaluate(PROBE, json.loads((ROOT/'tests/benchmarks/characters.json').read_text()))
         result.update(browser=browser.version, htmlSha256=hashlib.sha256(raw).hexdigest())
     return result
 
@@ -337,6 +396,11 @@ def verify(r):
     assert r['faceDraws'] == 5**4 + 16 + 201 + 201 and r['rigidDraws'] == 4 * 5**2
     # A 5 μm tolerance is 1/20 of the asset's 0.1 mm position increment.
     assert r['maxBendErrorMm'] < .005, r['maxBendErrorMm']
+    # Agreement with a no-op CPU reference alone would hide a disabled correction.
+    assert len(r['jacketMotion']) == 6
+    for row in r['jacketMotion']:
+        assert row['travelMm'] > .1 and row['errorMm'] < .005, row
+        assert row['normalCorners'] > 0 and row['normalError'] < .001, row
     assert r['maxNormalError'] < 1e-5, r['maxNormalError']
     assert r['maxCpuDeltaMm'] < .005, r['maxCpuDeltaMm']
     assert r['flipped'] == 0 and r['minAreaRatio'] > 0

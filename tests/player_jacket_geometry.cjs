@@ -49,11 +49,11 @@ for (const steerAngle of steering) {
                handTargets:ctx.DC.VehicleCabin.hands(car)});
 }
 const neckDrop = CharacterFit.drop();
-const poses = actors.map(actor=>({
-  palette:DualQuaternion.pack(SkinRig.pose({...actor,neckDrop},time).matrices),
+const poses = actors.map(actor=>{
+  const matrices=SkinRig.pose({...actor,neckDrop},time).matrices;
   // The wheel solver opens the elbows, so the free-arm fold stays off.
-  flex:actor.handTargets ? 0 : actor.seatBlend,
-}));
+  return {matrices,palette:DualQuaternion.pack(matrices),flex:actor.handTargets ? 0 : actor.seatBlend};
+});
 // One JSON header followed by XYZ float32 frames in build, pose, vertex order.
 // Evaluate every sample with the real CPU functions. The corrective is nonlinear
 // in both controls, so interpolating endpoints would miss intermediate folds.
@@ -62,11 +62,13 @@ for (const step of steps) {
   const build = step/100;
   // Cervical fitting acts above Y=1.447, outside the jacket fold.
   const shaped = vertices.map(v=>CharacterFit.point(Appearance.shapePoint(v.point,54,build),neckDrop));
-  for (const {palette,flex} of poses) {
+  for (const {matrices,palette,flex} of poses) {
+    const controls=JacketFit.pose(matrices,build);
     const frame = new Float32Array(vertices.length*3);
-    for (const [j,{joints,weights}] of vertices.entries()) {
+    for (const [j,{point,joints,weights}] of vertices.entries()) {
       const p = flex ? JacketFit.flex(shaped[j],joints,weights,build,flex) : shaped[j];
-      frame.set(DualQuaternion.transform(palette,p,joints,weights),j*3);
+      const posed=DualQuaternion.transform(palette,p,joints,weights);
+      frame.set(JacketFit.motion(controls,posed,point,joints,weights),j*3);
     }
     fs.writeFileSync(1,frame);
   }

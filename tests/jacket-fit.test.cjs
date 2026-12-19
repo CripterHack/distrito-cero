@@ -257,3 +257,25 @@ test('shoulder shaping preserves the fastenings, sleeve ends and UV splits',()=>
   }
   assert.ok(top>1.55 && top<1.56);
 });
+
+test('a turning torso gives the low sleeve room without moving the cuffs or shared seams',()=>{
+  const J=ctx.DC.JacketFit;
+  const turn=SkinRig.pose({lookYaw:.8,lookPitch:.14,lookRoll:.03,neckDrop:CharacterFit.drop(-1)},time);
+  const palette=DualQuaternion.pack(turn.matrices);
+  const controls=J.pose(turn.matrices,1),rest=J.pose(SkinRig.rest(),1);
+  const shirt=decode('shirt'),shared=new Set();
+  for(let i=0;i<shirt.length;i+=16)shared.add(key(shirt,i));
+  let moved=0;
+  for(const i of zone.values()){
+    const bind=rounded.subarray(i,i+3),joints=rounded.subarray(i+8,i+12),weights=rounded.subarray(i+12,i+16);
+    const p=CharacterFit.point(Appearance.shapePoint(bind,54,1),CharacterFit.drop(-1));
+    assert.deepEqual(Array.from(J.motion(rest,p,bind,joints,weights)),Array.from(p));
+    const skin=DualQuaternion.transform(palette,p,joints,weights);
+    const q=J.motion(controls,skin,bind,joints,weights);
+    const d=Math.hypot(...sub(q,skin));
+    assert.ok(d<=.012001);
+    if(bind[1]<=.91||shared.has(key(original,i)))assert.equal(d,0);
+    if(d>.005)moved++;
+  }
+  assert.ok(moved>30,'the inside of the forearm must clear the rotating side panel');
+});

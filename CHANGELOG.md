@@ -1,3 +1,8 @@
+# v0.20.45 · Barrio del Mercado · 2026-12-19
+
+- Las mangas de la cazadora urbana se separan del costado y conservan el borde de los puños en su sitio al apuntar y recargar. Con la complexión alta, el antebrazo deja paso al torso en los giros amplios.
+- Se amplían las pruebas de movimiento, con comparación del jugador y el residente bajo la misma luz. [Galería](qa/sleeves-v02045/README.md) · [Mediciones](specs/021-mangas-en-movimiento/evidence.md).
+
 # v0.20.44 · Barrio del Mercado · 2026-12-19
 
 - Cazadora urbana con menos volumen en la parte alta de la manga al subir la complexión. El cuello queda más bajo y la solapa acompaña a la camisa en los giros de cabeza.

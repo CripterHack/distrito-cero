@@ -243,5 +243,65 @@
   shoulders(data);
   return data;
  }
- D.JacketFit=Object.freeze({fit,apply,sleeves,shoulders,frontSeam,flex});
+ // Pose-space cloth correction, in metres. This is the CPU reference for
+ // authoring and QA. The game evaluates the same field in the vertex shader.
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const unit=v=>{const d=Math.max(1e-8,Math.hypot(...v));return v.map(x=>x/d);};
+ function pose(matrices,build){
+  const transform=(bone,x,y,z,w=1)=>{
+   const i=16*bone;
+   return [0,1,2].map(j=>matrices[i+j]*x+matrices[i+4+j]*y+matrices[i+8+j]*z+matrices[i+12+j]*w);
+  };
+  const across=transform(2,1,0,0,0),forward=transform(2,0,0,1,0);
+  const twist=dot(across,transform(1,0,0,1,0));
+  const arms=[-1,1].map(side=>{
+   const joint=side<0?5:11;
+   const elbow=transform(joint,side*.2538,1.135,0);
+   const wrist=transform(joint+1,side*.2637,.885,0);
+   const local=v=>v.map((n,i)=>n-matrices[2*16+12+i]);
+   // A tucked elbow with the hand crossing in front of the chest. Both
+   // sides fade independently, including when the arm opens at the wheel.
+   const reach=smooth(.035,.08,dot(forward,local(elbow)))*
+     (1-smooth(.254,.31,Math.abs(dot(across,local(elbow)))))*
+     (1-smooth(.165,.265,Math.abs(dot(across,local(wrist)))));
+   const up=unit(transform(joint,-side*.0423,.30,0,0));
+   const out=unit(transform(joint+1,side*.0099,-.25,0,0));
+   // A lowered forearm sweeps past the full front of a wider jacket.
+   const carry=.008*smooth(.35,1,build)*smooth(0,.3,-dot(out,transform(2,0,1,0,0)));
+   return {elbow,reach,carry,turn:.012*smooth(.12,.21,side*twist)*smooth(.35,1,build),
+    bend:smooth(.08,.32,dot(up,out)),axis:unit(up.map((v,i)=>v-out[i])),
+    inside:unit(up.map((v,i)=>v+out[i]))};
+  });
+  // Even the narrowest sleeve needs space when the arm folds forward.
+  const ease=.3*(1+build)*(1+build)-.2;
+  return {arms,across,forward,build,ease};
+ }
+ function motion(controls,point,bind,joints,weights){
+  const [x,y,z]=bind,r=Math.abs(x),side=Math.sign(x);
+  if(y<=.91||y>=1.47)return point;
+  const {arms,across,forward,build,ease}=controls;
+  const {elbow,reach,carry,turn,bend,axis,inside}=arms[x<0?0:1];
+  if(!turn&&!reach)return point;
+  if(r<=.115){
+   // The outer lip of the right placket folds onto its backing on narrow
+   // builds. Let the front yield locally without moving the shared stitches.
+   if(x<=0||build>=-.5||!reach)return point;
+   const d=((x-.070)/.008)**2+((y-1.116)/.04)**2+((z-.184)/.016)**2;
+   if(d>=1)return point;
+   const tuck=.0006*reach*smooth(.5,1,-build)*(1-d)**2;
+   return [0,1,2].map(i=>point[i]-tuck*forward[i]);
+  }
+  const arm=armWeight(joints,weights),ribs=(1-arm)*smooth(.115,.18,r);
+  const twist=turn*arm*smooth(.92,1.015,y)*(1-smooth(1.19,1.32,y));
+  // Linear sleeve taper keeps the long triangles near the cuff in order.
+  const lift=reach*Math.min(1,(y-.91)/.12)*(1-smooth(1.275,1.47,y));
+  const lateral=side*(twist+lift*((.031+.013*ease)*arm-(.015+.007*ease)*ribs));
+  const front=lift*((.020+.013*ease+carry)*arm-(.012+.006*ease)*ribs*smooth(-.07,.05,z));
+  // Spread the inside of a flexed elbow along its angle bisector's normal.
+  const h=y-1.135;
+  const fold=reach*.14*h*(1-smooth(.075,.20,Math.abs(h)))*smooth(.2,.7,arm)*bend*
+    smooth(0,.08,dot(point.map((v,i)=>v-elbow[i]),inside));
+  return [0,1,2].map(i=>point[i]+lateral*across[i]+front*forward[i]+fold*axis[i]);
+ }
+ D.JacketFit=Object.freeze({pose,motion,fit,apply,sleeves,shoulders,frontSeam,flex});
 })(DC);
