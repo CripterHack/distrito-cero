@@ -1,3 +1,9 @@
+# v0.20.44 · Barrio del Mercado · 2026-12-19
+
+- Cazadora urbana con menos volumen en la parte alta de la manga al subir la complexión. El cuello queda más bajo y la solapa acompaña a la camisa en los giros de cabeza.
+- El pantalón entallado evita un cruce de la costura central durante la zancada de los personajes más delgados.
+- Se amplían las comprobaciones del contorno y la iluminación de los hombros. [Galería del juego](qa/shoulders-v02044/README.md) · [Pruebas y límites](specs/020-caida-hombros/README.md).
+
 # v0.20.43 · Barrio del Mercado · 2026-12-19
 
 La cazadora urbana forma una curva más continua en el hombro y el codo al conducir. El panel derecho del vaquero conserva su orientación al elevar el muslo. En el pantalón entallado se ha suavizado el pliegue de la rodilla y corregido la marca del forro que asomaba por encima del calzado al dar una zancada. [Antes y después](qa/steering-fit-v02043/README.md) · [Detalles técnicos](specs/019-pliegues-en-movimiento/README.md).

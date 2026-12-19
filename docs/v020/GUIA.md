@@ -1,3 +1,9 @@
+# v0.20.44 · Cómo comprobar el ajuste de la ropa
+
+En **Pausa → Editar personaje → Vestuario → Corte**, elige **Urbano**. Compara el hombro de perfil con la complexión al mínimo y al máximo. Fíjate en la curva entre el cuello y la manga bajo la luz de la calle y al girar el volante. En **Entallado**, prueba una carrera con la complexión baja y observa la parte delantera del pantalón durante la zancada.
+
+[Comparación en WebGL2](../../qa/shoulders-v02044/README.md)
+
 # v0.20.43 · Ropa en movimiento
 
 En **Pausa → Editar personaje → Vestuario → Corte** elige **Urbano** y prueba a girar el volante a ambos lados. Para observar la rodilla y el tobillo, elige **Entallado**, un pantalón claro y alterna entre carrera y cuclillas. Repite con distintas complexiones. La [galería de movimiento](../../qa/steering-fit-v02043/README.md) muestra también el giro del brazo sin la puerta delante.

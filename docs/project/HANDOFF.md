@@ -1,3 +1,13 @@
+# Continuación · v0.20.44 · Ajuste de la cazadora
+
+Para continuar DC-005, empezar por la sisa al apuntar y recargar. Reproducir las dos poses con equipo y comparar con el residente bajo la misma iluminación. En el perfil ancho aún se percibe una arista exterior y una sombra marcada bajo el brazo. Comprobar también el giro más amplio con cuello y complexión en sus extremos. No trasladar al juego los resultados de un visor glTF con mezcla lineal.
+
+Conservar el barrido de 22 poses de la cazadora, la prueba en ambos sentidos del giro cervical y la de la fase 38 de 48 de carrera en el corte entallado. La galería incluye vistas de calle y volante. Sigue pendiente la prueba libre en GPU física.
+
+[Caída de los hombros](../../specs/020-caida-hombros/README.md) · [Comparación en WebGL2](../../qa/shoulders-v02044/README.md)
+
+## Registro anterior
+
 # Continuación · v0.20.43 · Pliegues en movimiento
 
 En el corte urbano, conservar el barrido completo de sisa y codo al volante. La holgura del costado al sentarse con manos libres sigue siendo exclusiva del motor. La arista del hombro y los reflejos sobre la sisa aún se marcan en los acercamientos de perfil. Revisar el contorno y las normales bajo luz de calle antes de modificar el material compartido.

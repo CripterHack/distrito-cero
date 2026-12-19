@@ -35,15 +35,16 @@
  // Exact Jacobian of the constitution morph, including the neckline transition.
  // A reciprocal uniform scale is insufficient where body/arm masks vary with height.
  float shapeSlope(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return 6.*t*(1.-t)/(b-a);}
- void morphConstitution(inout vec3 p,inout vec3 n,float amount){
+ void morphConstitution(inout vec3 p,inout vec3 n,float amount,bool jacket){
   if(abs(amount)<.000001)return;
   float b0=smoothstep(.91,.98,p.y),b1=smoothstep(1.40,1.49,p.y),body=b0*(1.-b1);
   float by=shapeSlope(.91,.98,p.y)*(1.-b1)-b0*shapeSlope(1.40,1.49,p.y);
   float l0=smoothstep(.79,.91,p.y),l1=smoothstep(.10,.24,p.y),leg=(1.-l0)*l1;
   float ly=-shapeSlope(.79,.91,p.y)*l1+(1.-l0)*shapeSlope(.10,.24,p.y);
-  float ax=smoothstep(.17,.235,abs(p.x)),a0=smoothstep(.92,1.01,p.y),a1=smoothstep(1.40,1.45,p.y);
+  vec2 cap=jacket?vec2(1.442,1.505):vec2(1.40,1.45);
+  float ax=smoothstep(.17,.235,abs(p.x)),a0=smoothstep(.92,1.01,p.y),a1=smoothstep(cap.x,cap.y,p.y);
   float arm=ax*a0*(1.-a1),armX=shapeSlope(.17,.235,abs(p.x))*sign(p.x)*a0*(1.-a1);
-  float armY=ax*(shapeSlope(.92,1.01,p.y)*(1.-a1)-a0*shapeSlope(1.40,1.45,p.y));
+  float armY=ax*(shapeSlope(.92,1.01,p.y)*(1.-a1)-a0*shapeSlope(cap.x,cap.y,p.y));
   // Join both leg centres smoothly where the trouser panels share a seam.
   float seam=smoothstep(0.,.04,abs(p.x)),seamX=shapeSlope(0.,.04,abs(p.x));
   float anchor=.2637-(p.y-.885)*.072,sg=sign(p.x),center=(arm*anchor+leg*.108*seam)*sg;
@@ -232,7 +233,7 @@
     shapePlayerGarment(position,normal,humanMaterial);
    }
    int fitMaterial=(humanMaterial==54||humanMaterial==55)?31:humanMaterial==56?32:humanMaterial;
-   if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
+   if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x,humanMaterial==54);
    if(uSkinned==2&&iExtra.w==200.&&humanMaterial==54)flexUrbanJacket(position,normal,vLook.x,vTraits.w);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
    if(humanMaterial==40)morphPlayerFace(position,normal,vLook.y);

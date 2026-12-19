@@ -224,21 +224,26 @@ PROBE = r"""async () => {
   report.maxVolumeErrorMm=Math.max(report.maxVolumeErrorMm,Math.abs(groomTravel(look)-expected));
  }
  check(seen.every(v=>v.size===201)&&withVolume.length===9,'Incomplete slider coverage');
- // The pants' upper seam is above the fitted relief field. Use the same
- // pre-fit VBO and a central-difference Jacobian of the CPU deformation.
+ // The trouser seam is above the fitted relief field. Use the same pre-fit
+ // VBO and a central-difference Jacobian on both seams and the sleeve caps.
+ const urbanPart=name=>r.playerOutfitParts.find(p=>p.name===name);
  const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
- for(const p of [body('pants'),r.playerOutfitParts.find(p=>p.name==='jeans')]){
+ for(const p of [body('pants'),urbanPart('jeans'),urbanPart('jacket')]){
+  const jacket=p.material===54;
   const mesh=r.meshes[p.key], src=source(mesh);
   const selected=[];
   for(let i=0;i<mesh.count;i++){
    const y=src[i*16+1];
-   if(y>.67&&y<.94&&Math.abs(src[i*16])<.12)selected.push(i);
+   if(jacket ? y>1.38&&Math.abs(src[i*16])>.16 : y>.67&&y<.94&&Math.abs(src[i*16])<.12)selected.push(i);
   }
   check(selected.length>0,'Missing seam');
   const seam={material:p.material,corners:selected.length,maxPositionErrorMm:0,maxNormalError:0};
   for(const build of values){
    const data=draw(p,{...neutral,build}),epsilon=.00001;
-   const shape=v=>A.shapePoint(v,p.material,build,0,0);
+   const shape=v=>{
+    const point=A.shapePoint(v,p.material,build,0,0);
+    return jacket?D.CharacterFit.point(point,D.CharacterFit.drop()):point;
+   };
    for(const i of selected){
     const xyz=Array.from(src.subarray(i*16,i*16+3)),position=shape(xyz);
     const cols=[0,1,2].map(axis=>{
@@ -260,8 +265,7 @@ PROBE = r"""async () => {
  }
  // A CPU-only fit would leave the original weights on the live mesh.
  // Check the actual uploads, including the zipper hardware and the UV flip.
- const urbanPart=name=>r.playerOutfitParts.find(p=>p.name===name);
- for(const part of [body('jacket'),body('pants'),body('metal'),urbanPart('jeans'),urbanPart('jacket')]){
+ for(const part of [body('jacket'),body('pants'),body('metal'),urbanPart('jeans'),urbanPart('shirt'),urbanPart('jacket')]){
   const {name,material,key}=part, actual=source(r.meshes[key]);
   const urban=material>=54;
   const src=(urban?D.PlayerOutfitData:D.HeroAsset).parts.find(p=>p.name===name);
@@ -269,7 +273,8 @@ PROBE = r"""async () => {
   if(name==='pants'||name==='jeans')D.GarmentFit.jeans(expected,urban);
   if(name==='pants'){D.GarmentFit.knees(expected);D.GarmentFit.lining(expected);}
   if(urban){
-   if(name==='jacket'){D.JacketFit.apply(expected);D.JacketFit.sleeves(expected);}
+   if(name==='jacket')D.JacketFit.fit(expected);
+   if(name==='shirt')D.JacketFit.frontSeam(expected);
    for(let i=7;i<expected.length;i+=16)expected[i]=1-expected[i];
   }else D.GarmentFit.hem(expected,name);
   check(expected.length===actual.length&&actual.every((x,i)=>x===expected[i]),'Incorrect VBO '+key);
@@ -350,7 +355,7 @@ def verify(r):
         assert points[-1][key] - points[0][key] >= minimum, key
         for a, b in zip(points, points[1:]):
             assert 0 < b[key] - a[key] < jump, (key, a, b)
-    assert [p['material'] for p in r['seams']] == [32, 56]
+    assert [p['material'] for p in r['seams']] == [32, 56, 54]
     for seam in r['seams']:
         assert seam['maxPositionErrorMm'] < .005, seam
         assert seam['maxNormalError'] < .001, seam

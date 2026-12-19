@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Hombros y cuello · v0.20.44
+
+La forma de la cazadora y los pesos de las dos prendas urbanas se ajustan al cargar las mallas. La complexión se aplica después, con la misma transición en CPU y en el sombreador del material 54. El pantalón entallado cambia en la parte delantera del tiro. Se conservan los mapas, los UV, el esqueleto de 49 huesos y las fuentes originales de los tres personajes. [Caída de los hombros](../../specs/020-caida-hombros/README.md) · [Comparación en WebGL2](../../qa/shoulders-v02044/README.md)
+
 ## Sisa, cadera y pernera · v0.20.43
 
 Las mallas del jugador se preparan con el mismo código al cargar el juego y al exportar. El cambio del entallado alcanza también al detalle cercano de los peatones nativos que usan esa prenda. Se mantienen intactos los originales del residente de Higgsfield y Tripo. [Perfiles editables](../../assets/mercado-20261126/jugador-portatil.md) · [Pliegues en movimiento](../../specs/019-pliegues-en-movimiento/README.md).

@@ -6,8 +6,7 @@
   return t*t*(3-2*t);
  }
  // A rounded positive part keeps the side panels curved at the contact line.
- function pressure(distance){
-  const width=.032;
+ function pressure(distance,width=.032){
   if(distance<=-width)return 0;
   if(distance>=width)return distance;
   return (distance+width)**2/(4*width);
@@ -70,7 +69,7 @@
    let total=0;
    for(let j=i+8;j<i+12;j++)if(data[j]===upper||data[j]===forearm)total+=data[j+4];
    if(total<.99999)continue;
-   const radius=y<1.135?.12:.115;
+   const radius=y<1.135 ? .12 : .115;
    const weight=smooth(1.135-radius,1.135+radius,y);
    data[i+8]=weight>=.5?upper:forearm;data[i+9]=weight>=.5?forearm:upper;
    data[i+10]=data[i+11]=0;
@@ -111,5 +110,138 @@
    }
   }
  }
- D.JacketFit=Object.freeze({apply,sleeves,flex});
+ // The imported panels use 0.1 mm coordinates and byte weights. Match
+ // stitches in bind space so UV splits and triangle order do not matter.
+ function stitch(data,i,x,y,z){
+  return Math.abs(data[i]-x)<.00005&&Math.abs(data[i+1]-y)<.00005&&Math.abs(data[i+2]-z)<.00005;
+ }
+ // The jacket and shirt meet along three stitches only 0.3 mm apart.
+ // Remove one quantization step of neck weight at the middle stitch.
+ function frontSeam(data){
+  for(let i=0;i<data.length;i+=16){
+   if(!stitch(data,i,.0392,1.4473,.1047))continue;
+   data[i+12]=229/255;
+   data[i+13]=26/255;
+  }
+ }
+ function collar(data){
+  frontSeam(data);
+  for(let i=0;i<data.length;i+=16){
+   if(data[i+1]<1.5)continue;
+   // Spread the neck/chest transition over the two lips of the lapel.
+   // The clavicle retains its nine units of influence on both sides.
+   if(stitch(data,i,.0995,1.5005,.0594)){
+    data[i+12]=136/255;data[i+13]=110/255;
+   }else if(stitch(data,i,.1003,1.5016,.0588)){
+    data[i+12]=138/255;data[i+13]=108/255;
+   }else if(stitch(data,i,.1077,1.5464,.0072)){
+    // Tuck the tip of the lining inside the long right collar panel.
+    data[i]-=.0032;
+   }else if(stitch(data,i,.0362,1.5294,-.0943)){
+    // Ease the back fold away from the lining during head turns.
+    data[i+1]-=.002;
+    data[i+2]-=.0046;
+   }
+  }
+ }
+ // Round the sleeve heads and ease the raised edge at the back of the collar.
+ // Bind-space neighbours are shared across UV seams, never across garments.
+ function shoulders(data){
+  collar(data);
+  const points=new Map(),faces=[];
+  function vertex(i){
+   const x=data[i],y=data[i+1],z=data[i+2],key=x+','+y+','+z;
+   let p=points.get(key);
+   if(!p){
+    const clavicle=x<0?17:18,arm=x<0?5:11;
+    const weight=bone=>{
+     let w=0;
+     for(let j=i+8;j<i+12;j++)if(data[j]===bone)w+=data[j+4];
+     return w;
+    };
+    const c=weight(2),s=weight(clavicle),b=weight(arm);
+    const band=smooth(.141,.19,Math.abs(x))*smooth(1.38,1.415,y);
+    p={i,band,clavicle,arm,skin:c+s+b>.99999,values:[x,y,z,c,s,b],
+       neighbours:new Set(),copies:[],normal:[0,0,0]};
+    points.set(key,p);
+   }
+   p.copies.push(i);
+   return p;
+  }
+  for(let i=0;i<data.length;i+=48){
+   const top=Math.max(data[i+1],data[i+17],data[i+33]);
+   if(top<=1.35)continue;
+   if(top<=1.537&&Math.max(Math.abs(data[i]),Math.abs(data[i+16]),Math.abs(data[i+32]))<=.141)continue;
+   const face=[vertex(i),vertex(i+16),vertex(i+32)];
+   faces.push(face);
+   for(const p of face)if(p.band)for(const q of face)if(p!==q)p.neighbours.add(q);
+  }
+  // Use the same neighbourhood for the surface and the three local influences.
+  // Short edges carry more weight, so a long triangle cannot pull across a fold.
+  for(let pass=0;pass<2;pass++){
+   for(const p of points.values()){
+    if(!p.band||!p.neighbours.size)continue;
+    const a=p.values,next=[0,0,0,0,0,0];
+    let total=0;
+    for(const q of p.neighbours){
+     const b=q.values,w=1/Math.max(.003,Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]));
+     for(let k=0;k<6;k++)next[k]+=b[k]*w;
+     total+=w;
+    }
+    for(let k=0;k<6;k++)next[k]=a[k]+(next[k]/total-a[k])*p.band*(k<3 ? .7 : .6);
+    const dist=Math.hypot(next[0]-data[p.i],next[1]-data[p.i+1],next[2]-data[p.i+2]);
+    if(dist>.011)for(let k=0;k<3;k++)next[k]=data[p.i+k]+(next[k]-data[p.i+k])*.011/dist;
+    p.next=next;
+   }
+   for(const p of points.values())if(p.next)p.values=p.next;
+  }
+  for(const p of points.values()){
+   const v=p.values,y=data[p.i+1];
+   v[0]-=Math.sign(v[0])*.33*smooth(1.35,1.42,y)*pressure(Math.abs(v[0])-.278,.012);
+   p.collar=Math.min(1,Math.max(0,(v[1]-1.537)/.033));
+   v[1]-=.012*smooth(1.537,1.57,v[1]);
+   if(!p.band&&!p.collar&&v[0]===data[p.i])continue;
+   const joints=[2,p.clavicle,p.arm],order=[0,1,2].sort((a,b)=>v[3+b]-v[3+a]);
+   const total=v[3]+v[4]+v[5];
+   for(const i of p.copies){
+    data[i]=v[0];data[i+1]=v[1];data[i+2]=v[2];
+    if(!p.band||!p.skin)continue;
+    for(let k=0;k<3;k++){
+     data[i+8+k]=joints[order[k]];
+     data[i+12+k]=v[3+order[k]]/total;
+    }
+    data[i+11]=data[i+15]=0;
+   }
+  }
+  // Refit shading normals to the rounded fabric, retaining the original
+  // shading at the panel boundary and the collar's distinct inner surface.
+  for(const face of faces){
+   const [a,b,c]=face.map(p=>p.values);
+   const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=c[0]-a[0],v=c[1]-a[1],w=c[2]-a[2];
+   for(const p of face){
+    p.normal[0]+=y*w-z*v;p.normal[1]+=z*u-x*w;p.normal[2]+=x*v-y*u;
+   }
+  }
+  for(const p of points.values()){
+   const n=p.normal,len=Math.hypot(...n);
+   const t=p.collar;
+   const k=len>1e-12 ? .75*p.band : 0;
+   if(!k&&!t)continue;
+   for(const i of p.copies){
+    const x=data[i+3],y=data[i+4],z=data[i+5];
+    const ny=y/(1-.012*6*t*(1-t)/.033);
+    const scale=k/Math.max(len,1e-12);
+    const nx=(1-k)*x+n[0]*scale,ay=(1-k)*ny+n[1]*scale,nz=(1-k)*z+n[2]*scale;
+    const size=Math.hypot(nx,ay,nz);
+    data[i+3]=nx/size;data[i+4]=ay/size;data[i+5]=nz/size;
+   }
+  }
+ }
+ function fit(data){
+  apply(data);
+  sleeves(data);
+  shoulders(data);
+  return data;
+ }
+ D.JacketFit=Object.freeze({fit,apply,sleeves,shoulders,frontSeam,flex});
 })(DC);

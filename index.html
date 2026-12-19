@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091314"><meta name="description" content="Distrito Cero. Una aventura criminal 3D original, sin dependencias externas.">
-<meta name="application-version" content="0.20.43">
-<meta name="build-source" content="ebc0eef4200889fb51a8a1c4edb55fae61eac8a5798e1c4d5e24a2b629fba6ac">
-<title>Distrito Cero v0.20.43 · Barrio del Mercado</title>
+<meta name="application-version" content="0.20.44">
+<meta name="build-source" content="53b40fc9f1903f00352d843bda1e831a4a4755b78cb9e1a008eed99af6604d45">
+<title>Distrito Cero v0.20.44 · Barrio del Mercado</title>
 <style>:root{color-scheme:dark;--bg:#081011;--ink:#f0f1e8;--muted:#9eaaa6;--accent:#d5ee94;--accent-dark:#182417;--line:#ffffff20;--danger:#fb826d;--panel:#0b1414ed;--font:Arial,Helvetica,sans-serif;--mono:'Courier New',monospace}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink);overscroll-behavior:none}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:hover{filter:brightness(1.12)}[hidden]{display:none!important}#world{display:block;width:100%;height:100%;touch-action:none}#app{position:fixed;inset:0;pointer-events:none}button,select,input,a{pointer-events:auto}.mono{font-family:var(--mono);font-size:10px;letter-spacing:1.7px;text-transform:uppercase}.muted{color:var(--muted)}.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;font-weight:400}.accent{color:var(--accent)}
 #loading{position:fixed;inset:0;z-index:100;background:#091112;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}.loadmark{font-size:60px;font-weight:900;letter-spacing:-6px}.loading-line{width:160px;height:2px;background:#25332c;overflow:hidden}.loading-line:after{content:'';display:block;width:70px;height:2px;background:var(--accent);animation:load 1.2s infinite}@keyframes load{to{transform:translateX(160px)}}#error{position:fixed;inset:0;background:#0b1515;z-index:101;padding:12%;display:grid;place-content:center;pointer-events:auto}#error p{max-width:620px;line-height:1.7;color:var(--muted)}
@@ -140,7 +140,7 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
  <div class="landing-top"><div class="brand"><div class="brand-mark">DC.</div><div class="brand-name">DISTRITO CERO<br><span class="muted" style="font-size:8px;letter-spacing:1.6px">UNA CIUDAD. TUS REGLAS.</span></div></div><div class="right"><span class="mono muted">HORIZONTE / MUNDO PROCEDURAL</span><button id="landingAudio" class="icon-btn" aria-label="Activar o silenciar el sonido" title="Sonido">♫</button><button id="landingSettings" class="icon-btn" aria-label="Abrir ajustes" title="Ajustes">⚙</button></div></div>
  <div class="landing-content"><div class="live-label">AVENTURA CRIMINAL · UN HORIZONTE ABIERTO</div><h1>DISTRITO<br><span>CERO</span></h1><p class="landing-description">La ciudad tiene un precio.<br><strong>Esta noche, tú decides quién lo paga.</strong></p><div class="start-buttons"><button id="start" class="primary">Entrar a la ciudad <span class="arrow">↗</span></button><button id="continue" class="secondary" hidden>Continuar</button></div><div class="landing-links"><button id="freeRoam" class="text-btn">Explorar sin historia ↗</button><button id="exploreHorizon" class="text-btn">Atlas de regiones ↗</button><button id="landingSaves" class="text-btn">Mis partidas ↗</button><button id="landingControls" class="text-btn">Controles y ajustes</button></div></div>
  <div class="district-tag mono">UN TERRITORIO. MUCHAS FORMAS DE VIVIR.</div><div class="chapter-preview"><div class="number">CAPÍTULO 01 / 06</div><h3>La llamada</h3><p>Un coche prestado.<br>Un encargo sencillo.<br>Demasiados nombres.</p></div>
- <div class="landing-bottom"><div class="landing-footer-left mono"><span>CIUDAD FICTICIA<br><span class="accent">NINGÚN CAMINO ES INOCENTE</span></span><span class="platform">EXPLORA / CONDUCE / DECIDE<br>EXPERIENCIA 3D EN TU NAVEGADOR</span></div><div class="landing-footer-right mono">AURICULARES RECOMENDADOS<br><span id="buildLabel" data-build-version="0.20.43" style="opacity:.85">PROTOTIPO JUGABLE · v0.20.43 · BARRIO DEL MERCADO</span></div></div>
+ <div class="landing-bottom"><div class="landing-footer-left mono"><span>CIUDAD FICTICIA<br><span class="accent">NINGÚN CAMINO ES INOCENTE</span></span><span class="platform">EXPLORA / CONDUCE / DECIDE<br>EXPERIENCIA 3D EN TU NAVEGADOR</span></div><div class="landing-footer-right mono">AURICULARES RECOMENDADOS<br><span id="buildLabel" data-build-version="0.20.44" style="opacity:.85">PROTOTIPO JUGABLE · v0.20.44 · BARRIO DEL MERCADO</span></div></div>
 </section>
 <section id="hud" hidden aria-label="Interfaz del juego">
  <div class="hud-top"><div class="hud-wordmark"><span></span>DISTRITO CERO</div><div class="objective"><h2 id="objectiveTitle">LA LLAMADA</h2><p id="objectiveText">Contesta el teléfono de Lía.</p><span class="meta" id="objectiveMeta">CAPÍTULO 01 / 06</span></div></div>
@@ -151,7 +151,7 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
  <aside id="equipmentHUD" hidden aria-label="Equipamiento activo"><div class="equipment-line"><button id="openArsenal" title="Selector de equipo (Tab)" aria-label="Abrir selector de armas y equipo"><span aria-hidden="true">▦</span><small>TAB</small></button><div><strong id="weaponName">Manos libres</strong><small id="weaponMode">TAB · EQUIPAMIENTO</small></div><b id="weaponAmmo">—</b></div><div id="weaponGauge" hidden><i id="weaponGaugeFill"></i></div><div class="equipment-actions"><button id="weaponAim" hidden aria-pressed="false">Z · Apuntar</button><button id="weaponReload" hidden>L · Recargar</button><button id="opticDown" hidden aria-label="Reducir zoom de binoculares">−</button><button id="opticUp" hidden aria-label="Aumentar zoom de binoculares">+</button><button id="opticMark" hidden>H · GPS</button></div></aside>
 <div id="weaponReticle" hidden aria-hidden="true"><i></i><b id="chargeText"></b></div>
 <div id="opticsOverlay" hidden aria-label="Vista de binoculares"><div class="optic-lenses"></div><div class="optic-top mono">ÓPTICA DE CAMPO <span id="opticMagnification">2×</span></div><div class="optic-compass mono" id="opticHeading">000°</div><div class="optic-center"><i></i></div><div class="optic-readout mono"><b id="opticRange">SIN RETORNO</b><span id="opticTarget">OBSERVANDO</span><small>RUEDA / + − · ZOOM &nbsp; H · MARCAR GPS</small></div></div>
-<div id="impactRibbon" hidden role="status"></div><aside id="interactionDrawer" hidden aria-label="Guía de interacciones"><button id="closeInteractions" aria-label="Cerrar interacciones">×</button><small data-build-version="0.20.43">INTERACCIONES / v0.20.43</small><h3>Una ciudad con ocupantes.</h3><p><kbd>F</kbd> Entrar, salir o cancelar</p><p class="note">Detén el coche y deja espacio junto a la puerta. Espera al cierre para conducir. Moverte cancela la secuencia.</p><p><kbd>E</kbd> Recoger, soltar o restaurar</p><p><kbd>G</kbd> Lanzar o empujar</p><p><kbd>X</kbd> Agacharse</p><p><kbd>Q</kbd> Esquivar a pie / bocina al conducir</p><p><kbd>V</kbd> Mantener junto al auto para reparar</p><p><kbd>ESPACIO</kbd> Saltar / freno de mano</p><button id="crouchButton" aria-pressed="false">AGACHARSE / LEVANTARSE</button><p class="note">Prueba las cajas junto al cruce inicial. Los golpes dañan zonas distintas del auto. Un poste roto deja de alumbrar. Restaurar el entorno cuesta $60.</p></aside><div id="marker" hidden><div class="marker-icon"></div><span id="markerDistance"></span></div><aside id="policePanel" hidden aria-label="Estado de la persecución">
+<div id="impactRibbon" hidden role="status"></div><aside id="interactionDrawer" hidden aria-label="Guía de interacciones"><button id="closeInteractions" aria-label="Cerrar interacciones">×</button><small data-build-version="0.20.44">INTERACCIONES / v0.20.44</small><h3>Una ciudad con ocupantes.</h3><p><kbd>F</kbd> Entrar, salir o cancelar</p><p class="note">Detén el coche y deja espacio junto a la puerta. Espera al cierre para conducir. Moverte cancela la secuencia.</p><p><kbd>E</kbd> Recoger, soltar o restaurar</p><p><kbd>G</kbd> Lanzar o empujar</p><p><kbd>X</kbd> Agacharse</p><p><kbd>Q</kbd> Esquivar a pie / bocina al conducir</p><p><kbd>V</kbd> Mantener junto al auto para reparar</p><p><kbd>ESPACIO</kbd> Saltar / freno de mano</p><button id="crouchButton" aria-pressed="false">AGACHARSE / LEVANTARSE</button><p class="note">Prueba las cajas junto al cruce inicial. Los golpes dañan zonas distintas del auto. Un poste roto deja de alumbrar. Restaurar el entorno cuesta $60.</p></aside><div id="marker" hidden><div class="marker-icon"></div><span id="markerDistance"></span></div><aside id="policePanel" hidden aria-label="Estado de la persecución">
  <div class="police-head"><span class="police-dot"></span><strong id="policePhase">PERSECUCIÓN ACTIVA</strong></div>
  <p id="policeHint"></p>
  <div id="bustWrap" hidden><div class="police-meter-label"><span>CAPTURA</span><b id="capturePercent">0%</b></div><div class="progress" role="progressbar" aria-label="Progreso de captura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="captureProgress"><i id="bustFill"></i></div></div>
@@ -162,7 +162,7 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
  <div id="touchControls"><div id="joystick" class="joystick" aria-label="Mando de movimiento" role="application"><div class="joystick-knob" id="joystickKnob"></div></div><div class="touch-buttons"><div class="row" id="touchWeaponRow" hidden><button class="touch-btn" id="touchAim" aria-label="Mantener para apuntar u observar">APUNTAR</button><button class="touch-btn primary-touch" id="touchFire" aria-label="Mantener para disparar o cargar Gauss">FUEGO</button></div><div class="row"><button class="touch-btn" id="touchHorn" aria-label="Bocina">BOCINA</button><button class="touch-btn" id="touchCar" aria-label="Entrar o salir del vehículo">SUBIR</button></div><div class="row"><button class="touch-btn" id="touchBrake" aria-label="Freno de mano o correr">CORRER</button><button class="touch-btn primary-touch" id="touchAction" aria-label="Interactuar">ACCIÓN</button></div><div class="row"><button class="touch-btn" id="touchPush" aria-label="Lanzar o empujar">EMPUJAR</button><button class="touch-btn" id="touchJump" aria-label="Saltar">SALTAR</button></div></div></div>
 </section>
 <div id="toast" role="status" aria-live="polite"></div><div id="chapter"><small id="chapterLabel">DISTRITO CERO</small><h2 id="chapterText"></h2></div>
-<section id="pause" class="overlay" hidden aria-label="Menú de pausa"><div class="panel"><div class="panel-head"><div><div class="eyebrow accent">LA CIUDAD PUEDE ESPERAR</div><h2 id="pauseTitle">Pausa</h2></div><button class="close" id="closePause" aria-label="Cerrar pausa">×</button></div><div class="panel-body"><div class="pause-grid"><div class="pause-actions"><button class="primary" id="resume">Volver a la ciudad <span>↗</span></button><button class="secondary" id="saveGame">Guardar progreso</button><button class="secondary" id="pauseSaves">Mis partidas</button><button class="secondary" id="pauseArsenal">Equipamiento · TAB</button><button class="secondary" id="editAppearance">Editar personaje</button><p id="activeSaveStatus" class="identity-note" role="status"></p><button class="secondary" id="openMapPause">Mapa de la ciudad</button><button class="secondary" id="toggleStory">Cambiar a exploración libre</button><button class="secondary" id="mainMenu">Menú principal</button><div class="pause-info" id="pauseStats"></div><p id="releaseInfo" class="note" data-build-version="0.20.43">v0.20.43 · Barrio del Mercado · prototipo<br>Build ebc0eef42008</p></div><div class="settings"><h3>ATMÓSFERA Y RENDIMIENTO</h3><label class="setting">Luz · noche a día<input id="daylight" type="range" min="0" max="100" value="62" aria-label="Luz solar"></label><label class="setting">Calidad gráfica<select id="quality"><option value="eco">Económica</option><option value="balanced" selected>Equilibrada</option><option value="high">Alta</option></select></label><label class="setting">Volumen<input id="volume" type="range" min="0" max="100" value="50"></label><div class="setting">Sonido<button class="toggle" id="soundToggle">SÍ</button></div><div class="setting">Lluvia y reflejos<button class="toggle" id="rainToggle">SÍ</button></div><div class="setting">Resplandor de luces<button class="toggle" id="bloomToggle">SÍ</button></div><div class="setting">Controles táctiles<button class="toggle" id="touchToggle">AUTO</button></div><div class="setting">Pantalla completa<button class="toggle" id="fullscreen">ABRIR</button></div><p class="note">Si la imagen pierde fluidez, usa calidad económica o desactiva lluvia y reflejos. El mundo y sus reglas no cambian.</p></div></div><div class="controls-grid"><div>Objetos: recoger / lanzar <kbd>E / G</kbd></div><div>Agacharse / esquivar <kbd>X / Q</kbd></div><div>Reparar junto al auto <kbd>MANTENER V · $90</kbd></div><div>Guía de interacciones <kbd>I</kbd></div><div>Moverte / conducir <kbd>W A S D / ↑ ← ↓ →</kbd></div><div>Subir / bajar del coche <kbd>F</kbd></div><div>Interactuar <kbd>E</kbd></div><div>Correr a pie <kbd>SHIFT</kbd></div><div>Freno de mano / saltar <kbd>ESPACIO</kbd></div><div>Mirar alrededor <kbd>ARRASTRAR RATÓN</kbd></div><div>Cambiar cámara / bocina <kbd>C / Q</kbd></div><div>Mapa / foto / radio <kbd>M / P / T</kbd></div><div>Rendirse cerca de una patrulla <kbd>MANTENER R · DETENIDO</kbd></div><div>Selector de equipo <kbd>TAB</kbd></div><div>Disparar / cargar y soltar Gauss <kbd>CLIC IZQ. / J</kbd></div><div>Apuntar y mover vista <kbd>CLIC DER. + ARRASTRAR / Z</kbd></div><div>Recargar <kbd>L</kbd></div><div>Binoculares / zoom / marcar <kbd>B / RUEDA / H</kbd></div><div>Pausar <kbd>ESC</kbd></div><div>Móvil <kbd>JOYSTICK + ARRASTRAR VISTA</kbd></div></div><div class="save-tools"><button id="exportSave">Exportar partida ↗</button><button id="importSave">Importar partida ↗</button><button id="cancelJob">Cancelar encargo activo</button><button id="newGame" class="danger">Reiniciar partida</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><div class="pause-info police-help">POLICÍA · Un roce no detiene el coche. Maniobra en reversa y gira para separarte. La captura solo sube si estás detenido y a la vista. Al perderte, las patrullas buscan tu última posición. Mantén R o el botón de rendición durante 1.8 segundos, detenido cerca de una patrulla, para entregar $150 en lugar de $300. Suelta o muévete para cancelar.</div><div class="pause-info">El autoguardado actualiza únicamente la partida activa. Mis partidas permite nombrar, duplicar y respaldar cada historia. Encargos temporizados y transmisiones en curso no se guardan.</div></div></div></section>
+<section id="pause" class="overlay" hidden aria-label="Menú de pausa"><div class="panel"><div class="panel-head"><div><div class="eyebrow accent">LA CIUDAD PUEDE ESPERAR</div><h2 id="pauseTitle">Pausa</h2></div><button class="close" id="closePause" aria-label="Cerrar pausa">×</button></div><div class="panel-body"><div class="pause-grid"><div class="pause-actions"><button class="primary" id="resume">Volver a la ciudad <span>↗</span></button><button class="secondary" id="saveGame">Guardar progreso</button><button class="secondary" id="pauseSaves">Mis partidas</button><button class="secondary" id="pauseArsenal">Equipamiento · TAB</button><button class="secondary" id="editAppearance">Editar personaje</button><p id="activeSaveStatus" class="identity-note" role="status"></p><button class="secondary" id="openMapPause">Mapa de la ciudad</button><button class="secondary" id="toggleStory">Cambiar a exploración libre</button><button class="secondary" id="mainMenu">Menú principal</button><div class="pause-info" id="pauseStats"></div><p id="releaseInfo" class="note" data-build-version="0.20.44">v0.20.44 · Barrio del Mercado · prototipo<br>Build 53b40fc9f190</p></div><div class="settings"><h3>ATMÓSFERA Y RENDIMIENTO</h3><label class="setting">Luz · noche a día<input id="daylight" type="range" min="0" max="100" value="62" aria-label="Luz solar"></label><label class="setting">Calidad gráfica<select id="quality"><option value="eco">Económica</option><option value="balanced" selected>Equilibrada</option><option value="high">Alta</option></select></label><label class="setting">Volumen<input id="volume" type="range" min="0" max="100" value="50"></label><div class="setting">Sonido<button class="toggle" id="soundToggle">SÍ</button></div><div class="setting">Lluvia y reflejos<button class="toggle" id="rainToggle">SÍ</button></div><div class="setting">Resplandor de luces<button class="toggle" id="bloomToggle">SÍ</button></div><div class="setting">Controles táctiles<button class="toggle" id="touchToggle">AUTO</button></div><div class="setting">Pantalla completa<button class="toggle" id="fullscreen">ABRIR</button></div><p class="note">Si la imagen pierde fluidez, usa calidad económica o desactiva lluvia y reflejos. El mundo y sus reglas no cambian.</p></div></div><div class="controls-grid"><div>Objetos: recoger / lanzar <kbd>E / G</kbd></div><div>Agacharse / esquivar <kbd>X / Q</kbd></div><div>Reparar junto al auto <kbd>MANTENER V · $90</kbd></div><div>Guía de interacciones <kbd>I</kbd></div><div>Moverte / conducir <kbd>W A S D / ↑ ← ↓ →</kbd></div><div>Subir / bajar del coche <kbd>F</kbd></div><div>Interactuar <kbd>E</kbd></div><div>Correr a pie <kbd>SHIFT</kbd></div><div>Freno de mano / saltar <kbd>ESPACIO</kbd></div><div>Mirar alrededor <kbd>ARRASTRAR RATÓN</kbd></div><div>Cambiar cámara / bocina <kbd>C / Q</kbd></div><div>Mapa / foto / radio <kbd>M / P / T</kbd></div><div>Rendirse cerca de una patrulla <kbd>MANTENER R · DETENIDO</kbd></div><div>Selector de equipo <kbd>TAB</kbd></div><div>Disparar / cargar y soltar Gauss <kbd>CLIC IZQ. / J</kbd></div><div>Apuntar y mover vista <kbd>CLIC DER. + ARRASTRAR / Z</kbd></div><div>Recargar <kbd>L</kbd></div><div>Binoculares / zoom / marcar <kbd>B / RUEDA / H</kbd></div><div>Pausar <kbd>ESC</kbd></div><div>Móvil <kbd>JOYSTICK + ARRASTRAR VISTA</kbd></div></div><div class="save-tools"><button id="exportSave">Exportar partida ↗</button><button id="importSave">Importar partida ↗</button><button id="cancelJob">Cancelar encargo activo</button><button id="newGame" class="danger">Reiniciar partida</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><div class="pause-info police-help">POLICÍA · Un roce no detiene el coche. Maniobra en reversa y gira para separarte. La captura solo sube si estás detenido y a la vista. Al perderte, las patrullas buscan tu última posición. Mantén R o el botón de rendición durante 1.8 segundos, detenido cerca de una patrulla, para entregar $150 en lugar de $300. Suelta o muévete para cancelar.</div><div class="pause-info">El autoguardado actualiza únicamente la partida activa. Mis partidas permite nombrar, duplicar y respaldar cada historia. Encargos temporizados y transmisiones en curso no se guardan.</div></div></div></section>
 <section id="mapOverlay" class="overlay" hidden aria-label="Atlas del mundo">
  <div class="panel" id="mapPanel"><div class="panel-head"><div><div class="eyebrow accent">HORIZONTE · ATLAS PROCEDURAL</div><h2 id="atlasTitle">El mundo continúa.</h2></div><button class="close" id="closeMap" aria-label="Cerrar mapa">×</button></div>
  <div class="map-body"><div class="atlas-toolbar"><div class="atlas-tabs"><button id="localView" aria-pressed="false">Calles</button><button id="regionalView" aria-pressed="true">Regiones</button></div><div class="atlas-zoom"><button id="zoomIn" aria-label="Acercar mapa">+</button><button id="zoomOut" aria-label="Alejar mapa">−</button><button id="centerMap">Centrar</button></div><span id="atlasPosition" class="mono"></span></div>
@@ -289,7 +289,7 @@ var DC = globalThis.DC = globalThis.DC || {};
  ];
 })(DC);
 
-DC.BuildInfo = Object.freeze({"schema":1,"version":"0.20.43","name":"Barrio del Mercado","channel":"prototype","date":"2026-12-19","label":"v0.20.43","product":"Distrito Cero","sourceSha256":"ebc0eef4200889fb51a8a1c4edb55fae61eac8a5798e1c4d5e24a2b629fba6ac"});
+DC.BuildInfo = Object.freeze({"schema":1,"version":"0.20.44","name":"Barrio del Mercado","channel":"prototype","date":"2026-12-19","label":"v0.20.44","product":"Distrito Cero","sourceSha256":"53b40fc9f1903f00352d843bda1e831a4a4755b78cb9e1a008eed99af6604d45"});
 
 
 'use strict';
@@ -1679,10 +1679,13 @@ DC.BuildInfo = Object.freeze({"schema":1,"version":"0.20.43","name":"Barrio del 
  // Volume morphs leave wrists, finger bones and the soles untouched. Skeleton/IK lengths do not change.
  function shapePoint(point,mat,build=0,face=0,neck=0){
   let [x,y,z]=point;const smooth=(a,b,v)=>{let t=D.clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+  // Carry the urban sleeve axis up to the cap. Switching to the torso
+  // centre too early produced a second shoulder at maximum build.
+  const jacket=mat===54;
   if(mat===54||mat===55)mat=31;
   if(mat===56)mat=32;
   if(mat===31||mat===32||mat===3){
-   const body=smooth(.91,.98,y)*(1-smooth(1.40,1.49,y)),leg=(1-smooth(.79,.91,y))*smooth(.10,.24,y),arm=smooth(.17,.235,Math.abs(x))*smooth(.92,1.01,y)*(1-smooth(1.40,1.45,y));
+   const body=smooth(.91,.98,y)*(1-smooth(1.40,1.49,y)),leg=(1-smooth(.79,.91,y))*smooth(.10,.24,y),arm=smooth(.17,.235,Math.abs(x))*smooth(.92,1.01,y)*(1-(jacket?smooth(1.442,1.505,y):smooth(1.40,1.45,y)));
    const center=(arm*(.2637-(y-.885)*.072)+leg*.108*smooth(0,.04,Math.abs(x)))*Math.sign(x);
    const scale=1+build*(body*.14*(1-arm)+arm*.13+leg*.13);x=center+(x-center)*scale;z*=1+build*(body*.18+leg*.13);z+=build*.006*body*Math.exp(-Math.pow((y-1.10)/.12,2));
   }
@@ -3518,15 +3521,16 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
  // Exact Jacobian of the constitution morph, including the neckline transition.
  // A reciprocal uniform scale is insufficient where body/arm masks vary with height.
  float shapeSlope(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return 6.*t*(1.-t)/(b-a);}
- void morphConstitution(inout vec3 p,inout vec3 n,float amount){
+ void morphConstitution(inout vec3 p,inout vec3 n,float amount,bool jacket){
   if(abs(amount)<.000001)return;
   float b0=smoothstep(.91,.98,p.y),b1=smoothstep(1.40,1.49,p.y),body=b0*(1.-b1);
   float by=shapeSlope(.91,.98,p.y)*(1.-b1)-b0*shapeSlope(1.40,1.49,p.y);
   float l0=smoothstep(.79,.91,p.y),l1=smoothstep(.10,.24,p.y),leg=(1.-l0)*l1;
   float ly=-shapeSlope(.79,.91,p.y)*l1+(1.-l0)*shapeSlope(.10,.24,p.y);
-  float ax=smoothstep(.17,.235,abs(p.x)),a0=smoothstep(.92,1.01,p.y),a1=smoothstep(1.40,1.45,p.y);
+  vec2 cap=jacket?vec2(1.442,1.505):vec2(1.40,1.45);
+  float ax=smoothstep(.17,.235,abs(p.x)),a0=smoothstep(.92,1.01,p.y),a1=smoothstep(cap.x,cap.y,p.y);
   float arm=ax*a0*(1.-a1),armX=shapeSlope(.17,.235,abs(p.x))*sign(p.x)*a0*(1.-a1);
-  float armY=ax*(shapeSlope(.92,1.01,p.y)*(1.-a1)-a0*shapeSlope(1.40,1.45,p.y));
+  float armY=ax*(shapeSlope(.92,1.01,p.y)*(1.-a1)-a0*shapeSlope(cap.x,cap.y,p.y));
   // Join both leg centres smoothly where the trouser panels share a seam.
   float seam=smoothstep(0.,.04,abs(p.x)),seamX=shapeSlope(0.,.04,abs(p.x));
   float anchor=.2637-(p.y-.885)*.072,sg=sign(p.x),center=(arm*anchor+leg*.108*seam)*sg;
@@ -3715,7 +3719,7 @@ DC.HeroAsset={"version":2,"stride":24,"positionScale":10000,"bones":["pelvis","s
     shapePlayerGarment(position,normal,humanMaterial);
    }
    int fitMaterial=(humanMaterial==54||humanMaterial==55)?31:humanMaterial==56?32:humanMaterial;
-   if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x);
+   if(fitMaterial==31||fitMaterial==32||fitMaterial==3)morphConstitution(position,normal,vLook.x,humanMaterial==54);
    if(uSkinned==2&&iExtra.w==200.&&humanMaterial==54)flexUrbanJacket(position,normal,vLook.x,vTraits.w);
    if(fitMaterial==40||fitMaterial==31)morphCervical(position,normal,fitMaterial,vLook.w*.09+vLook.x*.055);
    if(humanMaterial==40)morphPlayerFace(position,normal,vLook.y);
@@ -4940,7 +4944,9 @@ DC.FittedClothRelief={"source":"assets/higgsfield-20261125/character-walk.glb","
     target=Math.min(total,(top-Math.atan((y-hip)/.095))/span);
     const fade=1-smooth(.985,1.013,y);
     front=fade*smooth(.77,.85,y)*smooth(.01,.065,z);
-    seam=.85*fade*smooth(.79,.86,y)*smooth(.005,.04,z);
+    // Stretch the front blend by 2 mm. A short transition pulls one side
+    // of the inseam through the other when the thighs swing apart.
+    seam=.85*fade*smooth(.79,.86,y)*smooth(.005,.042,z);
     radius=.05;
    }
    let thighs=total+front*(target-total);
@@ -6204,8 +6210,7 @@ DC.PlayerOutfitMaps=Object.freeze({"size":1024,"sourceSha256":"d4eb91068346abf04
   return t*t*(3-2*t);
  }
  // A rounded positive part keeps the side panels curved at the contact line.
- function pressure(distance){
-  const width=.032;
+ function pressure(distance,width=.032){
   if(distance<=-width)return 0;
   if(distance>=width)return distance;
   return (distance+width)**2/(4*width);
@@ -6268,7 +6273,7 @@ DC.PlayerOutfitMaps=Object.freeze({"size":1024,"sourceSha256":"d4eb91068346abf04
    let total=0;
    for(let j=i+8;j<i+12;j++)if(data[j]===upper||data[j]===forearm)total+=data[j+4];
    if(total<.99999)continue;
-   const radius=y<1.135?.12:.115;
+   const radius=y<1.135 ? .12 : .115;
    const weight=smooth(1.135-radius,1.135+radius,y);
    data[i+8]=weight>=.5?upper:forearm;data[i+9]=weight>=.5?forearm:upper;
    data[i+10]=data[i+11]=0;
@@ -6309,7 +6314,140 @@ DC.PlayerOutfitMaps=Object.freeze({"size":1024,"sourceSha256":"d4eb91068346abf04
    }
   }
  }
- D.JacketFit=Object.freeze({apply,sleeves,flex});
+ // The imported panels use 0.1 mm coordinates and byte weights. Match
+ // stitches in bind space so UV splits and triangle order do not matter.
+ function stitch(data,i,x,y,z){
+  return Math.abs(data[i]-x)<.00005&&Math.abs(data[i+1]-y)<.00005&&Math.abs(data[i+2]-z)<.00005;
+ }
+ // The jacket and shirt meet along three stitches only 0.3 mm apart.
+ // Remove one quantization step of neck weight at the middle stitch.
+ function frontSeam(data){
+  for(let i=0;i<data.length;i+=16){
+   if(!stitch(data,i,.0392,1.4473,.1047))continue;
+   data[i+12]=229/255;
+   data[i+13]=26/255;
+  }
+ }
+ function collar(data){
+  frontSeam(data);
+  for(let i=0;i<data.length;i+=16){
+   if(data[i+1]<1.5)continue;
+   // Spread the neck/chest transition over the two lips of the lapel.
+   // The clavicle retains its nine units of influence on both sides.
+   if(stitch(data,i,.0995,1.5005,.0594)){
+    data[i+12]=136/255;data[i+13]=110/255;
+   }else if(stitch(data,i,.1003,1.5016,.0588)){
+    data[i+12]=138/255;data[i+13]=108/255;
+   }else if(stitch(data,i,.1077,1.5464,.0072)){
+    // Tuck the tip of the lining inside the long right collar panel.
+    data[i]-=.0032;
+   }else if(stitch(data,i,.0362,1.5294,-.0943)){
+    // Ease the back fold away from the lining during head turns.
+    data[i+1]-=.002;
+    data[i+2]-=.0046;
+   }
+  }
+ }
+ // Round the sleeve heads and ease the raised edge at the back of the collar.
+ // Bind-space neighbours are shared across UV seams, never across garments.
+ function shoulders(data){
+  collar(data);
+  const points=new Map(),faces=[];
+  function vertex(i){
+   const x=data[i],y=data[i+1],z=data[i+2],key=x+','+y+','+z;
+   let p=points.get(key);
+   if(!p){
+    const clavicle=x<0?17:18,arm=x<0?5:11;
+    const weight=bone=>{
+     let w=0;
+     for(let j=i+8;j<i+12;j++)if(data[j]===bone)w+=data[j+4];
+     return w;
+    };
+    const c=weight(2),s=weight(clavicle),b=weight(arm);
+    const band=smooth(.141,.19,Math.abs(x))*smooth(1.38,1.415,y);
+    p={i,band,clavicle,arm,skin:c+s+b>.99999,values:[x,y,z,c,s,b],
+       neighbours:new Set(),copies:[],normal:[0,0,0]};
+    points.set(key,p);
+   }
+   p.copies.push(i);
+   return p;
+  }
+  for(let i=0;i<data.length;i+=48){
+   const top=Math.max(data[i+1],data[i+17],data[i+33]);
+   if(top<=1.35)continue;
+   if(top<=1.537&&Math.max(Math.abs(data[i]),Math.abs(data[i+16]),Math.abs(data[i+32]))<=.141)continue;
+   const face=[vertex(i),vertex(i+16),vertex(i+32)];
+   faces.push(face);
+   for(const p of face)if(p.band)for(const q of face)if(p!==q)p.neighbours.add(q);
+  }
+  // Use the same neighbourhood for the surface and the three local influences.
+  // Short edges carry more weight, so a long triangle cannot pull across a fold.
+  for(let pass=0;pass<2;pass++){
+   for(const p of points.values()){
+    if(!p.band||!p.neighbours.size)continue;
+    const a=p.values,next=[0,0,0,0,0,0];
+    let total=0;
+    for(const q of p.neighbours){
+     const b=q.values,w=1/Math.max(.003,Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]));
+     for(let k=0;k<6;k++)next[k]+=b[k]*w;
+     total+=w;
+    }
+    for(let k=0;k<6;k++)next[k]=a[k]+(next[k]/total-a[k])*p.band*(k<3 ? .7 : .6);
+    const dist=Math.hypot(next[0]-data[p.i],next[1]-data[p.i+1],next[2]-data[p.i+2]);
+    if(dist>.011)for(let k=0;k<3;k++)next[k]=data[p.i+k]+(next[k]-data[p.i+k])*.011/dist;
+    p.next=next;
+   }
+   for(const p of points.values())if(p.next)p.values=p.next;
+  }
+  for(const p of points.values()){
+   const v=p.values,y=data[p.i+1];
+   v[0]-=Math.sign(v[0])*.33*smooth(1.35,1.42,y)*pressure(Math.abs(v[0])-.278,.012);
+   p.collar=Math.min(1,Math.max(0,(v[1]-1.537)/.033));
+   v[1]-=.012*smooth(1.537,1.57,v[1]);
+   if(!p.band&&!p.collar&&v[0]===data[p.i])continue;
+   const joints=[2,p.clavicle,p.arm],order=[0,1,2].sort((a,b)=>v[3+b]-v[3+a]);
+   const total=v[3]+v[4]+v[5];
+   for(const i of p.copies){
+    data[i]=v[0];data[i+1]=v[1];data[i+2]=v[2];
+    if(!p.band||!p.skin)continue;
+    for(let k=0;k<3;k++){
+     data[i+8+k]=joints[order[k]];
+     data[i+12+k]=v[3+order[k]]/total;
+    }
+    data[i+11]=data[i+15]=0;
+   }
+  }
+  // Refit shading normals to the rounded fabric, retaining the original
+  // shading at the panel boundary and the collar's distinct inner surface.
+  for(const face of faces){
+   const [a,b,c]=face.map(p=>p.values);
+   const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=c[0]-a[0],v=c[1]-a[1],w=c[2]-a[2];
+   for(const p of face){
+    p.normal[0]+=y*w-z*v;p.normal[1]+=z*u-x*w;p.normal[2]+=x*v-y*u;
+   }
+  }
+  for(const p of points.values()){
+   const n=p.normal,len=Math.hypot(...n);
+   const t=p.collar;
+   const k=len>1e-12 ? .75*p.band : 0;
+   if(!k&&!t)continue;
+   for(const i of p.copies){
+    const x=data[i+3],y=data[i+4],z=data[i+5];
+    const ny=y/(1-.012*6*t*(1-t)/.033);
+    const scale=k/Math.max(len,1e-12);
+    const nx=(1-k)*x+n[0]*scale,ay=(1-k)*ny+n[1]*scale,nz=(1-k)*z+n[2]*scale;
+    const size=Math.hypot(nx,ay,nz);
+    data[i+3]=nx/size;data[i+4]=ay/size;data[i+5]=nz/size;
+   }
+  }
+ }
+ function fit(data){
+  apply(data);
+  sleeves(data);
+  shoulders(data);
+  return data;
+ }
+ D.JacketFit=Object.freeze({fit,apply,sleeves,shoulders,frontSeam,flex});
 })(DC);
 
 
@@ -6325,7 +6463,8 @@ DC.PlayerOutfitMaps=Object.freeze({"size":1024,"sourceSha256":"d4eb91068346abf04
    this.playerOutfitParts = D.PlayerOutfitData.parts.map(part => {
     const key = 'playerOutfit_' + part.name, data = D.PlayerOutfitData.decode(part);
     if(part.name==='jeans')D.GarmentFit.jeans(data,true);
-    if(part.name==='jacket'){D.JacketFit.apply(data);D.JacketFit.sleeves(data);}
+    if(part.name==='shirt')D.JacketFit.frontSeam(data);
+    if(part.name==='jacket')D.JacketFit.fit(data);
     // Source UVs are glTF top-down. The renderer uploads the image bottom-up.
     for(let i=7;i<data.length;i+=16)data[i]=1-data[i];
     const mesh = this.createSkinMesh(data);
