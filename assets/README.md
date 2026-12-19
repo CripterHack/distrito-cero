@@ -2,7 +2,7 @@
 
 La mano de primer plano de v0.20.47 se reconstruye con [un recorte anatómico y pigmento de licencia CC0](anatomy-source/hands.md). Los datos anteriores siguen sirviendo a los niveles de detalle de distancia.
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.47**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.48**.
 
 Se ajustan la cazadora y el vaquero de Nómada y el pantalón entallado de Aurora al preparar las mallas. Se conservan los originales, las texturas y las acciones de los perfiles. [Detalle de los pliegues](../specs/019-pliegues-en-movimiento/README.md).
 

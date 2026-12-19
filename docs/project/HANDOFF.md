@@ -1,3 +1,15 @@
+# Continuación · v0.20.48 · Recarga de la pistola
+
+Reproducir primero la [postura del 52 %](../../specs/024-recarga-pistola/evidence.md) y mirar de perfil la mano izquierda. Una mano totalmente dentro del pantalón puede pasar inadvertida si solo se buscan triángulos que se corten. Mantener las pruebas de puntos encerrados.
+
+En [weapon-handling.js](../../src/weapon-handling.js), la pistola, sus anclas y el cargador comparten la elevación antes de resolver el alcance de los brazos. El origen de simulación se consulta con `shotOrigin`. Conservarlo al ajustar la presentación. Probar tanto la pistola recién seleccionada como el apuntado hacia abajo con complexión máxima.
+
+En la prueba de guardia baja con la pistola lista y sin apuntar, la boca dibujada queda 146 mm por delante del inicio de la traza. El disparo conserva la comprobación de obstrucción. Revisar el destello y la traza junto a paredes antes de tocar los efectos.
+
+Para continuar [#6](https://github.com/CripterHack/distrito-cero/issues/6), interrumpir la recarga durante la extracción, cambiar de familia y volver a la pistola. Comparar la última pose antes del cambio y la primera después. Revisar también el pulgar y el meñique con el fusil y las muñecas al bajar los prismáticos.
+
+## Registro anterior
+
 # Continuación · v0.20.47 · Manos y muñecas
 
 Para modificar la mano, partir del [recorte HM08](../../assets/anatomy-source/hands.md). El ajuste de volumen de muñeca de v0.20.46 ya no se aplica a la malla. Los controles de contacto tienen que leer la misma piel que se dibuja. En el nivel cercano se comparte la geometría entre el jugador y los peatones genéricos.

@@ -4,6 +4,8 @@
 
 Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [serie de manos](../../qa/hands-v02047/README.md) al revisar los agarres, la torsión con prismáticos y la trayectoria del brazo durante el [cambio de arma](../../specs/022-cuello-y-punos/evidence.md). Comprobar además la transición de detalle de los peatones. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
 
+Tras la [corrección de la recarga de pistola](../../specs/024-recarga-pistola/README.md), revisar los contactos de los dedos durante la cancelación y al encadenar dos cambios de equipo. Comparar esas transiciones en ambos cortes de ropa.
+
 ## Estrategia
 
 La base v0.19 tiene amplitud funcional. La siguiente etapa debe aumentar **consistencia, fiabilidad y calidad por escena**, no volver a expandir el catálogo antes de estabilizar lo existente. La meta es acercar la presentación y el comportamiento a una producción de alta calidad dentro de las restricciones del navegador. «AAA» expresa una aspiración, no un estado alcanzado, una certificación ni una promesa de presupuesto o plazo.

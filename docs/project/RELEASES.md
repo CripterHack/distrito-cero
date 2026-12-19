@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Recarga de pistola v0.20.48
+
+Comprobar la [trayectoria de la pistola](../../specs/024-recarga-pistola/README.md) en el HTML generado. Los clips de los perfiles de autoría no incluyen esta acción procedimental. Contrastar las mallas y los pesos de los perfiles con v0.20.47 y verificar por separado la posición de las manos en el juego. Conservar los guardados y la secuencia de orígenes de disparo.
+
 ## Manos y muñecas v0.20.47
 
 Ejecutar `python3 tools/author_player_hands.py --check` y las pruebas de piel y uñas. En los dos GLB comprobar la textura de la mano y sus pesos. Comparar la recarga con el mismo encuadre y distinguir el cambio intencional de gesto en reposo de cualquier cambio en el resto del cuerpo.

@@ -1,0 +1,690 @@
+{
+  "baseline": {
+    "htmlSha256": "804fb452b5db40f2c168d838d5308cba7c4d033fdffce4d2517bbfa11771b150",
+    "frames": 76,
+    "runs": [
+      {
+        "crouch": 0,
+        "aim": 0,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -89.368,
+            883.588,
+            -65.581
+          ],
+          "bendDegrees": 75.293
+        },
+        "maxStepMm": {
+          "left": 24.346,
+          "right": 20.262,
+          "magazine": 23.695
+        },
+        "minForwardMm": {
+          "left": -77.915,
+          "right": 45.541,
+          "magazine": -80.059
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 0.2,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -92.105,
+            915.345,
+            11.741
+          ],
+          "bendDegrees": 74.205
+        },
+        "maxStepMm": {
+          "left": 24.659,
+          "right": 20.842,
+          "magazine": 23.695
+        },
+        "minForwardMm": {
+          "left": -0.48,
+          "right": 105.644,
+          "magazine": -2.157
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": -0.75,
+        "at52": {
+          "palmCentreMm": [
+            -66.533,
+            1205.702,
+            97.332
+          ],
+          "bendDegrees": 114.763
+        },
+        "maxStepMm": {
+          "left": 22.936,
+          "right": 11.191,
+          "magazine": 23.695
+        },
+        "minForwardMm": {
+          "left": 85.522,
+          "right": 272.701,
+          "magazine": 80.848
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": -0.3,
+        "at52": {
+          "palmCentreMm": [
+            -91.018,
+            1096.206,
+            222.447
+          ],
+          "bendDegrees": 66.793
+        },
+        "maxStepMm": {
+          "left": 22.936,
+          "right": 13.048,
+          "magazine": 23.695
+        },
+        "minForwardMm": {
+          "left": 210.172,
+          "right": 323.497,
+          "magazine": 208.302
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -99.58,
+            1057.917,
+            327.952
+          ],
+          "bendDegrees": 44.864
+        },
+        "maxStepMm": {
+          "left": 27.345,
+          "right": 24.802,
+          "magazine": 25.868
+        },
+        "minForwardMm": {
+          "left": 316.74,
+          "right": 349.46,
+          "magazine": 316.985
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": 0.3,
+        "at52": {
+          "palmCentreMm": [
+            -100.956,
+            1051.765,
+            440.339
+          ],
+          "bendDegrees": 43.496
+        },
+        "maxStepMm": {
+          "left": 38.037,
+          "right": 36.166,
+          "magazine": 36.724
+        },
+        "minForwardMm": {
+          "left": 387.829,
+          "right": 380.385,
+          "magazine": 398.016
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": 0.75,
+        "at52": {
+          "palmCentreMm": [
+            -108.245,
+            1160.922,
+            513.12
+          ],
+          "bendDegrees": 54.099
+        },
+        "maxStepMm": {
+          "left": 37.06,
+          "right": 35.493,
+          "magazine": 36.2
+        },
+        "minForwardMm": {
+          "left": 411.008,
+          "right": 343.174,
+          "magazine": 472.043
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 0,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -92.852,
+            888.456,
+            -61.049
+          ],
+          "bendDegrees": 80.291
+        },
+        "maxStepMm": {
+          "left": 24.346,
+          "right": 20.262,
+          "magazine": 23.695
+        },
+        "minForwardMm": {
+          "left": -73.384,
+          "right": 45.541,
+          "magazine": -75.527
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 0.2,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -92.105,
+            906.23,
+            11.741
+          ],
+          "bendDegrees": 79.885
+        },
+        "maxStepMm": {
+          "left": 24.761,
+          "right": 20.908,
+          "magazine": 23.695
+        },
+        "minForwardMm": {
+          "left": -0.48,
+          "right": 105.644,
+          "magazine": -2.157
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": -0.75,
+        "at52": {
+          "palmCentreMm": [
+            -66.533,
+            1196.587,
+            97.332
+          ],
+          "bendDegrees": 117.056
+        },
+        "maxStepMm": {
+          "left": 22.936,
+          "right": 15.578,
+          "magazine": 23.695
+        },
+        "minForwardMm": {
+          "left": 85.522,
+          "right": 273.001,
+          "magazine": 80.848
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": -0.3,
+        "at52": {
+          "palmCentreMm": [
+            -91.018,
+            1087.092,
+            222.447
+          ],
+          "bendDegrees": 71.814
+        },
+        "maxStepMm": {
+          "left": 22.936,
+          "right": 13.961,
+          "magazine": 23.695
+        },
+        "minForwardMm": {
+          "left": 210.172,
+          "right": 323.497,
+          "magazine": 208.302
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -99.58,
+            1048.803,
+            327.952
+          ],
+          "bendDegrees": 50.56
+        },
+        "maxStepMm": {
+          "left": 27.013,
+          "right": 24.366,
+          "magazine": 25.447
+        },
+        "minForwardMm": {
+          "left": 316.74,
+          "right": 349.46,
+          "magazine": 316.985
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": 0.3,
+        "at52": {
+          "palmCentreMm": [
+            -100.956,
+            1042.651,
+            440.339
+          ],
+          "bendDegrees": 43.608
+        },
+        "maxStepMm": {
+          "left": 35.153,
+          "right": 33.333,
+          "magazine": 34.01
+        },
+        "minForwardMm": {
+          "left": 387.829,
+          "right": 380.385,
+          "magazine": 398.016
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": 0.75,
+        "at52": {
+          "palmCentreMm": [
+            -102.006,
+            1132.801,
+            547.362
+          ],
+          "bendDegrees": 56.869
+        },
+        "maxStepMm": {
+          "left": 37.026,
+          "right": 35.456,
+          "magazine": 36.144
+        },
+        "minForwardMm": {
+          "left": 411.163,
+          "right": 377.416,
+          "magazine": 472.198
+        },
+        "maxContactErrorMm": 0
+      }
+    ],
+    "traceOrigins": 756,
+    "traceSha256": "fe920048f83279e261dee97257286881bb0794d045726effe51e1642cfe4b180"
+  },
+  "current": {
+    "htmlSha256": "232a8705827bb8219640e1856acd74f795837ca1867b463fb72f055dfb2ba959",
+    "frames": 76,
+    "runs": [
+      {
+        "crouch": 0,
+        "aim": 0,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -101.279,
+            1010.97,
+            385.315
+          ],
+          "bendDegrees": 43.64
+        },
+        "maxStepMm": {
+          "left": 21.794,
+          "right": 4.199,
+          "magazine": 22.545
+        },
+        "minForwardMm": {
+          "left": 313.434,
+          "right": 322.034,
+          "magazine": 310.888
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 0.2,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -101.22,
+            1021.235,
+            382.541
+          ],
+          "bendDegrees": 41.58
+        },
+        "maxStepMm": {
+          "left": 21.768,
+          "right": 2.872,
+          "magazine": 22.52
+        },
+        "minForwardMm": {
+          "left": 345.557,
+          "right": 349.195,
+          "magazine": 348.848
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": -0.75,
+        "at52": {
+          "palmCentreMm": [
+            -99.744,
+            1067.833,
+            343.642
+          ],
+          "bendDegrees": 43.506
+        },
+        "maxStepMm": {
+          "left": 21.572,
+          "right": 19.462,
+          "magazine": 22.325
+        },
+        "minForwardMm": {
+          "left": 306.667,
+          "right": 315.879,
+          "magazine": 276.363
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": -0.3,
+        "at52": {
+          "palmCentreMm": [
+            -99.744,
+            1067.833,
+            343.642
+          ],
+          "bendDegrees": 43.506
+        },
+        "maxStepMm": {
+          "left": 21.572,
+          "right": 10.225,
+          "magazine": 22.325
+        },
+        "minForwardMm": {
+          "left": 332.483,
+          "right": 350.479,
+          "magazine": 332.8
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -100.717,
+            1063.482,
+            371.528
+          ],
+          "bendDegrees": 40.08
+        },
+        "maxStepMm": {
+          "left": 21.669,
+          "right": 15.05,
+          "magazine": 22.421
+        },
+        "minForwardMm": {
+          "left": 357.704,
+          "right": 357.896,
+          "magazine": 359.668
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": 0.3,
+        "at52": {
+          "palmCentreMm": [
+            -103.816,
+            1079.617,
+            469.711
+          ],
+          "bendDegrees": 44.706
+        },
+        "maxStepMm": {
+          "left": 26.993,
+          "right": 21.536,
+          "magazine": 23.857
+        },
+        "minForwardMm": {
+          "left": 411.439,
+          "right": 387.34,
+          "magazine": 413.421
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 0,
+        "aim": 1,
+        "pitch": 0.75,
+        "at52": {
+          "palmCentreMm": [
+            -107.143,
+            1108.726,
+            488.696
+          ],
+          "bendDegrees": 47.118
+        },
+        "maxStepMm": {
+          "left": 27.57,
+          "right": 21.82,
+          "magazine": 23.944
+        },
+        "minForwardMm": {
+          "left": 411.008,
+          "right": 375.727,
+          "magazine": 434.985
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 0,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -101.279,
+            1001.856,
+            385.315
+          ],
+          "bendDegrees": 46.245
+        },
+        "maxStepMm": {
+          "left": 21.794,
+          "right": 4.199,
+          "magazine": 22.545
+        },
+        "minForwardMm": {
+          "left": 313.434,
+          "right": 322.034,
+          "magazine": 310.888
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 0.2,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -101.22,
+            1012.12,
+            382.541
+          ],
+          "bendDegrees": 45.287
+        },
+        "maxStepMm": {
+          "left": 21.768,
+          "right": 2.866,
+          "magazine": 22.52
+        },
+        "minForwardMm": {
+          "left": 345.605,
+          "right": 349.195,
+          "magazine": 348.956
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": -0.75,
+        "at52": {
+          "palmCentreMm": [
+            -99.744,
+            1058.718,
+            343.642
+          ],
+          "bendDegrees": 49.121
+        },
+        "maxStepMm": {
+          "left": 21.572,
+          "right": 16.369,
+          "magazine": 22.325
+        },
+        "minForwardMm": {
+          "left": 306.811,
+          "right": 316.022,
+          "magazine": 276.506
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": -0.3,
+        "at52": {
+          "palmCentreMm": [
+            -99.744,
+            1058.718,
+            343.642
+          ],
+          "bendDegrees": 49.121
+        },
+        "maxStepMm": {
+          "left": 21.572,
+          "right": 10.867,
+          "magazine": 22.325
+        },
+        "minForwardMm": {
+          "left": 332.483,
+          "right": 350.48,
+          "magazine": 332.8
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": 0,
+        "at52": {
+          "palmCentreMm": [
+            -100.717,
+            1054.367,
+            371.528
+          ],
+          "bendDegrees": 45.449
+        },
+        "maxStepMm": {
+          "left": 21.669,
+          "right": 14.931,
+          "magazine": 22.421
+        },
+        "minForwardMm": {
+          "left": 357.704,
+          "right": 357.896,
+          "magazine": 359.668
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": 0.3,
+        "at52": {
+          "palmCentreMm": [
+            -100.006,
+            1057.549,
+            484.045
+          ],
+          "bendDegrees": 44.774
+        },
+        "maxStepMm": {
+          "left": 25.212,
+          "right": 19.814,
+          "magazine": 23.464
+        },
+        "minForwardMm": {
+          "left": 411.44,
+          "right": 389.719,
+          "magazine": 413.422
+        },
+        "maxContactErrorMm": 0
+      },
+      {
+        "crouch": 1,
+        "aim": 1,
+        "pitch": 0.75,
+        "at52": {
+          "palmCentreMm": [
+            -100.606,
+            1077.819,
+            517.105
+          ],
+          "bendDegrees": 50.593
+        },
+        "maxStepMm": {
+          "left": 27.594,
+          "right": 21.826,
+          "magazine": 23.837
+        },
+        "minForwardMm": {
+          "left": 411.163,
+          "right": 403.009,
+          "magazine": 434.985
+        },
+        "maxContactErrorMm": 0
+      }
+    ],
+    "traceOrigins": 756,
+    "traceSha256": "fe920048f83279e261dee97257286881bb0794d045726effe51e1642cfe4b180"
+  }
+}

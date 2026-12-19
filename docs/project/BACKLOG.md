@@ -1,6 +1,6 @@
 # Backlog priorizado
 
-Las filas del reparto recogen el trabajo comprobado hasta v0.20.47. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
+Las filas del reparto recogen el trabajo comprobado hasta v0.20.48. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
 
 | ID | Prioridad | Estado | Capacidad / salida | Dependencia |
 | :--- | :--- | :--- | :--- | :--- |
@@ -12,8 +12,8 @@ Las filas del reparto recogen el trabajo comprobado hasta v0.20.47. La columna d
 | DC-006 | P1 | in-progress · #5 | Dos perfiles del jugador y dos niveles de detalle del residente exportables para editar mallas, UV y pesos. El civil conserva [la misma cabeza en ambas mallas](../../specs/015-rostro-a-distancia/README.md). Falta revisar la procedencia del conjunto que se apruebe. [Modelos del reparto](ASSETS.md) | DC-005 |
 | DC-007 | P1 | in-progress · #5 | Piel, párpados y cejas contrastados en la calle. El residente sigue al jugador cercano con la mirada y parpadea. Queda la revisión artística del conjunto bajo las mismas luces. [Párpados en el Mercado](../../specs/014-parpadeo-del-residente/README.md) | DC-006 |
 | DC-008 | P1 | in-progress · #5 | Silueta, volumen y transiciones entre mallas del pelo comprobados en el Mercado. Falta medir en GPU física el coste de las capas superpuestas. [Marcha y distancia](../../qa/groom-motion-v02035/README.md) | DC-005 |
-| DC-009 | P1 | in-progress · #6 | [Manos articuladas](../../specs/023-manos-anatomicas/README.md) probadas durante dos recargas. Falta comprobar los contactos entre manos, equipo y ropa al cambiar de arma | DC-006 |
-| DC-010 | P1 | in-progress · #6 | Recarga/cancelación por familia sin saltos | DC-009 |
+| DC-009 | P1 | in-progress · #6 | [Manos y cargador fuera de la cintura](../../specs/024-recarga-pistola/geometria.md) en las poses de pistola probadas. Faltan los contactos al cambiar de equipo y los dedos con el fusil | DC-006 |
+| DC-010 | P1 | in-progress · #6 | [Recarga de pistola y retorno a guardia](../../specs/024-recarga-pistola/evidence.md) medidos a 60 Hz. Revisar interrupciones y continuidad entre familias | DC-009 |
 | DC-011 | P1 | in-progress | El residente del Mercado frena sobre el pie de apoyo y gira en la acera. Falta validar el conjunto de transiciones, incluido el asiento. [Último paso](../../specs/007-mercado-braking/README.md) | DC-006 |
 | DC-012 | P1 | in-progress | Comparación de los materiales del jugador y del residente bajo las mismas luces en la calle del Mercado. Se compararon los pliegues de mangas y rodillas al agacharse. Falta la aprobación del conjunto con vehículos y entorno. [Vestuario del Mercado](../../specs/012-pliegues-del-vestuario/README.md) · [Reparto en la calle](../../qa/cast-lighting-v02033/README.md) | DC-005 |
 | DC-013 | P1 | proposed | Streaming por trabajos acotados y memoria | DC-001 |
