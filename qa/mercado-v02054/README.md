@@ -40,7 +40,7 @@ El [sedán](../../specs/030-mercado-audiovisual/vehiculos.md) lleva las ruedas d
 
 ## El reparto y el equipo
 
-En la parada, el jugador está a 3,39 m del residente y a 45° de su eje. Se ve el giro de la cabeza y del pecho hacia él. En el retrato del jugador aún hay puntos visibles en el borde del pelo y un contorno oscuro alrededor del cuello. La [revisión del reparto](https://github.com/CripterHack/distrito-cero/issues/5) sigue pendiente.
+En la parada, el jugador está a 3,39 m del residente y a 45° de su eje. Se ve el giro de la cabeza y del pecho hacia él. Esta toma precede al ajuste de la [primera fijación](../../specs/030-mercado-audiovisual/movimiento.md). En el juego actualizado, las pupilas se adelantan al giro de la cabeza y del pecho. En el retrato del jugador aún hay puntos visibles en el borde del pelo y un contorno oscuro alrededor del cuello. La [revisión del reparto](https://github.com/CripterHack/distrito-cero/issues/5) sigue pendiente.
 
 ![Jugador con la apariencia predeterminada](retrato.webp)
 

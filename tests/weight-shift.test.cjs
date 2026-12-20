@@ -96,10 +96,13 @@ function street(){
  };
 }
 test('the resident follows a nearby passerby with the chest and head, preserving both feet and authored bone lengths',()=>{
- const neutral=street()(10,10),rig=DC.MarketPedData.pose;
+ const settled=(x,z,d=4)=>{
+  const draw=street();draw(x,z,0,d);return draw(x,z,1,d);
+ };
+ const neutral=settled(10,10),rig=DC.MarketPedData.pose;
  const position=(q,i)=>R.transform(q.matrices.subarray(16*i,16*i+16),rig.globalBind.slice(i*3,i*3+3));
  for(const sign of [-1,1]){
-  const pose=street()(2*sign,2);
+  const pose=settled(2*sign,2);
   const neck=(yaw(pose,'neck')-yaw(neutral,'neck'))*sign;
   const head=(yaw(pose,'head')-yaw(neutral,'head'))*sign;
   const chest=(yaw(pose,'chest')-yaw(neutral,'chest'))*sign;
@@ -110,9 +113,9 @@ test('the resident follows a nearby passerby with the chest and head, preserving
    if(p<0)continue;
    assert.ok(Math.abs(dist(position(pose,i),position(pose,p))-dist(position(neutral,i),position(neutral,p)))<1e-5);
   }
-  assert.deepEqual(pose,street()(2*sign,2,1,24));
+  assert.deepEqual(pose,settled(2*sign,2,24));
  }
- assert.deepEqual(neutral,street()(1,-2));
+ assert.deepEqual(neutral,settled(1,-2));
 });
 test('head follows eyes gradually and freezes at a paused timestamp',()=>{
  const draw=street();
@@ -149,5 +152,19 @@ test('inspection holds the fitted collar in its authored frame through breathing
   const preview=R.pose({...actor,walk:phase,motion:{inPlace:true}},1);
   const running=R.pose({...actor,walk:phase},1);
   assert.deepEqual(bone(preview,'pelvis'),bone(running,'pelvis'));
+ }
+});
+
+test('the eyes acquire a new visitor before the resident turns, including on a clock reset',()=>{
+ for(const distance of [4,24]){
+  const left=street(),right=street();
+  for(const time of [8,8,1]){
+   const a=left(-2,2,time,distance),b=right(2,2,time,distance);
+   assert.ok(a.gaze<0&&b.gaze>0);
+   assert.ok(a.matrices.every((x,i)=>x===b.matrices[i]),'first fixation moved the entire skull');
+  }
+  const a=left(-2,2,1.08,distance),b=right(2,2,1.08,distance);
+  assert.ok(yaw(b,'head')-yaw(a,'head')>.12);
+  assert.deepEqual(left(-2,2,1.08,distance),a);
  }
 });

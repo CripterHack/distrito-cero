@@ -99,7 +99,9 @@
    // so that only the remaining excursion reaches the eye material.
    const request=turn||brake||stunned||n.panic>0||n.combatHitUntil>t?0:
     .36*(1-run)*gazeToward(player,x,z,yaw,palette)/D.MarketPedEyes.gaze.maxShift;
-   const attention=last&&dt>=0?D.lerp(last.attention,request,1-Math.exp(-5*dt)):request;
+   // At the first sighting only the eyes can acquire a target. There is
+   // no elapsed time to rotate the spine or skull, even after a clock reset.
+   const attention=last&&dt>=0?D.lerp(last.attention,request,1-Math.exp(-5*dt)):0;
    D.MarketPedPose?.glance(palette,attention);
    const target=gazeToward(player,x,z,yaw,palette);
    const gaze=last&&dt>=0?D.lerp(last.gaze,target,blend):target;

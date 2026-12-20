@@ -16,7 +16,7 @@ El [esqueleto del reparto](../../src/skin-rig.js) calcula la transferencia de pe
 
 La compensación de hombros se reparte entre columna y pecho. Al avanzar la mano, el codo se cierra con un desfase respecto al hombro. La flexión de muñeca y el giro del antebrazo siguen el impulso. Al soltar el movimiento, los hombros acompañan la respiración y la carga pasa lentamente de un pie al otro. No se aplica esta capa libre al sostener un objeto o tirar de una puerta. Los pies conservan sus destinos y el juego sigue calculando los impactos y la cámara por separado.
 
-En el [residente](../../src/market-ped-renderer.js), el seguimiento usa la posición del jugador respecto a la orientación real del cráneo. Tras el primer fotograma, los ojos responden más rápido que el tronco. El giro adicional, de hasta 0,36 radianes, se reparte entre pecho (18 %), cuello (36 %) y cabeza (46 %). Las pupilas cubren el ángulo restante. Cuando el jugador se aleja a ocho metros, queda detrás del residente o comienza la frenada o el giro de esquina, el peso de seguimiento baja de forma gradual. Los [clips de origen](../../src/market-ped-pose.js) permanecen intactos.
+En el [residente](../../src/market-ped-renderer.js), el seguimiento usa la posición del jugador respecto a la orientación real del cráneo. Los ojos adquieren el objetivo antes de que empiece a girar el tronco y responden más rápido que la cabeza. El giro adicional, de hasta 0,36 radianes, se reparte entre pecho (18 %), cuello (36 %) y cabeza (46 %). Las pupilas cubren el ángulo restante. Cuando el jugador se aleja a ocho metros, queda detrás del residente o comienza la frenada o el giro de esquina, el peso de seguimiento baja de forma gradual. Los [clips de origen](../../src/market-ped-pose.js) permanecen intactos.
 
 ## Mediciones del esqueleto
 
@@ -63,3 +63,16 @@ En la [primera comparación de cuello del PR](https://github.com/CripterHack/dis
 El creador usa la postura de inspección en el sitio que ya emplea el seguimiento de pies. En reposo mantiene centrado el torso, conserva la respiración y permite los giros voluntarios del cuello. Al empezar a andar, el desplazamiento de los brazos entra con la amplitud de la zancada. La cámara de manos usa la misma postura. El seguimiento distingue ahora los cambios entre estudio y calle aunque el reloj esté detenido.
 
 La [regresión de postura](../../tests/weight-shift.test.cjs) reproduce el desvío y comprueba ambos modos. Como control adicional, se compararon las matrices de los 49 huesos para diez instantes, tres longitudes de cuello, tres direcciones de la mirada y tres variantes. Los 270 reposos del estudio coinciden con v0.20.53 y los 270 de calle conservan la animación de la [revisión previa al ajuste](https://github.com/CripterHack/distrito-cero/commit/8d2a6301f38e7e5937ed0ba5b1a331cd354146f7). Se mantienen los 85 píxeles de referencia y las 222 comprobaciones de cobertura y profundidad.
+
+## Primera fijación de la mirada
+
+Al comenzar a observar al jugador, el primer cálculo aplicaba el giro completo del pecho, cuello y cabeza aunque aún no hubiera transcurrido tiempo. La [prueba de párpados](../../qa/market-resident-blink-v02038/captura.py) lo detectó al cambiar de lado al visitante con el reloj detenido. El [informe de ese intento](https://github.com/CripterHack/distrito-cero/actions/runs/50679983584) también confirma las 222 comprobaciones de la chaqueta y el cuello.
+
+La nueva fijación parte de la postura de la animación. La mirada local responde a la posición del visitante. Al avanzar el reloj, cuello y pecho siguen al jugador con la curva de respuesta existente. Volver hacia atrás en el tiempo reinicia la postura y repetir el mismo instante la deja quieta. Se comprueban posiciones a izquierda y derecha a dos distancias de cámara. La [regresión de seguimiento](../../tests/weight-shift.test.cjs) compara además el giro una vez transcurrido un segundo.
+
+Para revisar las dos pupilas con los párpados abiertos y cerrados en la calle, ejecutar desde la raíz del proyecto.
+
+```sh
+salida="$(mktemp -d)"
+DC_QA_BROWSER=/usr/bin/chromium python3 qa/market-resident-blink-v02038/captura.py --html index.html --out "$salida/parpadeo" --smoke
+```
