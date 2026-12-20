@@ -1,8 +1,14 @@
 # Inventario y política de recursos
 
+## Tambor del revólver · v0.20.53
+
+El [kit de equipo](../../assets/dc019-equipment.glb) procede de [equipment-geometry.js](../../src/equipment-geometry.js), geometría original del proyecto. La posición vertical del tambor sube 25 mm para que el índice no lo atraviese al flexionarse. Se conservan el radio, la longitud, los materiales y los otros doce objetos. La coordenada vertical de textura acompaña la posición como en las demás piezas. El ajuste de los dedos se calcula en el juego.
+
+Se reproduce con `python3 tools/export_contact.py`. El archivo ocupa 1.052.764 bytes y contiene 13 objetos, 78 mallas y 10.400 triángulos. SHA-256 `210fc80d26019f4df30dbff4f92a35f1e5c21043096de25d96357b3999a034b9`. [Comprobaciones de geometría y contacto](../../specs/029-indice-derecho/evidence.md).
+
 ## Oculares de los prismáticos · v0.20.51
 
-Se reconstruye [dc019-equipment.glb](../../assets/dc019-equipment.glb) con `python3 tools/export_contact.py` desde la [geometría original del juego](../../src/equipment-geometry.js). Tiene 1.052.764 bytes y SHA-256 `f792b9d6397b53cfe807ba7238cc52837de66d8c1e1c1f55deac27e2883a5ea9`. El instrumento pasa de 588 a 1.100 triángulos por los bordes huecos, el anillo y el cristal. El kit completo suma 10.400 triángulos en 78 mallas. Se mantienen los materiales, los otros doce objetos, las mallas humanas y las licencias. La [prueba de geometría](../../tests/longarm-families.test.cjs) registra la nueva huella de los prismáticos. [Validación y comparaciones](../../specs/027-movimiento-prismaticos/evidence.md).
+Se reconstruye [dc019-equipment.glb de v0.20.51](https://github.com/CripterHack/distrito-cero/blob/9c7e207659ffcafd6396ecf6eab6e273d3c8b021/assets/dc019-equipment.glb) con `python3 tools/export_contact.py` desde la [geometría original del juego](../../src/equipment-geometry.js). Tiene 1.052.764 bytes y SHA-256 `f792b9d6397b53cfe807ba7238cc52837de66d8c1e1c1f55deac27e2883a5ea9`. El instrumento pasa de 588 a 1.100 triángulos por los bordes huecos, el anillo y el cristal. El kit completo suma 10.400 triángulos en 78 mallas. Se mantienen los materiales, los otros doce objetos, las mallas humanas y las licencias. La [prueba de geometría](../../tests/longarm-families.test.cjs) registra la nueva huella de los prismáticos. [Validación y comparaciones](../../specs/027-movimiento-prismaticos/evidence.md).
 
 ## Manos del jugador · v0.20.47
 

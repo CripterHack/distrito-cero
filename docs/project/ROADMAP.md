@@ -4,7 +4,7 @@
 
 Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [serie de manos](../../qa/hands-v02047/README.md) al revisar los agarres, la torsión con prismáticos y la trayectoria del brazo durante el [cambio de arma](../../specs/022-cuello-y-punos/evidence.md). Comprobar además la transición de detalle de los peatones. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
 
-Tras el [ajuste de las recargas](../../specs/028-recarga-cargadores/evidence.md), revisar el puño de Aurora y los cambios directos desde Gauss y EMP. Comprobar la mano derecha, los apoyos delanteros y el primer paso al [bajar los prismáticos](../../specs/027-movimiento-prismaticos/evidence.md) mirando arriba. El [recorrido de guardado](../../specs/004-vertical-slice/continuidad.md) prepara la evaluación de continuidad de la campaña.
+Tras el [ajuste de las recargas](../../specs/028-recarga-cargadores/evidence.md), revisar el puño de Aurora y los cambios directos desde Gauss y EMP. Tras la [curva del índice derecho](../../specs/029-indice-derecho/README.md), comprobar la base del dedo medio, el meñique con la pistola, los apoyos delanteros y el primer paso al [bajar los prismáticos](../../specs/027-movimiento-prismaticos/evidence.md) mirando arriba. El [recorrido de guardado](../../specs/004-vertical-slice/continuidad.md) prepara la evaluación de continuidad de la campaña.
 
 ## Estrategia
 

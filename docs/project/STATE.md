@@ -1,3 +1,11 @@
+# v0.20.53 · Índice y pulgar de la mano derecha
+
+Las nueve empuñaduras comparten el [recorrido del índice](../../specs/029-indice-derecho/evidence.md). La yema se mantiene fuera del guardamonte en reposo, rodea el borde del cargador y se acerca al gatillo al pulsar. Al cambiar de equipo se conserva el avance del gesto. El pulgar se apoya junto al relieve superior. El tambor del revólver queda más alto. La izquierda sigue el tambor y el conjunto se adelanta al recargar en guardia baja.
+
+Quedan abiertos [#6](https://github.com/CripterHack/distrito-cero/issues/6) por los contactos residuales en los otros dedos y los relevos inmediatos de equipos pesados, y [#5](https://github.com/CripterHack/distrito-cero/issues/5) por la continuidad con la ropa y la evaluación visual del reparto. [Primeros planos](../../qa/index-v02053/README.md) · [Controles](QA.md).
+
+## Registro anterior
+
 # v0.20.52 · Recarga de cinco equipos
 
 Se ajustaron las cinco yemas izquierdas y la ruta de la palma durante la recarga. Los cambios con transición del subfusil y los fusiles conservan el apoyo en el cargador hasta que se asienta. Se adelantan Gauss y EMP para dejar libre la cintura en la fase de agarre. [Pruebas y límites](../../specs/028-recarga-cargadores/evidence.md) · [Comparativa en el juego](../../qa/reload-v02052/README.md)

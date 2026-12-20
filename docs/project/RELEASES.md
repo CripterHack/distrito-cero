@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Índice y pulgar derechos v0.20.53
+
+El HTML autónomo ocupa 13.912.903 bytes. El gesto y la transferencia entre equipos se calculan al animar el personaje. El [kit de equipo](ASSETS.md) incorpora la nueva posición del tambor del revólver. Se conservan el esqueleto, las apariencias y las partidas. [Pruebas de reproducción](../../specs/029-indice-derecho/evidence.md) · [Reversión](../../specs/029-indice-derecho/plan.md).
+
 ## Mano izquierda y cargadores v0.20.52
 
 Las nuevas trayectorias se calculan durante el juego. El HTML autónomo ocupa 13.911.238 bytes. No cambian los recursos de autoría, los esquemas de datos ni las reglas de munición. [Reproducción y resultados](../../specs/028-recarga-cargadores/evidence.md) · [Reversión](../../specs/028-recarga-cargadores/plan.md).

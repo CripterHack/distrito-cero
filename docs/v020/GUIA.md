@@ -1,3 +1,14 @@
+# v0.20.53 · El índice al apuntar y disparar
+
+1. Equipa el fusil y apunta. Sin disparar, el índice derecho descansa por fuera del guardamonte. Al pulsar, la punta se levanta y se curva hacia el gatillo.
+2. Suelta y recarga. Observa el índice derecho mientras la izquierda extrae y devuelve el cargador. Repite en cuclillas.
+3. Cambia a la pistola justo después de disparar y vuelve al fusil antes de que acabe el cambio. Sigue el dedo al abrirse. Repite con un toque breve.
+4. Recarga el revólver sin apuntar. Al abrirse el espacio entre el pecho y las manos, fíjate en el índice y el pulgar izquierdos junto al tambor. Repite apuntando y agachado. Revisa especialmente la entrada y la salida de la mano de apoyo.
+
+Los [primeros planos de la recarga y la pulsación](../../qa/index-v02053/README.md) acercan la cámara para ver el recorrido.
+
+## Registro anterior
+
 # v0.20.52 · Seguir el cargador con la mano izquierda
 
 1. Equipa el fusil, dispara y recarga mientras caminas. Observa el arco de la palma al dejar el apoyo delantero y cómo el meñique se cierra alrededor del cargador.

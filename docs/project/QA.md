@@ -1,3 +1,11 @@
+# Índice derecho · v0.20.53
+
+Ejecutar `node --test tests/primary-index.test.cjs tests/longarm-families.test.cjs tests/finger-contact.test.cjs tests/thumb-contact.test.cjs`. Comprobar también los contactos de los [cargadores largos](../../specs/028-recarga-cargadores/README.md) y la [pistola](../../specs/026-contacto-manos/README.md).
+
+Examinar el primer paso de la pulsación, la esquina del cargador durante el cierre y el retorno al cambiar de equipo. Separar la distancia de la yema al gatillo de la del resto del dedo a los demás sólidos. Comparar la recarga del revólver en guardia baja, a medio apuntar y apuntando por completo. Observar el contacto con el pecho al entrar y salir. Repetir en movimiento y con dos apariencias. [Procedimiento y evidencias](../../specs/029-indice-derecho/evidence.md) · [Galería](../../qa/index-v02053/README.md).
+
+## Registro anterior
+
 # Recarga de cinco equipos · v0.20.52
 
 Ejecutar `node --test tests/long-magazine-*.test.cjs tests/reload-handoff.test.cjs tests/cross-family-handoff.test.cjs`. Seguir las [mediciones y escenas de la unidad 028](../../specs/028-recarga-cargadores/evidence.md). Repetir la aproximación y la retirada a velocidad normal y en cámara lenta. Distinguir la distancia de la yema, el mínimo de toda la mano y los cruces de triángulos con la ropa.

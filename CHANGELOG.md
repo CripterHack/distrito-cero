@@ -1,3 +1,13 @@
+# v0.20.53 · Barrio del Mercado · 2026-12-20
+
+- En nueve equipos, el índice derecho descansa junto al guardamonte y se flexiona alrededor del borde del cargador hasta apoyar la yema junto al gatillo.
+- Con un toque breve el dedo completa la flexión aunque ya se haya soltado el botón.
+- Las transiciones animadas conservan el avance del gesto al seleccionar otro equipo o volver al anterior.
+- Se extiende el pulgar derecho junto al relieve superior de la empuñadura para despejar la carcasa.
+- Se eleva el tambor visual del revólver para dejar sitio al índice. La izquierda acompaña el tambor y las manos se adelantan al recargar en guardia baja para dejar espacio al pecho. Se mantienen la cámara, la trayectoria del disparo y las reglas de recarga.
+
+[Primeros planos](qa/index-v02053/README.md) · [Mediciones y límites](specs/029-indice-derecho/evidence.md)
+
 # v0.20.52 · Barrio del Mercado · 2026-12-20
 
 - La mano izquierda cierra los cinco dedos sobre el cargador del subfusil, el fusil, el fusil de precisión, Gauss y EMP. La palma rodea la esquina durante la aproximación y la retirada.

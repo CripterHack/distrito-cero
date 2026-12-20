@@ -142,7 +142,8 @@
  // base; the three flexion values still articulate the existing 49-bone rig.
  // No per-frame search, no asset or save ownership. Mirroring lives in SkinRig.
  const THUMB_POSES=freeze({
-  primary:{opposition:[-0.7,0.265461,0.347585],flexion:[0.810589,0.8,0.764]},
+  // Rest the right thumb alongside the upper trim, clear of the receiver.
+  primary:{opposition:[.039080,1.033827,.006649],flexion:[.531065,-.083367,.723688]},
   fore:{opposition:[-0.7,0.146495,0.381539],flexion:[-0.4,0.768448,0.714]},
   magazine:{opposition:[-0.288832,0.524227,0.129151],flexion:[0.130342,0.845,0.267843]},
   pistolMagazine:{opposition:[-.20543,.144,.15925],flexion:[.13311,.58514,.50884]}
@@ -154,6 +155,19 @@
   fingers:{index:[.225,.993773,.435519],middle:[.409582,.239548,1.28],ring:[.463377,.28,.856352],little:[.393728,.263935,.454081]},
   thumb:{opposition:[-.335,0,.23],flexion:[0,0,0]}
  });
+ // Radians fitted to skinned fingertips. The knuckle swings out before
+ // the last two joints curl past the corner of the seated magazine.
+ function poseIndex(grip,press){
+  grip.indexPress=press;
+  // Settle the pad against the trigger even during a short press.
+  const t=sm(0,1,press),arc=4*t*(1-t);
+  grip.indexLift=lerp(-.265,-.51,t)-.12*arc;
+  grip.fingers.index=[
+   lerp(-.02,-.10,t)-.28*arc,
+   lerp(.148,.68,t)+.21*arc,
+   lerp(.08,.40,t)+.22*arc
+  ];
+ }
  // Radians calibrated against the posed distal skin on the moving magazine.
  const LONG_PAD_CURL=freeze({index:.077,middle:.075,ring:.069,little:.498});
  const PISTOL_PAD_CURL=freeze({index:.075,middle:.075,ring:.07,little:.36});
@@ -203,6 +217,9 @@
    braceWeight:m.braceWeight,coordination:m.coordination,lookPitch:m.lookPitch,
    contacts:structuredClone(m.localContacts),grips:structuredClone(m.grips),magazine:structuredClone(m.magazine)};
  }
+ // Recoil decays at 14/s. Keep closing for the first 75 ms after a shot
+ // even on a one-tick tap. Reloading and equipment changes take priority.
+ const pressing=e=>!e.reloading&&(e.trigger||e.recoil>.35);
  function step(sim,dt){
   if(!Number.isFinite(dt)||dt<=0)return;
   const e=sim.equipment;if(!e)return;dt=Math.min(dt,.25);
@@ -213,7 +230,7 @@
   [h.kick,h.velocity]=spring(h.kick,h.velocity,omega,dt);
   h.ready=D.damp(h.ready,1,fam==='sidearm'?6:11,dt);
   if(profile(e.selected).dock){const key=e.selected==='rifle'?'rifleAim':'longarmAim';h[key]=D.damp(h[key]??e.aimWeight??0,clamp(e.aimWeight||0,0,1),5,dt);}
-  const trigger=!e.reloading&&(e.trigger||e.recoil>.72)?1:0;h.triggerWeight=D.damp(h.triggerWeight||0,trigger,trigger?40:22,dt);
+  const trigger=pressing(e)?1:0;h.triggerWeight=D.damp(h.triggerWeight||0,trigger,trigger?40:22,dt);
   const yaw=sim.player.yaw||0,pitch=e.pitch||0,dy=D.wrap(yaw-(h.lastYaw??yaw)),dp=pitch-(h.lastPitch??pitch);
   if(Math.abs(dy)>1.2||Math.abs(dp)>1){h.lagYaw=h.lagPitch=h.velYaw=h.velPitch=0;}
   else{
@@ -250,6 +267,7 @@
   const reload=blend('reload',sm(0,.16,t)*(1-sm(.82,1,t))),contact=sm(.045,.24,t)*(1-sm(.84,1,t));
   const heavy=family==='heavy',optic=family==='optics',sidearm=family==='sidearm',melee=family==='melee',thrown=family==='throw',long=family==='long'||heavy;
   const longMagazine=long&&spec.reload==='magazine';
+  const drum=spec.reload==='cylinder'&&!forShot;
   const rifleRelease=sm(0,.32,t)*(1-sm(.68,1,t));
   const coordination=blend('coordination',dock?sm(.12,.95,aim)*sm(.15,1,ready)*(1-rifleRelease):0);
   // A docked prop starts in supported low guard. Fading the shoulder before
@@ -299,6 +317,9 @@
    pos[2]=lerp(pos[2],.40+.055*crouch+.015*pull,reload);
    tilt=lerp(tilt,-.40,reload);
   }
+  // Carry the cylinder forward in low guard so the hands do not fold
+  // into the chest. At full aim the existing eye alignment already clears it.
+  if(drum&&t)pos[2]+=.20*reload*(1-aim);
   const pitch=blend('pitch',tilt+inertia.pitch);
   const roll=blend('roll',reload*(sidearm?-.22:-.14)+Math.sin(phase+.35)*.014*gait);
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(-pitch),sx=Math.sin(-pitch),cz=Math.cos(roll),sz=Math.sin(roll);
@@ -435,11 +456,17 @@
    opticalCurl={thumb,index,middle,ring,little};
   }
   if(reload&&support){
-   const z=spec.reload==='cylinder'?.078:spec.reload==='port'?.22:sidearm?-.018:.12;
-   const surface=spec.reload==='magazine'?partLocal('magazine',magazine.surface):[-.051,-.105,z];
+   const surface=spec.reload==='magazine'?partLocal('magazine',magazine.surface):
+    drum?[-.0535,-.081,.078]:[-.051,-.105,spec.reload==='cylinder'?.078:.22];
    if(spec.reload==='port')surface[1]-=.045*Math.sin(Math.PI*sm(.2,.82,t));
    const orientation=magazineFrame();
    support={p:mix(support.p,surface,contact),...frame(mix(support.palm,orientation.palm,contact),mix(support.fingers,orientation.fingers,contact))};
+  }
+  if(drum&&reload){
+   // Pass under the guard on the way to the raised drum and back.
+   const arc=sm(0,.06,t)*(1-sm(.19,.29,t))+sm(.80,.89,t)*(1-sm(.95,1,t));
+   support.p[0]-=.021*arc;
+   support.p[1]-=.014*arc;
   }
   if(!forShot&&reload&&longMagazine){
    // Pass outside the leading corner before the palm rotates flat.
@@ -519,14 +546,18 @@
   }
   const hands={},palmContacts={},grips={};
   for(const k of Object.keys(localHands)){hands[k]=socket(k);palmContacts[k]={...vec(point(...contacts[k].p)),local:contacts[k].p.slice()};}
-  const trigger=Number.isFinite(state?.triggerWeight)?clamp(state.triggerWeight,0,1):(!e.reloading&&(e.trigger||e.recoil>.72))?1:0;
+  const trigger=Number.isFinite(state?.triggerWeight)?clamp(state.triggerWeight,0,1):pressing(e)?1:0;
   function grip(amount,style){
    const f={};for(const name of['index','middle','ring','little','thumb']){
     const v=style==='optics'?opticalCurl[name]:clamp(amount*(name==='little'?1.05:name==='ring'?1.025:1),0,.94);
     f[name]=name==='thumb'?[v*.86,v*.34,v*.23]:[v*.97,v*1.36,v*.86];
    }
-   if(style==='primary')f.index=mix([.10,.12,.08],[.43,.67,.30],trigger);
-   return{amount,style,fingers:f,indexLift:style==='primary'?lerp(-.10,.035,trigger):0};
+   // Keep the empty-hand preview independent of prop contacts.
+   if(style==='primary'&&family==='none'){
+    f.index=mix([.10,.12,.08],[.43,.67,.30],trigger);
+    return{amount,style,fingers:f,indexLift:lerp(-.10,.035,trigger)};
+   }
+   return{amount,style,fingers:f,indexLift:0};
   }
   grips.R=grip(optic?.38:melee?.78:thrown?.63:.76,optic?'optics':melee?'melee':thrown?'throw':'primary');
   const fingerContacts={};
@@ -568,15 +599,16 @@
     fingerContacts.L={profile:contact>.5?mag?.profile:wrap?'sidearm-wrap-L':fore?.profile,weight:1-digitTravel};
    }
   }
+  if(drum)grips.L.indexLift=-.060*contact;
   if(handover)for(const k of Object.keys(grips)){
    const old=handover.grips[k],g=grips[k];if(!old)continue;
    const fade=k==='L'?weight*(1-hold):weight;
    for(const name of Object.keys(g.fingers))g.fingers[name]=mix(old.fingers[name],g.fingers[name],fade);
    g.thumbOpposition=mix(old.thumbOpposition||[0,0,0],g.thumbOpposition||[0,0,0],fade);
-   g.indexLift=lerp(old.indexLift||0,g.indexLift||0,fade);
    // Thumb lateral rotation also reads amount; retain it across grip families.
    g.amount=lerp(old.amount,g.amount,fade);
    if(k==='L'){
+    g.indexLift=lerp(old.indexLift||0,g.indexLift||0,fade);
     if(hold===1){
      g.style=old.style;
      fingerContacts.L={profile:longReturn?'magazine-long-L':'magazine-pistol-L',weight:1};
@@ -587,6 +619,12 @@
     g.amount=lerp(g.amount,.16,release);g.style='transfer';
     fingerContacts.L={profile:null,weight:0,mode:'free-reach'};
    }
+  }
+  if(sidearm||long){
+   // Interpolating two valid finger poses would cut through the guard.
+   // Carry the curve parameter across interrupted and repeated switches.
+   const oldPress=handover?.grips.R.indexPress;
+   poseIndex(grips.R,oldPress==null?trigger:lerp(oldPress,trigger,weight));
   }
   function partPoint(role,q){return point(...partLocal(role,q));}
   function partTransform(role){

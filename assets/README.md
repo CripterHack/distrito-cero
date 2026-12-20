@@ -2,7 +2,9 @@
 
 La mano de primer plano de v0.20.47 se reconstruye con [un recorte anatómico y pigmento de licencia CC0](anatomy-source/hands.md). Los datos anteriores siguen sirviendo a los niveles de detalle de distancia.
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.52**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.53**.
+
+El tambor del revólver sube 25 mm en el modelo del juego y en el kit de equipo. El [gesto del índice derecho](../specs/029-indice-derecho/README.md) se calcula al animar el personaje. Las mallas de Nómada, Aurora y los residentes conservan sus pesos y esqueleto.
 
 El [ajuste de recarga de v0.20.52](../specs/028-recarga-cargadores/evidence.md) modifica la postura en el motor. Conserva las mallas del equipo, los dos jugadores, los residentes y la ropa.
 

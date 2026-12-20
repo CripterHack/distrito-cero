@@ -1,0 +1,1000 @@
+{
+  "units": "mm",
+  "handFaces": 8596,
+  "influencedFaces": 1902,
+  "thumbVertices": 592,
+  "distalVertices": 292,
+  "thumbFaces": 1182,
+  "before": {
+    "pose": [
+      -0.7,
+      0.265461,
+      0.347585,
+      0.810589,
+      0.8,
+      0.764
+    ],
+    "samples": [
+      {
+        "press": 0,
+        "index": [
+          -0.02,
+          0.148,
+          0.08,
+          -0.265
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.92117,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.1,
+        "index": [
+          -0.052721920000000005,
+          0.18575744,
+          0.11291008,
+          -0.28492368
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.92289,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.2,
+        "index": [
+          -0.13268608000000004,
+          0.28160256,
+          0.19528192000000005,
+          -0.33520832
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.92695,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.3,
+        "index": [
+          -0.22694528000000003,
+          0.40516095999999996,
+          0.29814271999999997,
+          -0.39920512
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.93144,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.4,
+        "index": [
+          -0.30362752000000004,
+          0.5268646400000001,
+          0.39336448,
+          -0.46072608000000004
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.93468,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.5,
+        "index": [
+          -0.34,
+          0.624,
+          0.45999999999999996,
+          -0.5075000000000001
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.93568,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.6,
+        "index": [
+          -0.32730752,
+          0.68433664,
+          0.48808448,
+          -0.5332460800000001
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.93418,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.7,
+        "index": [
+          -0.27238528000000006,
+          0.7073369599999999,
+          0.47990272000000006,
+          -0.53836512
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.93065,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.8,
+        "index": [
+          -0.1960460799999999,
+          0.70294656,
+          0.44872191999999994,
+          -0.52924832
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.92613,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 0.9,
+        "index": [
+          -0.12824192000000004,
+          0.68796544,
+          0.41499008000000004,
+          -0.51620368
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.92219,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      },
+      {
+        "press": 1,
+        "index": [
+          -0.1,
+          0.68,
+          0.4,
+          -0.51
+        ],
+        "minimumAreaRatio": 0.32746,
+        "maximumAreaRatio": 1.92056,
+        "maximumEdgeGrowth": 5.2566,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 96,
+          "box-gauss": 81,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 77,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 114,
+          "box-gauss": 139,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 29
+        },
+        "minimumSigned": {
+          "box-rifle": -12.3201,
+          "box-gauss": -21.6993,
+          "box-pistol": 10.7737,
+          "guard": 4.4568,
+          "ribs": -2.8243
+        },
+        "gripSurfaceGap": {
+          "thumb": 1.3741,
+          "distal": 1.3741
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 1.0819,
+          "guard": 4.4568,
+          "ribs": 0.0229
+        }
+      }
+    ]
+  },
+  "after": {
+    "pose": [
+      0.03908,
+      1.033827,
+      0.006649,
+      0.531065,
+      -0.083367,
+      0.723688
+    ],
+    "samples": [
+      {
+        "press": 0,
+        "index": [
+          -0.02,
+          0.148,
+          0.08,
+          -0.265
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.1,
+        "index": [
+          -0.052721920000000005,
+          0.18575744,
+          0.11291008,
+          -0.28492368
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.2,
+        "index": [
+          -0.13268608000000004,
+          0.28160256,
+          0.19528192000000005,
+          -0.33520832
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.3,
+        "index": [
+          -0.22694528000000003,
+          0.40516095999999996,
+          0.29814271999999997,
+          -0.39920512
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.4,
+        "index": [
+          -0.30362752000000004,
+          0.5268646400000001,
+          0.39336448,
+          -0.46072608000000004
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.5,
+        "index": [
+          -0.34,
+          0.624,
+          0.45999999999999996,
+          -0.5075000000000001
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.6,
+        "index": [
+          -0.32730752,
+          0.68433664,
+          0.48808448,
+          -0.5332460800000001
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.7,
+        "index": [
+          -0.27238528000000006,
+          0.7073369599999999,
+          0.47990272000000006,
+          -0.53836512
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.8,
+        "index": [
+          -0.1960460799999999,
+          0.70294656,
+          0.44872191999999994,
+          -0.52924832
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 0.9,
+        "index": [
+          -0.12824192000000004,
+          0.68796544,
+          0.41499008000000004,
+          -0.51620368
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      },
+      {
+        "press": 1,
+        "index": [
+          -0.1,
+          0.68,
+          0.4,
+          -0.51
+        ],
+        "minimumAreaRatio": 0.33892,
+        "maximumAreaRatio": 1.53792,
+        "maximumEdgeGrowth": 3.2628,
+        "selfPairs": 0,
+        "crossingPairs": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0,
+          "grip": 0
+        },
+        "insideVertices": {
+          "box-rifle": 0,
+          "box-gauss": 0,
+          "box-pistol": 0,
+          "guard": 0,
+          "ribs": 0
+        },
+        "minimumSigned": {
+          "box-rifle": 0.048,
+          "box-gauss": 0.048,
+          "box-pistol": 23.0591,
+          "guard": 2.0843,
+          "ribs": 0.621
+        },
+        "gripSurfaceGap": {
+          "thumb": 6.3266,
+          "distal": 11.4679
+        },
+        "distalNearestTriangle": {
+          "box-rifle": 0.048,
+          "guard": 2.0843,
+          "ribs": 0.621
+        }
+      }
+    ]
+  }
+}
