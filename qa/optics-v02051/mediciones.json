@@ -1,0 +1,3778 @@
+{
+  "environment": {
+    "browser": "156.0.8078.79",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      550,
+      460
+    ],
+    "drawingBuffer": [
+      660,
+      552
+    ],
+    "quality": "high"
+  },
+  "seed": 1337,
+  "htmlSha256": {
+    "0.20.50": "691dc02922014399593509386b57837c6e29082fc04aa3e169bc0ef67a122ba0",
+    "0.20.51": "dcab711a8b643efc40eee417aaa87156738cbf1e271bfbc46441758f9e35bf7a"
+  },
+  "profiles": {
+    "nomada": {
+      "version": 1,
+      "outfit": 0,
+      "skin": 1,
+      "hair": 1,
+      "coat": 0,
+      "pants": 0,
+      "eyes": 1,
+      "hairStyle": 0,
+      "build": -0.25,
+      "face": -0.24,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    },
+    "aurora": {
+      "version": 1,
+      "outfit": 1,
+      "skin": 5,
+      "hair": 5,
+      "coat": 6,
+      "pants": 2,
+      "eyes": 3,
+      "hairStyle": 2,
+      "build": -0.1,
+      "face": -0.65,
+      "neck": 0,
+      "neckLength": 0,
+      "hairVolume": 0,
+      "browMatch": true
+    }
+  },
+  "pigmentSha256": "54db96f6ce4d5d25fa124a1b9f9828ad38ab2ac05abf3f80549d46115d1eb1d4",
+  "controlBox": [
+    6,
+    6,
+    34,
+    32
+  ],
+  "ocularCentresMm": [
+    {
+      "L": [
+        -64,
+        0,
+        -82
+      ],
+      "R": [
+        64,
+        0,
+        -82
+      ]
+    },
+    {
+      "L": [
+        -33.65,
+        0,
+        -112
+      ],
+      "R": [
+        33.65,
+        0,
+        -112
+      ]
+    }
+  ],
+  "frames": {
+    "nomada_perfil": {
+      "camera": {
+        "eye": [
+          3.324283072267362,
+          1.77,
+          36.227439037170356
+        ],
+        "target": [
+          3.953,
+          1.621,
+          36.119
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.25,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 1,
+      "tick": 0,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "059937e1519c9acb084cd0b89ccba1fc6dc274ceec17a260aa611f52ea43d4dc",
+        "f079a8932928ae667473254c37b072dfeaa1e7c8641ff89f529bc8ec384dc40f"
+      ],
+      "pngSha256": [
+        "a63fd844b12ec2a7b91610698e8dd08549d9bdd21dd214aaf4d4a7bedb49484e",
+        "769271ac1c783ac310de68b9fbf82f964976697184758b55ff07f6188b10ac37"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          77.53,
+          71.37
+        ],
+        "R": [
+          77.96,
+          72.5
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.1e-05,
+          3.5e-05
+        ],
+        "R": [
+          1.1e-05,
+          3.6e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": null,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": null,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": null,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": null,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 73788,
+      "ocular": {
+        "L": [
+          {
+            "xyzMm": [
+              -27.722,
+              -0.679,
+              39.989
+            ],
+            "radialMm": 27.731,
+            "depthMm": 39.989
+          },
+          {
+            "xyzMm": [
+              -0.039,
+              0.006,
+              35.841
+            ],
+            "radialMm": 0.039,
+            "depthMm": 35.841
+          }
+        ],
+        "R": [
+          {
+            "xyzMm": [
+              33.055,
+              -0.663,
+              38.308
+            ],
+            "radialMm": 33.062,
+            "depthMm": 38.308
+          },
+          {
+            "xyzMm": [
+              0.039,
+              0.021,
+              34.16
+            ],
+            "radialMm": 0.044,
+            "depthMm": 34.16
+          }
+        ]
+      }
+    },
+    "nomada_alto": {
+      "camera": {
+        "eye": [
+          3.758799636408957,
+          2.09,
+          36.66834447311955
+        ],
+        "target": [
+          3.988,
+          1.609,
+          36.141
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.25,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 1,
+      "tick": 0,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "059937e1519c9acb084cd0b89ccba1fc6dc274ceec17a260aa611f52ea43d4dc",
+        "f079a8932928ae667473254c37b072dfeaa1e7c8641ff89f529bc8ec384dc40f"
+      ],
+      "pngSha256": [
+        "e1dcfa13b77048432f47768a74c6de2f57681fccc4f75c05464d75a7f31bc89d",
+        "2d187024ae4d98a539c602fd7f8f3edd6769a24d8a9571988e6d397164024287"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          77.53,
+          71.37
+        ],
+        "R": [
+          77.96,
+          72.5
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.1e-05,
+          3.5e-05
+        ],
+        "R": [
+          1.1e-05,
+          3.6e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 110196,
+      "ocular": {
+        "L": [
+          {
+            "xyzMm": [
+              -27.722,
+              -0.679,
+              39.989
+            ],
+            "radialMm": 27.731,
+            "depthMm": 39.989
+          },
+          {
+            "xyzMm": [
+              -0.039,
+              0.006,
+              35.841
+            ],
+            "radialMm": 0.039,
+            "depthMm": 35.841
+          }
+        ],
+        "R": [
+          {
+            "xyzMm": [
+              33.055,
+              -0.663,
+              38.308
+            ],
+            "radialMm": 33.062,
+            "depthMm": 38.308
+          },
+          {
+            "xyzMm": [
+              0.039,
+              0.021,
+              34.16
+            ],
+            "radialMm": 0.044,
+            "depthMm": 34.16
+          }
+        ]
+      }
+    },
+    "aurora_perfil": {
+      "camera": {
+        "eye": [
+          3.324283072267362,
+          1.77,
+          36.227439037170356
+        ],
+        "target": [
+          3.953,
+          1.621,
+          36.119
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.25,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 1,
+      "tick": 0,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "059937e1519c9acb084cd0b89ccba1fc6dc274ceec17a260aa611f52ea43d4dc",
+        "f079a8932928ae667473254c37b072dfeaa1e7c8641ff89f529bc8ec384dc40f"
+      ],
+      "pngSha256": [
+        "ef489a7b7cd0bb6f818691dad86a5a550b07a4e6281473053a84992fc63c0dc0",
+        "cacb1a9e163902fcd758580c113f8a6b66e1ba65d5bf699b7e155cdb0a269f27"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          77.53,
+          71.37
+        ],
+        "R": [
+          77.96,
+          72.5
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.1e-05,
+          3.5e-05
+        ],
+        "R": [
+          1.1e-05,
+          3.6e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": null,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": null,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": null,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": null,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 58838,
+      "ocular": {
+        "L": [
+          {
+            "xyzMm": [
+              -27.722,
+              -0.679,
+              39.989
+            ],
+            "radialMm": 27.731,
+            "depthMm": 39.989
+          },
+          {
+            "xyzMm": [
+              -0.039,
+              0.006,
+              35.841
+            ],
+            "radialMm": 0.039,
+            "depthMm": 35.841
+          }
+        ],
+        "R": [
+          {
+            "xyzMm": [
+              33.055,
+              -0.663,
+              38.308
+            ],
+            "radialMm": 33.062,
+            "depthMm": 38.308
+          },
+          {
+            "xyzMm": [
+              0.039,
+              0.021,
+              34.16
+            ],
+            "radialMm": 0.044,
+            "depthMm": 34.16
+          }
+        ]
+      }
+    },
+    "aurora_alto": {
+      "camera": {
+        "eye": [
+          3.758799636408957,
+          2.09,
+          36.66834447311955
+        ],
+        "target": [
+          3.988,
+          1.609,
+          36.141
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.25,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 1,
+      "tick": 0,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "059937e1519c9acb084cd0b89ccba1fc6dc274ceec17a260aa611f52ea43d4dc",
+        "f079a8932928ae667473254c37b072dfeaa1e7c8641ff89f529bc8ec384dc40f"
+      ],
+      "pngSha256": [
+        "d9069c07f17a0f8e71a4f22be2e22e1fac0dd5206ad745b9e6d12636032f5588",
+        "bfbedaf4aa8a6f492714b7ae17bd8c7cdcb5013118edd99be5b54f42328f3c06"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          77.53,
+          71.37
+        ],
+        "R": [
+          77.96,
+          72.5
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.1e-05,
+          3.5e-05
+        ],
+        "R": [
+          1.1e-05,
+          3.6e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 85162,
+      "ocular": {
+        "L": [
+          {
+            "xyzMm": [
+              -27.722,
+              -0.679,
+              39.989
+            ],
+            "radialMm": 27.731,
+            "depthMm": 39.989
+          },
+          {
+            "xyzMm": [
+              -0.039,
+              0.006,
+              35.841
+            ],
+            "radialMm": 0.039,
+            "depthMm": 35.841
+          }
+        ],
+        "R": [
+          {
+            "xyzMm": [
+              33.055,
+              -0.663,
+              38.308
+            ],
+            "radialMm": 33.062,
+            "depthMm": 38.308
+          },
+          {
+            "xyzMm": [
+              0.039,
+              0.021,
+              34.16
+            ],
+            "radialMm": 0.044,
+            "depthMm": 34.16
+          }
+        ]
+      }
+    },
+    "bajar0": {
+      "camera": {
+        "eye": [
+          3.1103772834808616,
+          1.642,
+          36.8840693395118
+        ],
+        "target": [
+          3.979,
+          1.456,
+          36.166
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.25,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 1,
+      "tick": 0,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "059937e1519c9acb084cd0b89ccba1fc6dc274ceec17a260aa611f52ea43d4dc",
+        "f079a8932928ae667473254c37b072dfeaa1e7c8641ff89f529bc8ec384dc40f"
+      ],
+      "pngSha256": [
+        "620fbda69583e852c7083f53a3b145ba0a09956f5d858e9e9906efa44c5a42d9",
+        "fb9db7915ab8f5e0084ae9b0eccabcfa5831b63667ebc880526a30b2554580be"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          77.53,
+          71.37
+        ],
+        "R": [
+          77.96,
+          72.5
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.1e-05,
+          3.5e-05
+        ],
+        "R": [
+          1.1e-05,
+          3.6e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.838,
+              "middle": 0.867,
+              "ring": 0.907,
+              "little": 0.82,
+              "thumb": 0.863
+            },
+            "minMm": 0.82,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 40724,
+      "ocular": {
+        "L": [
+          {
+            "xyzMm": [
+              -27.722,
+              -0.679,
+              39.989
+            ],
+            "radialMm": 27.731,
+            "depthMm": 39.989
+          },
+          {
+            "xyzMm": [
+              -0.039,
+              0.006,
+              35.841
+            ],
+            "radialMm": 0.039,
+            "depthMm": 35.841
+          }
+        ],
+        "R": [
+          {
+            "xyzMm": [
+              33.055,
+              -0.663,
+              38.308
+            ],
+            "radialMm": 33.062,
+            "depthMm": 38.308
+          },
+          {
+            "xyzMm": [
+              0.039,
+              0.021,
+              34.16
+            ],
+            "radialMm": 0.044,
+            "depthMm": 34.16
+          }
+        ]
+      }
+    },
+    "bajar1": {
+      "camera": {
+        "eye": [
+          3.1103772834808616,
+          1.642,
+          36.8840693395118
+        ],
+        "target": [
+          3.979,
+          1.456,
+          36.166
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.2666666666666666,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.9048374180359595,
+      "tick": 1,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "59ae7c42d18e7163cc22b23d16295dabdd5a81678715fd54214553ad3ce6a6a3",
+        "1e6298aebc3f855e4a982856f8f525694ea77b62d4372db43116045fe6da6848"
+      ],
+      "pngSha256": [
+        "7bd2eb69f6403cd582ff29f6e85098c6026c2d46aeaec5551d08baeedbacab0c",
+        "03c78f1802c8857a9bfea9fd99ee0e1d54cdd6928cbe412b8b2e0d4a08145df0"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          68.71,
+          67.92
+        ],
+        "R": [
+          69.25,
+          69.03
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.3e-05,
+          2.6e-05
+        ],
+        "R": [
+          1.3e-05,
+          2.4e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.912,
+              "middle": 0.943,
+              "ring": 0.815,
+              "little": 0.746,
+              "thumb": 0.817
+            },
+            "minMm": 0.746,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.912,
+              "middle": 0.943,
+              "ring": 0.815,
+              "little": 0.746,
+              "thumb": 0.817
+            },
+            "minMm": 0.746,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.945,
+              "middle": 0.897,
+              "ring": 0.739,
+              "little": 0.794,
+              "thumb": 0.865
+            },
+            "minMm": 0.739,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.945,
+              "middle": 0.897,
+              "ring": 0.739,
+              "little": 0.794,
+              "thumb": 0.865
+            },
+            "minMm": 0.739,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 47134,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 16.174,
+            "handRotationDeg": 16.174,
+            "elbowStepMm": 42.084,
+            "wristStepMm": 38.977
+          },
+          {
+            "handStepDeg": 6.026,
+            "handRotationDeg": 6.026,
+            "elbowStepMm": 35.726,
+            "wristStepMm": 38.551
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 16.174,
+            "handRotationDeg": 16.174,
+            "elbowStepMm": 42.315,
+            "wristStepMm": 38.977
+          },
+          {
+            "handStepDeg": 6.026,
+            "handRotationDeg": 6.026,
+            "elbowStepMm": 36.415,
+            "wristStepMm": 38.591
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "bajar2": {
+      "camera": {
+        "eye": [
+          3.1103772834808616,
+          1.642,
+          36.8840693395118
+        ],
+        "target": [
+          3.979,
+          1.456,
+          36.166
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.2833333333333332,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.8187307530779817,
+      "tick": 2,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "cf5b5d6faec64cd0db663a003663138c7e304bfcbd8af17d70eced46f74caf3b",
+        "d3886f36ed99f4a41e81477a22f94707a87074824acc49e165cadfae6113850e"
+      ],
+      "pngSha256": [
+        "64dc95a28b2961b75b53c7c996fd127dba8bdbc57076c80ad5c833988e9cb71b",
+        "6ef2b36d99b47d51784956eab384b4bbc3b1008b52fddfe39c213fa5576e973d"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          63.81,
+          64.11
+        ],
+        "R": [
+          64.39,
+          65.13
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          9.6e-05,
+          4.8e-05
+        ],
+        "R": [
+          9.6e-05,
+          4.7e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.935,
+              "middle": 0.954,
+              "ring": 0.802,
+              "little": 0.821,
+              "thumb": 0.854
+            },
+            "minMm": 0.802,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.935,
+              "middle": 0.954,
+              "ring": 0.802,
+              "little": 0.821,
+              "thumb": 0.854
+            },
+            "minMm": 0.802,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 53892,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 6.458,
+            "handRotationDeg": 6.458,
+            "elbowStepMm": 41.129,
+            "wristStepMm": 31.247
+          },
+          {
+            "handStepDeg": 6.138,
+            "handRotationDeg": 6.138,
+            "elbowStepMm": 37.425,
+            "wristStepMm": 37.866
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 6.458,
+            "handRotationDeg": 6.458,
+            "elbowStepMm": 41.416,
+            "wristStepMm": 31.247
+          },
+          {
+            "handStepDeg": 6.138,
+            "handRotationDeg": 6.138,
+            "elbowStepMm": 38.081,
+            "wristStepMm": 37.899
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "bajar3": {
+      "camera": {
+        "eye": [
+          3.1103772834808616,
+          1.642,
+          36.8840693395118
+        ],
+        "target": [
+          3.979,
+          1.456,
+          36.166
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.2999999999999998,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.7408182206817177,
+      "tick": 3,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "c18b6b9bcfac197f94324f9a30bbc4ff03f1cb667065b22ecde44e481b9f44cc",
+        "ea42de3bd9bbd4326f1368fcb76e4112ce5acde343c3f24819836dae80818ea7"
+      ],
+      "pngSha256": [
+        "fc358f16368afe430bcacce3a5fe82bc560d2fc2b5a77e9530e53afb5f26db78",
+        "9a0333f42787510cc26d8942d587c26216a431be13c83aa2df64a1120495abfc"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          61.89,
+          60.52
+        ],
+        "R": [
+          62.5,
+          61.38
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.4e-05,
+          3.2e-05
+        ],
+        "R": [
+          5.4e-05,
+          3.2e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.888,
+              "middle": 0.922,
+              "ring": 0.839,
+              "little": 0.791,
+              "thumb": 0.826
+            },
+            "minMm": 0.791,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.888,
+              "middle": 0.922,
+              "ring": 0.839,
+              "little": 0.791,
+              "thumb": 0.825
+            },
+            "minMm": 0.791,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 58133,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 38.993,
+            "wristStepMm": 25.028
+          },
+          {
+            "handStepDeg": 5.102,
+            "handRotationDeg": 5.102,
+            "elbowStepMm": 35.512,
+            "wristStepMm": 34.757
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 39.223,
+            "wristStepMm": 25.028
+          },
+          {
+            "handStepDeg": 5.102,
+            "handRotationDeg": 5.102,
+            "elbowStepMm": 36.059,
+            "wristStepMm": 34.784
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "bajar4": {
+      "camera": {
+        "eye": [
+          3.1103772834808616,
+          1.642,
+          36.8840693395118
+        ],
+        "target": [
+          3.979,
+          1.456,
+          36.166
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.3166666666666664,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.6703200460356391,
+      "tick": 4,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "a31670233cbf1ded9ca09baefe5da2af1331bf94c211ee22479be7773e179324",
+        "7f5ed5e8aaf6e0d642ac0ef99175b9cb1ffa2bb8cc1af8f9933af24c3c88e7d1"
+      ],
+      "pngSha256": [
+        "58336d52c15835ffc6ab6dc7908c380a563d4c4687418acf21365c4e2645cd14",
+        "486b24830e04bc2db05399cbca1d5cc307a6c8fc158146cd112cdbd6c72e1a86"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          59.44,
+          57.55
+        ],
+        "R": [
+          60.05,
+          58.24
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          2.7e-05,
+          1.7e-05
+        ],
+        "R": [
+          2.7e-05,
+          1.8e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.953,
+              "middle": 0.978,
+              "ring": 0.889,
+              "little": 0.773,
+              "thumb": 0.835
+            },
+            "minMm": 0.773,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.953,
+              "middle": 0.978,
+              "ring": 0.889,
+              "little": 0.773,
+              "thumb": 0.835
+            },
+            "minMm": 0.773,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 64544,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 39.795,
+            "wristStepMm": 24.003
+          },
+          {
+            "handStepDeg": 3.498,
+            "handRotationDeg": 3.497,
+            "elbowStepMm": 32.086,
+            "wristStepMm": 30.578
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 40.046,
+            "wristStepMm": 24.003
+          },
+          {
+            "handStepDeg": 3.498,
+            "handRotationDeg": 3.497,
+            "elbowStepMm": 32.511,
+            "wristStepMm": 30.6
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "bajar5": {
+      "camera": {
+        "eye": [
+          3.1103772834808616,
+          1.642,
+          36.8840693395118
+        ],
+        "target": [
+          3.979,
+          1.456,
+          36.166
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.333333333333333,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.6065306597126332,
+      "tick": 5,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "46389196b1e5448d506122206bbcf93bc3c162e3caa9777f0c2599a479095fc5",
+        "12e8b09395322711c9b53e8d4d6c3172558200a0af5a888557a4ba2ca86a0cbc"
+      ],
+      "pngSha256": [
+        "549e4b66f5e4b3516c27d65f91596331b2a195e4ee55c1c4a6f129a2fc1764a0",
+        "6893a2fc189564f85dd3f8a92ca214b4a0e71e366987ec4a82a0eace77d3569a"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          56.22,
+          55.37
+        ],
+        "R": [
+          56.81,
+          55.91
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.3e-05,
+          2e-05
+        ],
+        "R": [
+          1.3e-05,
+          1.9e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.883,
+              "middle": 0.912,
+              "ring": 0.87,
+              "little": 0.807,
+              "thumb": 0.849
+            },
+            "minMm": 0.807,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.883,
+              "middle": 0.912,
+              "ring": 0.87,
+              "little": 0.807,
+              "thumb": 0.849
+            },
+            "minMm": 0.807,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 70952,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 39.336,
+            "wristStepMm": 23.096
+          },
+          {
+            "handStepDeg": 1.693,
+            "handRotationDeg": 1.693,
+            "elbowStepMm": 28.578,
+            "wristStepMm": 26.424
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 39.622,
+            "wristStepMm": 23.096
+          },
+          {
+            "handStepDeg": 1.693,
+            "handRotationDeg": 1.693,
+            "elbowStepMm": 28.891,
+            "wristStepMm": 26.435
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "bajar9": {
+      "camera": {
+        "eye": [
+          3.1103772834808616,
+          1.642,
+          36.8840693395118
+        ],
+        "target": [
+          3.979,
+          1.456,
+          36.166
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.3999999999999995,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.4065696597405989,
+      "tick": 9,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "dc227a67e27a74758450338e98be88453a77fd0fccb50d185b0f8245bebc05ac",
+        "3e78fc3954275b5ac248f48e6d1e4d7625f2ca05ec26d7843571ac73272604ba"
+      ],
+      "pngSha256": [
+        "dbdcbf30fdd0597ad8fbcc28ce691661df2ceb21f1159ec3f2335c381e6f20b0",
+        "5f77a20554d126fd97b93c9bae548dd3cff50d1b189d863aa17835fe72172b61"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          38.75,
+          50.21
+        ],
+        "R": [
+          39.07,
+          50.43
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          3.8e-05,
+          5.2e-05
+        ],
+        "R": [
+          3.8e-05,
+          5.1e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 78109,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 127.052,
+            "wristStepMm": 81.8
+          },
+          {
+            "handStepDeg": 0.175,
+            "handRotationDeg": 0.175,
+            "elbowStepMm": 88.539,
+            "wristStepMm": 78.268
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 128.175,
+            "wristStepMm": 81.8
+          },
+          {
+            "handStepDeg": 0.175,
+            "handRotationDeg": 0.175,
+            "elbowStepMm": 89.236,
+            "wristStepMm": 78.269
+          }
+        ]
+      },
+      "elapsedTicks": 4
+    },
+    "bajar18": {
+      "camera": {
+        "eye": [
+          3.1103772834808616,
+          1.642,
+          36.8840693395118
+        ],
+        "target": [
+          3.979,
+          1.456,
+          36.166
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.0070000000000000045,
+      "time": 1.549999999999999,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.16529888822158634,
+      "tick": 18,
+      "pitch": 0,
+      "crouch": 0,
+      "paletteSha256": [
+        "b3febedab7ea828f34a05fd7c9b6c54aa9f5829abb14162eebbe741e2c962304",
+        "2a1657fb6016ae518207a4441428c3cb884ed9e1b80e69319169aea7356939bc"
+      ],
+      "pngSha256": [
+        "1da66fd0dd1459cddb4b98d432fa0c71a10572e475a85dfdee9f52e59a4175b6",
+        "cdeb3800f2c563443497597b87bdb346d2419934f51a2e1f35d670b328af1821"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          22.74,
+          45.69
+        ],
+        "R": [
+          22.73,
+          45.7
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          4.2e-05,
+          1.2e-05
+        ],
+        "R": [
+          4.2e-05,
+          1.4e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 67676,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 124.233,
+            "wristStepMm": 97.096
+          },
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 105.106,
+            "wristStepMm": 93.253
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 125.147,
+            "wristStepMm": 97.096
+          },
+          {
+            "handStepDeg": 0.0,
+            "handRotationDeg": 0.0,
+            "elbowStepMm": 105.647,
+            "wristStepMm": 93.253
+          }
+        ]
+      },
+      "elapsedTicks": 9
+    },
+    "subir0": {
+      "camera": {
+        "eye": [
+          2.8619396023714643,
+          1.31,
+          36.897397202654
+        ],
+        "target": [
+          3.96,
+          1.116,
+          36.183
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21788548230124347,
+      "time": 1.25,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0,
+      "tick": 0,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "72324095955eeffcb75b8af850872d772ec1bd3c02d70d684b30ee3b23196d64",
+        "d09f9b5b56330612c0bb64c66968df8f9e673ba62193b4520b3095cca147ff07"
+      ],
+      "pngSha256": [
+        "b5465472de557e2fc43ebf48555799d9b911e5426e306b54411b18785505be0a",
+        "2f9c0d6b7f7a7dea399429f5f8fac526f189888f30160a90450e2e07b498f864"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "upperArmR",
+        "forearmR"
+      ],
+      "bendDegrees": {
+        "L": [
+          23.85,
+          44.86
+        ],
+        "R": [
+          23.85,
+          44.86
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          2.2e-05,
+          2.2e-05
+        ],
+        "R": [
+          2.2e-05,
+          2.2e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.899,
+              "ring": 0.865,
+              "little": 0.815,
+              "thumb": 0.848
+            },
+            "minMm": 0.815,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 29890
+    },
+    "subir1": {
+      "camera": {
+        "eye": [
+          2.8619396023714643,
+          1.31,
+          36.897397202654
+        ],
+        "target": [
+          3.96,
+          1.116,
+          36.183
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.2178925196553398,
+      "time": 1.2666666666666666,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.09516258196404048,
+      "tick": 1,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "76e52b4ebed023563b75f1a97af6d1a5b09f8fdc756ae584755cbaeddfa294b5",
+        "519b0cf59bdd4523fbc2b0d6f4b0534e1981f7251badb74d67f4accb12539ca1"
+      ],
+      "pngSha256": [
+        "982aae57bddda11c632b7e9a39af5cb493e6b506407ab5edc5a6b4dcd3929e64",
+        "cc7137f0f49d88a46c5cf947836eca2067c6c6cf8af5756cedbed2d9ae2bf2d3"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          21.05,
+          45.34
+        ],
+        "R": [
+          21.03,
+          45.34
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.9e-05,
+          6e-05
+        ],
+        "R": [
+          5.9e-05,
+          6.2e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.863,
+              "middle": 0.888,
+              "ring": 0.861,
+              "little": 0.822,
+              "thumb": 0.848
+            },
+            "minMm": 0.822,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.863,
+              "middle": 0.888,
+              "ring": 0.861,
+              "little": 0.822,
+              "thumb": 0.848
+            },
+            "minMm": 0.822,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.863,
+              "middle": 0.888,
+              "ring": 0.861,
+              "little": 0.822,
+              "thumb": 0.848
+            },
+            "minMm": 0.822,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.863,
+              "middle": 0.888,
+              "ring": 0.861,
+              "little": 0.822,
+              "thumb": 0.848
+            },
+            "minMm": 0.822,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 44379,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 2.04,
+            "handRotationDeg": 2.158,
+            "elbowStepMm": 39.063,
+            "wristStepMm": 37.562
+          },
+          {
+            "handStepDeg": 2.04,
+            "handRotationDeg": 2.158,
+            "elbowStepMm": 40.439,
+            "wristStepMm": 34.892
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 2.04,
+            "handRotationDeg": 2.158,
+            "elbowStepMm": 39.252,
+            "wristStepMm": 37.562
+          },
+          {
+            "handStepDeg": 2.04,
+            "handRotationDeg": 2.158,
+            "elbowStepMm": 40.562,
+            "wristStepMm": 34.892
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "subir2": {
+      "camera": {
+        "eye": [
+          2.8619396023714643,
+          1.31,
+          36.897397202654
+        ],
+        "target": [
+          3.96,
+          1.116,
+          36.183
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.2179006053367565,
+      "time": 1.2833333333333332,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.18126924692201823,
+      "tick": 2,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "ac03414f8d9cd95e12d042fc20143a124327253e003e83c2e27895deb9846047",
+        "f59e74b2dbe77cede2f4ea079a20b297e7e8f74d7b927704e804a48fb203b821"
+      ],
+      "pngSha256": [
+        "96b902ff16217efb22267208751d1920b2de5e8302b74b40b32088e64a323091",
+        "a04f160077721345f3d12e383839d8fd0eb7b5c19acb6644a663ab55b3d03ace"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          24.48,
+          46.32
+        ],
+        "R": [
+          24.55,
+          46.36
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          2.1e-05,
+          4e-05
+        ],
+        "R": [
+          2.1e-05,
+          4.2e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.875,
+              "middle": 0.911,
+              "ring": 0.898,
+              "little": 0.819,
+              "thumb": 0.848
+            },
+            "minMm": 0.819,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.875,
+              "middle": 0.911,
+              "ring": 0.898,
+              "little": 0.819,
+              "thumb": 0.848
+            },
+            "minMm": 0.819,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.875,
+              "middle": 0.911,
+              "ring": 0.898,
+              "little": 0.819,
+              "thumb": 0.849
+            },
+            "minMm": 0.819,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.875,
+              "middle": 0.911,
+              "ring": 0.898,
+              "little": 0.819,
+              "thumb": 0.849
+            },
+            "minMm": 0.819,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 48218,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 2.97,
+            "handRotationDeg": 3.214,
+            "elbowStepMm": 43.592,
+            "wristStepMm": 35.742
+          },
+          {
+            "handStepDeg": 2.97,
+            "handRotationDeg": 3.214,
+            "elbowStepMm": 38.772,
+            "wristStepMm": 32.618
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 2.97,
+            "handRotationDeg": 3.214,
+            "elbowStepMm": 43.841,
+            "wristStepMm": 35.742
+          },
+          {
+            "handStepDeg": 2.97,
+            "handRotationDeg": 3.214,
+            "elbowStepMm": 38.923,
+            "wristStepMm": 32.616
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "subir3": {
+      "camera": {
+        "eye": [
+          2.8619396023714643,
+          1.31,
+          36.897397202654
+        ],
+        "target": [
+          3.96,
+          1.116,
+          36.183
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21790973252084375,
+      "time": 1.2999999999999998,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.25918177931828223,
+      "tick": 3,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "9fd35a96e64777656651e950a49756e20d03c56e15697d3bb0de1ee292d5aca6",
+        "7c8ebf24ef50aa79b8914535594b03111e1008f18c273cf3c25261150c4d8ca1"
+      ],
+      "pngSha256": [
+        "93a605eb8255842fdf80772dee1ad324b7fb062e490709e1c9f3aafa0bb094b8",
+        "cbcb52259c831720f24814ac0bf0ae573b15e5e6c0c762d006d2381cd7866bb5"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          31.19,
+          47.39
+        ],
+        "R": [
+          31.37,
+          47.5
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.1e-05,
+          4.5e-05
+        ],
+        "R": [
+          5.1e-05,
+          4.5e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.893,
+              "middle": 0.936,
+              "ring": 0.951,
+              "little": 0.822,
+              "thumb": 0.851
+            },
+            "minMm": 0.822,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.893,
+              "middle": 0.936,
+              "ring": 0.951,
+              "little": 0.822,
+              "thumb": 0.851
+            },
+            "minMm": 0.822,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.893,
+              "middle": 0.936,
+              "ring": 0.951,
+              "little": 0.822,
+              "thumb": 0.851
+            },
+            "minMm": 0.822,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.893,
+              "middle": 0.936,
+              "ring": 0.951,
+              "little": 0.822,
+              "thumb": 0.851
+            },
+            "minMm": 0.822,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 48807,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 2.209,
+            "handRotationDeg": 2.484,
+            "elbowStepMm": 44.679,
+            "wristStepMm": 32.522
+          },
+          {
+            "handStepDeg": 2.209,
+            "handRotationDeg": 2.484,
+            "elbowStepMm": 34.217,
+            "wristStepMm": 28.208
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 2.209,
+            "handRotationDeg": 2.484,
+            "elbowStepMm": 44.968,
+            "wristStepMm": 32.522
+          },
+          {
+            "handStepDeg": 2.209,
+            "handRotationDeg": 2.484,
+            "elbowStepMm": 34.374,
+            "wristStepMm": 28.204
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "subir4": {
+      "camera": {
+        "eye": [
+          2.8619396023714643,
+          1.31,
+          36.897397202654
+        ],
+        "target": [
+          3.96,
+          1.116,
+          36.183
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.2179198937901787,
+      "time": 1.3166666666666664,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.32967995396436084,
+      "tick": 4,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "5eb9002ed07544d5c54df77fb237a2735ab4e60156ddf46d727ec3c6ce1c3b60",
+        "06d78af803eb0ffc78fc1a8f4741d87ff3c5124daf141edd3347e0fc285f0c44"
+      ],
+      "pngSha256": [
+        "2a9fb32df5f144aaf0592c2c3029ecc315dc8ce1b960da45062590fc31c38c90",
+        "020e6687c889c29ac2c389edc631eeaa2cd0968b3ae6bef01243fffe677a0e25"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          38.25,
+          48.31
+        ],
+        "R": [
+          38.54,
+          48.49
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.7e-05,
+          3.5e-05
+        ],
+        "R": [
+          1.7e-05,
+          3.7e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.901,
+              "ring": 0.93,
+              "little": 0.84,
+              "thumb": 0.852
+            },
+            "minMm": 0.84,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.901,
+              "ring": 0.93,
+              "little": 0.84,
+              "thumb": 0.852
+            },
+            "minMm": 0.84,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.901,
+              "ring": 0.93,
+              "little": 0.84,
+              "thumb": 0.852
+            },
+            "minMm": 0.84,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.872,
+              "middle": 0.901,
+              "ring": 0.93,
+              "little": 0.84,
+              "thumb": 0.852
+            },
+            "minMm": 0.84,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 49265,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 1.701,
+            "handRotationDeg": 1.996,
+            "elbowStepMm": 43.814,
+            "wristStepMm": 29.364
+          },
+          {
+            "handStepDeg": 1.701,
+            "handRotationDeg": 1.996,
+            "elbowStepMm": 29.175,
+            "wristStepMm": 23.482
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 1.701,
+            "handRotationDeg": 1.996,
+            "elbowStepMm": 44.122,
+            "wristStepMm": 29.364
+          },
+          {
+            "handStepDeg": 1.701,
+            "handRotationDeg": 1.996,
+            "elbowStepMm": 29.324,
+            "wristStepMm": 23.474
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "subir5": {
+      "camera": {
+        "eye": [
+          2.8619396023714643,
+          1.31,
+          36.897397202654
+        ],
+        "target": [
+          3.96,
+          1.116,
+          36.183
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21793108113930493,
+      "time": 1.333333333333333,
+      "selected": "binoculars",
+      "phase": "Transportar",
+      "aimWeight": 0.39346934028736674,
+      "tick": 5,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "25b5a2b9f3b5e66cc54ed4b809d00e95f088976e711d6a777d3fcc259783e0b9",
+        "8e8fb516b97144f42d42a535ae53a9c5ce723673ca413d7201f4130347f016a6"
+      ],
+      "pngSha256": [
+        "6726e057d7980dfd9034b446780a4fbe9d209b51ae5ba55415752caf353ccfde",
+        "1caff5182e8edcea067d751d6428746dd3bbf1ae1749bcd8ebfa4e4b204523b1"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          44.71,
+          49.08
+        ],
+        "R": [
+          45.09,
+          49.35
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          1.6e-05,
+          5.7e-05
+        ],
+        "R": [
+          1.6e-05,
+          5.6e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.844,
+              "middle": 0.857,
+              "ring": 0.841,
+              "little": 0.853,
+              "thumb": 0.856
+            },
+            "minMm": 0.841,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.844,
+              "middle": 0.857,
+              "ring": 0.841,
+              "little": 0.853,
+              "thumb": 0.856
+            },
+            "minMm": 0.841,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.844,
+              "middle": 0.857,
+              "ring": 0.841,
+              "little": 0.853,
+              "thumb": 0.856
+            },
+            "minMm": 0.841,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.844,
+              "middle": 0.857,
+              "ring": 0.841,
+              "little": 0.853,
+              "thumb": 0.856
+            },
+            "minMm": 0.841,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 49434,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 1.37,
+            "handRotationDeg": 1.671,
+            "elbowStepMm": 41.754,
+            "wristStepMm": 26.442
+          },
+          {
+            "handStepDeg": 1.37,
+            "handRotationDeg": 1.671,
+            "elbowStepMm": 24.513,
+            "wristStepMm": 19.095
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 1.37,
+            "handRotationDeg": 1.671,
+            "elbowStepMm": 42.064,
+            "wristStepMm": 26.442
+          },
+          {
+            "handStepDeg": 1.37,
+            "handRotationDeg": 1.671,
+            "elbowStepMm": 24.648,
+            "wristStepMm": 19.085
+          }
+        ]
+      },
+      "elapsedTicks": 1
+    },
+    "subir9": {
+      "camera": {
+        "eye": [
+          2.8619396023714643,
+          1.31,
+          36.897397202654
+        ],
+        "target": [
+          3.96,
+          1.116,
+          36.183
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.21798591093793218,
+      "time": 1.3999999999999995,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.5934303402594011,
+      "tick": 9,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "3765e07f44729b3c90d57996b3574ba436fd9c1f8043f78c995f163f1f263e9e",
+        "ef4a48f6f33ce8a7b3502eb1cbd3f77d360f2dc8af6d9476bdc374f54dd7ac15"
+      ],
+      "pngSha256": [
+        "a1d4506e79b7927a1254d48c5514df3b98ba6a3373a4e724d074ebfb09d9331e",
+        "891ab3f8665ddba000d338309b98d3dfbe64bf21fd4c3c3d89420c5762e40f07"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          59.83,
+          52.17
+        ],
+        "R": [
+          60.38,
+          52.78
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          5.3e-05,
+          2.7e-05
+        ],
+        "R": [
+          5.3e-05,
+          2.6e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.913,
+              "middle": 0.903,
+              "ring": 0.84,
+              "little": 0.879,
+              "thumb": 0.877
+            },
+            "minMm": 0.84,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.913,
+              "middle": 0.903,
+              "ring": 0.84,
+              "little": 0.879,
+              "thumb": 0.877
+            },
+            "minMm": 0.84,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.913,
+              "middle": 0.902,
+              "ring": 0.839,
+              "little": 0.879,
+              "thumb": 0.877
+            },
+            "minMm": 0.839,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.913,
+              "middle": 0.902,
+              "ring": 0.839,
+              "little": 0.879,
+              "thumb": 0.877
+            },
+            "minMm": 0.839,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 53255,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 3.968,
+            "handRotationDeg": 5.003,
+            "elbowStepMm": 134.068,
+            "wristStepMm": 79.833
+          },
+          {
+            "handStepDeg": 3.98,
+            "handRotationDeg": 5.013,
+            "elbowStepMm": 64.316,
+            "wristStepMm": 45.959
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 3.968,
+            "handRotationDeg": 5.003,
+            "elbowStepMm": 134.965,
+            "wristStepMm": 79.833
+          },
+          {
+            "handStepDeg": 3.98,
+            "handRotationDeg": 5.013,
+            "elbowStepMm": 64.712,
+            "wristStepMm": 45.906
+          }
+        ]
+      },
+      "elapsedTicks": 4
+    },
+    "subir18": {
+      "camera": {
+        "eye": [
+          2.8619396023714643,
+          1.31,
+          36.897397202654
+        ],
+        "target": [
+          3.96,
+          1.116,
+          36.183
+        ],
+        "fov": 0.62
+      },
+      "rootY": -0.2181652129156076,
+      "time": 1.549999999999999,
+      "selected": "binoculars",
+      "phase": "Observar",
+      "aimWeight": 0.8347011117784137,
+      "tick": 18,
+      "pitch": -0.75,
+      "crouch": 1,
+      "paletteSha256": [
+        "6481069c3e833c5e3cb25e4c5152dea288b6c4f919674b30c9d5da66b5122a0c",
+        "3f09c063675f4e2189d591ac673502b69ad0f1ba9afb3279591b4ed28bc4efce"
+      ],
+      "pngSha256": [
+        "4f474426efe884d4dfa43b702461c2e23e5c070c88dff83c402691fa190472a2",
+        "65f20ecacb81a23209423559ea0ed150764284d1d6aaa62b3971e080fa5f94e9"
+      ],
+      "changedBones": [
+        "upperArmL",
+        "forearmL",
+        "handL",
+        "upperArmR",
+        "forearmR",
+        "handR",
+        "index0L",
+        "index1L",
+        "index2L",
+        "middle0L",
+        "middle1L",
+        "middle2L",
+        "ring0L",
+        "ring1L",
+        "ring2L",
+        "little0L",
+        "little1L",
+        "little2L",
+        "thumb0L",
+        "thumb1L",
+        "thumb2L",
+        "index0R",
+        "index1R",
+        "index2R",
+        "middle0R",
+        "middle1R",
+        "middle2R",
+        "ring0R",
+        "ring1R",
+        "ring2R",
+        "little0R",
+        "little1R",
+        "little2R",
+        "thumb0R",
+        "thumb1R",
+        "thumb2R"
+      ],
+      "bendDegrees": {
+        "L": [
+          58.52,
+          59.7
+        ],
+        "R": [
+          58.99,
+          61.0
+        ]
+      },
+      "palmErrorMm": {
+        "L": [
+          2.2e-05,
+          4.7e-05
+        ],
+        "R": [
+          2.2e-05,
+          4.8e-05
+        ]
+      },
+      "contact": [
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.875,
+              "middle": 0.903,
+              "ring": 0.849,
+              "little": 0.821,
+              "thumb": 0.868
+            },
+            "minMm": 0.821,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.875,
+              "middle": 0.903,
+              "ring": 0.849,
+              "little": 0.821,
+              "thumb": 0.868
+            },
+            "minMm": 0.821,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        },
+        {
+          "L": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.886,
+              "middle": 0.912,
+              "ring": 0.86,
+              "little": 0.832,
+              "thumb": 0.877
+            },
+            "minMm": 0.832,
+            "inside": 0,
+            "maxOverhangMm": 0
+          },
+          "R": {
+            "axial": 0,
+            "camera": 0,
+            "tipMm": {
+              "index": 0.886,
+              "middle": 0.912,
+              "ring": 0.86,
+              "little": 0.832,
+              "thumb": 0.877
+            },
+            "minMm": 0.832,
+            "inside": 0,
+            "maxOverhangMm": 0
+          }
+        }
+      ],
+      "controlMaxRgb": 0,
+      "pixelsOver8": 66287,
+      "fromPrevious": {
+        "L": [
+          {
+            "handStepDeg": 6.299,
+            "handRotationDeg": 7.301,
+            "elbowStepMm": 120.544,
+            "wristStepMm": 80.889
+          },
+          {
+            "handStepDeg": 6.492,
+            "handRotationDeg": 7.467,
+            "elbowStepMm": 54.382,
+            "wristStepMm": 47.45
+          }
+        ],
+        "R": [
+          {
+            "handStepDeg": 6.299,
+            "handRotationDeg": 7.301,
+            "elbowStepMm": 120.69,
+            "wristStepMm": 80.889
+          },
+          {
+            "handStepDeg": 6.492,
+            "handRotationDeg": 7.467,
+            "elbowStepMm": 54.631,
+            "wristStepMm": 47.402
+          }
+        ]
+      },
+      "elapsedTicks": 9
+    }
+  },
+  "durationMs": [
+    775,
+    125,
+    125,
+    125,
+    125,
+    500,
+    1125,
+    1100
+  ],
+  "webpSha256": {
+    "alto.webp": "53bb9c69f49000fd126bc26e55856db3a8bb4939296276e19fec01b9f71c9c13",
+    "bajar.webp": "f72bed6af3407d87bcf3c60f81f80af20187bcc8eeb1d964d492b02958a2fca0",
+    "perfil.webp": "8b8d34f17ed6a7d31f079e805a15c993d6dd565830466306ed17efd2a5f26928",
+    "subir.webp": "970fbde3dad0275f3e7a70c4eeab4a191555a10e8400b07c71e7f83088e71f98"
+  }
+}

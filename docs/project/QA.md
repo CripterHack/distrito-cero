@@ -1,3 +1,11 @@
+# Manos y oculares · v0.20.51
+
+Ejecutar `node --test tests/optics-*.test.cjs tests/longarm-families.test.cjs` y repetir los [controles de movimiento y de superficies](../../specs/027-movimiento-prismaticos/evidence.md). Separar el error perpendicular al eje óptico del espacio hacia delante. Distinguir la distancia de las yemas a los cilindros de los cruces de triángulos en Blender.
+
+En la [galería](../../qa/optics-v02051/README.md), seguir el giro en los primeros pasos de la bajada de Nómada y la manga de Aurora al alzar en cuclillas. Comprobar la vista desde arriba además del perfil. Repetir a velocidad normal durante la marcha.
+
+## Registro anterior
+
 # Contacto de las manos · v0.20.50
 
 Seguir las [regresiones, escenas de juego e informes de Blender](../../specs/026-contacto-manos/evidence.md). Comprobar las distancias por dedo, la retirada del pulgar y el cruce entre manos. Repetir las vistas de ambos perfiles al elevar los prismáticos. El primer paso al soltar y el ángulo de muñeca son medidas distintas.

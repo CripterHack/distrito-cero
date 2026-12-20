@@ -1,3 +1,11 @@
+# v0.20.51 · Seguir los prismáticos con la mirada
+
+1. Equipa los prismáticos con Nómada. Mira al frente y empieza a caminar. Mantén pulsado el apuntado mientras giras y suéltalo antes de detenerte. Sigue el descenso de las muñecas y los codos.
+2. Con Aurora en cuclillas, mira hacia abajo. Levanta los prismáticos, interrumpe el gesto y vuelve a levantarlos. Las dos manos deben conservar el agarre.
+3. Prueba también mirando hacia arriba y variando el largo del cuello. La [comparativa con cámara exterior](../../qa/optics-v02051/README.md) permite ver los dedos y la posición de los oculares durante la observación.
+
+## Registro anterior
+
 # v0.20.50 · Seguir las manos durante el movimiento
 
 1. Equipa la pistola, dispara y recarga. Observa cómo el meñique izquierdo acompaña la parte baja del cargador. Al volver a sujetar el arma, el índice debe pasar por encima de la otra mano.

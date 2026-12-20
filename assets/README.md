@@ -2,7 +2,9 @@
 
 La mano de primer plano de v0.20.47 se reconstruye con [un recorte anatómico y pigmento de licencia CC0](anatomy-source/hands.md). Los datos anteriores siguen sirviendo a los niveles de detalle de distancia.
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.50**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.51**.
+
+La [exportación de equipo](dc019-equipment.glb) reúne 13 objetos y 10.400 triángulos. Los prismáticos incorporan dos oculares huecos con el cristal retranqueado. Las posiciones de los tubos delanteros se conservan. [Fuente, verificación y coste](../docs/project/ASSETS.md).
 
 Se ajustan la cazadora y el vaquero de Nómada y el pantalón entallado de Aurora al preparar las mallas. Se conservan los originales, las texturas y las acciones de los perfiles. [Detalle de los pliegues](../specs/019-pliegues-en-movimiento/README.md).
 
@@ -42,4 +44,4 @@ La nueva superficie palma/pulgar está en el recurso canónico y su receta `tool
 
 ## Extensión 0.20.3
 
-El kit actual conserva 13 equipos y 9,888 triángulos. Se revisan sólo las culatas cosméticas de SMG, escopeta y sniper. Rifle y demás familias conservan sus geometrías. [Contrato de autoría](../docs/adr/0004-longarm-family-docks.md). Las exportaciones anteriores mantienen su carácter histórico.
+El kit de esa entrega conservaba 13 equipos y 9,888 triángulos. Se revisan sólo las culatas cosméticas de SMG, escopeta y sniper. Rifle y demás familias conservan sus geometrías. [Contrato de autoría](../docs/adr/0004-longarm-family-docks.md). Las exportaciones anteriores mantienen su carácter histórico.

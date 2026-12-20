@@ -1,5 +1,9 @@
 # Inventario y política de recursos
 
+## Oculares de los prismáticos · v0.20.51
+
+Se reconstruye [dc019-equipment.glb](../../assets/dc019-equipment.glb) con `python3 tools/export_contact.py` desde la [geometría original del juego](../../src/equipment-geometry.js). Tiene 1.052.764 bytes y SHA-256 `f792b9d6397b53cfe807ba7238cc52837de66d8c1e1c1f55deac27e2883a5ea9`. El instrumento pasa de 588 a 1.100 triángulos por los bordes huecos, el anillo y el cristal. El kit completo suma 10.400 triángulos en 78 mallas. Se mantienen los materiales, los otros doce objetos, las mallas humanas y las licencias. La [prueba de geometría](../../tests/longarm-families.test.cjs) registra la nueva huella de los prismáticos. [Validación y comparaciones](../../specs/027-movimiento-prismaticos/evidence.md).
+
 ## Manos del jugador · v0.20.47
 
 La [fuente anatómica y el pigmento](../../assets/anatomy-source/hands.md) provienen de HM08 y Aksel Skin. La silueta y los pesos se reconstruyen sin red. Al crear los búferes de primer plano, `PlayerHands` sustituye a `skin` y `nails`. Los datos de `HeroAsset` siguen alimentando los niveles lejanos. El residente del Mercado conserva su malla y animación Higgsfield. [Manos y muñecas](../../specs/023-manos-anatomicas/README.md).
@@ -93,7 +97,7 @@ La convención actual es Y-up, metros y +Z adelante. En Blender revisar conversi
 
 ## Presupuestos de trabajo
 
-La base tiene 49 huesos y humano/peinado de detalle alto por debajo de 100,000 triángulos según la entrega de Rasgos. El kit actual de armas tiene 9,888 triángulos en trece equipos. Son referencias de coste, no reglas universales ni garantía de rendimiento. La decisión sobre resolución y geometría se toma por tamaño en pantalla, número simultáneo y frame time, no por perseguir una cifra de polígonos.
+La base tiene 49 huesos y humano/peinado de detalle alto por debajo de 100,000 triángulos según la entrega de Rasgos. El kit de v0.20.51 tiene 10.400 triángulos en trece equipos. Son referencias de coste, no reglas universales ni garantía de rendimiento. La decisión sobre resolución y geometría se toma por tamaño en pantalla, número simultáneo y frame time, no por perseguir una cifra de polígonos.
 
 No añadir decodificadores de compresión externos al HTML sin una decisión aprobada. La optimización de autoría puede producir buffers nativos listos para usar. Medir overdraw de pelo, slots de material, draw calls, texturas compartidas y coste del skinning.
 

@@ -6,7 +6,21 @@
  for(const w of D.Equipment.catalog){const parts=[];const box=(p,s,c=steel,m=3,role='body')=>parts.push({kind:'box',p,s,c,m,role});const tube=(p,r,len,c=steel,m=3,inner=0)=>parts.push({kind:'tube',p,r,len,c,m,inner});
   if(w.kind==='none'){specs[w.id]=parts;continue;}
   if(w.kind==='optics'){
-   box([0,-.008,.025],[.18,.025,.07],dark);for(const side of [-1,1]){tube([side*.064,0,.05],.050,.15,dark,4);tube([side*.064,0,.117],.052,.018,silver);tube([side*.064,0,.128],.043,.004,[.035,.22,.27],6);tube([side*.064,0,-.052],.027,.06,grip,4);}tube([0,.028,.017],.017,.035,silver);
+   // Offset the eyecups inboard of the barrels. Leave the outside of
+   // each barrel available for the two hands on the shared rig.
+   box([0,-.008,.025],[.18,.025,.07],dark);
+   const glass=[.035,.22,.27];
+   for(const side of [-1,1]){
+    const x=side*.064,eye=side*.03365;
+    tube([x,0,.05],.050,.15,dark,4);
+    tube([x,0,.117],.052,.018,silver);
+    tube([x,0,.128],.043,.004,glass,6);
+    tube([eye,0,-.0595],.0175,.075,grip,4);
+    tube([eye,0,-.078],.020,.006,silver);
+    tube([eye,0,-.101],.018,.022,grip,4,.0135);
+    tube([eye,0,-.098],.0136,.002,glass,6);
+   }
+   tube([0,.028,.017],.017,.035,silver);
   }else if(w.id==='baton'){
    tube([0,0,.21],.025,.52,dark,3);tube([0,0,-.08],.031,.16,grip,4);tube([0,0,.003],.040,.019,silver);for(let j=0;j<6;j++)tube([0,0,-.13+j*.022],.033,.006,steel,4);
   }else if(w.id==='blade'){

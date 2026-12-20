@@ -100,9 +100,23 @@ def measure(meshes):
     }
 
 
-def run(root):
+# Check the mesh independently of the triangle stream. The offset eyecups
+# in SPEC-027 add 512 triangles to the two earlier releases.
+OPTICS_TRIANGLES = {
+    '770f3012d84d10289fbdbdf10e2ab850b2694568575bd472da7d750f941295cb': 588,
+    '52232f12ac52bf90d209c1b9f33d6f312d9f80e07d67550369e649ff596fce91': 1100,
+}
+
+
+def run(root, poses=None, evaluate=measure, optics_triangles=None):
+    if optics_triangles is None:
+        source = hashlib.sha256((Path(root) / 'src/equipment-geometry.js').read_bytes()).hexdigest()
+        if source not in OPTICS_TRIANGLES:
+            raise ValueError('Unknown equipment source, specify optics_triangles in brazos.run')
+        optics_triangles = OPTICS_TRIANGLES[source]
     profiles = [('nomada', -.25), ('aurora', -.1)]
-    poses = list(itertools.product([0, 1], [-.75, 0, .75], [1, .904, .75, .5, .25, 0]))
+    if poses is None:
+        poses = list(itertools.product([0, 1], [-.75, 0, .75], [1, .904, .75, .5, .25, 0]))
     stages = [[name, build, *pose] for name, build in profiles for pose in poses]
     command = ['node', Path(__file__).with_suffix('.cjs'), json.dumps(stages)]
     with subprocess.Popen(command, stdout=subprocess.PIPE, cwd=root) as proc:
@@ -120,12 +134,12 @@ def run(root):
             regions = groups(topology, urban)
             counts = {k: sum(len(f) for _, f in batches) for k, batches in regions.items()}
             assert counts['leftHand'] == counts['rightHand'] == 8596
-            assert counts['optics'] == 588
+            assert counts['optics'] == optics_triangles
             keys = ['0skin', '0nails', '40face'] + (
                 ['54jacket', '55shirt'] if urban else ['31jacket', '32pants'])
             indexed = {k: index_batches(batches) for k, batches in regions.items()}
             data, palettes = [], hashlib.sha256()
-            for crouch, pitch, aim in poses:
+            for _ in poses:
                 palette = stream.read(32)
                 if len(palette) != 32:
                     raise EOFError('Missing pose matrices hash')
@@ -134,7 +148,7 @@ def run(root):
                 for key in keys:
                     xyz[key] = read_points(stream, len(topology[key]['v']))
                 meshes = {k: tree(xyz, batches) for k, batches in indexed.items()}
-                data.append(measure(meshes))
+                data.append(evaluate(meshes))
             report['samples'].append(dict(
                 profile=profile, build=build, triangles=counts,
                 palettesSha256=palettes.hexdigest(), pairs=[list(row.values()) for row in data]))

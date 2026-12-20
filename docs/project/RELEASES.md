@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Trayectoria de los prismáticos v0.20.51
+
+Se revisan los oculares, el giro de las dos manos y el desplazamiento del codo. Se regenera el [equipo](ASSETS.md) antes de reconstruir el HTML de 13.909.640 bytes. Se conservan los esquemas de datos y las partidas. [Comparación con la versión anterior](../../specs/027-movimiento-prismaticos/evidence.md) · [Plan de reversión](../../specs/027-movimiento-prismaticos/plan.md).
+
 ## Contacto de las manos v0.20.50
 
 El [ajuste de la pistola y los prismáticos](../../specs/026-contacto-manos/evidence.md) modifica el montaje durante la partida. No se añaden clips a los GLB. Se conservan el contrato de guardado y el catálogo de equipo. HTML autónomo de 13.908.476 bytes, SHA-256 `691dc02922014399593509386b57837c6e29082fc04aa3e169bc0ef67a122ba0`.

@@ -22,7 +22,7 @@ const sim = scene('binoculars'), tracker = new D.MotionTracker(4);
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const stages=process.argv[2]==='--motion'?null:JSON.parse(process.argv[2]);
 const prop=D.EquipmentGeometry.build('binoculars');
-function pose(look, crouch, aimWeight, pitch) {
+function pose(look, crouch, aimWeight, pitch, ticks=0) {
   sim.time = 1.25;
   Object.assign(sim.player, {x:4, z:36, yaw:0, y:0, vy:0, vx:0, vz:0, car:null,
     moveSpeed:0, walk:0, crouch, sprintBlend:0, seatBlend:0, seated:false, health:100});
@@ -31,8 +31,15 @@ function pose(look, crouch, aimWeight, pitch) {
   assert.ok(sim.equipWeapon('binoculars'));
   const e = sim.equipment;
   Object.assign(e, {aimWeight, aiming:false, pitch});
+  if(ticks)D.WeaponHandling.beginEquip(sim); // Seed lastPitch before advancing.
   e.handling.ready = 1;
   e.handling.kick = 0;
+  // SPEC-027 can replay a sample of the native raise/release cycle.
+  // Five-field poses remain at their supplied weight and original time.
+  for(let tick=1;tick<=ticks;tick++){
+    sim.time+=1/60;
+    sim.equipmentStep(1/60,{aim:tick<=75});
+  }
   tracker.clear();
   const track = n => tracker.update('player', n, sim.time, false);
   const player = track(sim.player);
@@ -135,10 +142,10 @@ function* stream(){
    topology:header
  })+'\n');
  let prepared={},last;
- for(const [preset,build,crouch,pitch,aim] of stages){
+ for(const [preset,build,crouch,pitch,aim,ticks] of stages){
   const look={...D.Appearance.presets.find(p=>p.id===preset).look,build,outfit:preset==='nomada'?0:1};
   assert.ok(D.Appearance.valid(look));
-  const q=pose(look,crouch,aim,pitch);
+  const q=pose(look,crouch,aim,pitch,ticks);
   if(last!==preset+build){
    prepared={};
    for(const [name,m] of Object.entries(parts)){
