@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Presentación del Mercado v0.20.54
+
+HTML autónomo de 13.961.139 bytes, 48.236 más que v0.20.53. Se actualizan el sedán cercano y el kit de equipo. La mezcla y los efectos se sintetizan durante la partida. Se mantienen las partidas, la personalización y el esqueleto. [Comparación](../../qa/mercado-v02054/README.md) · [Verificación](../../specs/030-mercado-audiovisual/evidence.md) · [Reversión](../../specs/030-mercado-audiovisual/plan.md).
+
 ## Índice y pulgar derechos v0.20.53
 
 El HTML autónomo ocupa 13.912.903 bytes. El gesto y la transferencia entre equipos se calculan al animar el personaje. El [kit de equipo](ASSETS.md) incorpora la nueva posición del tambor del revólver. Se conservan el esqueleto, las apariencias y las partidas. [Pruebas de reproducción](../../specs/029-indice-derecho/evidence.md) · [Reversión](../../specs/029-indice-derecho/plan.md).

@@ -2,13 +2,15 @@
 
 La mano de primer plano de v0.20.47 se reconstruye con [un recorte anatómico y pigmento de licencia CC0](anatomy-source/hands.md). Los datos anteriores siguen sirviendo a los niveles de detalle de distancia.
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.53**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.54**.
+
+El [sedán](dc-native-sedan.glb) y el [equipo](dc019-equipment.glb) se reconstruyen desde las mallas del juego. Las [notas de autoría](../docs/project/ASSETS.md) separan la geometría exportada de la iluminación, el movimiento y la síntesis de sonido que se ejecutan al jugar.
 
 El tambor del revólver sube 25 mm en el modelo del juego y en el kit de equipo. El [gesto del índice derecho](../specs/029-indice-derecho/README.md) se calcula al animar el personaje. Las mallas de Nómada, Aurora y los residentes conservan sus pesos y esqueleto.
 
 El [ajuste de recarga de v0.20.52](../specs/028-recarga-cargadores/evidence.md) modifica la postura en el motor. Conserva las mallas del equipo, los dos jugadores, los residentes y la ropa.
 
-La [exportación de equipo](dc019-equipment.glb) reúne 13 objetos y 10.400 triángulos. Los prismáticos incorporan dos oculares huecos con el cristal retranqueado. Las posiciones de los tubos delanteros se conservan. [Fuente, verificación y coste](../docs/project/ASSETS.md).
+La [exportación de equipo](dc019-equipment.glb) reúne 13 objetos y 13.808 triángulos. Los prismáticos incorporan dos oculares huecos con el cristal retranqueado. Las posiciones de los tubos delanteros se conservan. [Fuente, verificación y coste](../docs/project/ASSETS.md).
 
 Se ajustan la cazadora y el vaquero de Nómada y el pantalón entallado de Aurora al preparar las mallas. Se conservan los originales, las texturas y las acciones de los perfiles. [Detalle de los pliegues](../specs/019-pliegues-en-movimiento/README.md).
 

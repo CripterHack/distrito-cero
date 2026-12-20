@@ -1,3 +1,13 @@
+# v0.20.54 · Barrio del Mercado · 2026-12-20
+
+- La portada muestra al jugador y el sedán en la calle, con controles que se adaptan a la pantalla.
+- Cielo, luz sobre la piel y el tejido, escaparates y reflejos del asfalto cambian con el tiempo y la lluvia. Las esquinas tienen fachadas a ambas calles.
+- El sedán incorpora retrovisores que acompañan a la puerta, ópticas, ruedas y limpiaparabrisas móviles. Se revisan seis modelos de equipo y sus siluetas de selección.
+- El movimiento reparte el peso entre los pies y coordina pelvis, hombros, codos y muñecas. El residente sigue al jugador con los ojos, la cabeza y el torso.
+- Los pasos distinguen superficies. El tráfico y las sirenas se sitúan respecto a la cámara. Frenada, lluvia, disparos y recargas comparten el control de volumen, pausa y silencio.
+
+[Comparación y pruebas](specs/030-mercado-audiovisual/evidence.md)
+
 # v0.20.53 · Barrio del Mercado · 2026-12-20
 
 - En nueve equipos, el índice derecho descansa junto al guardamonte y se flexiona alrededor del borde del cargador hasta apoyar la yema junto al gatillo.

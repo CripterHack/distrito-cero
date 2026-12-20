@@ -1,10 +1,17 @@
 # Inventario y política de recursos
 
+## Modelos y sonido del Mercado · v0.20.54
+
+- El [sedán cercano](../../assets/dc-native-sedan.glb) deriva del vehículo ya incorporado al proyecto y de las piezas originales en [reactive-renderer.js](../../src/reactive-renderer.js). Contiene 66 instancias y 18.418 triángulos. [Alcance de la exportación y medidas](../../specs/030-mercado-audiovisual/vehiculos.md).
+- El [kit](../../assets/dc019-equipment.glb) contiene 13 objetos, 78 mallas y 13.808 triángulos. Se reconstruye con `python3 tools/export_contact.py`. [Piezas, medidas y contactos](../../specs/030-mercado-audiovisual/equipo.md).
+- Las fachadas se instancian por sectores. El logotipo y los controles se dibujan con SVG en el propio documento. El cielo, los reflejos, las luces y las gotas se generan en WebGL. El mezclador sintetiza los sonidos con [Web Audio](../../src/audio.js). Las grabaciones de QA sirven para escuchar una secuencia reproducible.
+- Se conservan [el material de partida de los vehículos](../../assets/higgsfield-20261125/manifest.json) y [la procedencia del residente](../../assets/mercado-20261126/generacion.json). Esta revisión no añade archivos de procedencia externa. El seguimiento visual del residente requiere la posición del jugador durante la partida.
+
 ## Tambor del revólver · v0.20.53
 
-El [kit de equipo](../../assets/dc019-equipment.glb) procede de [equipment-geometry.js](../../src/equipment-geometry.js), geometría original del proyecto. La posición vertical del tambor sube 25 mm para que el índice no lo atraviese al flexionarse. Se conservan el radio, la longitud, los materiales y los otros doce objetos. La coordenada vertical de textura acompaña la posición como en las demás piezas. El ajuste de los dedos se calcula en el juego.
+El [kit de equipo de v0.20.53](https://github.com/CripterHack/distrito-cero/blob/f79f745e87260b9a13535c8b29515faa274fd0af/assets/dc019-equipment.glb) procede de [equipment-geometry.js](../../src/equipment-geometry.js), geometría original del proyecto. La posición vertical del tambor sube 25 mm para que el índice no lo atraviese al flexionarse. Se conservan el radio, la longitud, los materiales y los otros doce objetos. La coordenada vertical de textura acompaña la posición como en las demás piezas. El ajuste de los dedos se calcula en el juego.
 
-Se reproduce con `python3 tools/export_contact.py`. El archivo ocupa 1.052.764 bytes y contiene 13 objetos, 78 mallas y 10.400 triángulos. SHA-256 `210fc80d26019f4df30dbff4f92a35f1e5c21043096de25d96357b3999a034b9`. [Comprobaciones de geometría y contacto](../../specs/029-indice-derecho/evidence.md).
+Se reproduce en esa revisión con `python3 tools/export_contact.py`. El archivo ocupa 1.052.764 bytes y contiene 13 objetos, 78 mallas y 10.400 triángulos. SHA-256 `210fc80d26019f4df30dbff4f92a35f1e5c21043096de25d96357b3999a034b9`. [Comprobaciones de geometría y contacto](../../specs/029-indice-derecho/evidence.md).
 
 ## Oculares de los prismáticos · v0.20.51
 
