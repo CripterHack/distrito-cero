@@ -1,3 +1,12 @@
+# Continuación · v0.20.53 · Índice y pulgar derechos
+
+- En las [pruebas de superficies](../../specs/029-indice-derecho/superficies.md), aislar el meñique derecho contra el cargador de pistola y el índice izquierdo contra el dedo medio derecho al empuñar el revólver. Conservar la separación del índice derecho durante el cambio tras disparar y al repetir la selección.
+- Al recargar el revólver, separar el problema de los extremos del gesto del agarre central. Revisar la transición de la palma izquierda bajo el guardamonte y las dos manos contra la ropa en guardia baja. Conservar el apoyo de los dedos sobre el tambor. Al 13 y 52 %, observar de perfil los pliegues rígidos en el codo y la unión con el puño de la chamarra. El perfil también deja ver la separación entre las miras y el cuerpo del revólver.
+- Revisar el [pulgar](../../specs/029-indice-derecho/pulgar.md) con más cuerpos, cámaras y distancias de dibujo. Comprobar en perfil y desde arriba si el pulgar puede oponerse al resto de dedos. En los primeros planos actuales queda del lado del índice. Medir también la separación al relieve superior de la empuñadura. El pulgar cambió de apoyo y el margen frente a la caja de las armas largas es pequeño.
+- Repetir los [recorridos](../../specs/029-indice-derecho/marcha.md) con GPU física. Siguen pendientes el puño de Aurora contra Gauss y EMP y el apoyo izquierdo del fusil al finalizar la recarga. Mantener el control del cargador y la cintura al agacharse.
+
+## Registro anterior
+
 # Continuación · v0.20.52 · Mano izquierda y cargadores
 
 - Revisar el [cruce con el puño izquierdo de Aurora](../../specs/028-recarga-cargadores/superficies.md). Comprobar los 22 casos nuevos de Gauss y EMP de pie. Conservar el apoyo de la palma y la flexión de los cinco dedos. Revisar el meñique al 98 % y el paso 100 del subfusil en cuclillas. Comprobar también la aproximación al cuerpo del equipo y los apoyos de la mano derecha.

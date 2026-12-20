@@ -45,7 +45,9 @@
     for(const x of[-.135,.135])box([x,.038,.21],[.025,.13,.23],dark);box([0,.117,.08],[.085,.016,.09],cyan,0);
    }else{
     tube([0,.014,barrelStart+barrelLength/2],sidearm?.018:.019,barrelLength,steel,3,.008);tube([0,.014,len-.012],.028,.042,dark,3,.010);
-    if(w.id==='revolver')tube([0,-.025,.08],.057,.09,silver);if(w.id==='shotgun')tube([0,-.045,.31],.034,.22,grip,4);
+    // Leave the shared index arc clear underneath the cosmetic drum.
+    if(w.id==='revolver')tube([0,0,.08],.057,.09,silver);
+    if(w.id==='shotgun')tube([0,-.045,.31],.034,.22,grip,4);
     if(w.id==='smg'||w.id==='rifle'||w.id==='sniper'){box([0,.066,.15],[.047,.019,.28],dark);for(let j=0;j<7;j++)box([0,.079,.045+j*.03],[.06,.009,.010],silver);}
     if(w.id==='sniper'){tube([0,.133,.12],.036,.28,dark);tube([0,.133,.275],.047,.054,silver,3,.029);tube([0,.133,.30],.028,.004,[.04,.2,.24],6);box([0,.085,.07],[.046,.075,.026],steel);}
     else{box([0,.062,sidearm?.22:.42],[.012,.035,.023],dark);box([0,.061,-.01],[.045,.025,.013],dark);}

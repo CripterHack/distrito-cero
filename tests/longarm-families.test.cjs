@@ -64,10 +64,11 @@ for(const item of ['smg','shotgun','sniper']){
 }
 
 // The v0.20.51 binoculars keep the barrel grips and move the eyecups inboard (spec 027).
-const untouchedGeometry={"unarmed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945", "baton": "3446b4e2636e32bee8a2ba3e601799baa8831fcd2e47055c4886c1b7cf13bc96", "blade": "20837107d90638e8fb65692b882e22b040acec713d794d76ac86c33e38d03d27", "pistol": "eb6dc4a9119842e5bd95a6a36b21f7cccd67cbcd927327af0b213f9a3f152982", "revolver": "1aab9cbfefa73bf91b1145ea9bac985bad4b6ef5fb5207ab20026bd7edcdc9ce", "rifle": "ad07a08d8460c257737c41f465f2d75337c5c70755e6f773e41220b549c482bb", "launcher": "afe7a3f0b86ca6949ed4230c9c21126de3ceb6158367a8b3e0bf8b829a28f2b0", "grenade": "24837e8b55a291ebf2c291f3034cd40014d51b1c98e8fdb992ffc4e04c4b794a", "gauss": "be80fcbaedf9ba5556785c474126e20137412c10762d9845fca8fb8eb8853f28", "emp": "e38e7faca22fdc5c0c5e913952e096367d5e4c0bbcf16093077a7d36c31ce2ee", "binoculars": "c4112684217f69c48376f028bf09afe41d1e4e254af20b664da4bbf2b79ec4a3"};
+// In v0.20.53 only the revolver's drum moves up to clear the index (spec 029).
+const approvedGeometry={"unarmed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945", "baton": "3446b4e2636e32bee8a2ba3e601799baa8831fcd2e47055c4886c1b7cf13bc96", "blade": "20837107d90638e8fb65692b882e22b040acec713d794d76ac86c33e38d03d27", "pistol": "eb6dc4a9119842e5bd95a6a36b21f7cccd67cbcd927327af0b213f9a3f152982", "revolver": "438951791ce6405cef461bfd8ee977d5084ec2127cee48e251c2af56641058e6", "rifle": "ad07a08d8460c257737c41f465f2d75337c5c70755e6f773e41220b549c482bb", "launcher": "afe7a3f0b86ca6949ed4230c9c21126de3ceb6158367a8b3e0bf8b829a28f2b0", "grenade": "24837e8b55a291ebf2c291f3034cd40014d51b1c98e8fdb992ffc4e04c4b794a", "gauss": "be80fcbaedf9ba5556785c474126e20137412c10762d9845fca8fb8eb8853f28", "emp": "e38e7faca22fdc5c0c5e913952e096367d5e4c0bbcf16093077a7d36c31ce2ee", "binoculars": "c4112684217f69c48376f028bf09afe41d1e4e254af20b664da4bbf2b79ec4a3"};
 test('rifle, tools, heavy props and short arms match their approved geometry',()=>{
  const crypto=require('node:crypto');
- for(const [item,expected] of Object.entries(untouchedGeometry))assert.equal(crypto.createHash('sha256').update(JSON.stringify(D.EquipmentGeometry.build(item))).digest('hex'),expected,item);
+ for(const [item,expected] of Object.entries(approvedGeometry))assert.equal(crypto.createHash('sha256').update(JSON.stringify(D.EquipmentGeometry.build(item))).digest('hex'),expected,item);
 });
 test('scope stock cannot validate against the open-sight stock geometry',()=>{
  assert.throws(()=>DC_STOCK_CLEARANCE.verifyGeometry(D.EquipmentGeometry.build('rifle'),'sniper'),/changed|missing/);
