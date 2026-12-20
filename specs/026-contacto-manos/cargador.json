@@ -1,0 +1,400 @@
+{
+  "antes": {
+    "points": 4310,
+    "cases": [
+      {
+        "phase": 0,
+        "offset": 0,
+        "closest": -5.4746,
+        "inside": 56,
+        "pads": {
+          "index": 38.7349,
+          "middle": 30.277,
+          "ring": 14.1575,
+          "little": -5.4746,
+          "thumb": 93.3698
+        },
+        "indexMiddleCapsules": -0.0638
+      },
+      {
+        "phase": 0.272,
+        "offset": 0.0706,
+        "closest": 0.1383,
+        "inside": 0,
+        "pads": {
+          "index": 9.5552,
+          "middle": 10.7283,
+          "ring": 9.4612,
+          "little": 11.6546,
+          "thumb": 2.1931
+        },
+        "indexMiddleCapsules": 6.6204
+      },
+      {
+        "phase": 0.52,
+        "offset": 213.9416,
+        "closest": 0.1434,
+        "inside": 0,
+        "pads": {
+          "index": 2.9638,
+          "middle": 3.2116,
+          "ring": 3.0501,
+          "little": 10.1023,
+          "thumb": 0.7507
+        },
+        "indexMiddleCapsules": 209.3764
+      },
+      {
+        "phase": 0.97,
+        "offset": 0,
+        "closest": -3.3149,
+        "inside": 29,
+        "pads": {
+          "index": 34.7003,
+          "middle": 29.8032,
+          "ring": 16.4923,
+          "little": -3.3149,
+          "thumb": 84.1797
+        },
+        "indexMiddleCapsules": -3.1228
+      },
+      {
+        "phase": 1,
+        "offset": 0,
+        "closest": -5.4746,
+        "inside": 56,
+        "pads": {
+          "index": 38.7349,
+          "middle": 30.277,
+          "ring": 14.1575,
+          "little": -5.4746,
+          "thumb": 93.3698
+        },
+        "indexMiddleCapsules": -0.0638
+      }
+    ],
+    "reload": {
+      "frames": 76,
+      "held": 39,
+      "penetrations": 11,
+      "worst": -5.4747,
+      "largest": 10.6215
+    },
+    "changes": [
+      {
+        "id": "rifle",
+        "held": 20,
+        "largest": 10.1024,
+        "step17": {
+          "offset": 3.4739,
+          "closest": 0.145,
+          "inside": 0,
+          "pads": {
+            "index": 2.964,
+            "middle": 3.2116,
+            "ring": 3.0501,
+            "little": 10.1022,
+            "thumb": 0.7507
+          }
+        },
+        "release": {
+          "tick": 27,
+          "closest": -2.4404,
+          "thumb": 10.4421
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 22,
+          "closest": -28.9986,
+          "nearestTick": 36
+        },
+        "nearestTick": 35,
+        "palmToRingAxis": 5.4892
+      },
+      {
+        "id": "smg",
+        "held": 20,
+        "largest": 10.1024,
+        "step17": {
+          "offset": 3.4739,
+          "closest": 0.145,
+          "inside": 0,
+          "pads": {
+            "index": 2.964,
+            "middle": 3.2116,
+            "ring": 3.0501,
+            "little": 10.1022,
+            "thumb": 0.7507
+          }
+        },
+        "release": {
+          "tick": 27,
+          "closest": -2.4404,
+          "thumb": 10.4421
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 22,
+          "closest": -28.9986,
+          "nearestTick": 36
+        },
+        "nearestTick": 35,
+        "palmToRingAxis": 5.4892
+      },
+      {
+        "id": "shotgun",
+        "held": 20,
+        "largest": 10.1024,
+        "step17": {
+          "offset": 3.4739,
+          "closest": 0.145,
+          "inside": 0,
+          "pads": {
+            "index": 2.964,
+            "middle": 3.2116,
+            "ring": 3.0501,
+            "little": 10.1022,
+            "thumb": 0.7507
+          }
+        },
+        "release": {
+          "tick": 27,
+          "closest": -2.2013,
+          "thumb": 8.9989
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 22,
+          "closest": -28.9944,
+          "nearestTick": 42
+        },
+        "nearestTick": 36,
+        "palmToRingAxis": 22.6156
+      },
+      {
+        "id": "revolver",
+        "held": 20,
+        "largest": 10.1024,
+        "step17": {
+          "offset": 3.4739,
+          "closest": 0.1396,
+          "inside": 0,
+          "pads": {
+            "index": 2.9638,
+            "middle": 3.2116,
+            "ring": 3.0501,
+            "little": 10.1022,
+            "thumb": 0.7505
+          }
+        },
+        "release": {
+          "tick": 26,
+          "closest": -5.8067,
+          "thumb": -5.8067
+        },
+        "incoming": null,
+        "nearestTick": 39,
+        "palmToRingAxis": 77.8235
+      }
+    ]
+  },
+  "despues": {
+    "points": 4310,
+    "cases": [
+      {
+        "phase": 0,
+        "offset": 0,
+        "closest": 0.6763,
+        "inside": 0,
+        "pads": {
+          "index": 38.7349,
+          "middle": 30.277,
+          "ring": 14.1575,
+          "little": 0.6763,
+          "thumb": 93.3698
+        },
+        "indexMiddleCapsules": -0.0638
+      },
+      {
+        "phase": 0.272,
+        "offset": 0.0706,
+        "closest": 0.1383,
+        "inside": 0,
+        "pads": {
+          "index": 0.6022,
+          "middle": 0.6976,
+          "ring": 0.6531,
+          "little": 0.7857,
+          "thumb": 0.7506
+        },
+        "indexMiddleCapsules": 4.0115
+      },
+      {
+        "phase": 0.52,
+        "offset": 213.9416,
+        "closest": 0.1434,
+        "inside": 0,
+        "pads": {
+          "index": 0.6022,
+          "middle": 0.6975,
+          "ring": 0.6531,
+          "little": 0.7857,
+          "thumb": 0.7507
+        },
+        "indexMiddleCapsules": 209.3764
+      },
+      {
+        "phase": 0.97,
+        "offset": 0,
+        "closest": 0.8808,
+        "inside": 0,
+        "pads": {
+          "index": 36.3632,
+          "middle": 29.6432,
+          "ring": 16.3643,
+          "little": 0.8808,
+          "thumb": 84.1797
+        },
+        "indexMiddleCapsules": 1.1902
+      },
+      {
+        "phase": 1,
+        "offset": 0,
+        "closest": 0.6763,
+        "inside": 0,
+        "pads": {
+          "index": 38.7349,
+          "middle": 30.277,
+          "ring": 14.1575,
+          "little": 0.6763,
+          "thumb": 93.3698
+        },
+        "indexMiddleCapsules": -0.0638
+      }
+    ],
+    "reload": {
+      "frames": 76,
+      "held": 39,
+      "penetrations": 0,
+      "worst": 0,
+      "largest": 0.7859
+    },
+    "changes": [
+      {
+        "id": "rifle",
+        "held": 20,
+        "largest": 0.7859,
+        "step17": {
+          "offset": 3.4739,
+          "closest": 0.145,
+          "inside": 0,
+          "pads": {
+            "index": 0.6023,
+            "middle": 0.6976,
+            "ring": 0.6531,
+            "little": 0.7858,
+            "thumb": 0.7507
+          }
+        },
+        "release": {
+          "tick": 20,
+          "closest": 0.4188,
+          "thumb": 0.9935
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 0,
+          "closest": 6.5695,
+          "nearestTick": 40
+        },
+        "nearestTick": 35,
+        "palmToRingAxis": 84.2724
+      },
+      {
+        "id": "smg",
+        "held": 20,
+        "largest": 0.7859,
+        "step17": {
+          "offset": 3.4739,
+          "closest": 0.145,
+          "inside": 0,
+          "pads": {
+            "index": 0.6023,
+            "middle": 0.6976,
+            "ring": 0.6531,
+            "little": 0.7858,
+            "thumb": 0.7507
+          }
+        },
+        "release": {
+          "tick": 20,
+          "closest": 0.4188,
+          "thumb": 0.9935
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 0,
+          "closest": 6.5695,
+          "nearestTick": 40
+        },
+        "nearestTick": 35,
+        "palmToRingAxis": 84.2724
+      },
+      {
+        "id": "shotgun",
+        "held": 20,
+        "largest": 0.7859,
+        "step17": {
+          "offset": 3.4739,
+          "closest": 0.145,
+          "inside": 0,
+          "pads": {
+            "index": 0.6023,
+            "middle": 0.6976,
+            "ring": 0.6531,
+            "little": 0.7858,
+            "thumb": 0.7507
+          }
+        },
+        "release": {
+          "tick": 20,
+          "closest": 0.4188,
+          "thumb": 0.992
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 0,
+          "closest": 3.9025,
+          "nearestTick": 40
+        },
+        "nearestTick": 36,
+        "palmToRingAxis": 93.0518
+      },
+      {
+        "id": "revolver",
+        "held": 20,
+        "largest": 0.7859,
+        "step17": {
+          "offset": 3.4739,
+          "closest": 0.1396,
+          "inside": 0,
+          "pads": {
+            "index": 0.6021,
+            "middle": 0.6974,
+            "ring": 0.653,
+            "little": 0.7856,
+            "thumb": 0.7505
+          }
+        },
+        "release": {
+          "tick": 23,
+          "closest": 0.2091,
+          "thumb": 1.0732
+        },
+        "incoming": null,
+        "nearestTick": 39,
+        "palmToRingAxis": 83.2166
+      }
+    ]
+  }
+}

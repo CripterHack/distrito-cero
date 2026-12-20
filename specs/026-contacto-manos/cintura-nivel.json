@@ -1,0 +1,756 @@
+{
+  "blender": "4.3.2",
+  "item": "pistol",
+  "ready": 1,
+  "time": 1.25,
+  "at52Columns": [
+    "intersectingPairs",
+    "pointsBetween"
+  ],
+  "profiles": [
+    {
+      "preset": "nomada",
+      "outfit": 0,
+      "build": -0.25
+    },
+    {
+      "preset": "aurora",
+      "outfit": 1,
+      "build": -0.1
+    },
+    {
+      "preset": "nomada",
+      "outfit": 0,
+      "build": -1
+    },
+    {
+      "preset": "nomada",
+      "outfit": 0,
+      "build": 1
+    },
+    {
+      "preset": "aurora",
+      "outfit": 1,
+      "build": -1
+    },
+    {
+      "preset": "aurora",
+      "outfit": 1,
+      "build": 1
+    }
+  ],
+  "stances": [
+    0,
+    1
+  ],
+  "aims": [
+    0,
+    0.2,
+    1
+  ],
+  "pitch": 0,
+  "phases": [
+    0,
+    2.0,
+    4.5,
+    7.0,
+    9.5,
+    12.0,
+    14.5,
+    17.0,
+    19.5,
+    22.0,
+    24.5,
+    27.0,
+    29.5,
+    32.0,
+    34.5,
+    37.0,
+    39.5,
+    42.0,
+    44.5,
+    47.0,
+    49.5,
+    52.0,
+    54.5,
+    57.0,
+    59.5,
+    62.0,
+    64.5,
+    67.0,
+    69.5,
+    72.0,
+    74.5,
+    77.0,
+    79.5,
+    82.0,
+    84.5,
+    87.0,
+    89.5,
+    92.0,
+    94.5,
+    97.0,
+    99.5,
+    100
+  ],
+  "current": {
+    "htmlSha256": "691dc02922014399593509386b57837c6e29082fc04aa3e169bc0ef67a122ba0",
+    "handlingSha256": "7cb5c0fc9e15f6e5ded3867ac8f4a58af8584ce1b41c30d4705d7fe9c0f0e2fd",
+    "topology": {
+      "Lskin": [
+        4211,
+        8292
+      ],
+      "Rskin": [
+        4211,
+        8292
+      ],
+      "Lnails": [
+        215,
+        304
+      ],
+      "Rnails": [
+        215,
+        304
+      ],
+      "0jeans": [
+        360,
+        578
+      ],
+      "0jacket": [
+        1569,
+        2639
+      ],
+      "0shirt": [
+        651,
+        870
+      ],
+      "1pants": [
+        3900,
+        7475
+      ],
+      "1jacket": [
+        4691,
+        9101
+      ],
+      "magazine": [
+        36,
+        12
+      ]
+    },
+    "results": [
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "b4dbe1c08f5f3973d72fdd2e2ed0c6794be9d8da9304ef5b29cdcd3625c31678",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "1d15676ae4f22eab42bbe93fc51729338bbda464de1fc6707c85b3c2b3ae79ef",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "eae1871f26cc5e9d3519b5f8171419e8ce52c1d642ebc5e18e63cb6447726764",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "c7e469aee030aa1f17799e17c369806e670e740d3910f94f139c620be3d0bb91",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "5e73d53517b2860ae294720c982604dfed0f3cfa8470f3b376f46f1f38b55d37",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "7e730147e4cca2fa182d3688c66a8ea125a1ba03163c9581d0c7f048ded065d0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "4a0e02e756716aad69f44cac68917190f822c738fc80b6d5cf583c69cb7d4781",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "4e6aec0a07450f1cf27bb41b7346b05e40d7789f0de4a0a156074ccb881bfd2e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "b010dfadf0fa162ed384202489ac1ae239cf1dad407b71be3b1ff947d82cb35a",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "859f4d03f88736373449ba597e3825f8a7649ea59363224b001844300d481945",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -0.25,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "b1900e67494e5e5fe3a0b3c05f640252578fffeef50e3de9025af3db5e2f76a9",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "d7b1c8858c516c1f8965df4002f924c2cbeaa1073619a0a00d7c76bad1707f36",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "b4dbe1c08f5f3973d72fdd2e2ed0c6794be9d8da9304ef5b29cdcd3625c31678",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "1d15676ae4f22eab42bbe93fc51729338bbda464de1fc6707c85b3c2b3ae79ef",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "eae1871f26cc5e9d3519b5f8171419e8ce52c1d642ebc5e18e63cb6447726764",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "c7e469aee030aa1f17799e17c369806e670e740d3910f94f139c620be3d0bb91",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "5e73d53517b2860ae294720c982604dfed0f3cfa8470f3b376f46f1f38b55d37",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "7e730147e4cca2fa182d3688c66a8ea125a1ba03163c9581d0c7f048ded065d0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "4a0e02e756716aad69f44cac68917190f822c738fc80b6d5cf583c69cb7d4781",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "4e6aec0a07450f1cf27bb41b7346b05e40d7789f0de4a0a156074ccb881bfd2e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "b010dfadf0fa162ed384202489ac1ae239cf1dad407b71be3b1ff947d82cb35a",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "859f4d03f88736373449ba597e3825f8a7649ea59363224b001844300d481945",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -0.1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "b1900e67494e5e5fe3a0b3c05f640252578fffeef50e3de9025af3db5e2f76a9",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "d7b1c8858c516c1f8965df4002f924c2cbeaa1073619a0a00d7c76bad1707f36",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "b4dbe1c08f5f3973d72fdd2e2ed0c6794be9d8da9304ef5b29cdcd3625c31678",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "1d15676ae4f22eab42bbe93fc51729338bbda464de1fc6707c85b3c2b3ae79ef",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "eae1871f26cc5e9d3519b5f8171419e8ce52c1d642ebc5e18e63cb6447726764",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "c7e469aee030aa1f17799e17c369806e670e740d3910f94f139c620be3d0bb91",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "5e73d53517b2860ae294720c982604dfed0f3cfa8470f3b376f46f1f38b55d37",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "7e730147e4cca2fa182d3688c66a8ea125a1ba03163c9581d0c7f048ded065d0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "4a0e02e756716aad69f44cac68917190f822c738fc80b6d5cf583c69cb7d4781",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "4e6aec0a07450f1cf27bb41b7346b05e40d7789f0de4a0a156074ccb881bfd2e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "b010dfadf0fa162ed384202489ac1ae239cf1dad407b71be3b1ff947d82cb35a",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "859f4d03f88736373449ba597e3825f8a7649ea59363224b001844300d481945",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": -1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "b1900e67494e5e5fe3a0b3c05f640252578fffeef50e3de9025af3db5e2f76a9",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "d7b1c8858c516c1f8965df4002f924c2cbeaa1073619a0a00d7c76bad1707f36",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "b4dbe1c08f5f3973d72fdd2e2ed0c6794be9d8da9304ef5b29cdcd3625c31678",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "1d15676ae4f22eab42bbe93fc51729338bbda464de1fc6707c85b3c2b3ae79ef",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "eae1871f26cc5e9d3519b5f8171419e8ce52c1d642ebc5e18e63cb6447726764",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "c7e469aee030aa1f17799e17c369806e670e740d3910f94f139c620be3d0bb91",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "5e73d53517b2860ae294720c982604dfed0f3cfa8470f3b376f46f1f38b55d37",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "7e730147e4cca2fa182d3688c66a8ea125a1ba03163c9581d0c7f048ded065d0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "4a0e02e756716aad69f44cac68917190f822c738fc80b6d5cf583c69cb7d4781",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "4e6aec0a07450f1cf27bb41b7346b05e40d7789f0de4a0a156074ccb881bfd2e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "b010dfadf0fa162ed384202489ac1ae239cf1dad407b71be3b1ff947d82cb35a",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "859f4d03f88736373449ba597e3825f8a7649ea59363224b001844300d481945",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "nomada",
+        "outfit": 0,
+        "build": 1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "b1900e67494e5e5fe3a0b3c05f640252578fffeef50e3de9025af3db5e2f76a9",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "d7b1c8858c516c1f8965df4002f924c2cbeaa1073619a0a00d7c76bad1707f36",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "b4dbe1c08f5f3973d72fdd2e2ed0c6794be9d8da9304ef5b29cdcd3625c31678",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "1d15676ae4f22eab42bbe93fc51729338bbda464de1fc6707c85b3c2b3ae79ef",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "eae1871f26cc5e9d3519b5f8171419e8ce52c1d642ebc5e18e63cb6447726764",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "c7e469aee030aa1f17799e17c369806e670e740d3910f94f139c620be3d0bb91",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "5e73d53517b2860ae294720c982604dfed0f3cfa8470f3b376f46f1f38b55d37",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "7e730147e4cca2fa182d3688c66a8ea125a1ba03163c9581d0c7f048ded065d0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "4a0e02e756716aad69f44cac68917190f822c738fc80b6d5cf583c69cb7d4781",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "4e6aec0a07450f1cf27bb41b7346b05e40d7789f0de4a0a156074ccb881bfd2e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "b010dfadf0fa162ed384202489ac1ae239cf1dad407b71be3b1ff947d82cb35a",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "859f4d03f88736373449ba597e3825f8a7649ea59363224b001844300d481945",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": -1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "b1900e67494e5e5fe3a0b3c05f640252578fffeef50e3de9025af3db5e2f76a9",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "d7b1c8858c516c1f8965df4002f924c2cbeaa1073619a0a00d7c76bad1707f36",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0,
+        "palettesSha256": "b4dbe1c08f5f3973d72fdd2e2ed0c6794be9d8da9304ef5b29cdcd3625c31678",
+        "magazineSha256": "d0898f6d6627c4de7d79050b830997499068fcd99b81dfd61bf6f52c4b1813c8",
+        "at52PaletteSha256": "1d15676ae4f22eab42bbe93fc51729338bbda464de1fc6707c85b3c2b3ae79ef",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 0.2,
+        "palettesSha256": "eae1871f26cc5e9d3519b5f8171419e8ce52c1d642ebc5e18e63cb6447726764",
+        "magazineSha256": "c5f3474daed34e94f7d23c7df26bfa1dc1ef8df63efb143045fc8203158106be",
+        "at52PaletteSha256": "c7e469aee030aa1f17799e17c369806e670e740d3910f94f139c620be3d0bb91",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 0,
+        "aim": 1,
+        "palettesSha256": "5e73d53517b2860ae294720c982604dfed0f3cfa8470f3b376f46f1f38b55d37",
+        "magazineSha256": "0bea4e9d63737a08d4d586773ccc9bdaf5127e32339d3c1943f45c407f3c88c5",
+        "at52PaletteSha256": "7e730147e4cca2fa182d3688c66a8ea125a1ba03163c9581d0c7f048ded065d0",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0,
+        "palettesSha256": "4a0e02e756716aad69f44cac68917190f822c738fc80b6d5cf583c69cb7d4781",
+        "magazineSha256": "44a0b4d873bd3af1926e4bc2468c39fa294b637e964216c09df6ba2af496a66f",
+        "at52PaletteSha256": "4e6aec0a07450f1cf27bb41b7346b05e40d7789f0de4a0a156074ccb881bfd2e",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 0.2,
+        "palettesSha256": "b010dfadf0fa162ed384202489ac1ae239cf1dad407b71be3b1ff947d82cb35a",
+        "magazineSha256": "da458eacbb6a538c28c0c2a7cff1fcb03907e8d54107c11cc7a458c44506069f",
+        "at52PaletteSha256": "859f4d03f88736373449ba597e3825f8a7649ea59363224b001844300d481945",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      },
+      {
+        "preset": "aurora",
+        "outfit": 1,
+        "build": 1,
+        "crouch": 1,
+        "aim": 1,
+        "palettesSha256": "b1900e67494e5e5fe3a0b3c05f640252578fffeef50e3de9025af3db5e2f76a9",
+        "magazineSha256": "67601791d322ad963ef0ad2d0af648a92359956a7cfa73b93d6d1d65e354e0b8",
+        "at52PaletteSha256": "d7b1c8858c516c1f8965df4002f924c2cbeaa1073619a0a00d7c76bad1707f36",
+        "failures": 0,
+        "byPart": {
+          "L": 0,
+          "R": 0,
+          "magazine": 0
+        },
+        "affected": []
+      }
+    ]
+  }
+}

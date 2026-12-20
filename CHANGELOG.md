@@ -1,3 +1,10 @@
+# v0.20.50 · Barrio del Mercado · 2026-12-20
+
+- La mano izquierda cierra los cinco dedos sobre el cargador de la pistola y retira el pulgar al cancelar la recarga. El índice y la palma dejan espacio a la mano derecha al recuperar el apoyo. La izquierda rodea la parte inferior del fusil, subfusil o escopeta al cambiar de arma durante la extracción.
+- Los dedos rodean el cuerpo de los prismáticos y dejan libres los objetivos. Al acercarlos a la cara se abren los codos y se separa el instrumento de las mangas y las cejas.
+
+[Secuencias y mediciones](specs/026-contacto-manos/evidence.md)
+
 # v0.20.49 · Barrio del Mercado · 2026-12-19
 
 - Al cancelar la recarga de pistola para elegir el fusil, el subfusil, la escopeta o el revólver, la mano izquierda acompaña al cargador hasta que vuelve a entrar.

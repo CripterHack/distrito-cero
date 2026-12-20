@@ -1,3 +1,11 @@
+# v0.20.50 · Manos al manipular el equipo
+
+Los dedos se ajustan al cargador de pistola y a ambos tubos de los prismáticos. Los [controles de malla](../../specs/026-contacto-manos/evidence.md) cubren la retirada de la mano izquierda, los cruces entre manos y la separación de los puños y la cara respecto al instrumento. La personalización y la simulación permanecen intactas.
+
+Siguen abiertas la [evaluación visual del reparto](https://github.com/CripterHack/distrito-cero/issues/5) y las [transiciones y agarres restantes](https://github.com/CripterHack/distrito-cero/issues/6). Faltan en particular la alineación ocular, la velocidad al soltar y la revisión en locomoción. La campaña conserva el alcance anterior.
+
+## Registro anterior
+
 # v0.20.49 · Continuidad al cambiar de equipo
 
 La mano de apoyo guía el cargador de la pistola al cancelar la extracción y cambiar al fusil, subfusil, revólver o escopeta. Los prismáticos describen un arco al bajar y se corrige el giro de ambos antebrazos. El destello tiene en cuenta la elevación de la calle. [Recorridos y vistas en el motor](../../specs/025-continuidad-equipo/evidence.md).

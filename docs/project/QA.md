@@ -1,3 +1,9 @@
+# Contacto de las manos · v0.20.50
+
+Seguir las [regresiones, escenas de juego e informes de Blender](../../specs/026-contacto-manos/evidence.md). Comprobar las distancias por dedo, la retirada del pulgar y el cruce entre manos. Repetir las vistas de ambos perfiles al elevar los prismáticos. El primer paso al soltar y el ángulo de muñeca son medidas distintas.
+
+## Registro anterior
+
 # Equipo y continuidad de partida · v0.20.49
 
 Ejecutar las [regresiones de equipo](../../specs/025-continuidad-equipo/evidence.md). Verificar los efectos de la pistola en la calle y con dos posiciones del muro. Durante la cancelación, tomar por separado el desplazamiento de la pieza, el error entre palma y ancla y la posición del personaje. Al bajar los prismáticos hay que controlar el ángulo de la muñeca y el giro del antebrazo.

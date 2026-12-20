@@ -1,3 +1,11 @@
+# Continuación · v0.20.50 · Manos y brazos
+
+- Al ajustar las [yemas sobre el cargador](../../specs/026-contacto-manos/cargador.md), conservar la salida del pulgar al cambiar al revólver. Repetir además el [control entre manos](../../specs/026-contacto-manos/malla.md) al 97 % y en el paso 35 tras elegir el fusil. Comprobar por separado la caja del arma larga durante los pasos 28 a 54.
+- Para suavizar los [brazos con prismáticos](../../specs/026-contacto-manos/brazos.md), empezar por el paso 76 del ciclo horizontal y los cinco primeros pasos en cuclillas. Verificar las diez yemas tras cambiar cualquier ángulo. Ajustar los oculares sin introducir de nuevo la pieza en la cara.
+- Revisar marcha, cambios encadenados y combinaciones de prendas y complexiones. Conservar los ejemplos de las dos [galerías de referencia](../../specs/026-contacto-manos/evidence.md) para comparar la siguiente intervención.
+
+## Registro anterior
+
 # Continuación · v0.20.49 · Contactos y cambios de estado
 
 - Para revisar el [retorno del cargador](../../qa/return-v02049/README.md), cancelar al 52 % y detenerse 17 pasos después del cambio a fusil. Mantener las pruebas de reselección y de alcance. El siguiente ensayo debe comparar las falanges con el cargador y el guardamanos del fusil durante el paso de un apoyo al otro.

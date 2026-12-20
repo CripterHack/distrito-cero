@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Contacto de las manos v0.20.50
+
+El [ajuste de la pistola y los prismáticos](../../specs/026-contacto-manos/evidence.md) modifica el montaje durante la partida. No se añaden clips a los GLB. Se conservan el contrato de guardado y el catálogo de equipo. HTML autónomo de 13.908.476 bytes, SHA-256 `691dc02922014399593509386b57837c6e29082fc04aa3e169bc0ef67a122ba0`.
+
 ## Continuidad de equipo v0.20.49
 
 Comprobar el [cambio de equipo](../../specs/025-continuidad-equipo/README.md) en el HTML generado. Repetir las tres comparaciones con la misma cámara y los controles de versión, contacto, exportación y guardados. Comprobar la importación de la [partida de prueba](../../specs/004-vertical-slice/antes-de-la-terminal.json) en un perfil de prueba. El gesto de cambiar de equipo pertenece al motor y no se incluye en los clips genéricos de los perfiles.

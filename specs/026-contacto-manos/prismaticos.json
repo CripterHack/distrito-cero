@@ -1,0 +1,780 @@
+{
+  "antes": {
+    "version": "0.20.49",
+    "cycles": [
+      {
+        "crouch": 0,
+        "pitch": -0.75,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 300,
+        "overFront": 300,
+        "pads": 1500,
+        "near": 0,
+        "inside": 0,
+        "far": 1500,
+        "minGapMm": -8.11494,
+        "minTipMm": 5.01181,
+        "byTip": {
+          "thumb": {
+            "value": 10.27761,
+            "at": {
+              "tick": 90,
+              "side": "L",
+              "aim": 0.22301
+            }
+          },
+          "index": {
+            "value": 31.90954,
+            "at": {
+              "tick": 16,
+              "side": "R",
+              "aim": 0.7981
+            }
+          },
+          "middle": {
+            "value": 41.13814,
+            "at": {
+              "tick": 12,
+              "side": "L",
+              "aim": 0.69881
+            }
+          },
+          "ring": {
+            "value": 38.41657,
+            "at": {
+              "tick": 12,
+              "side": "L",
+              "aim": 0.69881
+            }
+          },
+          "little": {
+            "value": 18.97998,
+            "at": {
+              "tick": 12,
+              "side": "L",
+              "aim": 0.69881
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 184.58444,
+          "at": {
+            "tick": 150,
+            "side": "L",
+            "aim": 0.00055
+          }
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 300,
+        "overFront": 300,
+        "pads": 1500,
+        "near": 0,
+        "inside": 0,
+        "far": 1500,
+        "minGapMm": -2.62006,
+        "minTipMm": 5.00677,
+        "byTip": {
+          "thumb": {
+            "value": 10.25601,
+            "at": {
+              "tick": 7,
+              "side": "L",
+              "aim": 0.50341
+            }
+          },
+          "index": {
+            "value": 22.34139,
+            "at": {
+              "tick": 7,
+              "side": "L",
+              "aim": 0.50341
+            }
+          },
+          "middle": {
+            "value": 29.2447,
+            "at": {
+              "tick": 150,
+              "side": "L",
+              "aim": 0.00055
+            }
+          },
+          "ring": {
+            "value": 33.22383,
+            "at": {
+              "tick": 150,
+              "side": "L",
+              "aim": 0.00055
+            }
+          },
+          "little": {
+            "value": 18.65745,
+            "at": {
+              "tick": 150,
+              "side": "R",
+              "aim": 0.00055
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 184.59974,
+          "at": {
+            "tick": 150,
+            "side": "L",
+            "aim": 0.00055
+          }
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0.75,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 300,
+        "overFront": 300,
+        "pads": 1500,
+        "near": 18,
+        "inside": 100,
+        "far": 1382,
+        "minGapMm": -3.13648,
+        "minTipMm": -3.13648,
+        "byTip": {
+          "thumb": {
+            "value": 8.13161,
+            "at": {
+              "tick": 85,
+              "side": "R",
+              "aim": 0.36768
+            }
+          },
+          "index": {
+            "value": 34.58795,
+            "at": {
+              "tick": 75,
+              "side": "L",
+              "aim": 0.99945
+            }
+          },
+          "middle": {
+            "value": 46.56592,
+            "at": {
+              "tick": 75,
+              "side": "L",
+              "aim": 0.99945
+            }
+          },
+          "ring": {
+            "value": 37.86469,
+            "at": {
+              "tick": 28,
+              "side": "R",
+              "aim": 0.93919
+            }
+          },
+          "little": {
+            "value": 18.65748,
+            "at": {
+              "tick": 143,
+              "side": "L",
+              "aim": 0.00111
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 199.71117,
+          "at": {
+            "tick": 75,
+            "side": "L",
+            "aim": 0.99945
+          }
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": -0.75,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 300,
+        "overFront": 300,
+        "pads": 1500,
+        "near": 0,
+        "inside": 0,
+        "far": 1500,
+        "minGapMm": -8.11492,
+        "minTipMm": 5.01188,
+        "byTip": {
+          "thumb": {
+            "value": 10.2776,
+            "at": {
+              "tick": 90,
+              "side": "R",
+              "aim": 0.22301
+            }
+          },
+          "index": {
+            "value": 31.90954,
+            "at": {
+              "tick": 16,
+              "side": "L",
+              "aim": 0.7981
+            }
+          },
+          "middle": {
+            "value": 41.13819,
+            "at": {
+              "tick": 12,
+              "side": "L",
+              "aim": 0.69881
+            }
+          },
+          "ring": {
+            "value": 38.41666,
+            "at": {
+              "tick": 12,
+              "side": "L",
+              "aim": 0.69881
+            }
+          },
+          "little": {
+            "value": 18.98,
+            "at": {
+              "tick": 12,
+              "side": "L",
+              "aim": 0.69881
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 184.58437,
+          "at": {
+            "tick": 150,
+            "side": "L",
+            "aim": 0.00055
+          }
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 300,
+        "overFront": 300,
+        "pads": 1500,
+        "near": 0,
+        "inside": 0,
+        "far": 1500,
+        "minGapMm": -2.62007,
+        "minTipMm": 5.00676,
+        "byTip": {
+          "thumb": {
+            "value": 10.25605,
+            "at": {
+              "tick": 7,
+              "side": "L",
+              "aim": 0.50341
+            }
+          },
+          "index": {
+            "value": 22.34141,
+            "at": {
+              "tick": 7,
+              "side": "L",
+              "aim": 0.50341
+            }
+          },
+          "middle": {
+            "value": 29.24475,
+            "at": {
+              "tick": 150,
+              "side": "L",
+              "aim": 0.00055
+            }
+          },
+          "ring": {
+            "value": 33.22372,
+            "at": {
+              "tick": 75,
+              "side": "L",
+              "aim": 0.99945
+            }
+          },
+          "little": {
+            "value": 18.65742,
+            "at": {
+              "tick": 145,
+              "side": "R",
+              "aim": 0.00091
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 184.59964,
+          "at": {
+            "tick": 75,
+            "side": "L",
+            "aim": 0.99945
+          }
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0.75,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 300,
+        "overFront": 300,
+        "pads": 1500,
+        "near": 18,
+        "inside": 100,
+        "far": 1382,
+        "minGapMm": -3.13647,
+        "minTipMm": -3.13647,
+        "byTip": {
+          "thumb": {
+            "value": 8.13145,
+            "at": {
+              "tick": 85,
+              "side": "L",
+              "aim": 0.36768
+            }
+          },
+          "index": {
+            "value": 34.588,
+            "at": {
+              "tick": 75,
+              "side": "L",
+              "aim": 0.99945
+            }
+          },
+          "middle": {
+            "value": 46.56598,
+            "at": {
+              "tick": 75,
+              "side": "L",
+              "aim": 0.99945
+            }
+          },
+          "ring": {
+            "value": 37.86459,
+            "at": {
+              "tick": 28,
+              "side": "L",
+              "aim": 0.93919
+            }
+          },
+          "little": {
+            "value": 18.65748,
+            "at": {
+              "tick": 139,
+              "side": "L",
+              "aim": 0.00166
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 199.71126,
+          "at": {
+            "tick": 75,
+            "side": "L",
+            "aim": 0.99945
+          }
+        }
+      }
+    ]
+  },
+  "despues": {
+    "version": "0.20.50",
+    "cycles": [
+      {
+        "crouch": 0,
+        "pitch": -0.75,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 0,
+        "overFront": 0,
+        "pads": 1500,
+        "near": 1500,
+        "inside": 0,
+        "far": 0,
+        "minGapMm": 0.80619,
+        "minTipMm": 0.80619,
+        "byTip": {
+          "thumb": {
+            "value": 0.91074,
+            "at": {
+              "tick": 79,
+              "side": "L",
+              "aim": 0.66995
+            }
+          },
+          "index": {
+            "value": 0.93635,
+            "at": {
+              "tick": 11,
+              "side": "R",
+              "aim": 0.66713
+            }
+          },
+          "middle": {
+            "value": 0.96274,
+            "at": {
+              "tick": 6,
+              "side": "L",
+              "aim": 0.45119
+            }
+          },
+          "ring": {
+            "value": 0.96583,
+            "at": {
+              "tick": 88,
+              "side": "L",
+              "aim": 0.27238
+            }
+          },
+          "little": {
+            "value": 0.89,
+            "at": {
+              "tick": 10,
+              "side": "L",
+              "aim": 0.63212
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 77.36004,
+          "at": {
+            "tick": 145,
+            "side": "L",
+            "aim": 0.00091
+          }
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 0,
+        "overFront": 0,
+        "pads": 1500,
+        "near": 1500,
+        "inside": 0,
+        "far": 0,
+        "minGapMm": 0.73567,
+        "minTipMm": 0.73567,
+        "byTip": {
+          "thumb": {
+            "value": 0.8728,
+            "at": {
+              "tick": 37,
+              "side": "L",
+              "aim": 0.97528
+            }
+          },
+          "index": {
+            "value": 0.96189,
+            "at": {
+              "tick": 35,
+              "side": "R",
+              "aim": 0.9698
+            }
+          },
+          "middle": {
+            "value": 0.97633,
+            "at": {
+              "tick": 26,
+              "side": "L",
+              "aim": 0.92573
+            }
+          },
+          "ring": {
+            "value": 0.90649,
+            "at": {
+              "tick": 74,
+              "side": "L",
+              "aim": 0.99939
+            }
+          },
+          "little": {
+            "value": 0.87464,
+            "at": {
+              "tick": 27,
+              "side": "L",
+              "aim": 0.93279
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 106.82225,
+          "at": {
+            "tick": 75,
+            "side": "L",
+            "aim": 0.99945
+          }
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0.75,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 0,
+        "overFront": 0,
+        "pads": 1500,
+        "near": 1500,
+        "inside": 0,
+        "far": 0,
+        "minGapMm": 0.73566,
+        "minTipMm": 0.73566,
+        "byTip": {
+          "thumb": {
+            "value": 0.87285,
+            "at": {
+              "tick": 37,
+              "side": "R",
+              "aim": 0.97528
+            }
+          },
+          "index": {
+            "value": 0.9618,
+            "at": {
+              "tick": 35,
+              "side": "L",
+              "aim": 0.9698
+            }
+          },
+          "middle": {
+            "value": 0.97607,
+            "at": {
+              "tick": 26,
+              "side": "L",
+              "aim": 0.92573
+            }
+          },
+          "ring": {
+            "value": 0.9064,
+            "at": {
+              "tick": 75,
+              "side": "L",
+              "aim": 0.99945
+            }
+          },
+          "little": {
+            "value": 0.87463,
+            "at": {
+              "tick": 27,
+              "side": "L",
+              "aim": 0.93279
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 106.82237,
+          "at": {
+            "tick": 75,
+            "side": "L",
+            "aim": 0.99945
+          }
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": -0.75,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 0,
+        "overFront": 0,
+        "pads": 1500,
+        "near": 1500,
+        "inside": 0,
+        "far": 0,
+        "minGapMm": 0.80615,
+        "minTipMm": 0.80615,
+        "byTip": {
+          "thumb": {
+            "value": 0.9108,
+            "at": {
+              "tick": 79,
+              "side": "L",
+              "aim": 0.66995
+            }
+          },
+          "index": {
+            "value": 0.93642,
+            "at": {
+              "tick": 11,
+              "side": "L",
+              "aim": 0.66713
+            }
+          },
+          "middle": {
+            "value": 0.96263,
+            "at": {
+              "tick": 6,
+              "side": "R",
+              "aim": 0.45119
+            }
+          },
+          "ring": {
+            "value": 0.96581,
+            "at": {
+              "tick": 88,
+              "side": "R",
+              "aim": 0.27238
+            }
+          },
+          "little": {
+            "value": 0.88995,
+            "at": {
+              "tick": 10,
+              "side": "L",
+              "aim": 0.63212
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 77.36003,
+          "at": {
+            "tick": 147,
+            "side": "L",
+            "aim": 0.00075
+          }
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 0,
+        "overFront": 0,
+        "pads": 1500,
+        "near": 1500,
+        "inside": 0,
+        "far": 0,
+        "minGapMm": 0.7357,
+        "minTipMm": 0.7357,
+        "byTip": {
+          "thumb": {
+            "value": 0.87289,
+            "at": {
+              "tick": 37,
+              "side": "R",
+              "aim": 0.97528
+            }
+          },
+          "index": {
+            "value": 0.96177,
+            "at": {
+              "tick": 35,
+              "side": "L",
+              "aim": 0.9698
+            }
+          },
+          "middle": {
+            "value": 0.97634,
+            "at": {
+              "tick": 26,
+              "side": "L",
+              "aim": 0.92573
+            }
+          },
+          "ring": {
+            "value": 0.90644,
+            "at": {
+              "tick": 74,
+              "side": "L",
+              "aim": 0.99939
+            }
+          },
+          "little": {
+            "value": 0.87465,
+            "at": {
+              "tick": 27,
+              "side": "L",
+              "aim": 0.93279
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 106.82233,
+          "at": {
+            "tick": 75,
+            "side": "L",
+            "aim": 0.99945
+          }
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0.75,
+        "frames": 150,
+        "hands": 300,
+        "handsInside": 0,
+        "overFront": 0,
+        "pads": 1500,
+        "near": 1500,
+        "inside": 0,
+        "far": 0,
+        "minGapMm": 0.73575,
+        "minTipMm": 0.73575,
+        "byTip": {
+          "thumb": {
+            "value": 0.87285,
+            "at": {
+              "tick": 37,
+              "side": "R",
+              "aim": 0.97528
+            }
+          },
+          "index": {
+            "value": 0.96184,
+            "at": {
+              "tick": 35,
+              "side": "L",
+              "aim": 0.9698
+            }
+          },
+          "middle": {
+            "value": 0.97617,
+            "at": {
+              "tick": 26,
+              "side": "L",
+              "aim": 0.92573
+            }
+          },
+          "ring": {
+            "value": 0.90649,
+            "at": {
+              "tick": 75,
+              "side": "L",
+              "aim": 0.99945
+            }
+          },
+          "little": {
+            "value": 0.87466,
+            "at": {
+              "tick": 27,
+              "side": "L",
+              "aim": 0.93279
+            }
+          }
+        },
+        "maxFrontMm": {
+          "value": 106.82239,
+          "at": {
+            "tick": 75,
+            "side": "L",
+            "aim": 0.99945
+          }
+        }
+      }
+    ]
+  }
+}
