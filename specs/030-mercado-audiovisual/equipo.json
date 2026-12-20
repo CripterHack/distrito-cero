@@ -1,0 +1,14 @@
+{
+  "blender": "4.3.2",
+  "poses": 804,
+  "changes": {
+    "pistol": 308,
+    "revolver": 396,
+    "smg": 376,
+    "rifle": 936,
+    "sniper": 1216,
+    "shotgun": 512
+  },
+  "crossings": {},
+  "geometry": "3d04e32bf00a1b8c931e36dfbf8255f3ba1eed61cc4acd74fcbbd9305bec4601"
+}

@@ -1,8 +1,10 @@
 # Distrito Cero
 
-Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.53 · Barrio del Mercado (`0.20.53`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
+Aventura criminal original de navegador con exploración, conducción y una ciudad procedural. **Versión jugable: v0.20.54 · Barrio del Mercado (`0.20.54`, prototipo).** JavaScript, WebGL2, Canvas 2D y Web Audio nativos. Un HTML autónomo, sin librerías externas, CDN, telemetría remota ni conexión obligatoria durante la partida.
 
 El proyecto es un prototipo integrado en desarrollo. La dirección artística busca realismo, pero **no se presenta como un juego AAA terminado ni como fotorrealista**.
+
+En [la comparación de v0.20.54](qa/mercado-v02054/README.md) se puede recorrer una misma calle a distintas horas, ver cómo cambia la zancada y examinar las piezas del coche y del equipo. Al jugar, prueba a pasar de la acera al asfalto con lluvia y escucha el motor desde dentro y fuera del coche. [Cambios y pruebas](specs/030-mercado-audiovisual/evidence.md).
 
 ## Empezar
 
@@ -18,6 +20,10 @@ Abrir `http://127.0.0.1:8080`. También se puede abrir `index.html` directamente
 No hace falta instalar paquetes para construir el HTML. Python 3.12 y Node 22 son los objetivos del entorno de integración continua. Las dependencias de `requirements-dev.txt` son exclusivamente de autoría y pruebas.
 
 ## Estado jugable
+
+[![Portada del Mercado con el jugador y el sedán bajo la lluvia](qa/mercado-v02054/portada.webp)](qa/mercado-v02054/README.md)
+
+En v0.20.54 la [carrera](specs/030-mercado-audiovisual/movimiento.md) coordina el apoyo de los pies con la cadera y los brazos. En las [esquinas comerciales](specs/030-mercado-audiovisual/ciudad.md) se ven toldos, puertas y balcones desde ambas calles. La [ventanilla del sedán](specs/030-mercado-audiovisual/vehiculos.md) abre con la puerta. Los [sonidos](specs/030-mercado-audiovisual/audio.md) de la calle y del [equipo](specs/030-mercado-audiovisual/equipo.md) siguen los movimientos y las acciones de la partida.
 
 En v0.20.53 el [índice derecho](qa/index-v02053/README.md) rodea el borde del cargador al flexionarse. Al cambiar de equipo con el dedo aún cerrado, el movimiento continúa desde la postura visible. [Contacto y límites](specs/029-indice-derecho/evidence.md).
 

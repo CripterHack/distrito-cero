@@ -1,3 +1,11 @@
+# v0.20.54 · Luz, movimiento y sonido del Mercado
+
+La portada se dibuja en la misma calle que la partida. El cielo, la ropa, los escaparates, la calzada y el sedán comparten luz y clima. Se revisaron la carrera, la atención del residente, seis modelos de equipo y la mezcla de ambiente, conducción y efectos. El [registro de pruebas](../../specs/030-mercado-audiovisual/evidence.md) distingue las capturas controladas, los modelos exportables y el sonido sintetizado.
+
+Siguen abiertos [#5](https://github.com/CripterHack/distrito-cero/issues/5) para la revisión del reparto y las prendas, [#6](https://github.com/CripterHack/distrito-cero/issues/6) para la oposición del pulgar, los contactos residuales y los relevos y [#7](https://github.com/CripterHack/distrito-cero/issues/7) para el recorrido jugable completo. Falta medir la fluidez en equipos físicos.
+
+## Registro anterior
+
 # v0.20.53 · Índice y pulgar de la mano derecha
 
 Las nueve empuñaduras comparten el [recorrido del índice](../../specs/029-indice-derecho/evidence.md). La yema se mantiene fuera del guardamonte en reposo, rodea el borde del cargador y se acerca al gatillo al pulsar. Al cambiar de equipo se conserva el avance del gesto. El pulgar se apoya junto al relieve superior. El tambor del revólver queda más alto. La izquierda sigue el tambor y el conjunto se adelanta al recargar en guardia baja.

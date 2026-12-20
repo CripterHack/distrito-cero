@@ -2,15 +2,6 @@
 'use strict';
 (function(D){
  const E=D.Equipment,$=id=>document.getElementById(id);
- class ArsenalAudio extends D.Audio{
-  effect(name){
-   const spec={equip:[260,.07,.035,'triangle',430],reload:[170,.11,.04,'triangle',90],reloadDone:[340,.08,.035,'triangle',470],dry:[120,.06,.04,'square',80],shot:[115,.13,.12,'sawtooth',35],gauss:[1100,.46,.1,'sawtooth',64],emp:[750,.70,.09,'sine',60],swing:[140,.11,.05,'triangle',55],throw:[210,.09,.03,'triangle',85],launch:[95,.32,.13,'sawtooth',28],explosion:[55,.65,.18,'triangle',19]};
-   if(!spec[name]){super.effect(name);return;}if(!this.ctx||!this.enabled)return;
-   const c=this.ctx,[hz,dur,volume,type,end]=spec[name],o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(hz,c.currentTime);o.frequency.exponentialRampToValueAtTime(end,c.currentTime+dur);g.gain.setValueAtTime(volume,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(this.master);o.onended=()=>{o.disconnect();g.disconnect();};o.start();o.stop(c.currentTime+dur+.02);
-  }
-  update(sim,paused,rain){super.update(sim,paused,rain);if(!this.ctx)return;if(sim.actor().empUntil>sim.time)this.engineGain.gain.setTargetAtTime(0,this.ctx.currentTime,.08);if(sim.wanted&&!paused){const live=sim.cars.some(c=>c.police&&!c.stolen&&!(c.empUntil>sim.time)&&D.distance(c,sim.player)<100);if(!live)this.sirenGain.gain.setTargetAtTime(0,this.ctx.currentTime,.06);}}
- }
- D.Audio=ArsenalAudio;
  class EquipmentApp extends D.App{
   constructor(){super();this.weaponKeys=new Set();this.weaponPointers=new Map();this.aimToggle=false;this.fireQueued=false;this.weaponLook=null;this.weaponFilter='Todas';this.pendingWeapon='unarmed';this.arsenalReturn='play';this.opticStamp=0;this.opticHit=null;
    $('openArsenal').onclick=()=>this.openArsenal();$('pauseArsenal').onclick=()=>this.openArsenal();$('closeArsenal').onclick=()=>this.closeArsenal();$('commitEquipment').onclick=()=>this.selectEquipment(this.pendingWeapon,true);$('weaponReload').onclick=()=>this.sim.reloadWeapon();$('weaponAim').onclick=()=>{this.aimToggle=!this.aimToggle;};

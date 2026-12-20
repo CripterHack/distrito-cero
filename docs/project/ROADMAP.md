@@ -1,5 +1,9 @@
 # Plan de desarrollo hacia una calidad visual y jugable superior
 
+## Presentación y sonido del barrio
+
+Usar el [recorrido por el Mercado](../../specs/030-mercado-audiovisual/evidence.md) para revisar día, noche, lluvia y movimiento en GPU física. Comparar el ruido fino de reflejos y barandillas en las tres calidades. Medir los cambios de distancia de los vehículos. Escuchar con y sin auriculares, también en mono, y añadir indicaciones visuales para las alertas fuera de cámara.
+
 ## Prioridad actual del reparto
 
 Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [serie de manos](../../qa/hands-v02047/README.md) al revisar los agarres, la torsión con prismáticos y la trayectoria del brazo durante el [cambio de arma](../../specs/022-cuello-y-punos/evidence.md). Comprobar además la transición de detalle de los peatones. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).

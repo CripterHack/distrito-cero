@@ -13,10 +13,30 @@
 <div id="error" hidden><div class="eyebrow accent">NO SE PUDO INICIAR</div><h1>La ciudad necesita una conexión con tu GPU.</h1><p id="errorText"></p><button class="primary" onclick="location.reload()">Volver a intentar <span>↗</span></button></div>
 <div id="app">
 <section id="landing" hidden aria-label="Menú principal">
- <div class="landing-top"><div class="brand"><div class="brand-mark">DC.</div><div class="brand-name">DISTRITO CERO<br><span class="muted" style="font-size:8px;letter-spacing:1.6px">UNA CIUDAD. TUS REGLAS.</span></div></div><div class="right"><span class="mono muted">HORIZONTE / MUNDO PROCEDURAL</span><button id="landingAudio" class="icon-btn" aria-label="Activar o silenciar el sonido" title="Sonido">♫</button><button id="landingSettings" class="icon-btn" aria-label="Abrir ajustes" title="Ajustes">⚙</button></div></div>
- <div class="landing-content"><div class="live-label">AVENTURA CRIMINAL · UN HORIZONTE ABIERTO</div><h1>DISTRITO<br><span>CERO</span></h1><p class="landing-description">La ciudad tiene un precio.<br><strong>Esta noche, tú decides quién lo paga.</strong></p><div class="start-buttons"><button id="start" class="primary">Entrar a la ciudad <span class="arrow">↗</span></button><button id="continue" class="secondary" hidden>Continuar</button></div><div class="landing-links"><button id="freeRoam" class="text-btn">Explorar sin historia ↗</button><button id="exploreHorizon" class="text-btn">Atlas de regiones ↗</button><button id="landingSaves" class="text-btn">Mis partidas ↗</button><button id="landingControls" class="text-btn">Controles y ajustes</button></div></div>
- <div class="district-tag mono">UN TERRITORIO. MUCHAS FORMAS DE VIVIR.</div><div class="chapter-preview"><div class="number">CAPÍTULO 01 / 06</div><h3>La llamada</h3><p>Un coche prestado.<br>Un encargo sencillo.<br>Demasiados nombres.</p></div>
- <div class="landing-bottom"><div class="landing-footer-left mono"><span>CIUDAD FICTICIA<br><span class="accent">NINGÚN CAMINO ES INOCENTE</span></span><span class="platform">EXPLORA / CONDUCE / DECIDE<br>EXPERIENCIA 3D EN TU NAVEGADOR</span></div><div class="landing-footer-right mono">AURICULARES RECOMENDADOS<br><span id="buildLabel" data-build-version="{{BUILD_VERSION}}" style="opacity:.85">PROTOTIPO JUGABLE · {{BUILD_LABEL}} · {{BUILD_NAME_UPPER}}</span></div></div>
+ <div class="landing-top">
+  <div class="opening-sign"><svg viewBox="0 0 54 32" aria-hidden="true"><path fill="currentColor" d="M0 0h20l7 7v18l-7 7H0zm9 8v16h7l2-2V10l-2-2zM24 0h30v8H39l-2 2v12l2 2h15v8H24l6-6V6z" fill-rule="evenodd"/></svg><span>Barrio del Mercado</span></div>
+  <div class="right">
+   <button id="landingAudio" aria-label="Activar o silenciar el sonido" title="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="audible" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/><path class="silent" d="m16 10 5 5m0-5-5 5"/></svg>Sonido</button>
+   <button id="landingSettings" aria-label="Abrir ajustes" title="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>Ajustes</button>
+  </div>
+ </div>
+ <div class="landing-content">
+  <h1 aria-label="Distrito Cero">
+   <svg viewBox="0 0 382 222" role="img" aria-label="Distrito Cero" fill="currentColor" fill-rule="evenodd">
+    <path d="M0 0H40L52 12V78L40 90H0ZM20 17V73H29L32 70V20L29 17ZM57 0H76V90H57ZM92 0H119L130 11V31H111V20L108 17H102L99 20V31L130 50V79L119 90H91L80 79V59H99V70L102 73H108L111 70V60L80 41V12ZM134 0H186V18H170V90H150V18H134ZM190 0H231L242 11V46L234 54L245 90H224L215 58H210V90H190ZM210 17V42H219L222 39V20L219 17ZM248 0H267V90H248ZM271 0H323V18H307V90H287V18H271ZM339 0H370L382 12V78L370 90H339L327 78V12ZM350 17L347 20V70L350 73H359L362 70V20L359 17Z"/>
+    <path fill="var(--accent)" d="M17 97H73L90 114V144H57V125L53 121H37L33 125V194L37 198H53L57 194V174H90V205L73 222H17L0 205V114ZM97 97H177V122H130V146H170V171H130V197H177V222H97ZM185 97H259L276 114V159L263 172L282 222H246L230 178H218V222H185ZM218 122V154H238L243 149V127L238 122ZM304 97H365L382 114V205L365 222H304L287 205V114ZM324 121L320 125V194L324 198H345L349 194V125L345 121Z"/>
+   </svg>
+  </h1>
+  <div class="start-buttons"><button id="start" class="primary">Entrar a la ciudad <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" stroke-width="2"/></svg></button><button id="continue" class="secondary" hidden>Continuar</button></div>
+  <div class="landing-links">
+   <button id="freeRoam" class="text-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-3 5-5 3 3-5Z"/></svg>Exploración libre</button>
+   <button id="landingSaves" class="text-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4ZM8 4v6h8V4M8 20v-6h8v6"/></svg>Mis partidas</button>
+   <button id="exploreHorizon" class="text-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2Zm6-2v14m6 2V6"/></svg>Atlas de regiones</button>
+   <button id="landingControls" class="text-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>Controles</button>
+  </div>
+ </div>
+ <aside class="opening-story"><div>Capítulo 01 <span>/ 06</span></div><h2>La llamada</h2><p>Un coche prestado. Un encargo sencillo.<br>Demasiados nombres.</p></aside>
+ <div class="landing-bottom"><span id="buildLabel" data-build-version="{{BUILD_VERSION}}">Prototipo jugable · {{BUILD_LABEL}}</span><span>Se recomienda usar auriculares</span></div>
 </section>
 <section id="hud" hidden aria-label="Interfaz del juego">
  <div class="hud-top"><div class="hud-wordmark"><span></span>DISTRITO CERO</div><div class="objective"><h2 id="objectiveTitle">LA LLAMADA</h2><p id="objectiveText">Contesta el teléfono de Lía.</p><span class="meta" id="objectiveMeta">CAPÍTULO 01 / 06</span></div></div>

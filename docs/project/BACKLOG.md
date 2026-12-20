@@ -1,6 +1,6 @@
 # Backlog priorizado
 
-Las filas del reparto recogen el trabajo comprobado hasta v0.20.53. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
+Las filas del reparto recogen el trabajo comprobado hasta v0.20.54. La columna de estado se refiere a la capacidad completa. La versión que se está revisando y sus pruebas se consultan en [STATE](STATE.md) y [QA](QA.md).
 
 | ID | Prioridad | Estado | Capacidad / salida | Dependencia |
 | :--- | :--- | :--- | :--- | :--- |
@@ -14,15 +14,15 @@ Las filas del reparto recogen el trabajo comprobado hasta v0.20.53. La columna d
 | DC-008 | P1 | in-progress · #5 | Silueta, volumen y transiciones entre mallas del pelo comprobados en el Mercado. Falta medir en GPU física el coste de las capas superpuestas. [Marcha y distancia](../../qa/groom-motion-v02035/README.md) | DC-005 |
 | DC-009 | P1 | in-progress · #6 | [Pistola](../../specs/026-contacto-manos/cargador.md), [prismáticos](../../specs/027-movimiento-prismaticos/marcha.md) y [cinco cargadores largos](../../specs/028-recarga-cargadores/evidence.md). [Índice derecho en nueve equipos](../../specs/029-indice-derecho/evidence.md). Revisar el meñique en la pistola y la recuperación del apoyo delantero | DC-006 |
 | DC-010 | P1 | in-progress · #6 | [Retorno de la pieza al cancelar la recarga](../../specs/028-recarga-cargadores/marcha.md). Resolver cambios inmediatos con equipo pesado, interrupciones del alcance y el puño de Aurora | DC-009 |
-| DC-011 | P1 | in-progress | El residente del Mercado frena sobre el pie de apoyo y gira en la acera. Falta validar el conjunto de transiciones, incluido el asiento. [Último paso](../../specs/007-mercado-braking/README.md) | DC-006 |
-| DC-012 | P1 | in-progress | Comparación de los materiales del jugador y del residente bajo las mismas luces en la calle del Mercado. Se compararon los pliegues de mangas y rodillas al agacharse. Falta la aprobación del conjunto con vehículos y entorno. [Vestuario del Mercado](../../specs/012-pliegues-del-vestuario/README.md) · [Reparto en la calle](../../qa/cast-lighting-v02033/README.md) | DC-005 |
+| DC-011 | P1 | in-progress | [Transferencia de peso y seguimiento de la mirada](../../specs/030-mercado-audiovisual/movimiento.md). El residente del Mercado frena sobre el pie de apoyo y gira en la acera. Falta validar el conjunto de transiciones, incluido el asiento. [Último paso](../../specs/007-mercado-braking/README.md) | DC-006 |
+| DC-012 | P1 | in-progress | [Entorno y luz del Mercado](../../qa/mercado-v02054/README.md). Comparación de los materiales del jugador y del residente bajo las mismas luces en la calle del Mercado. Se compararon los pliegues de mangas y rodillas al agacharse. Falta la aprobación del conjunto con vehículos y entorno. [Vestuario del Mercado](../../specs/012-pliegues-del-vestuario/README.md) · [Reparto en la calle](../../qa/cast-lighting-v02033/README.md) | DC-005 |
 | DC-013 | P1 | proposed | Streaming por trabajos acotados y memoria | DC-001 |
 | DC-014 | P1 | proposed | Superficie común de terreno, vías, pies y colisiones | DC-013 |
 | DC-015 | P1 | proposed | Tráfico/peatones, cruces y recuperación de bloqueos | DC-014 |
 | DC-016 | P1 | proposed | Percepción policial y escape reproducible | DC-015 |
 | DC-017 | P1 | proposed | Destrucción, sonido, proxy y persistencia | DC-014 |
 | DC-018 | P1 | proposed · #7 | Encargo de 10–15 minutos y playtest. [Guardado y reanudación en dos capítulos existentes](../../specs/004-vertical-slice/continuidad.md) como preparación | DC-010–017 |
-| DC-019 | P1 | proposed | Audio situacional y señales accesibles | DC-012 |
+| DC-019 | P1 | in-progress | [Pasos, tráfico, clima y equipo](../../specs/030-mercado-audiovisual/audio.md). Quedan señales accesibles para eventos fuera de campo y evaluación con altavoces y auriculares | DC-012 |
 | DC-020 | P1 | proposed | Remapeo, gamepad y auditoría táctil/teclado | DC-001 |
 | DC-021 | P1 | blocked | Benchmark de rendimiento en GPU/dispositivos físicos | Hardware identificado disponible |
 | DC-022 | P2 | blocked | Licencia global y política de contribuciones | Decisión del titular |

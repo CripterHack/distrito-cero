@@ -34,8 +34,8 @@ class SedanExport(unittest.TestCase):
         nodes=car['nodes']
         ids={n['name']:i for i,n in enumerate(nodes)}
         parts=[n for n in nodes if 'mesh' in n]
-        self.assertEqual(len(parts),59)
-        self.assertEqual(sum(len(native_vertices(car,data,n))//96 for n in parts),15570)
+        self.assertEqual(len(parts),66)
+        self.assertEqual(sum(len(native_vertices(car,data,n))//96 for n in parts),18418)
         self.assertTrue({'asset_BODY_shell','asset_GLASS_rear','asset_GLASS_windshield','steeringRing'}<=ids.keys())
         for corner,x,z in [('FrontLeft',-.92,1.36),('FrontRight',.92,1.36),
                            ('RearLeft',-.92,-1.39),('RearRight',.92,-1.39)]:
@@ -53,6 +53,18 @@ class SedanExport(unittest.TestCase):
                     for a,b in zip(struct.iter_unpack('<8f',buffer),struct.iter_unpack('<8f',vertices),strict=True):
                         self.assertEqual(a[:3]+a[6:],b[:3]+b[6:])
                         self.assertLessEqual(max(abs(x-y) for x,y in zip(a[3:6],b[3:6])),2.22e-16)
+
+    def test_sedan_carries_the_runtime_optics_and_window_surrounds(self):
+        car,blob=unpack('dc-native-sedan.glb')
+        parts={p['name']:p for p in car['nodes'] if 'mesh' in p}
+        self.assertNotIn('smoke',parts)
+        for name in ('sedanFrame','sedanSeals','sedanMask','sedanTrim',
+                     'sedanProjector','sedanRunning','sedanTail','sedanStop','sedanReverse'):
+            self.assertIn(name,parts)
+            self.assertGreater(len(native_vertices(car,blob,parts[name])),0)
+            primitive=car['meshes'][parts[name]['mesh']]['primitives'][0]
+            material=car['materials'][primitive['material']]
+            self.assertEqual('emissiveFactor' in material,name in ('sedanProjector','sedanRunning','sedanTail'))
 
     def test_distant_sedan_exposes_the_same_four_steering_pivots(self):
         near,_=unpack('dc-native-sedan.glb')

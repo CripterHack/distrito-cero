@@ -105,5 +105,32 @@
   }
   return out;
  }
- D.MarketPedPose=Object.freeze({writePalette,clips:Object.freeze(metadata)});
+ // Apply the additive glance to the sampled skin palette, never the decoded
+ // tracks. World-space Y rotations use each posed joint as their pivot, so
+ // both LODs retain the same bone lengths, foot contacts and authored turn.
+ const torso=rig.order.filter(joint=>{
+  for(let i=joint;i>=0;i=rig.parents[i])if(i===2)return true;
+  return false;
+ });
+ function turn(out,joint,descendants,angle){
+  const i=joint*16,b=rig.globalBind,j=joint*3;
+  const x=out[i]*b[j]+out[i+4]*b[j+1]+out[i+8]*b[j+2]+out[i+12];
+  const z=out[i+2]*b[j]+out[i+6]*b[j+1]+out[i+10]*b[j+2]+out[i+14];
+  const c=Math.cos(angle),s=Math.sin(angle);
+  for(const child of descendants){
+   for(let k=child*16;k<child*16+16;k+=4){
+    const dx=out[k]-x*out[k+3],dz=out[k+2]-z*out[k+3];
+    out[k]=dx*c+dz*s+x*out[k+3];
+    out[k+2]=dz*c-dx*s+z*out[k+3];
+   }
+  }
+ }
+ const neck=[3,4],head=[4];
+ function glance(out,yaw){
+  if(Math.abs(yaw)<1e-6)return;
+  turn(out,2,torso,yaw*.18);
+  turn(out,3,neck,yaw*.36);
+  turn(out,4,head,yaw*.46);
+ }
+ D.MarketPedPose=Object.freeze({writePalette,glance,clips:Object.freeze(metadata)});
 })(DC);

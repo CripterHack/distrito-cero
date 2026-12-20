@@ -1,3 +1,11 @@
+# v0.20.54 · Una vuelta por el Mercado
+
+1. En la portada selecciona **Exploración libre**. Confirma el personaje. Entra en los ajustes de pausa y prueba a mover el control de luz solar de día a noche. Con lluvia, observa los reflejos bajo las farolas y sobre los cruces.
+2. Camina desde una acera hasta la calzada. Escucha el cambio de pisada. Corre en línea recta, frena y gira la cámara para observar el balanceo de los brazos y la cadera.
+3. Acércate al residente del Mercado desde un lado. Mira cómo orienta la cabeza y el pecho. Pasa junto a la esquina y busca las ventanas, los toldos y los balcones de ambas calles.
+4. Abre la puerta del sedán. Con lluvia, observa las escobillas. Conduce y frena. Compara el sonido de rodadura en seco y mojado.
+5. Equipa el revólver y recarga. Observa el tambor y los apoyos de la mira. Prueba el silencio y la pausa durante la recarga y después reanuda.
+
 # v0.20.53 · El índice al apuntar y disparar
 
 1. Equipa el fusil y apunta. Sin disparar, el índice derecho descansa por fuera del guardamonte. Al pulsar, la punta se levanta y se curva hacia el gatillo.

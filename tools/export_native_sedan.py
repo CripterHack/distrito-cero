@@ -19,6 +19,8 @@ CAPTURE = """distance => {
  Object.assign(sim.player,{x:distance,z:0,car:null});Object.assign(car,{doorOpen:0,steerAngle:0,wheel:0,speed:0});
  r.currentSim=sim;r.currentTime=sim.time;
  r.add=function(list,key,x,y,z,w,h,d,color,mat=0,em=0,yaw=0,seed=0,detail=0,pitch=0,roll=0){
+  // Contact patches describe the ground under the vehicle, not its mesh.
+  if(key==="smoke" && mat===37)return;
   parts.push({key,translation:[x,y,z],scale:[w,h,d],color,mat,em,yaw,pitch,roll});
  };
  try{r.renderCar(car);}finally{delete r.add;}

@@ -1,3 +1,9 @@
+# Mercado · v0.20.54
+
+Reproducir [las cámaras](../../qa/mercado-v02054/README.md), [la escucha estéreo](../../specs/030-mercado-audiovisual/audio.md) y las pruebas de [movimiento](../../specs/030-mercado-audiovisual/movimiento.md) y [equipo](../../specs/030-mercado-audiovisual/equipo.md). Usar también la [receta de comprobación](../../specs/030-mercado-audiovisual/evidence.md) para portada, paleta, arquitectura y sedán.
+
+Inspeccionar la profundidad de la escena en el framebuffer activo. Conserva 24 bits, con textura en alta y equilibrada y renderbuffer en económica. Confirmar la liberación al cambiar calidad y la restauración tras perder el contexto. Distinguir el coste en GPU de la simulación controlada en Chromium.
+
 # Índice derecho · v0.20.53
 
 Ejecutar `node --test tests/primary-index.test.cjs tests/longarm-families.test.cjs tests/finger-contact.test.cjs tests/thumb-contact.test.cjs`. Comprobar también los contactos de los [cargadores largos](../../specs/028-recarga-cargadores/README.md) y la [pistola](../../specs/026-contacto-manos/README.md).

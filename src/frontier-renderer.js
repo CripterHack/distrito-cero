@@ -125,6 +125,91 @@
   }
   for(let i=0;i<3;i++)display(true,.76,1.29,1.96+i*1.0,.29,.46,.65,stock[(variant+i)%3]);
  }
+ // Each street face uses a right-handed frame, local +Z towards the road.
+ // Keep one opaque shopfront and its extended awning in the sector at all
+ // distances. They take material 1 variants 4 and 5 in the building shader.
+ const streetDetailBySector=new WeakMap();
+ const awnings=[[.045,.205,.167],[.44,.149,.075],[.075,.165,.234],[.43,.305,.145]];
+ const plaster=[[.39,.305,.207],[.221,.298,.29],[.395,.235,.165],[.27,.312,.352]];
+ function retailFaces(c,b,corner,box,fronts){
+  const sx=Math.sign(b.x-c.x),sz=Math.sign(b.z-c.z);
+  for(const alongX of [true,false]){
+   const dx=alongX?0:sx,dz=alongX?sz:0;
+   const span=alongX?b.w:b.d,depth=alongX?b.d:b.w;
+   // Reserve the complete glazed corner and the ends of its canopy.
+   const reserve=corner?(alongX?9.6:5.2):0;
+   const width=span-reserve-2.0,shift=(alongX?-sx*dz:sz*dx)*reserve/2;
+   const yaw=Math.atan2(dx,dz),x=b.x+dx*depth/2,z=b.z+dz*depth/2;
+   const u=x+dz*shift,v=z-dx*shift;
+   const bays=Math.max(3,2*Math.floor(width/5.8)+1),style=(b.style+(alongX?2:0))%4;
+   const fabric=awnings[style],seed=Math.floor(b.seed)+bays*.1;
+   box(u+dx*.035,1.695,v+dz*.035,width,2.74,.14,[.063,.103,.104],1,0,yaw,seed,4);
+   box(u+dx*.59,3.225,v+dz*.59,width+.34,.095,1.34,fabric,1,0,yaw,seed,5,.245);
+   if(alongX&&!corner&&b.seed%4<1.2){
+    box(u+dx*1.315,3.19,v+dz*1.315,3.36,1.16,.16,[1,1,1],10+b.sign,0,yaw);
+   }
+   fronts.push({x,z,dx,dz,yaw,span,shift,width,bays,style,fabric,height:b.h,office:b.style===1});
+  }
+ }
+ // Prepared only on first approach. The two distance bands use the existing
+ // dynamic box batch. Nothing is inserted into simulation or world caches.
+ function dressFace(renderer,face){
+  const {x,z,dx,dz,yaw,span,shift,width,bays,style,fabric,height,office}=face;
+  const mid={box:[]},near={box:[]};
+  const iron=[.073,.092,.094],stone=[.49,.425,.322],brass=[.54,.355,.158];
+  const part=(group,u,y,v,w,h,d,col,mat=0,glow=0,pitch=0)=>
+   renderer.add(group,'box',x+dz*u+dx*v,y,z-dx*u+dz*v,w,h,d,col,mat,glow,yaw,0,0,pitch);
+  const bay=width/bays;
+  // A continuous fascia, a valance and shopfront piers in front of the panes.
+  part(mid,shift,2.946,1.216,width+.34,.236,.075,fabric);
+  part(near,shift,2.864,1.258,width+.34,.032,.018,stone);
+  part(mid,shift,3.27,.26,width+.38,.38,.55,fabric);
+  part(mid,shift,.365,.093,width+.22,.14,.175,stone);
+  part(mid,shift,2.44,.116,width,.077,.057,iron,3);
+  for(let j=0;j<=bays;j++){
+   const post=shift+(j-bays/2)*bay;
+   const end=j===0||j===bays;
+   part(mid,post,1.68,.117,end?.235:.082,2.86,end?.122:.061,end?stone:iron,end?0:3);
+   if(!end&&j%2===1)part(near,post,2.80,.64,.055,.055,1.18,iron,3,0,-.43);
+  }
+  for(const sign of [-1,1]){
+   part(near,shift+sign*.131,1.32,.17,.032,.395,.038,brass,3);
+   part(mid,shift+sign*(width*.32),3.108,.768,Math.min(2.6,bay*.72),.05,.095,[1,.72,.397],0,1.5,.245);
+   for(const y of [1.18,1.46])part(near,shift+sign*.131,y,.133,.028,.04,.066,brass,3);
+  }
+  part(mid,shift,1.39,.119,.05,2.105,.028,iron,3);
+  // The same bay pitch and 3.05 m storey height are used by the wall material.
+  const pitch=span/(office?9:7),center=style===2?0:(style===1?-1:1)*pitch;
+  const length=style===3?pitch*3.16:pitch*2.54;
+  for(let level=0;level<2;level++){
+   const y=3.93+level*3.05;
+   if(y+2.78>height)break;
+   if(office){
+    // Fixed vertical sun fins in front of the first two office floors.
+    const h=Math.min(6.03,height-y);
+    for(let i=-4;i<=3;i++)part(mid,(i+.5)*pitch,y+h/2,.27,.16,h,.62,stone);
+    break;
+   }
+   part(mid,center,y,.516,length,.195,1.24,stone);
+   part(mid,center,y+.33,1.013,length,.52,.135,style===3?fabric:iron);
+   part(mid,center,y+1.077,1.021,length+.05,.069,.09,iron,3);
+   part(near,center,y+.756,1.021,length,.035,.04,iron,3);
+   const posts=Math.ceil(length/.85);
+   for(let j=0;j<=posts;j++)part((j%2&&j<posts)?near:mid,center+(j/posts-.5)*(length-.075),y+.817,1.02,.051,.51,.061,iron,3);
+   for(const sign of [-1,1]){
+    const edge=center+sign*(length/2-.04);
+    part(mid,edge,y+.33,.52,.095,.52,1.06,iron);
+    part(mid,edge,y+1.077,.52,.062,.068,1.06,iron,3);
+    part(near,edge,y+.804,.478,.039,.49,.04,iron,3);
+   }
+   if(level===0){
+    const planter=center+(style===3?-1:1)*(length/2-1.13);
+    part(near,planter,y+.694,.87,1.41,.23,.37,[.367,.151,.072]);
+    for(let i=-1;i<=1;i++)part(near,planter+i*.419,y+.875,.847,.402,.18+(i+1)*.095,.305,[.094,.213,.078],4);
+   }
+  }
+  face.mid=mid.box;face.near=near.box;
+ }
  class FrontierRenderer extends Base{
   playerSurface(x,z){return playerSurface(this.world,x,z);}
   buildCity(){} // Replaces one finite city batch with independently disposable sectors.
@@ -145,17 +230,32 @@
    this.streamStats={loaded:this.sectorGPU.size,pending:active.length-this.sectorGPU.size,instances,buffers};
   }
   buildSector(chunk){
-   const shops=[];
+   const shops=[],fronts=[];
    const lists={};for(const name of Object.keys(this.meshes))lists[name]=[];
    const add=(...a)=>this.add(lists,...a),box=(x,y,z,sx,sy,sz,c,mat=0,em=0,yaw=0,seed=0,detail=0,pitch=0,roll=0)=>add('box',x,y,z,sx,sy,sz,c,mat,em,yaw,seed,detail,pitch,roll);
    const stripe=[.62,.59,.39];
    for(const c of chunk.cells){
     const x0=c.ix*84,z0=c.iz*84,r=D.rng(Math.floor(c.seed*4294967295)),type=c.type,country=['village','farmland','woodland'].includes(type),field=type==='farmland',forest=type==='woodland';
-    for(const surface of streetSurfaces(c))box(...surface);
+    // Adjacent cells draw the two halves of the same road. Keep the
+    // paint continuous even where an urban parcel meets a suburban one.
+    const crossings=new Set();
+    for(const surface of streetSurfaces(c)){
+     const [x,y,z,w,h,d,color,mat]=surface;
+     if(mat===2&&Math.min(w,d)===10){
+      const vertical=w===10,side=vertical?(x<c.x?'w':'e'):(z<c.z?'n':'s');
+      if(type==='urban'||this.world.region?.(c.x+Math.sign(x-c.x)*84,c.z+Math.sign(z-c.z)*84).type==='urban'){
+       crossings.add(side);
+       box(x,y,z,w,h,d,color,mat,0,0,0,vertical?71:70);
+       continue;
+      }
+     }
+     box(...surface);
+    }
     for(const [side,width]of Object.entries(c.roads))if(width){
      const vertical=side==='w'||side==='e',edgeX=side==='w'?x0:side==='e'?x0+84:c.x,edgeZ=side==='n'?z0:side==='s'?z0+84:c.z;
      if(side==='w'||side==='n'){
-      for(let k=0;k<6;k++){const q=k*14+7;box(vertical?edgeX:x0+q,-.022,vertical?z0+q:edgeZ,vertical?.12:6,.011,vertical?6:.12,stripe,3);}
+      const skip=crossings.has(side)?1:0;
+      for(let k=skip;k<6-skip;k++){const q=k*14+7;box(vertical?edgeX:x0+q,-.022,vertical?z0+q:edgeZ,vertical?.12:6,.011,vertical?6:.12,stripe,3);}
       if(width>=20)for(const sign of[-1,1])box(vertical?edgeX+sign*8.9:c.x,-.022,vertical?c.z:edgeZ+sign*8.9,vertical?.12:62,.011,vertical?62:.12,[.67,.69,.65],3);
      }
     }
@@ -169,7 +269,7 @@
      if(b.landmark==='taller')continue;
      const kind=b.kind||'urban',retro=kind==='retro',rural=['village','suburb','barn','greenhouse'].includes(kind),future=kind==='future';
      const colors=retro?[[.47,.32,.23],[.32,.40,.35],[.54,.48,.33],[.36,.40,.46]]:rural?[[.49,.44,.33],[.44,.37,.29],[.43,.49,.46],[.48,.50,.44]]:[[.22,.255,.28],[.25,.28,.30],[.27,.295,.29],[.18,.225,.265]];
-     const color=colors[Math.floor(b.tone*4)];
+     const urban=kind==='urban',color=urban?plaster[b.style]:colors[Math.floor(b.tone*4)];
      if(kind==='greenhouse'){
       box(b.x,1.5,b.z,b.w,3,b.d,[.19,.31,.30],6);add('gable',b.x,3,b.z,b.w,3,b.d,[.31,.43,.39],6);
       for(let i=-2;i<=2;i++){box(b.x+i*5,1.55,b.z,.12,3.1,b.d+.1,[.56,.58,.53],3);box(b.x,1.3,b.z+i*4,b.w-.4,.20,1,[.10,.26,.085],4);}
@@ -179,8 +279,9 @@
        buildCornerShop(shop,add,(...args)=>this.add(detail,'box',...args),color);
        shops.push({x:shop.x,z:shop.z,boxes:detail.box});
       }else{
-       add(future?'body':'box',b.x,b.h/2+.15,b.z,b.w,b.h,b.d,color,rural?0:1,0,0,b.seed,future?1:b.style);
-       box(b.x,.45,b.z,b.w+.28,.8,b.d+.28,[.27,.28,.26]);
+       add(future?'body':'box',b.x,b.h/2+.15,b.z,b.w,b.h,b.d,color,rural?0:1,0,0,b.seed,future?7:b.style);
+       if(urban)box(b.x,.202,b.z,b.w+.28,.244,b.d+.28,[.28,.258,.211]);
+       else box(b.x,.45,b.z,b.w+.28,.8,b.d+.28,[.27,.28,.26]);
       }
       if(rural||retro){
        add('gable',b.x,b.h+.12,b.z,b.w+1.0,rural?4:2.4,b.d+1,[.30,.19,.13],0);
@@ -195,16 +296,17 @@
        if(kind==='suburb'){box(b.x,2,b.z+b.d/2+4,b.w*.85,.16,7,[.28,.31,.27]);for(const sign of[-1,1])box(b.x+sign*b.w*.4,1,b.z+b.d/2+6,.15,2,.15,[.45,.45,.39]);}
       }else{
        box(b.x,b.h+.24,b.z,b.w+.24,.24,b.d+.24,[.19,.22,.235]);box(b.x+2,b.h+1.1,b.z-2,b.w*.3,1.6,b.d*.3,[.16,.19,.20],3);
-       for(let y=5;y<b.h;y+=future?9:12)box(b.x,y,b.z,b.w+.12,.15,b.d+.12,future?[.26,.44,.46]:[.17,.20,.23],future?3:0);
+       for(let y=urban?3.81:5;y<b.h;y+=future?9:urban?12.2:12)box(b.x,y,b.z,b.w+.12,.15,b.d+.12,future?[.26,.44,.46]:[.17,.20,.23],future?3:0);
        if(future){
         for(const sign of[-1,1])box(b.x+sign*(b.w*.5+.04),b.h*.53,b.z+b.d/2+.08,.09,b.h*.87,.13,[.08,.74,.81],0,1.8);
         for(let k=0;k<3;k++)box(b.x-6+k*5,b.h+1.0,b.z+2,3.7,.15,6,[.025,.12,.21],3,0,0,0,0,-.22);
         box(b.x,b.h*.68,b.z,b.w+1.1,.26,b.d+1.1,[.15,.63,.60],3,1.1);
        }
-       if(b!==shop?.b){const edge=b.z+b.d/2+.09;box(b.x,2,edge,b.w*.75,2.5,.12,[.08,.17,.20],6);box(b.x,3.5,edge+.3,b.w*.83,.2,1.4,[.23,.26,.27],3);}
+       if(urban)retailFaces(c,b,b===shop?.b,box,fronts);
+       else if(b!==shop?.b){const edge=b.z+b.d/2+.09;box(b.x,2,edge,b.w*.75,2.5,.12,[.08,.17,.20],6);box(b.x,3.5,edge+.3,b.w*.83,.2,1.4,[.23,.26,.27],3);}
       }
      }
-     if(b!==shop?.b&&!rural&&b.seed%4<1.2)box(b.x,retro?3.05:4.7,b.z+b.d/2+.3,Math.min(11,b.w*.8),retro?1.6:2.4,.15,[1,1,1],10+(retro?4:future?0:b.sign));
+     if(!urban&&b!==shop?.b&&!rural&&b.seed%4<1.2)box(b.x,retro?3.05:4.7,b.z+b.d/2+.3,Math.min(11,b.w*.8),retro?1.6:2.4,.15,[1,1,1],10+(retro?4:future?0:b.sign));
      if(rural){ // Each home connects to its nearest road, rather than opening onto a crop row.
       box(b.x,-.012,(z0+10+b.z-b.d/2)/2,2,.028,Math.max(.1,b.z-b.d/2-z0-10),[.34,.30,.22],4);
      }
@@ -218,6 +320,7 @@
    }
    const entries={};for(const[name,data]of Object.entries(lists)){if(!data.length)continue;const packed=new Float32Array(data.length);for(let i=0;i<data.length;i++)packed[i]=data[i]-(i%16===0?chunk.x:i%16===2?chunk.z:0);const buffer=this.gl.createBuffer();this.gl.bindBuffer(this.gl.ARRAY_BUFFER,buffer);this.gl.bufferData(this.gl.ARRAY_BUFFER,packed,this.gl.STATIC_DRAW);entries[name]={buffer,count:data.length/16,basicMaterials:this.basicMaterialBatch(packed),baseX:chunk.x,baseZ:chunk.z,min:[chunk.x-12,-3,chunk.z-12],max:[chunk.x+348,170,chunk.z+348]};}
    if(shops.length)shopDetailBySector.set(entries,shops);
+   if(fronts.length)streetDetailBySector.set(entries,fronts);
    return entries;
   }
   renderCornerShopDetails(){
@@ -231,8 +334,28 @@
     }
    }
   }
+  renderStreetDetails(){
+   if(this.previewStudio)return;
+   const [x,y,z]=this.camera.eye,eco=this.quality==='eco',high=this.quality==='high';
+   const radius=eco?32:high?61:46,close=eco?19:high?39:32;
+   const dy=(y-3.93)**2;
+   if(dy>radius*radius)return;
+   for(const chunk of this.world.activeChunks){
+    if(x<chunk.x-radius||x>chunk.x+336+radius||z<chunk.z-radius||z>chunk.z+336+radius)continue;
+    const faces=streetDetailBySector.get(this.sectorGPU.get(chunk.key));
+    if(!faces)continue;
+    for(const face of faces){
+     const rx=x-face.x,rz=z-face.z,d2=rx*rx+rz*rz+dy;
+     if(d2>radius*radius||rx*face.dx+rz*face.dz< -4)continue;
+     if(!face.mid)dressFace(this,face);
+     this.dynamic.box.push(...face.mid);
+     if(d2<close*close)this.dynamic.box.push(...face.near);
+    }
+   }
+  }
   renderReactive(sim){
    super.renderReactive(sim);
+   this.renderStreetDetails();
    this.renderCornerShopDetails();
    // Distant vegetation is cheap geometry, while the interactive near tree retains its detail.
    for(const p of sim.dynamics.props){if(p.type!=='tree'||p.broken)continue;const dist=D.distance(p,sim.player),near=this.quality==='eco'?105:155;if(dist<=near||dist>600)continue;const s=p.scale||1;
@@ -245,5 +368,22 @@
    const next=[Math.floor(this.camera.target[0]/336)*336,Math.floor(this.camera.target[2]/336)*336];if(next[0]!==this.renderOrigin[0]||next[1]!==this.renderOrigin[1]){this.lightTime=-1;this.lightVP=null;}this.renderOrigin=next;this.syncSectors(2);super.render(sim);
   }
  }
+ // Footsteps and vehicle shadows share the actual top surface without
+ // generating a cell, reordering the streaming cache or exposing its data.
+ function streetContact(world,x,z){
+  const c=world?.cells?.get(Math.floor(x/84)+':'+Math.floor(z/84));
+  if(!c)return;
+  let top=-Infinity,contact;
+  for(const box of streetSurfaces(c)){
+   const [cx,y,cz,w,h,d]=box;
+   if(y+h/2>top&&Math.abs(x-cx)<=w/2&&Math.abs(z-cz)<=d/2){top=y+h/2;contact=box;}
+  }
+  return contact;
+ }
+ D.streetMaterial=(world,x,z)=>streetContact(world,x,z)?.[7];
+ D.streetTop=(world,x,z)=>{
+  const box=streetContact(world,x,z);
+  if(box)return box[1]+box[4]/2;
+ };
  D.FrontierRenderer=FrontierRenderer;D.Renderer=FrontierRenderer;
 })(DC);

@@ -15,7 +15,7 @@
  function gazeToward(player,x,z,yaw,palette){
   if(!player)return 0;
   const dx=player.x-x,dz=player.z-z,range=Math.hypot(dx,dz);
-  if(range<=.3||range>=8)return 0;
+  if(!(range>.3&&range<8))return 0;
   // The turn clip rotates the skull while the instance stays at its starting yaw.
   // Column Z of the posed head's skin matrix is its actual local forward axis.
   const head=4*16,facing=yaw+Math.atan2(palette[head+8],palette[head+10]);
@@ -95,13 +95,21 @@
    }else D.MarketPedAsset.writePalette(palette,walkPhase,idlePhase,walk,run);
    const x=brake?brake.startX:n.x,z=brake?brake.startZ:n.z,yaw=turn?turn.startYaw:n.yaw;
    const player=this.currentSim.actor?.()??this.currentSim.player;
+   // Eyes lead the head. Sample them again after the slower upper-body turn
+   // so that only the remaining excursion reaches the eye material.
+   const request=turn||brake||stunned||n.panic>0||n.combatHitUntil>t?0:
+    .36*(1-run)*gazeToward(player,x,z,yaw,palette)/D.MarketPedEyes.gaze.maxShift;
+   // At the first sighting only the eyes can acquire a target. There is
+   // no elapsed time to rotate the spine or skull, even after a clock reset.
+   const attention=last&&dt>=0?D.lerp(last.attention,request,1-Math.exp(-5*dt)):0;
+   D.MarketPedPose?.glance(palette,attention);
    const target=gazeToward(player,x,z,yaw,palette);
    const gaze=last&&dt>=0?D.lerp(last.gaze,target,blend):target;
    const seed=last?.blinkSeed??blinkSeed(n);
    // Use the cast's simulation-time eyelid cycle. Lashes remain in contact for
    // the top of the stroke, including when the peak falls between two frames.
    const closure=Math.min(1,D.SkinRig.blink(t,seed)/.92);
-   this.marketPedMotion.set(n,{time:t,walk,run,reaction,idleStart,turning:!!turn,braking:!!brake,gaze,blinkSeed:seed});
+   this.marketPedMotion.set(n,{time:t,walk,run,reaction,idleStart,turning:!!turn,braking:!!brake,attention,gaze,blinkSeed:seed});
    // Material 52 carries gaze and lid opening in its unused pigment multipliers.
    this.add(this.dynamic,key,x,y,z,1,1,1,[1+gaze,1-closure,1],material,0,yaw,reaction,200+slot);
    this.add(this.dynamic,'smoke',n.x,(n.groundY||0)+.003,n.z,.68,.46,1,[.004,.006,.008],37,

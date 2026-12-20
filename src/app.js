@@ -16,7 +16,7 @@
   setTouch(value){this.touch=!!value;document.body.classList.toggle('touch',this.touch);if($('touchToggle'))$('touchToggle').textContent=this.settings.touch===null?'AUTO':this.touch?'SÍ':'NO';}
   saveSettings(){this.renderDirty=true;try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(this.settings));}catch(e){}}
   syncSettings(){
-   $('quality').value=this.settings.quality;$('volume').value=this.settings.volume;$('soundToggle').textContent=this.settings.sound?'SÍ':'NO';$('rainToggle').textContent=this.settings.rain?'SÍ':'NO';$('bloomToggle').textContent=this.settings.bloom?'SÍ':'NO';$('landingAudio').textContent=this.settings.sound?'♫':'♪';$('landingAudio').setAttribute('aria-pressed',String(this.settings.sound));$('touchToggle').textContent=this.settings.touch===null?'AUTO':this.touch?'SÍ':'NO';
+   $('quality').value=this.settings.quality;$('volume').value=this.settings.volume;$('soundToggle').textContent=this.settings.sound?'SÍ':'NO';$('rainToggle').textContent=this.settings.rain?'SÍ':'NO';$('bloomToggle').textContent=this.settings.bloom?'SÍ':'NO';$('landingAudio').setAttribute('aria-pressed',String(this.settings.sound));$('touchToggle').textContent=this.settings.touch===null?'AUTO':this.touch?'SÍ':'NO';
   }
   bind(){
    $('start').onclick=()=>{if(this.readSave()&&!confirm('¿Comenzar una nueva partida? El guardado anterior se reemplazará.'))return;this.start(false,false);};
@@ -88,6 +88,8 @@
   }
   resetInput(){this.repairHeld=false;this.jumpHeld=false;this.keys.clear();this.stick={x:0,y:0};this.drag=null;this.touchBrake=false;this.surrenderHeld=false;$('surrenderButton').classList.remove('pressed');this.sim.policeState.surrender=0;$('joystickKnob').style.transform='';$('touchBrake').classList.remove('pressed');}
   setMode(mode){
+   // A hidden tab may stop requesting frames before the next audio update.
+   this.audio.pause(mode!=='play');
    this.renderDirty=true;this.mode=mode;this.resetInput();$('landing').hidden=mode!=='menu';$('hud').hidden=!this.started||mode==='menu'||mode==='photo';$('pause').hidden=mode!=='pause';$('mapOverlay').hidden=mode!=='map';$('dialogue').hidden=mode!=='dialog';$('photoUI').hidden=mode!=='photo';$('touchControls').hidden=mode!=='play';
    if(mode!=='play'){$('tutorial').hidden=true;$('interactionDrawer').hidden=true;$('repairButton').hidden=true;$('impactRibbon').hidden=true;}
    if(mode==='play'){$('world').focus({preventScroll:true});this.accumulator=0;}
@@ -95,7 +97,7 @@
    if(mode==='map'){this.drawMap(true);$('closeMap').focus();}
   }
   readSave(){try{const text=localStorage.getItem(SAVE_KEY);if(!text)return null;const data=JSON.parse(text);return data&&data.version===1?data:null;}catch(e){return null;}}
-  refreshContinue(){$('continue').hidden=!this.readSave();$('start').innerHTML=this.readSave()?'Nueva partida <span class="arrow">↗</span>':'Entrar a la ciudad <span class="arrow">↗</span>';}
+  refreshContinue(){const resume=!!this.readSave();$('continue').hidden=!resume;$('start').firstChild.nodeValue=resume?'Nueva partida ':'Entrar a la ciudad ';}
   start(resume=false,free=false){
    const sim=new D.Simulation(this.world);if(resume){const data=this.readSave();if(!sim.restore(data)){this.toast('No se pudo recuperar la partida. El archivo no es válido.');return;}}
    else sim.free=free;
@@ -119,7 +121,7 @@
   chapter(text){$('chapterText').textContent=text;$('chapter').classList.add('visible');this.chapterUntil=performance.now()+3500;$('screenStatus').textContent=text;}
   processEvents(){
    for(const e of this.sim.events.splice(0)){
-    if(e.kind==='toast')this.toast(e.text);if(e.kind==='chapter')this.chapter(e.text);if(e.kind==='sound')this.audio.effect(e.text);if(e.kind==='save')this.save(false);
+    if(e.kind==='toast')this.toast(e.text);if(e.kind==='chapter')this.chapter(e.text);if(e.kind==='sound')this.audio.effect(e.text,this.sim,this.renderer.camera.yaw);if(e.kind==='save')this.save(false);
     if(e.kind==='dialog'){
      this.setMode('dialog');$('speaker').textContent=e.speaker;$('portrait').textContent=e.speaker.charAt(0);$('dialogTitle').textContent=e.title;$('dialogText').textContent=e.text;$('dialogOptions').replaceChildren();
      e.choices.forEach((text,index)=>{let b=document.createElement('button');b.textContent=text;b.onclick=()=>{this.sim.confirmStory(index);this.setMode('play');this.processEvents();};$('dialogOptions').append(b);});$('dialogOptions').firstElementChild?.focus();
@@ -206,8 +208,8 @@
     this.sim.time+=dt;for(const car of this.sim.cars)if(car!==this.sim.cars[0])this.sim.traffic(car,dt);this.sim.pedestrians(dt);
    }
    if(['play','menu','photo'].includes(this.mode))this.renderer.updateCamera(this.sim,dt,{menu:this.mode==='menu',photo:this.mode==='photo',look:!!this.drag||now<this.lookUntil});
-   try{if(['play','menu','photo'].includes(this.mode)||this.renderDirty){this.renderer.render(this.sim);this.renderDirty=false;}}catch(e){console.error(e);this.mode='error';$('error').hidden=false;$('errorText').textContent=e.message;return;}
-   this.audio.update(this.sim,this.mode!=='play',this.renderer.rain);
+   try{if(['play','menu','photo'].includes(this.mode)||this.renderDirty){this.renderer.render(this.sim);this.renderDirty=false;}}catch(e){console.error(e);this.audio.pause(true);this.mode='error';$('error').hidden=false;$('errorText').textContent=e.message;return;}
+   this.audio.update(this.sim,this.mode!=='play',this.renderer.rain,this.renderer.camera.yaw);
    if(now-this.lastUI>90){this.updateUI(now);this.lastUI=now;$('fps').textContent=`${this.fps.toFixed(0)} FPS · ${this.renderer.canvas.width}×${this.renderer.canvas.height}`;}
    this.scheduleFrame();
   }
