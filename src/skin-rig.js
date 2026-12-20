@@ -115,6 +115,30 @@
   rootY=D.lerp(rootY,n.y||0,seated);if(air)rootY=n.y||0;
   return {feet,rootY};
  }
+ // Free locomotion shares the plant clock with the leg solver. At the middle
+ // of left support the load is +1; shorter running contacts shift it earlier.
+ // Any interaction with its own targets keeps its authored torso and shoulders.
+ function balance(n,time,g,phase,seed,accel){
+  const angle=phase-Math.PI*(g.duty-.5),support=Math.sin(angle),advance=Math.cos(angle);
+  const crouch=n.crouch||0,travel=g.weight*(1-.32*crouch),rest=(1-g.weight)*(1-.6*crouch);
+  const settle=rest*(.68*Math.sin(time*.63+seed)+.32*Math.sin(time*.41-seed*.7));
+  const inhale=rest*Math.sin(time*1.47+seed);
+  const transfer=travel*support;
+  return{
+   shift:-(.026-.014*g.run)*transfer+.010*settle,
+   // At running cadence the pelvis continues to rotate through push-off.
+   // Reversing with the arms here crosses the fitted trouser seam.
+   hipYaw:travel*D.lerp(.070*advance,.082*Math.sin(phase+.50),g.run)+.011*settle,
+   hipRoll:-.032*transfer+.013*settle,
+   chestYaw:-travel*(.087+.034*g.run)*Math.cos(angle-.12)-.013*settle+.008*inhale,
+   lean:.054*transfer-.014*settle,
+   pitch:.010*travel*Math.cos(2*angle-.26)-.008*inhale,
+   arm:travel*Math.cos(angle-.08),
+   bend:travel*Math.cos(angle-.35),
+   follow:travel*Math.sin(angle-.36),
+   drive:travel*accel/7,settle,inhale,travel
+  };
+ }
  function pose(n={},time=0){
   const motion=n.motion||{},speed=motion.speed??n.moveSpeed??0,g=D.NaturalMotion.gait(speed,n.sprintBlend,n.crouch);
   const p=D.humanoidPose({phase:motion.phase??n.walk??0,speed,sprint:g.run,y:n.y||0,vy:n.vy||0,turn:(motion.turn??n.turnRate??0)*.13,time,landing:n.landing||0,crouch:n.crouch||0,carry:!!n.carry,reach:n.reach||0,stagger:n.stagger||0,dodge:n.dodge||0});
@@ -130,16 +154,43 @@
   const idle=1-g.weight;
   p.shoulderYaw*=1.1;p.pelvisRoll=Math.sin((motion.phase??n.walk??0))*g.weight*.027;
   const rot={pelvis:[0,p.pelvisYaw*.5,p.pelvisRoll*.6],spine:[p.spinePitch*.48,p.shoulderYaw*.27,p.spineRoll*.55],chest:[p.spinePitch*.40,p.shoulderYaw*.48,p.spineRoll*.35],neck:[-p.spinePitch*.40+idle*Math.sin(time*.47+seed)*.012,p.headYaw*.25+idle*Math.sin(time*.27+seed)*.025,-p.spineRoll*.36],head:[-p.spinePitch*.35+idle*Math.sin(time*.33+seed)*.008,p.headYaw*.55,-p.spineRoll*.32]};
+  const free=!air&&!seated&&!n.accessPhase&&!n.weaponPose&&!n.handTargets&&!n.carry&&!n.reach&&!n.stagger&&!n.dodge;
+  const sway=free?balance(n,time,g,motion.phase??n.walk??0,seed,accel):null;
+  if(sway){
+   // Weight crosses the stance foot while shoulders counter the pelvis.
+   // Stabilize the head in travel space, leaving explicit look targets alone.
+   rot.pelvis[1]=sway.hipYaw;rot.pelvis[2]=sway.hipRoll;
+   const twist=sway.chestYaw-sway.hipYaw;
+   rot.spine[1]=twist*.38;rot.chest[1]=twist*.62;
+   rot.spine[2]+=sway.lean*.58;rot.chest[2]+=sway.lean*.42;
+   rot.spine[0]+=sway.pitch*.40;rot.chest[0]+=sway.pitch*.60;
+   p.headYaw-=sway.chestYaw*.85;
+  }
   for(const [side,name,k] of [[-1,'left','L'],[1,'right','R']]){
    const q=p[name];let leg=air?{hip:-q.hip-.3,knee:Math.max(.52,q.knee),ankle:0}:{hip:0,knee:0,ankle:0};
    if(!air){const f=feet[k],dy=.94+rootY-f.y,len=D.clamp(Math.hypot(dy,f.z),.09,.8548);const hip=Math.atan2(-f.z,dy)-Math.acos(D.clamp((.445*.445+len*len-.410*.410)/(2*.445*len),-1,1));const knee=Math.PI-Math.acos(D.clamp((.445*.445+.410*.410-len*len)/(2*.445*.410),-1,1));leg={hip,knee,ankle:f.pitch-(hip+knee)};}
-   if(!air&&!seated){q.shoulder=Math.cos((motion.phase??n.walk??0)+(side>0?Math.PI:0))*(.22+.35*g.run)*g.weight;q.elbow=.16+g.run*1.03+g.weight*.07;}
+   if(!air&&!seated&&!sway){q.shoulder=Math.cos((motion.phase??n.walk??0)+(side>0?Math.PI:0))*(.22+.35*g.run)*g.weight;q.elbow=.16+g.run*1.03+g.weight*.07;}
+   if(sway){
+    // Let the elbow close after the forward swing. The wrists trail the
+    // elbow and pronate slightly as the hand moves back past the thigh.
+    q.shoulder=-side*sway.arm*(.31+.36*g.run)+.055*g.run*sway.travel+.012*sway.drive;
+    q.elbow=.16+sway.travel*(.15+.89*g.run)+side*sway.bend*(.115+.115*g.run)+.055*sway.drive+.025*sway.inhale;
+   }
    leg={hip:D.lerp(leg.hip,-1.40,seated),knee:D.lerp(leg.knee,1.49,seated),ankle:D.lerp(leg.ankle,-.09,seated)};
    rot['thigh'+k]=[leg.hip,0,0];rot['shin'+k]=[leg.knee,0,0];rot['foot'+k]=[leg.ankle,0,0];
    const reach=Math.max(seated,n.carry?.92:0,n.reach||0),armIdle=idle*(1-reach);
    rot['clavicle'+k]=[0,-side*reach*.035,-side*(.004+reach*.05)+breath*side*.6];
    rot['upperArm'+k]=[D.lerp(q.shoulder,-.83,reach)+armIdle*Math.sin(time*.9+seed+side*.4)*.010,-side*reach*.20,side*(.025+reach*.10+g.run*.025)];
    rot['forearm'+k]=[-D.lerp(q.elbow,.40,reach),0,0];rot['hand'+k]=[reach*.10+armIdle*.04,0,-side*(reach*.14+.04*idle)];
+   if(sway){
+    rot['clavicle'+k][1]-=side*.024*sway.inhale;
+    rot['clavicle'+k][2]+=side*(.013*sway.inhale+.024*sway.settle*side+.022*sway.bend*side);
+    rot['upperArm'+k][2]+=side*(.042+.007*sway.inhale);
+    rot['upperArm'+k][1]=-.09*sway.arm;
+    rot['forearm'+k][1]=.075*sway.bend;
+    rot['hand'+k][0]+=side*.068*sway.follow;
+    rot['hand'+k][2]+=side*(.025*sway.travel+.018*sway.settle);
+   }
   }
   for(const [b,tgt] of [['spine',[.05,0,0]],['chest',[.025,0,0]],['pelvis',[0,0,0]]])rot[b]=rot[b].map((v,i)=>D.lerp(v,tgt[i],seated));
   rot.spine[0]+=(n.bodyLean||0)*.45;rot.chest[0]+=(n.bodyLean||0)*.4;
@@ -160,7 +211,7 @@
    rot[name]=f.name==='thumb'?[value,side*grip*.06,-side*grip*[.14,.23,.18][j]]:[f.name==='index'&&j===0?(profiles[k].indexLift||0):0,0,-side*value];
   });
   const neckDrop=D.clamp(n.neckDrop||0,0,.06);
-  const matrices=evaluate(rot,{chest:[0,breath*(1-seated*.75),breath*.35]},neckDrop),q={neckDrop,matrices,rootY,scale:1,pose:p,cervical,grip:profiles.R.amount,gripStyle:profiles.R.style,feet:{L:null,R:null}};
+  const matrices=evaluate(rot,{pelvis:[sway?.shift||0,0,0],chest:[0,breath*(1-seated*.75),breath*.35]},neckDrop),q={neckDrop,matrices,rootY,scale:1,pose:p,cervical,grip:profiles.R.amount,gripStyle:profiles.R.style,feet:{L:null,R:null}};
   if(!air&&seated<.98){for(const k of ['L','R']){if(seated>.01)continue;applyLegTarget(q,k,feet[k]);q.feet[k]=feet[k];}}
   for(const k of ['L','R']){
    const v=profiles[k].thumbOpposition,opposition=Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)?v:null;

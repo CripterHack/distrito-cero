@@ -57,7 +57,7 @@
    for(const p of parts){
     const emission=p.material===0?(w.kind==='gauss'?.2+e.charge*3.5:w.kind==='emp'?1.1:.1):0;
     const transform=m.partTransform(p.role);
-    this.add(this.dynamic,p.key,...transform.origin,1,1,1,p.color,p.material,emission,transform.yaw,0,0,transform.rx,transform.roll);
+    this.add(this.dynamic,p.key,...transform.origin,1,1,1,p.color,p.material,emission,transform.yaw,0,p.material===3?204:0,transform.rx,transform.roll);
    }
    this.equipmentStats={selected:w.id,logicalSelected:e.selected,handoff:m.handoff,parts:parts.length,triangles:parts.reduce((v,p)=>v+p.count,0),hands:m.hands,phase:m.phase,reloadStage:m.reloadStage,magazine:m.magazine,palms:m.palmContacts,brace:m.brace,fitDistance:m.fitDistance,inertia:m.inertia,grips:m.grips,contacts:this.motionDebug?.contacts||null};
    const flash=w.id!=='pistol'||this.pistolFlash(sim,m,e);
