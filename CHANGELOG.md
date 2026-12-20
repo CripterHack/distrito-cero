@@ -1,3 +1,11 @@
+# v0.20.52 · Barrio del Mercado · 2026-12-20
+
+- La mano izquierda cierra los cinco dedos sobre el cargador del subfusil, el fusil, el fusil de precisión, Gauss y EMP. La palma rodea la esquina durante la aproximación y la retirada.
+- Al cambiar de equipo durante la extracción, el subfusil y los dos fusiles mantienen la pieza en la mano hasta que vuelve a encajar en los cambios animados. Se preserva el agarre si se vuelve a seleccionar un arma justo después de encajar la pieza.
+- Gauss y EMP se elevan y se separan de la cintura al recargar.
+
+[Comparación visual](qa/reload-v02052/README.md) · [Mediciones y límites](specs/028-recarga-cargadores/evidence.md)
+
 # v0.20.51 · Barrio del Mercado · 2026-12-20
 
 - Nómada y Aurora acercan los prismáticos siguiendo la altura y la inclinación de la cabeza. Ambos oculares se alinean con las pupilas y dejan espacio para las cejas.

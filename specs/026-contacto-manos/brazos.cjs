@@ -18,9 +18,10 @@ for (const name of ['fitted-cloth-relief','garment-fit', 'realism-renderer', 'pl
   }
   vm.runInThisContext(code);
 }
-const sim = scene('binoculars'), tracker = new D.MotionTracker(4);
+const cli = require.main === module;
+const sim = cli ? scene('binoculars') : null, tracker = new D.MotionTracker(4);
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
-const stages=process.argv[2]==='--motion'?null:JSON.parse(process.argv[2]);
+const stages=!cli||process.argv[2]==='--motion'?null:JSON.parse(process.argv[2]);
 const prop=D.EquipmentGeometry.build('binoculars');
 function pose(look, crouch, aimWeight, pitch, ticks=0) {
   sim.time = 1.25;
@@ -62,6 +63,7 @@ function garment(name, urban) {
     const data = D.PlayerOutfitData.decode(part);
     if (name === 'jacket') D.JacketFit.fit(data);
     if (name === 'shirt') D.JacketFit.frontSeam(data);
+    if (name === 'jeans') D.GarmentFit.jeans(data, true);
     return data;
   }
   const data = D.Realism.decode(D.HeroAsset.parts.find(p => p.name === name));
@@ -210,5 +212,6 @@ function motion(){
   return cycles;
 }
 
-if(stages)Readable.from(stream()).pipe(process.stdout);
+if(!cli)module.exports={garment,folds,mesh,shape,positions,sha256};
+else if(stages)Readable.from(stream()).pipe(process.stdout);
 else console.log(JSON.stringify(motion(),(_,v)=>typeof v==='number'?Number(v.toFixed(5)):v));

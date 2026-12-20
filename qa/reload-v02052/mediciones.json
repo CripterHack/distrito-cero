@@ -1,0 +1,6246 @@
+{
+  "before": {
+    "html": "dcab711a8b643efc40eee417aaa87156738cbf1e271bfbc46441758f9e35bf7a",
+    "frames": [
+      {
+        "key": "rifle_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "01e84cde92b0466b312bb5ca16f2dbd77c7a19b99ca035b95e629cdba0d24676",
+        "camera": {
+          "eye": [
+            4.155536959812942,
+            0.9523112179449991,
+            36.44904858699187
+          ],
+          "target": [
+            3.9750043663602534,
+            1.025312132990314,
+            36.46004172593364
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987299399301151,
+            1.0898216964361418,
+            36.415599046913805
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.120148353197204,
+          "middle": 3.2013363277543783,
+          "ring": 3.1827831372398805,
+          "little": 7.049260908823416,
+          "thumb": 1.3493062128864184
+        },
+        "palette": "2322d0db012b0ca60c32dc4a3b1657f8632eb451ef2bec48318e13fb666974bb"
+      },
+      {
+        "key": "smg_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "smg",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "3def7af3952294bd79fdb8887f66bd2cf4820a9fff2f9d286a8eb8fce6cdc257",
+        "camera": {
+          "eye": [
+            4.140167742021726,
+            0.8463175813565377,
+            36.295231796299824
+          ],
+          "target": [
+            3.9587473730839675,
+            0.9130187266955321,
+            36.32130106834478
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "smg",
+        "visible": "smg",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.972918826179617,
+            0.9908436103389089,
+            36.28740788866072
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200626835680563,
+          "middle": 3.201247580345068,
+          "ring": 3.182536377456302,
+          "little": 7.04904525950412,
+          "thumb": 1.3493313224090426
+        },
+        "palette": "dcf3ea87f259ddc1c299f714b3e8021d46072403a65e2dd602e54a02aa8dad00"
+      },
+      {
+        "key": "sniper_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "sniper",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "9dd13aeb330e320352750a8f0d8baa36c86258f1c5455beaff6bdf93808f9991",
+        "camera": {
+          "eye": [
+            4.133268595020175,
+            0.7973603415917857,
+            36.26212831543651
+          ],
+          "target": [
+            3.9518482260824164,
+            0.8640614869307801,
+            36.28819758748147
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "sniper",
+        "visible": "sniper",
+        "loaded": 4,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.966019679178066,
+            0.9418863705741569,
+            36.254304407797406
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200766335858083,
+          "middle": 3.201207401763648,
+          "ring": 3.182573748158321,
+          "little": 7.049059786988219,
+          "thumb": 1.3493232188928652
+        },
+        "palette": "ff266e1b8cdb2f29c220277d8342af4552a34d37278747041e89a74ac9bfde3d"
+      },
+      {
+        "key": "gauss_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "gauss",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "0e1c65e788ea79c1bc214880728541ddd23933365b9e871794195b1802748098",
+        "camera": {
+          "eye": [
+            4.228933032607363,
+            0.8346403220834879,
+            36.26608974813877
+          ],
+          "target": [
+            4.048400439154674,
+            0.907641237128803,
+            36.27708288708054
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "gauss",
+        "visible": "gauss",
+        "loaded": 2,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0606954720955715,
+            0.9721508005746308,
+            36.2326402080607
+          ],
+          "axes": [
+            [
+              0.9333163252121217,
+              -0.35459750472167373,
+              -0.05640254194364758
+            ],
+            [
+              0.35739161115640083,
+              0.9023545666521134,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969131,
+              -0.24498335798016813,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200724902393366,
+          "middle": 3.2013935570077976,
+          "ring": 3.1828208777241325,
+          "little": 7.049220598576972,
+          "thumb": 1.3492783205529892
+        },
+        "palette": "c6f0b51d8537ae4f03c8a2b9110ec942e275af2d2043fa2da9ff856c8d7d4cb7"
+      },
+      {
+        "key": "emp_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "emp",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "0e1c65e788ea79c1bc214880728541ddd23933365b9e871794195b1802748098",
+        "camera": {
+          "eye": [
+            4.228933032607363,
+            0.8346403220834879,
+            36.26608974813877
+          ],
+          "target": [
+            4.048400439154674,
+            0.907641237128803,
+            36.27708288708054
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "emp",
+        "visible": "emp",
+        "loaded": 0,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0606954720955715,
+            0.9721508005746308,
+            36.2326402080607
+          ],
+          "axes": [
+            [
+              0.9333163252121217,
+              -0.35459750472167373,
+              -0.05640254194364758
+            ],
+            [
+              0.35739161115640083,
+              0.9023545666521134,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969131,
+              -0.24498335798016813,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200724902393366,
+          "middle": 3.2013935570077976,
+          "ring": 3.1828208777241325,
+          "little": 7.049220598576972,
+          "thumb": 1.3492783205529892
+        },
+        "palette": "c6f0b51d8537ae4f03c8a2b9110ec942e275af2d2043fa2da9ff856c8d7d4cb7"
+      },
+      {
+        "key": "rifle_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "43bacabb7096d5c1c745b5a35e2402be705a4f5be6b9514ba8b48e6cba27a03b",
+        "camera": {
+          "eye": [
+            4.070181653721068,
+            0.9198311379914541,
+            36.60602475119578
+          ],
+          "target": [
+            3.9692083024044718,
+            1.0313914870277998,
+            36.450019396009544
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987299399301151,
+            1.0898216964361418,
+            36.415599046913805
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.120148353197204,
+          "middle": 3.2013363277543783,
+          "ring": 3.1827831372398805,
+          "little": 7.049260908823416,
+          "thumb": 1.3493062128864184
+        },
+        "palette": "2322d0db012b0ca60c32dc4a3b1657f8632eb451ef2bec48318e13fb666974bb"
+      },
+      {
+        "key": "smg_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "smg",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "9aae048fb0fc85844b249f14e96bee1adb93975eebca31126c2fceab33abcf65",
+        "camera": {
+          "eye": [
+            4.047859484143406,
+            0.7644984559231324,
+            36.42852401753115
+          ],
+          "target": [
+            3.9533760794935473,
+            0.9221123062042668,
+            36.31359029556355
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "smg",
+        "visible": "smg",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.972918826179617,
+            0.9908436103389089,
+            36.28740788866072
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200626835680563,
+          "middle": 3.201247580345068,
+          "ring": 3.182536377456302,
+          "little": 7.04904525950412,
+          "thumb": 1.3493313224090426
+        },
+        "palette": "dcf3ea87f259ddc1c299f714b3e8021d46072403a65e2dd602e54a02aa8dad00"
+      },
+      {
+        "key": "sniper_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "sniper",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "3ac0de68cc1a97585230c3fceb7f128efe66285e6da53cf9129764406156e9c0",
+        "camera": {
+          "eye": [
+            4.040960337141855,
+            0.7155412161583804,
+            36.39542053666784
+          ],
+          "target": [
+            3.946476932491996,
+            0.8731550664395148,
+            36.28048681470024
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "sniper",
+        "visible": "sniper",
+        "loaded": 4,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.966019679178066,
+            0.9418863705741569,
+            36.254304407797406
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200766335858083,
+          "middle": 3.201207401763648,
+          "ring": 3.182573748158321,
+          "little": 7.049059786988219,
+          "thumb": 1.3493232188928652
+        },
+        "palette": "ff266e1b8cdb2f29c220277d8342af4552a34d37278747041e89a74ac9bfde3d"
+      },
+      {
+        "key": "gauss_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "gauss",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "284e16d5449a734e50996c36c243b848425b7d753ba2a63f35dfa32729dae733",
+        "camera": {
+          "eye": [
+            4.143577726515489,
+            0.802160242129943,
+            36.42306591234268
+          ],
+          "target": [
+            4.042604375198893,
+            0.9137205911662887,
+            36.26706055715644
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "gauss",
+        "visible": "gauss",
+        "loaded": 2,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0606954720955715,
+            0.9721508005746308,
+            36.2326402080607
+          ],
+          "axes": [
+            [
+              0.9333163252121217,
+              -0.35459750472167373,
+              -0.05640254194364758
+            ],
+            [
+              0.35739161115640083,
+              0.9023545666521134,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969131,
+              -0.24498335798016813,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200724902393366,
+          "middle": 3.2013935570077976,
+          "ring": 3.1828208777241325,
+          "little": 7.049220598576972,
+          "thumb": 1.3492783205529892
+        },
+        "palette": "c6f0b51d8537ae4f03c8a2b9110ec942e275af2d2043fa2da9ff856c8d7d4cb7"
+      },
+      {
+        "key": "emp_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "emp",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "284e16d5449a734e50996c36c243b848425b7d753ba2a63f35dfa32729dae733",
+        "camera": {
+          "eye": [
+            4.143577726515489,
+            0.802160242129943,
+            36.42306591234268
+          ],
+          "target": [
+            4.042604375198893,
+            0.9137205911662887,
+            36.26706055715644
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "emp",
+        "visible": "emp",
+        "loaded": 0,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0606954720955715,
+            0.9721508005746308,
+            36.2326402080607
+          ],
+          "axes": [
+            [
+              0.9333163252121217,
+              -0.35459750472167373,
+              -0.05640254194364758
+            ],
+            [
+              0.35739161115640083,
+              0.9023545666521134,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969131,
+              -0.24498335798016813,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200724902393366,
+          "middle": 3.2013935570077976,
+          "ring": 3.1828208777241325,
+          "little": 7.049220598576972,
+          "thumb": 1.3492783205529892
+        },
+        "palette": "c6f0b51d8537ae4f03c8a2b9110ec942e275af2d2043fa2da9ff856c8d7d4cb7"
+      },
+      {
+        "key": "rifle_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "9a230d22c43eef9922d65e61849a76f59273bc60c964e97376c8081f216a7755",
+        "camera": {
+          "eye": [
+            3.17,
+            1.139,
+            36.995
+          ],
+          "target": [
+            4,
+            1.202,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987848123562219,
+            1.0898035295283472,
+            36.4164063168111
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.35459750472167384,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521133,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016824,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.120055526252559,
+          "middle": 3.2012934809274722,
+          "ring": 3.182698572671651,
+          "little": 7.0490379415330215,
+          "thumb": 1.3493309931819804
+        },
+        "palette": "2832a7543e0ea1d624236aa249d2ad2e5aa549fb30b80aa3603ee14d92a3cd36"
+      },
+      {
+        "key": "smg_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "smg",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "e715f90d53eb2b767b41f4d2a10d9ca8c9e8344ba804664ac0b25c6180df9535",
+        "camera": {
+          "eye": [
+            2.921,
+            1.088,
+            37.226
+          ],
+          "target": [
+            4,
+            1.17,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "smg",
+        "visible": "smg",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.973467560378385,
+            0.9908398849258009,
+            36.288215347593535
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.120170757557064,
+          "middle": 3.201258683924943,
+          "ring": 3.182581881877339,
+          "little": 7.049046334508328,
+          "thumb": 1.3492871858852875
+        },
+        "palette": "c0a04659b535bc778a3f9e0e7298ae6f826a425944d186e3fc83d77f213061ef"
+      },
+      {
+        "key": "sniper_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "sniper",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "7ef191855d25fc078aebac1969aef78fa48182cbf5b09e7256cc443dd5f5e1f4",
+        "camera": {
+          "eye": [
+            2.921,
+            1.088,
+            37.226
+          ],
+          "target": [
+            4,
+            1.17,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "sniper",
+        "visible": "sniper",
+        "loaded": 4,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.9665684133768337,
+            0.9418826451610489,
+            36.255111866730225
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1201138191182256,
+          "middle": 3.201336160961174,
+          "ring": 3.1826068826228404,
+          "little": 7.049066569357267,
+          "thumb": 1.3493599507029066
+        },
+        "palette": "ebe830093353214dca90902cf1a631a73806668e02a6f327ffc33c01ba9538ac"
+      },
+      {
+        "key": "gauss_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "gauss",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "759374d0f7d6711d904b920bbc90083c6f6cb4e40c763d6083a4837f3e8f59f9",
+        "camera": {
+          "eye": [
+            3.17,
+            1.139,
+            36.995
+          ],
+          "target": [
+            4,
+            1.202,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "gauss",
+        "visible": "gauss",
+        "loaded": 2,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0606954720955715,
+            0.9721508005746308,
+            36.2326402080607
+          ],
+          "axes": [
+            [
+              0.9333163252121217,
+              -0.35459750472167373,
+              -0.05640254194364758
+            ],
+            [
+              0.35739161115640083,
+              0.9023545666521134,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969131,
+              -0.24498335798016813,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200724902393366,
+          "middle": 3.2013935570077976,
+          "ring": 3.1828208777241325,
+          "little": 7.049220598576972,
+          "thumb": 1.3492783205529892
+        },
+        "palette": "c6f0b51d8537ae4f03c8a2b9110ec942e275af2d2043fa2da9ff856c8d7d4cb7"
+      },
+      {
+        "key": "emp_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "emp",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "1e7569aa8b504502100f2041f79cd837f3bdc925c06989b1284b1538de30e494",
+        "camera": {
+          "eye": [
+            3.17,
+            1.139,
+            36.995
+          ],
+          "target": [
+            4,
+            1.202,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "emp",
+        "visible": "emp",
+        "loaded": 0,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0606954720955715,
+            0.9721508005746308,
+            36.2326402080607
+          ],
+          "axes": [
+            [
+              0.9333163252121217,
+              -0.35459750472167373,
+              -0.05640254194364758
+            ],
+            [
+              0.35739161115640083,
+              0.9023545666521134,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969131,
+              -0.24498335798016813,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.1200724902393366,
+          "middle": 3.2013935570077976,
+          "ring": 3.1828208777241325,
+          "little": 7.049220598576972,
+          "thumb": 1.3492783205529892
+        },
+        "palette": "c6f0b51d8537ae4f03c8a2b9110ec942e275af2d2043fa2da9ff856c8d7d4cb7"
+      },
+      {
+        "key": "paso24",
+        "section": "paso",
+        "tick": 24,
+        "progress": 0.21052631578947367,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.21052631578947367
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 24,
+          "view": "paso"
+        },
+        "sha256": "6196b27427b1223feb936ced27cbf7ad5abfa0e9ae969d09e81ab13760e5f596",
+        "camera": {
+          "eye": [
+            4.339609150996325,
+            1.1035818654321903,
+            36.76538608527995
+          ],
+          "target": [
+            4.024609150996325,
+            1.2365818654321903,
+            36.50938608527995
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.6499999999999986,
+        "aim": 1,
+        "progressActual": 0.2105263157894729,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.038341567884281,
+            1.2900339451223202,
+            36.47768008273806
+          ],
+          "axes": [
+            [
+              0.9902159962126369,
+              -0.13954311464423652,
+              0
+            ],
+            [
+              0.13520505714299347,
+              0.9594325789070051,
+              0.24740395925451963
+            ],
+            [
+              -0.0345235190496922,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 0
+        },
+        "distalMm": {
+          "index": 44.81435835955875,
+          "middle": 52.50244124547164,
+          "ring": 40.58064563947528,
+          "little": 14.362505308567371,
+          "thumb": 22.35580731695019
+        },
+        "palette": "6282a50715e85798f246d6da642f6945e9ff82013d006fc3442ae23d5f62c137"
+      },
+      {
+        "key": "paso30",
+        "section": "paso",
+        "tick": 30,
+        "progress": 0.2631578947368421,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.2631578947368421
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 30,
+          "view": "paso"
+        },
+        "sha256": "b15491e5ba4f4253e1c83ee00af108d2c173563b696ba4a2df9ca3553277b32d",
+        "camera": {
+          "eye": [
+            4.340970681807836,
+            1.105851303314427,
+            36.744324260558756
+          ],
+          "target": [
+            4.025970681807836,
+            1.238851303314427,
+            36.488324260558755
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.7499999999999982,
+        "aim": 1,
+        "progressActual": 0.26315789473684115,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.039703098695792,
+            1.292303383004557,
+            36.45661825801687
+          ],
+          "axes": [
+            [
+              0.9902159962126369,
+              -0.13954311464423652,
+              0
+            ],
+            [
+              0.13520505714299347,
+              0.9594325789070051,
+              0.24740395925451963
+            ],
+            [
+              -0.0345235190496922,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 0
+        },
+        "distalMm": {
+          "index": 13.462948824992514,
+          "middle": 15.644147070312128,
+          "ring": 13.321310300060382,
+          "little": 7.235746718324027,
+          "thumb": 5.8786307063705445
+        },
+        "palette": "242ba7e3844f8ccf6f267ad146a426a45c7c1f730297542b3a8583f5a1c2e2e5"
+      },
+      {
+        "key": "paso36",
+        "section": "paso",
+        "tick": 36,
+        "progress": 0.3157894736842105,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.3157894736842105
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 36,
+          "view": "paso"
+        },
+        "sha256": "6815bafc687cd698813c7f54ce73c5904e2cb410ac634e8766e0b9ddd38b1919",
+        "camera": {
+          "eye": [
+            4.334665789841853,
+            1.0780244993792516,
+            36.72708001664577
+          ],
+          "target": [
+            4.019665789841852,
+            1.2110244993792516,
+            36.47108001664577
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.8499999999999979,
+        "aim": 1,
+        "progressActual": 0.3157894736842094,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.033503044401899,
+            1.2640641601021572,
+            36.43927347207765
+          ],
+          "axes": [
+            [
+              0.9851089379144549,
+              -0.17172988918662213,
+              -0.008320192365943058
+            ],
+            [
+              0.16842953147676187,
+              0.9541970443638519,
+              0.24726401568729983
+            ],
+            [
+              -0.03452351904969131,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 31.28786890122061
+        },
+        "distalMm": {
+          "index": 3.1201245348727453,
+          "middle": 3.201350469954671,
+          "ring": 3.182602840774755,
+          "little": 7.049016657485009,
+          "thumb": 1.349268259772874
+        },
+        "palette": "c1924f754d5307ddf55910ca4b684068ba9d342254a9fde379fe304cb4fd0b96"
+      },
+      {
+        "key": "paso45",
+        "section": "paso",
+        "tick": 45,
+        "progress": 0.39473684210526316,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.39473684210526316
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 45,
+          "view": "paso"
+        },
+        "sha256": "6b6f040c232df58ecee409e3899464d6b76c7df806a7ebb9449ecd1d47292d33",
+        "camera": {
+          "eye": [
+            4.3029485523956374,
+            0.9602395906956671,
+            36.71102437022258
+          ],
+          "target": [
+            3.987948552395637,
+            1.0932395906956671,
+            36.45502437022258
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.9999999999999973,
+        "aim": 1,
+        "progressActual": 0.3947368421052617,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.002059828688901,
+            1.1446155538148772,
+            36.422806933996796
+          ],
+          "axes": [
+            [
+              0.9538963126915938,
+              -0.2972976964064601,
+              -0.04118135919068777
+            ],
+            [
+              0.2981441786549004,
+              0.9228202609523553,
+              0.24395248453340912
+            ],
+            [
+              -0.0345235190496922,
+              -0.24498335798016824,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 155.55629096252042
+        },
+        "distalMm": {
+          "index": 3.1200331293789048,
+          "middle": 3.2013508141172653,
+          "ring": 3.1827225438943936,
+          "little": 7.049084092823107,
+          "thumb": 1.349288021550373
+        },
+        "palette": "b052315a0674b7119b35122b7b6b44085bfc617b964d4b8b7630fb2f72bbdd47"
+      },
+      {
+        "key": "paso59",
+        "section": "paso",
+        "tick": 59,
+        "progress": 0.5175438596491229,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.5175438596491229
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 59,
+          "view": "paso"
+        },
+        "sha256": "912d7d8eb5802dba515cf6adf95cf696eb78a8dc7997b97ffdd635b20bd8b3af",
+        "camera": {
+          "eye": [
+            4.288114435730454,
+            0.9044888857684279,
+            36.703376974160605
+          ],
+          "target": [
+            3.9731144357304533,
+            1.037488885768428,
+            36.447376974160605
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.23333333333333,
+        "aim": 1,
+        "progressActual": 0.5175438596491213,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.9872749893364703,
+            1.0880749227163542,
+            36.414961565924706
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.120099957748153,
+          "middle": 3.2013484292250927,
+          "ring": 3.1827521862736186,
+          "little": 7.0492276388143225,
+          "thumb": 1.3493004146906546
+        },
+        "palette": "ef6a54fa6e8c750f04c1494d60f0f52550bfd44dac58ca4fe3bb752c25b74600"
+      },
+      {
+        "key": "paso76",
+        "section": "paso",
+        "tick": 76,
+        "progress": 0.6666666666666666,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.6666666666666666
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 76,
+          "view": "paso"
+        },
+        "sha256": "900224ad0b6c6a1fca565f5695fa2810cdac449feb2e521c8325332d6534a56c",
+        "camera": {
+          "eye": [
+            4.29716035614211,
+            0.9375339768365165,
+            36.7076753113898
+          ],
+          "target": [
+            3.9821603561421104,
+            1.0705339768365165,
+            36.4516753113898
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.516666666666662,
+        "aim": 1,
+        "progressActual": 0.6666666666666656,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.9962968617432924,
+            1.1216031221673097,
+            36.4193811971837
+          ],
+          "axes": [
+            [
+              0.9463367252213168,
+              -0.31972848008454635,
+              -0.04712219774393134
+            ],
+            [
+              0.32133305016729663,
+              0.9152905840964316,
+              0.2428749009976059
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 178.25747728008386
+        },
+        "distalMm": {
+          "index": 3.1200563943990236,
+          "middle": 3.2013609950924113,
+          "ring": 3.182631583423995,
+          "little": 7.049231126126729,
+          "thumb": 1.349255582869798
+        },
+        "palette": "6db83f0fa41bb8d9a121322b60a9ddc751e6f246f94379974ca943f42a2f1d70"
+      },
+      {
+        "key": "paso83",
+        "section": "paso",
+        "tick": 83,
+        "progress": 0.7280701754385965,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.7280701754385965
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 83,
+          "view": "paso"
+        },
+        "sha256": "8aab18c9acba7f191855c1952228d19b014d4f15b78e9bf177b67adcf38d6d2a",
+        "camera": {
+          "eye": [
+            4.322077204125456,
+            1.033195381269769,
+            36.73064098854065
+          ],
+          "target": [
+            4.007077204125456,
+            1.166195381269769,
+            36.47464098854065
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.6333333333333284,
+        "aim": 1,
+        "progressActual": 0.7280701754385956,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.021037379039684,
+            1.2186513213113943,
+            36.442691233702625
+          ],
+          "axes": [
+            [
+              0.9760660532491929,
+              -0.2165548764836327,
+              -0.019976114880087437
+            ],
+            [
+              0.21471652550972742,
+              0.9450328776206249,
+              0.24659617573902182
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016824,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 75.18734842741196
+        },
+        "distalMm": {
+          "index": 3.119931463942703,
+          "middle": 3.2012588469818235,
+          "ring": 3.182673504537839,
+          "little": 7.04884873921799,
+          "thumb": 1.3493377160716906
+        },
+        "palette": "9e2fe011b6ac2beaca69d669f684576e1443c02ddb35097019f1a1bd1cfd3ea3"
+      },
+      {
+        "key": "paso91",
+        "section": "paso",
+        "tick": 91,
+        "progress": 0.7982456140350878,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.7982456140350878
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 91,
+          "view": "paso"
+        },
+        "sha256": "38fa4a454ed0c568ca8d5902c77fc67c727d270ef4169336d454eb283e673ad3",
+        "camera": {
+          "eye": [
+            4.339653591377078,
+            1.1008155929454992,
+            36.7672019425477
+          ],
+          "target": [
+            4.024653591377078,
+            1.2338155929454993,
+            36.5112019425477
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.7666666666666613,
+        "aim": 1,
+        "progressActual": 0.7982456140350869,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.038386225002506,
+            1.287266877438585,
+            36.4794957466679
+          ],
+          "axes": [
+            [
+              0.9902071893803992,
+              -0.13960559387000804,
+              -1.6111273858143704e-05
+            ],
+            [
+              0.13526954103491473,
+              0.9594234896399831,
+              0.24740395872993304
+            ],
+            [
+              -0.0345235190496922,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 0.06057460617026298
+        },
+        "distalMm": {
+          "index": 3.1199338035682036,
+          "middle": 3.201201832670211,
+          "ring": 3.1827919712633794,
+          "little": 7.048901277666302,
+          "thumb": 1.3493886070692351
+        },
+        "palette": "a96e7ecf35ae4c219568de2e0210ae3ade68475604a0e4e9ab723a108d26c895"
+      },
+      {
+        "key": "paso97",
+        "section": "paso",
+        "tick": 97,
+        "progress": 0.8508771929824561,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.8508771929824561
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 97,
+          "view": "paso"
+        },
+        "sha256": "e1927ce901434c1a624b25e5954f8ed422d1bfa1a756288118e3d72fe2d4927d",
+        "camera": {
+          "eye": [
+            4.347778892305886,
+            1.1102583909384471,
+            36.77552642541293
+          ],
+          "target": [
+            4.032778892305886,
+            1.2432583909384471,
+            36.51952642541293
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.866666666666661,
+        "aim": 1,
+        "progressActual": 0.8508771929824552,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.046305064218669,
+            1.2962430589604912,
+            36.48756739317115
+          ],
+          "axes": [
+            [
+              0.9916840245443685,
+              -0.12869652467523762,
+              0
+            ],
+            [
+              0.12529413637790032,
+              0.9654665790594921,
+              0.22841992931545008
+            ],
+            [
+              -0.029396851069462215,
+              -0.226520394789691,
+              0.9735627025988194
+            ]
+          ],
+          "offsetMm": 0
+        },
+        "distalMm": {
+          "index": 26.657683941444894,
+          "middle": 31.724033692287602,
+          "ring": 24.78264217118763,
+          "little": 8.774897776316092,
+          "thumb": 9.108457855320742
+        },
+        "palette": "1ffaa12b59c07f1402be9beef701151c5e0c4b3e8ddad87987ca03ff8b8b4140"
+      },
+      {
+        "key": "rifle_menique",
+        "section": "menique",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "menique"
+        },
+        "sha256": "b4609cf90aa9d0369c3f7e01fe02426714c302171c0db82ad795f293dd25bdf9",
+        "camera": {
+          "eye": [
+            3.851418914674321,
+            0.85217501646614,
+            36.40773326568792
+          ],
+          "target": [
+            3.940602945840645,
+            1.0004931444834761,
+            36.45460480808154
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987299399301151,
+            1.0898216964361418,
+            36.415599046913805
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.120148353197204,
+          "middle": 3.2013363277543783,
+          "ring": 3.1827831372398805,
+          "little": 7.049260908823416,
+          "thumb": 1.3493062128864184
+        },
+        "palette": "2322d0db012b0ca60c32dc4a3b1657f8632eb451ef2bec48318e13fb666974bb"
+      },
+      {
+        "key": "rifle_anular",
+        "section": "anular",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "anular"
+        },
+        "sha256": "a419b1e69bbdcd63d5c893f6d37c793173930e4ad26748a6da3719177cd39115",
+        "camera": {
+          "eye": [
+            3.8140607949354948,
+            0.9307131626996915,
+            36.43049157133172
+          ],
+          "target": [
+            3.9735998057042146,
+            1.0076525227135515,
+            36.455629767838154
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987299399301151,
+            1.0898216964361418,
+            36.415599046913805
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 3.120148353197204,
+          "middle": 3.2013363277543783,
+          "ring": 3.1827831372398805,
+          "little": 7.049260908823416,
+          "thumb": 1.3493062128864184
+        },
+        "palette": "2322d0db012b0ca60c32dc4a3b1657f8632eb451ef2bec48318e13fb666974bb"
+      }
+    ],
+    "environment": {
+      "browser": "156.0.8078.79",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        600,
+        520
+      ],
+      "drawingBuffer": [
+        720,
+        624
+      ],
+      "quality": "high"
+    },
+    "version": "0.20.51"
+  },
+  "after": {
+    "html": "4b92ae38ecc3d6c2edf67911d87e5d8b140824b6f5c2ec3badd1e1f9296082a8",
+    "environment": {
+      "browser": "156.0.8078.79",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        600,
+        520
+      ],
+      "drawingBuffer": [
+        720,
+        624
+      ],
+      "quality": "high"
+    },
+    "version": "0.20.52",
+    "frames": [
+      {
+        "key": "rifle_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "fea134321ddc40303a75f4af7880b366c0b479fb558a5beecc5daa1cb2826c03",
+        "camera": {
+          "eye": [
+            4.155536959812942,
+            0.9523112179449991,
+            36.44904858699187
+          ],
+          "target": [
+            3.9750043663602534,
+            1.025312132990314,
+            36.46004172593364
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987299399301151,
+            1.0898216964361418,
+            36.415599046913805
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7605405187702391,
+          "middle": 0.744235224108776,
+          "ring": 0.7540418043332775,
+          "little": 0.768108790902472,
+          "thumb": 0.7637483095797905
+        },
+        "palette": "cae73f34bb479725561e01c7eda9be49e4b48a63bc51e3ec2b56209d74145a69"
+      },
+      {
+        "key": "smg_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "smg",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "d00c78b64f78d56ddc2c9129eb1d33515a09dfa013fa0c1958b19551c95c2a71",
+        "camera": {
+          "eye": [
+            4.140167742021726,
+            0.8463175813565377,
+            36.295231796299824
+          ],
+          "target": [
+            3.9587473730839675,
+            0.9130187266955321,
+            36.32130106834478
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "smg",
+        "visible": "smg",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.972918826179617,
+            0.9908436103389089,
+            36.28740788866072
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7606050091489014,
+          "middle": 0.744311772974085,
+          "ring": 0.7540921794196576,
+          "little": 0.7681255485896127,
+          "thumb": 0.7637760891774336
+        },
+        "palette": "64bac8dd257b0ae99ed7dac28ce61ed485e3f4e91e75d5d9a482ac30384e1f72"
+      },
+      {
+        "key": "sniper_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "sniper",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "5b2da9443ca65a71aea3ef1a77e65ed48387f39ffbc0d82df5d3387619fa69d3",
+        "camera": {
+          "eye": [
+            4.133268595020175,
+            0.7973603415917857,
+            36.26212831543651
+          ],
+          "target": [
+            3.9518482260824164,
+            0.8640614869307801,
+            36.28819758748147
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "sniper",
+        "visible": "sniper",
+        "loaded": 4,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.966019679178066,
+            0.9418863705741569,
+            36.254304407797406
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.760600468989639,
+          "middle": 0.7441767393971677,
+          "ring": 0.7540193284583385,
+          "little": 0.7681025661841756,
+          "thumb": 0.7637581625500635
+        },
+        "palette": "88a2ed49582edaffd9558201bdd654d50bfa0d53903c6938978f3fe3c41ee85c"
+      },
+      {
+        "key": "gauss_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "gauss",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "7dae2e16526f1988c953d0c6cf0d4ac087d5ef7392c897f76f9eeba9c797eaf7",
+        "camera": {
+          "eye": [
+            4.226920400642367,
+            0.9176510129199456,
+            36.406370515210355
+          ],
+          "target": [
+            4.046084773174893,
+            0.9885015593884778,
+            36.424277941143615
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "gauss",
+        "visible": "gauss",
+        "loaded": 2,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0592689581655055,
+            1.0593206608214607,
+            36.38392157041075
+          ],
+          "axes": [
+            [
+              0.9348386080250384,
+              -0.34379518892161953,
+              -0.08877862929870162
+            ],
+            [
+              0.35089011225577327,
+              0.8562190892609616,
+              0.3791635535046325
+            ],
+            [
+              -0.05434064838534436,
+              -0.38560827177263424,
+              0.921060994002886
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7604590198143011,
+          "middle": 0.7442137387884407,
+          "ring": 0.7540471016947436,
+          "little": 0.7680095730423497,
+          "thumb": 0.7637331993828912
+        },
+        "palette": "0bd55aed875a89d43b7524f2fda4ec47aa93cffbb1d9c0b58e4d8481b5bf2b4e"
+      },
+      {
+        "key": "emp_borde",
+        "section": "borde",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "emp",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "borde"
+        },
+        "sha256": "7dae2e16526f1988c953d0c6cf0d4ac087d5ef7392c897f76f9eeba9c797eaf7",
+        "camera": {
+          "eye": [
+            4.226920400642367,
+            0.9176510129199456,
+            36.406370515210355
+          ],
+          "target": [
+            4.046084773174893,
+            0.9885015593884778,
+            36.424277941143615
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "emp",
+        "visible": "emp",
+        "loaded": 0,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0592689581655055,
+            1.0593206608214607,
+            36.38392157041075
+          ],
+          "axes": [
+            [
+              0.9348386080250384,
+              -0.34379518892161953,
+              -0.08877862929870162
+            ],
+            [
+              0.35089011225577327,
+              0.8562190892609616,
+              0.3791635535046325
+            ],
+            [
+              -0.05434064838534436,
+              -0.38560827177263424,
+              0.921060994002886
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7604590198143011,
+          "middle": 0.7442137387884407,
+          "ring": 0.7540471016947436,
+          "little": 0.7680095730423497,
+          "thumb": 0.7637331993828912
+        },
+        "palette": "0bd55aed875a89d43b7524f2fda4ec47aa93cffbb1d9c0b58e4d8481b5bf2b4e"
+      },
+      {
+        "key": "rifle_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "e59e856a8b900327dad018ab1172cd0690c20521e1431f1cba2f34d476eb5260",
+        "camera": {
+          "eye": [
+            4.070181653721068,
+            0.9198311379914541,
+            36.60602475119578
+          ],
+          "target": [
+            3.9692083024044718,
+            1.0313914870277998,
+            36.450019396009544
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987299399301151,
+            1.0898216964361418,
+            36.415599046913805
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7605405187702391,
+          "middle": 0.744235224108776,
+          "ring": 0.7540418043332775,
+          "little": 0.768108790902472,
+          "thumb": 0.7637483095797905
+        },
+        "palette": "cae73f34bb479725561e01c7eda9be49e4b48a63bc51e3ec2b56209d74145a69"
+      },
+      {
+        "key": "smg_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "smg",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "18320dd7595664a868910ad814f2f4b9fb33e1b747a15fa57a5f77146ff61c84",
+        "camera": {
+          "eye": [
+            4.047859484143406,
+            0.7644984559231324,
+            36.42852401753115
+          ],
+          "target": [
+            3.9533760794935473,
+            0.9221123062042668,
+            36.31359029556355
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "smg",
+        "visible": "smg",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.972918826179617,
+            0.9908436103389089,
+            36.28740788866072
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7606050091489014,
+          "middle": 0.744311772974085,
+          "ring": 0.7540921794196576,
+          "little": 0.7681255485896127,
+          "thumb": 0.7637760891774336
+        },
+        "palette": "64bac8dd257b0ae99ed7dac28ce61ed485e3f4e91e75d5d9a482ac30384e1f72"
+      },
+      {
+        "key": "sniper_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "sniper",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "ae35a5c44a66f6298ceb45e67220cb6299abf172edc2df70e17e472c0ec1f6e9",
+        "camera": {
+          "eye": [
+            4.040960337141855,
+            0.7155412161583804,
+            36.39542053666784
+          ],
+          "target": [
+            3.946476932491996,
+            0.8731550664395148,
+            36.28048681470024
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "sniper",
+        "visible": "sniper",
+        "loaded": 4,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.966019679178066,
+            0.9418863705741569,
+            36.254304407797406
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.760600468989639,
+          "middle": 0.7441767393971677,
+          "ring": 0.7540193284583385,
+          "little": 0.7681025661841756,
+          "thumb": 0.7637581625500635
+        },
+        "palette": "88a2ed49582edaffd9558201bdd654d50bfa0d53903c6938978f3fe3c41ee85c"
+      },
+      {
+        "key": "gauss_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "gauss",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "86f5fb3ac1c043b7dcb0ce2d61fca373afa35b96ca612a46cb8ffe17c2ef2aed",
+        "camera": {
+          "eye": [
+            4.138360719668,
+            0.8624322742042296,
+            36.554997813511726
+          ],
+          "target": [
+            4.040489540163212,
+            0.9960060357896889,
+            36.41514688416818
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "gauss",
+        "visible": "gauss",
+        "loaded": 2,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0592689581655055,
+            1.0593206608214607,
+            36.38392157041075
+          ],
+          "axes": [
+            [
+              0.9348386080250384,
+              -0.34379518892161953,
+              -0.08877862929870162
+            ],
+            [
+              0.35089011225577327,
+              0.8562190892609616,
+              0.3791635535046325
+            ],
+            [
+              -0.05434064838534436,
+              -0.38560827177263424,
+              0.921060994002886
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7604590198143011,
+          "middle": 0.7442137387884407,
+          "ring": 0.7540471016947436,
+          "little": 0.7680095730423497,
+          "thumb": 0.7637331993828912
+        },
+        "palette": "0bd55aed875a89d43b7524f2fda4ec47aa93cffbb1d9c0b58e4d8481b5bf2b4e"
+      },
+      {
+        "key": "emp_frente",
+        "section": "frente",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "emp",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "frente"
+        },
+        "sha256": "86f5fb3ac1c043b7dcb0ce2d61fca373afa35b96ca612a46cb8ffe17c2ef2aed",
+        "camera": {
+          "eye": [
+            4.138360719668,
+            0.8624322742042296,
+            36.554997813511726
+          ],
+          "target": [
+            4.040489540163212,
+            0.9960060357896889,
+            36.41514688416818
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "emp",
+        "visible": "emp",
+        "loaded": 0,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0592689581655055,
+            1.0593206608214607,
+            36.38392157041075
+          ],
+          "axes": [
+            [
+              0.9348386080250384,
+              -0.34379518892161953,
+              -0.08877862929870162
+            ],
+            [
+              0.35089011225577327,
+              0.8562190892609616,
+              0.3791635535046325
+            ],
+            [
+              -0.05434064838534436,
+              -0.38560827177263424,
+              0.921060994002886
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7604590198143011,
+          "middle": 0.7442137387884407,
+          "ring": 0.7540471016947436,
+          "little": 0.7680095730423497,
+          "thumb": 0.7637331993828912
+        },
+        "palette": "0bd55aed875a89d43b7524f2fda4ec47aa93cffbb1d9c0b58e4d8481b5bf2b4e"
+      },
+      {
+        "key": "rifle_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "b430715d89ac5cb009b513607f96ca6a507a55743fe57175fae86b0d7f62cb82",
+        "camera": {
+          "eye": [
+            3.17,
+            1.139,
+            36.995
+          ],
+          "target": [
+            4,
+            1.202,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987848123562219,
+            1.0898035295283472,
+            36.4164063168111
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.35459750472167384,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521133,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016824,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.760518653998829,
+          "middle": 0.7442620800097166,
+          "ring": 0.7540898937956133,
+          "little": 0.768086066280052,
+          "thumb": 0.7637228248655419
+        },
+        "palette": "59b2a5729db971343ae9bc1ba5cada8f63c14ce24a44623d10d8900b347c3e53"
+      },
+      {
+        "key": "smg_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "smg",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "cbb610dd83e975b76d96fd3a76fd08fa17198e95ebe0896a5e7e158abe382423",
+        "camera": {
+          "eye": [
+            2.921,
+            1.088,
+            37.226
+          ],
+          "target": [
+            4,
+            1.17,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "smg",
+        "visible": "smg",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.973467560378385,
+            0.9908398849258009,
+            36.288215347593535
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.760651627364002,
+          "middle": 0.7443321212335235,
+          "ring": 0.7540838396227003,
+          "little": 0.7682130155668987,
+          "thumb": 0.7637616318675495
+        },
+        "palette": "256d9e3ad640c74fd9724de1b419d00929cebf74d0fe2cac76d16f4b0e8ffcd9"
+      },
+      {
+        "key": "sniper_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "sniper",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "1c14257f62d3a2382b3b40e75c7997601d7f8b90096486ec9561a81fb28c0b39",
+        "camera": {
+          "eye": [
+            2.921,
+            1.088,
+            37.226
+          ],
+          "target": [
+            4,
+            1.17,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "sniper",
+        "visible": "sniper",
+        "loaded": 4,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.9665684133768337,
+            0.9418826451610489,
+            36.255111866730225
+          ],
+          "axes": [
+            [
+              0.9377055779994548,
+              -0.3234507990420741,
+              -0.12683780819516244
+            ],
+            [
+              0.3386456055329523,
+              0.7693304853081107,
+              0.5417100315009904
+            ],
+            [
+              -0.07763635000390323,
+              -0.5509175845574642,
+              0.8309406791001663
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7606504437459514,
+          "middle": 0.7441970876568837,
+          "ring": 0.7541161740710969,
+          "little": 0.7681616414155559,
+          "thumb": 0.7637823799765721
+        },
+        "palette": "ab492572edfae1ec30a8f4d6cbc98ddd81f4c01228300cabfbac30d99c98e934"
+      },
+      {
+        "key": "gauss_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "gauss",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "473cb52162054130b65d6e3105f5a5d4ec49c04411a5bf26c66397744d4807d4",
+        "camera": {
+          "eye": [
+            3.17,
+            1.139,
+            36.995
+          ],
+          "target": [
+            4,
+            1.202,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "gauss",
+        "visible": "gauss",
+        "loaded": 2,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0592689581655055,
+            1.0593206608214607,
+            36.38392157041075
+          ],
+          "axes": [
+            [
+              0.9348386080250384,
+              -0.34379518892161953,
+              -0.08877862929870162
+            ],
+            [
+              0.35089011225577327,
+              0.8562190892609616,
+              0.3791635535046325
+            ],
+            [
+              -0.05434064838534436,
+              -0.38560827177263424,
+              0.921060994002886
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7604590198143011,
+          "middle": 0.7442137387884407,
+          "ring": 0.7540471016947436,
+          "little": 0.7680095730423497,
+          "thumb": 0.7637331993828912
+        },
+        "palette": "0bd55aed875a89d43b7524f2fda4ec47aa93cffbb1d9c0b58e4d8481b5bf2b4e"
+      },
+      {
+        "key": "emp_plano",
+        "section": "plano",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 1,
+            "skin": 5,
+            "hair": 5,
+            "coat": 6,
+            "pants": 2,
+            "eyes": 3,
+            "hairStyle": 2,
+            "build": -0.1,
+            "face": -0.65,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "emp",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "plano"
+        },
+        "sha256": "1da82f053f9ea4364220279a2dcb2f98099c24b0e7444484916ca3361b626a97",
+        "camera": {
+          "eye": [
+            3.17,
+            1.139,
+            36.995
+          ],
+          "target": [
+            4,
+            1.202,
+            36.224
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.72,
+          0.51,
+          0.405,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "emp",
+        "visible": "emp",
+        "loaded": 0,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.0592689581655055,
+            1.0593206608214607,
+            36.38392157041075
+          ],
+          "axes": [
+            [
+              0.9348386080250384,
+              -0.34379518892161953,
+              -0.08877862929870162
+            ],
+            [
+              0.35089011225577327,
+              0.8562190892609616,
+              0.3791635535046325
+            ],
+            [
+              -0.05434064838534436,
+              -0.38560827177263424,
+              0.921060994002886
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7604590198143011,
+          "middle": 0.7442137387884407,
+          "ring": 0.7540471016947436,
+          "little": 0.7680095730423497,
+          "thumb": 0.7637331993828912
+        },
+        "palette": "0bd55aed875a89d43b7524f2fda4ec47aa93cffbb1d9c0b58e4d8481b5bf2b4e"
+      },
+      {
+        "key": "paso24",
+        "section": "paso",
+        "tick": 24,
+        "progress": 0.21052631578947367,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.21052631578947367
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 24,
+          "view": "paso"
+        },
+        "sha256": "949ece502948523a474060837cfb6223749063b4c668eb047b6cd7d53ad4c456",
+        "camera": {
+          "eye": [
+            4.339609150996325,
+            1.1035818654321903,
+            36.76538608527995
+          ],
+          "target": [
+            4.024609150996325,
+            1.2365818654321903,
+            36.50938608527995
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.6499999999999986,
+        "aim": 1,
+        "progressActual": 0.2105263157894729,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.038341567884281,
+            1.2900339451223202,
+            36.47768008273806
+          ],
+          "axes": [
+            [
+              0.9902159962126369,
+              -0.13954311464423652,
+              0
+            ],
+            [
+              0.13520505714299347,
+              0.9594325789070051,
+              0.24740395925451963
+            ],
+            [
+              -0.0345235190496922,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 0
+        },
+        "distalMm": {
+          "index": 28.9926597053653,
+          "middle": 32.10591014724637,
+          "ring": 26.390305054932895,
+          "little": 10.357081755141932,
+          "thumb": 19.545234529090887
+        },
+        "palette": "4b1c62552127e251ba23fcde70cba413f9f55391cd427083b8bea864a4ef24bf"
+      },
+      {
+        "key": "paso30",
+        "section": "paso",
+        "tick": 30,
+        "progress": 0.2631578947368421,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.2631578947368421
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 30,
+          "view": "paso"
+        },
+        "sha256": "bcee788d27c1b3c206b5a67cda7bfdef5339e7577ba5a8c59c1a01a842c7ff01",
+        "camera": {
+          "eye": [
+            4.340970681807836,
+            1.105851303314427,
+            36.744324260558756
+          ],
+          "target": [
+            4.025970681807836,
+            1.238851303314427,
+            36.488324260558755
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.7499999999999982,
+        "aim": 1,
+        "progressActual": 0.26315789473684115,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.039703098695792,
+            1.292303383004557,
+            36.45661825801687
+          ],
+          "axes": [
+            [
+              0.9902159962126369,
+              -0.13954311464423652,
+              0
+            ],
+            [
+              0.13520505714299347,
+              0.9594325789070051,
+              0.24740395925451963
+            ],
+            [
+              -0.0345235190496922,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 0
+        },
+        "distalMm": {
+          "index": 0.7604454810878208,
+          "middle": 0.7442639374038856,
+          "ring": 0.7542505834803315,
+          "little": 0.7681620138955819,
+          "thumb": 0.763747865172075
+        },
+        "palette": "3c8ff572a7dac9b22437472aa38d4c3e244a0486a8bc9dbff219a99daf74adfd"
+      },
+      {
+        "key": "paso36",
+        "section": "paso",
+        "tick": 36,
+        "progress": 0.3157894736842105,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.3157894736842105
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 36,
+          "view": "paso"
+        },
+        "sha256": "8751a0175c883b5a3debd707370ff6786ce98a25b4735ba4dde598fb8f792da5",
+        "camera": {
+          "eye": [
+            4.334665789841853,
+            1.0780244993792516,
+            36.72708001664577
+          ],
+          "target": [
+            4.019665789841852,
+            1.2110244993792516,
+            36.47108001664577
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.8499999999999979,
+        "aim": 1,
+        "progressActual": 0.3157894736842094,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.033503044401899,
+            1.2640641601021572,
+            36.43927347207765
+          ],
+          "axes": [
+            [
+              0.9851089379144549,
+              -0.17172988918662213,
+              -0.008320192365943058
+            ],
+            [
+              0.16842953147676187,
+              0.9541970443638519,
+              0.24726401568729983
+            ],
+            [
+              -0.03452351904969131,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 31.28786890122061
+        },
+        "distalMm": {
+          "index": 0.7606415185252985,
+          "middle": 0.7442532233479515,
+          "ring": 0.7541787877271555,
+          "little": 0.7681371670647669,
+          "thumb": 0.7636988670649756
+        },
+        "palette": "5b7e40e3a3c0d5c508dddd99532e60e6c5693f2abc6a327021e374be1d6e83b7"
+      },
+      {
+        "key": "paso45",
+        "section": "paso",
+        "tick": 45,
+        "progress": 0.39473684210526316,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.39473684210526316
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 45,
+          "view": "paso"
+        },
+        "sha256": "5671a162a036e8b47f2e1a578c2015c0d25ab3f365983fd448af7a16b560152c",
+        "camera": {
+          "eye": [
+            4.3029485523956374,
+            0.9602395906956671,
+            36.71102437022258
+          ],
+          "target": [
+            3.987948552395637,
+            1.0932395906956671,
+            36.45502437022258
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.9999999999999973,
+        "aim": 1,
+        "progressActual": 0.3947368421052617,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.002059828688901,
+            1.1446155538148772,
+            36.422806933996796
+          ],
+          "axes": [
+            [
+              0.9538963126915938,
+              -0.2972976964064601,
+              -0.04118135919068777
+            ],
+            [
+              0.2981441786549004,
+              0.9228202609523553,
+              0.24395248453340912
+            ],
+            [
+              -0.0345235190496922,
+              -0.24498335798016824,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 155.55629096252042
+        },
+        "distalMm": {
+          "index": 0.7606028707378559,
+          "middle": 0.7442149974446546,
+          "ring": 0.7541867745125691,
+          "little": 0.7681455670822956,
+          "thumb": 0.7637599272991187
+        },
+        "palette": "469a88f69cba885dd11d4388797a0f6ff91c14dedbb696980273a8afe1de55d1"
+      },
+      {
+        "key": "paso59",
+        "section": "paso",
+        "tick": 59,
+        "progress": 0.5175438596491229,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.5175438596491229
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 59,
+          "view": "paso"
+        },
+        "sha256": "22a552134bd0be064adabeb0d286b717aa4069b8162e2c0562abdccb5c7bd253",
+        "camera": {
+          "eye": [
+            4.288114435730454,
+            0.9044888857684279,
+            36.703376974160605
+          ],
+          "target": [
+            3.9731144357304533,
+            1.037488885768428,
+            36.447376974160605
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.23333333333333,
+        "aim": 1,
+        "progressActual": 0.5175438596491213,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.9872749893364703,
+            1.0880749227163542,
+            36.414961565924706
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7606074859660694,
+          "middle": 0.7442612261917281,
+          "ring": 0.7540775320244164,
+          "little": 0.7681393827186217,
+          "thumb": 0.7637817565942194
+        },
+        "palette": "0911cb140cce0a16d67c0a861c190e7318f302b1fa309800adf02a293779b5a1"
+      },
+      {
+        "key": "paso76",
+        "section": "paso",
+        "tick": 76,
+        "progress": 0.6666666666666666,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.6666666666666666
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 76,
+          "view": "paso"
+        },
+        "sha256": "34d030f9767618086dfeda86d7c91f1195cfbfbec233d2c5cf8feb1b417ee468",
+        "camera": {
+          "eye": [
+            4.29716035614211,
+            0.9375339768365165,
+            36.7076753113898
+          ],
+          "target": [
+            3.9821603561421104,
+            1.0705339768365165,
+            36.4516753113898
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.516666666666662,
+        "aim": 1,
+        "progressActual": 0.6666666666666656,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.9962968617432924,
+            1.1216031221673097,
+            36.4193811971837
+          ],
+          "axes": [
+            [
+              0.9463367252213168,
+              -0.31972848008454635,
+              -0.04712219774393134
+            ],
+            [
+              0.32133305016729663,
+              0.9152905840964316,
+              0.2428749009976059
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 178.25747728008386
+        },
+        "distalMm": {
+          "index": 0.760502960790152,
+          "middle": 0.744263407519194,
+          "ring": 0.7541234197304819,
+          "little": 0.7682032298728867,
+          "thumb": 0.7636906332414983
+        },
+        "palette": "0b2a7ddc4e8bd0b053340a7599f516d08ad3a8d2a5459bb30fdb1d9d4ce7ea59"
+      },
+      {
+        "key": "paso83",
+        "section": "paso",
+        "tick": 83,
+        "progress": 0.7280701754385965,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.7280701754385965
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 83,
+          "view": "paso"
+        },
+        "sha256": "1994599bb9def04c4b01a578cbfb6aa124d7a2dea7507d90bc297c80111a1da8",
+        "camera": {
+          "eye": [
+            4.322077204125456,
+            1.033195381269769,
+            36.73064098854065
+          ],
+          "target": [
+            4.007077204125456,
+            1.166195381269769,
+            36.47464098854065
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.6333333333333284,
+        "aim": 1,
+        "progressActual": 0.7280701754385956,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.021037379039684,
+            1.2186513213113943,
+            36.442691233702625
+          ],
+          "axes": [
+            [
+              0.9760660532491929,
+              -0.2165548764836327,
+              -0.019976114880087437
+            ],
+            [
+              0.21471652550972742,
+              0.9450328776206249,
+              0.24659617573902182
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016824,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 75.18734842741196
+        },
+        "distalMm": {
+          "index": 0.7605667767050378,
+          "middle": 0.7442157666813707,
+          "ring": 0.7540427990300469,
+          "little": 0.7680862246186304,
+          "thumb": 0.7637097622478044
+        },
+        "palette": "fa6032ea3bb6971d620178948de7e3e7eb17c5ab1f924133d7095a19b3a6adb7"
+      },
+      {
+        "key": "paso91",
+        "section": "paso",
+        "tick": 91,
+        "progress": 0.7982456140350878,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.7982456140350878
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 91,
+          "view": "paso"
+        },
+        "sha256": "c816dd5ea09d15581b5c03a6c98accc3f9a4370ec456f7bc87a9ca69ff1d088b",
+        "camera": {
+          "eye": [
+            4.339653591377078,
+            1.1008155929454992,
+            36.7672019425477
+          ],
+          "target": [
+            4.024653591377078,
+            1.2338155929454993,
+            36.5112019425477
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.7666666666666613,
+        "aim": 1,
+        "progressActual": 0.7982456140350869,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.038386225002506,
+            1.287266877438585,
+            36.4794957466679
+          ],
+          "axes": [
+            [
+              0.9902071893803992,
+              -0.13960559387000804,
+              -1.6111273858143704e-05
+            ],
+            [
+              0.13526954103491473,
+              0.9594234896399831,
+              0.24740395872993304
+            ],
+            [
+              -0.0345235190496922,
+              -0.24498335798016813,
+              0.9689124217106482
+            ]
+          ],
+          "offsetMm": 0.06057460617026298
+        },
+        "distalMm": {
+          "index": 0.760529926645645,
+          "middle": 0.74421707992426,
+          "ring": 0.75411983241222,
+          "little": 0.7680372312334414,
+          "thumb": 0.7638445602541066
+        },
+        "palette": "84c1131025c3fdaa5d8e86ac7a72da5c7a436c4a2dffab122c54ea621990339e"
+      },
+      {
+        "key": "paso97",
+        "section": "paso",
+        "tick": 97,
+        "progress": 0.8508771929824561,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.8508771929824561
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": 97,
+          "view": "paso"
+        },
+        "sha256": "a2d42176263aea869cc1bfe4a1d7f4c1af98c0394a11abfc882bfb834a1635b1",
+        "camera": {
+          "eye": [
+            4.347778892305886,
+            1.1102583909384471,
+            36.77552642541293
+          ],
+          "target": [
+            4.032778892305886,
+            1.2432583909384471,
+            36.51952642541293
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 2.866666666666661,
+        "aim": 1,
+        "progressActual": 0.8508771929824552,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            4.046305064218669,
+            1.2962430589604912,
+            36.48756739317115
+          ],
+          "axes": [
+            [
+              0.9916840245443685,
+              -0.12869652467523762,
+              0
+            ],
+            [
+              0.12529413637790032,
+              0.9654665790594921,
+              0.22841992931545008
+            ],
+            [
+              -0.029396851069462215,
+              -0.226520394789691,
+              0.9735627025988194
+            ]
+          ],
+          "offsetMm": 0
+        },
+        "distalMm": {
+          "index": 25.509920299571803,
+          "middle": 30.424406482986928,
+          "ring": 23.774282974766773,
+          "little": 5.911167086765285,
+          "thumb": 10.337180220398555
+        },
+        "palette": "98e3c0ff60deae14f1bb4bdef729e0d305a5f25f84008b44f9f3475b1201f041"
+      },
+      {
+        "key": "rifle_menique",
+        "section": "menique",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "menique"
+        },
+        "sha256": "b5a8c126bf57142b82f439ddb04cb9ae7b00aa82ef2a262a549fa64867370148",
+        "camera": {
+          "eye": [
+            3.851418914674321,
+            0.85217501646614,
+            36.40773326568792
+          ],
+          "target": [
+            3.940602945840645,
+            1.0004931444834761,
+            36.45460480808154
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987299399301151,
+            1.0898216964361418,
+            36.415599046913805
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7605405187702391,
+          "middle": 0.744235224108776,
+          "ring": 0.7540418043332775,
+          "little": 0.768108790902472,
+          "thumb": 0.7637483095797905
+        },
+        "palette": "cae73f34bb479725561e01c7eda9be49e4b48a63bc51e3ec2b56209d74145a69"
+      },
+      {
+        "key": "rifle_anular",
+        "section": "anular",
+        "tick": null,
+        "progress": 0.52,
+        "case": {
+          "look": {
+            "version": 1,
+            "outfit": 0,
+            "skin": 1,
+            "hair": 1,
+            "coat": 0,
+            "pants": 0,
+            "eyes": 1,
+            "hairStyle": 0,
+            "build": -0.25,
+            "face": -0.24,
+            "neck": 0,
+            "neckLength": 0,
+            "hairVolume": 0,
+            "browMatch": true
+          },
+          "time": 1.25,
+          "light": "neutral",
+          "daylight": 0.5,
+          "pose": "reload",
+          "sample": {
+            "actor": {
+              "crouch": 0
+            },
+            "weapon": "rifle",
+            "scene": "game",
+            "aim": 1,
+            "reload": 0.52
+          },
+          "yaw": -1.49,
+          "height": 1.083,
+          "focusX": -0.07,
+          "focusZ": 0.135,
+          "lift": 0.016,
+          "distance": 1.07,
+          "tick": null,
+          "view": "anular"
+        },
+        "sha256": "3e57766dbad62263fc507a9905b40e6c310a38ee60dfc54671283b5dcf368e7d",
+        "camera": {
+          "eye": [
+            3.8140607949354948,
+            0.9307131626996915,
+            36.43049157133172
+          ],
+          "target": [
+            3.9735998057042146,
+            1.0076525227135515,
+            36.455629767838154
+          ],
+          "fov": 0.62
+        },
+        "rootY": -0.0070000000000000045,
+        "skin": [
+          4,
+          -0.049,
+          36,
+          0,
+          1,
+          1,
+          1,
+          30,
+          0.5,
+          0.32,
+          0.21,
+          0,
+          0,
+          0,
+          0,
+          200
+        ],
+        "time": 1.25,
+        "aim": 1,
+        "progressActual": 0.52,
+        "selected": "rifle",
+        "visible": "rifle",
+        "loaded": 29,
+        "glError": 0,
+        "stage": "Recargar",
+        "magazine": {
+          "center": [
+            3.987299399301151,
+            1.0898216964361418,
+            36.415599046913805
+          ],
+          "axes": [
+            [
+              0.9333163252121213,
+              -0.3545975047216736,
+              -0.05640254194364758
+            ],
+            [
+              0.3573916111564004,
+              0.9023545666521136,
+              0.2408889211174028
+            ],
+            [
+              -0.03452351904969175,
+              -0.24498335798016802,
+              0.9689124217106411
+            ]
+          ],
+          "offsetMm": 213.94158081121114
+        },
+        "distalMm": {
+          "index": 0.7605405187702391,
+          "middle": 0.744235224108776,
+          "ring": 0.7540418043332775,
+          "little": 0.768108790902472,
+          "thumb": 0.7637483095797905
+        },
+        "palette": "cae73f34bb479725561e01c7eda9be49e4b48a63bc51e3ec2b56209d74145a69"
+      }
+    ]
+  },
+  "durationMs": [
+    360,
+    360,
+    540,
+    840,
+    1020,
+    420,
+    480,
+    360,
+    900
+  ],
+  "webpSha256": {
+    "detalle.webp": "89e2108f9dfe7964e5dfa867d3c9e7143ffcc1860da8135fd9c31d2f5aed1795",
+    "equipos.webp": "05b99935a77d5076d335a44717a928e2c8db94d28fb8ba8a1cad87434841f9f3",
+    "recarga.webp": "3f1d92fd3fceef4d3210192e839bf22c458d5e6b7504da9ac86103b8a7663a36"
+  }
+}

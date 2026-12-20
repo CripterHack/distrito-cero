@@ -2,7 +2,9 @@
 
 La mano de primer plano de v0.20.47 se reconstruye con [un recorte anatómico y pigmento de licencia CC0](anatomy-source/hands.md). Los datos anteriores siguen sirviendo a los niveles de detalle de distancia.
 
-Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.51**.
+Este directorio conserva insumos de autoría, bases geométricas, exportaciones GLB y referencias de QA de varias versiones. La versión de juego que usa estos recursos es **v0.20.52**.
+
+El [ajuste de recarga de v0.20.52](../specs/028-recarga-cargadores/evidence.md) modifica la postura en el motor. Conserva las mallas del equipo, los dos jugadores, los residentes y la ropa.
 
 La [exportación de equipo](dc019-equipment.glb) reúne 13 objetos y 10.400 triángulos. Los prismáticos incorporan dos oculares huecos con el cristal retranqueado. Las posiciones de los tubos delanteros se conservan. [Fuente, verificación y coste](../docs/project/ASSETS.md).
 

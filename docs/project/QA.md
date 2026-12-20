@@ -1,3 +1,11 @@
+# Recarga de cinco equipos · v0.20.52
+
+Ejecutar `node --test tests/long-magazine-*.test.cjs tests/reload-handoff.test.cjs tests/cross-family-handoff.test.cjs`. Seguir las [mediciones y escenas de la unidad 028](../../specs/028-recarga-cargadores/evidence.md). Repetir la aproximación y la retirada a velocidad normal y en cámara lenta. Distinguir la distancia de la yema, el mínimo de toda la mano y los cruces de triángulos con la ropa.
+
+Probar la cancelación cuando el cargador está fuera y justo después de encajarlo. Hacer una segunda selección antes de que cambie el modelo visible. Confirmar que la munición no se transfiere al cancelar. Revisar las [tomas de perfil e inferiores](../../qa/reload-v02052/README.md) para valorar el apoyo del meñique.
+
+## Registro anterior
+
 # Manos y oculares · v0.20.51
 
 Ejecutar `node --test tests/optics-*.test.cjs tests/longarm-families.test.cjs` y repetir los [controles de movimiento y de superficies](../../specs/027-movimiento-prismaticos/evidence.md). Separar el error perpendicular al eje óptico del espacio hacia delante. Distinguir la distancia de las yemas a los cilindros de los cruces de triángulos en Blender.

@@ -126,8 +126,13 @@
     fitted[joint]=lo;
    }
    // The conservative envelope touches near the knuckle but leaves the
-   // distal skin clear. Close the middle joint once on this particular prop.
+   // distal skin clear. Fit each magazine once in its local frame.
    if(key==='magazine-pistol-L')fitted[1]+=PISTOL_PAD_CURL[f.name];
+   if(key==='magazine-long-L'){
+    // Let the little finger clear the near edge before curling around it.
+    if(f.name==='little')fitted[0]-=.10;
+    fitted[1]+=LONG_PAD_CURL[f.name];
+   }
    result.fingers[f.name]=fitted;result.scales[f.name]=scale;
   }
   freeze(result);fingerFits.set(key,result);return result;
@@ -139,7 +144,7 @@
  const THUMB_POSES=freeze({
   primary:{opposition:[-0.7,0.265461,0.347585],flexion:[0.810589,0.8,0.764]},
   fore:{opposition:[-0.7,0.146495,0.381539],flexion:[-0.4,0.768448,0.714]},
-  magazine:{opposition:[-0.288832,0.524227,0.129151],flexion:[0.130342,0.775,0.267843]},
+  magazine:{opposition:[-0.288832,0.524227,0.129151],flexion:[0.130342,0.845,0.267843]},
   pistolMagazine:{opposition:[-.20543,.144,.15925],flexion:[.13311,.58514,.50884]}
  });
  // The support hand wraps the dominant fingers on short props, not the same
@@ -150,6 +155,7 @@
   thumb:{opposition:[-.335,0,.23],flexion:[0,0,0]}
  });
  // Radians calibrated against the posed distal skin on the moving magazine.
+ const LONG_PAD_CURL=freeze({index:.077,middle:.075,ring:.069,little:.498});
  const PISTOL_PAD_CURL=freeze({index:.075,middle:.075,ring:.07,little:.36});
  // The little finger wraps the seated magazine below the pistol grip.
  const PISTOL_WRAP=freeze({...SIDEARM_WRAP,fingers:{...SIDEARM_WRAP.fingers,little:[.205,.264,.454]}});
@@ -243,6 +249,7 @@
   const t=e.reloading>0&&w.reload?clamp(1-e.reloading/w.reload,0,1):0;
   const reload=blend('reload',sm(0,.16,t)*(1-sm(.82,1,t))),contact=sm(.045,.24,t)*(1-sm(.84,1,t));
   const heavy=family==='heavy',optic=family==='optics',sidearm=family==='sidearm',melee=family==='melee',thrown=family==='throw',long=family==='long'||heavy;
+  const longMagazine=long&&spec.reload==='magazine';
   const rifleRelease=sm(0,.32,t)*(1-sm(.68,1,t));
   const coordination=blend('coordination',dock?sm(.12,.95,aim)*sm(.15,1,ready)*(1-rifleRelease):0);
   // A docked prop starts in supported low guard. Fading the shoulder before
@@ -283,6 +290,14 @@
    pos[1]+=bob-reload*(sidearm?.11:.035);
    pos[2]-=kick*(heavy?.023:.012)+reload*(sidearm?.11:.075)+(1-ready)*.05;
    tilt=carry+kick*(heavy?.050:.035)-reload*.25-(1-ready)*(dock?.08:.18);
+  }
+  if(!forShot&&heavy&&spec.reload==='magazine'&&t){
+   // Keep the moving box in front of the waist; the wrist projection below
+   // still owns reach. Both ends recover the carry and leave shots alone.
+   const crouch=p.crouch||0;
+   pos[1]=lerp(pos[1],(p.y||0)+1.36+.095*pull-.22*crouch,reload);
+   pos[2]=lerp(pos[2],.40+.055*crouch+.015*pull,reload);
+   tilt=lerp(tilt,-.40,reload);
   }
   const pitch=blend('pitch',tilt+inertia.pitch);
   const roll=blend('roll',reload*(sidearm?-.22:-.14)+Math.sin(phase+.35)*.014*gait);
@@ -376,20 +391,26 @@
   const detached=spec.reload==='magazine'&&e.reloading>0;
   // Cache fitting must use the new prop's canonical surface, never the old
   // magazine retained below for presentation during the first half of a swap.
-  const magazineSurface=sidearm?[-.030,-.180,-.018]:[-.031,-.145,.12];
+  // The left palm needs another 0.6 mm on the long box during extraction.
+  const magazineSurface=sidearm?[-.030,-.180,-.018]:[-.0316,-.145,.12];
   const magazine={offset:detached?[-.025*pull,-.211*pull,.025*pull]:[0,0,0],rotation:[0,0,detached?-.23*pull:0],
    pivot:sidearm?[0,-.18,-.016]:[0,-.135,.12],surface:magazineSurface,attachedToHand:detached&&t>=.24&&t<=.84};
-  // On cancellation, seat an extracted pistol magazine before releasing it.
-  // Its pose is also captured when a second selection interrupts this return.
-  const returning=handover?.item==='pistol'&&handover.magazine?.attachedToHand&&Math.hypot(...handover.magazine.offset)>0;
-  const seatEnd=.36,hold=returning?1-ease((u-seatEnd)/seatEnd):0;
+  // A cancelled reload returns the visible piece before changing models.
+  // The shorter long-to-long swap needs more of its first half for seating.
+  const extracted=handover?.magazine?.attachedToHand&&Math.hypot(...handover.magazine.offset)>0;
+  const longReturn=handover?.magazine?.attachedToHand&&['smg','rifle','sniper'].includes(handover.item);
+  const pistolReturn=extracted&&handover.item==='pistol';
+  const returning=longReturn||pistolReturn;
+  const seatEnd=longReturn?.445:.36;
+  // Keep the fingers around the box until the old prop leaves the screen.
+  const hold=longReturn?1-sm(.50,.90,u):pistolReturn?1-ease((u-seatEnd)/seatEnd):0;
   if(handover?.magazine&&u<.5){
    // Cancellation ends the logical reload immediately. The one visible old
    // piece returns to its seat before that prop is replaced at mid-handoff.
    // Preserve its transform at age zero, not an extra magazine or ammo event.
    const old=handover.magazine,seat=ease(returning?u/seatEnd:u*2);
    Object.assign(magazine,{offset:mix(old.offset,[0,0,0],seat),rotation:mix(old.rotation,[0,0,0],seat),
-    pivot:old.pivot.slice(),surface:old.surface.slice(),attachedToHand:returning?u<seatEnd:u===0&&old.attachedToHand});
+    pivot:old.pivot.slice(),surface:old.surface.slice(),attachedToHand:longReturn||(pistolReturn?u<seatEnd:u===0&&old.attachedToHand)});
   }
   function partLocal(role,q){if(role!=='magazine')return q.slice();const z=magazine.rotation[2],co=Math.cos(z),si=Math.sin(z),v=sub(q,magazine.pivot);return add(add([v[0]*co-v[1]*si,v[0]*si+v[1]*co,v[2]],magazine.pivot),magazine.offset);}
   const localRotate=(role,q)=>{if(role!=='magazine')return q.slice();const z=magazine.rotation[2],c=Math.cos(z),s=Math.sin(z);return[q[0]*c-q[1]*s,q[0]*s+q[1]*c,q[2]];};
@@ -420,23 +441,31 @@
    const orientation=magazineFrame();
    support={p:mix(support.p,surface,contact),...frame(mix(support.palm,orientation.palm,contact),mix(support.fingers,orientation.fingers,contact))};
   }
+  if(!forShot&&reload&&longMagazine){
+   // Pass outside the leading corner before the palm rotates flat.
+   support.p[0]-=.061*4*contact*(1-contact)*(1.4-contact);
+   // Drop below the fore-end before the fingers leave or regain the support.
+   const edge=Math.min(t,1-t);
+   support.p[1]-=.044*sm(0,.045,edge)*(1-sm(.06,.15,edge));
+  }
   if(support)contacts.L=support;
   if(handover)for(const k of Object.keys(contacts)){
    const old=handover.contacts[k],next=contacts[k];
    if(old)contacts[k]={p:mix(old.p,next.p,weight),...frame(mix(old.palm,next.palm,weight),mix(old.fingers,next.fingers,weight))};
   }
   if(hold){
-   // Keep the pistol socket as the release reference even after its model
+   // Keep the captured socket as the release reference even after its model
    // leaves the screen. Switching to the next prop's socket would snap the palm.
    const surface=partLocal('magazine',handover.magazine.surface),pose=magazineFrame(),reach=contacts.L;
    contacts.L={p:mix(reach.p,surface,hold),...frame(mix(reach.palm,pose.palm,hold),mix(reach.fingers,pose.fingers,hold))};
   }
   // Once the magazine seats, pass around the dominant fingertips on the
   // way to the next prop. Clear the thumb before changing the visible prop.
-  if(returning)contacts.L.p[0]-=.015*sm(seatEnd,.49,u)*(1-sm(.64,.90,u));
+  if(pistolReturn)contacts.L.p[0]-=.015*sm(seatEnd,.49,u)*(1-sm(.64,.90,u));
   // The incoming long prop has a deep box between the grip and the
   // fore-end. Take the fingertips around its outside, then ease back in.
-  if(returning&&long)contacts.L.p[0]-=.102*sm(.38,.70,u)*(1-sm(.79,1,u));
+  if(pistolReturn&&long)contacts.L.p[0]-=.102*sm(.38,.70,u)*(1-sm(.79,1,u));
+  if(longReturn)contacts.L.p[0]-=(long?.095:.078)*sm(.50,.70,u)*(1-sm(.76,1,u));
   const localHands={},orientations={};
   for(const [k,v]of Object.entries(contacts))if(family!=='none'){const f=frame(v.palm,v.fingers);orientations[k]=f;localHands[k]=sub(v.p,palmOffset(k,f));}
   // Project a rigid mount into both reach spheres. No limb is scaled to reach a prop.
@@ -507,8 +536,9 @@
    if(fit){Object.assign(grips.R.fingers,fit.fingers);fingerContacts.R={profile:fit.profile,weight:1};}
   }
   if(hands.L){
-   // On the pistol, close on the magazine before it starts moving.
-   const approach=sm(.035,.13,t)*(1-(pistol?sm(.18,.27,t):sm(.20,.29,t)));
+   // Finish closing before the attached piece starts moving.
+   const close=pistol?sm(.18,.27,t):longMagazine?sm(.17,.24,t):sm(.20,.29,t);
+   const approach=sm(.035,.13,t)*(1-close);
    const freeTravel=clamp(approach+sm(.84,.89,t)*(1-sm(.94,1,t)),0,1);
    const holding=lerp(optic?.38:sidearm?.61:heavy?.53:.52,.70,contact);
    grips.L=grip(lerp(holding,.16,freeTravel),reload?'reload':optic?'optics':sidearm?'wrap':'support');
@@ -549,7 +579,7 @@
    if(k==='L'){
     if(hold===1){
      g.style=old.style;
-     fingerContacts.L={profile:'magazine-pistol-L',weight:1};
+     fingerContacts.L={profile:longReturn?'magazine-long-L':'magazine-pistol-L',weight:1};
      continue;
     }
     const release=16*u*u*(1-u)*(1-u)*(1-hold),loose=grip(.16,'transfer');

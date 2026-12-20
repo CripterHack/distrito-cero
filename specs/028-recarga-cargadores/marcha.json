@@ -1,0 +1,1252 @@
+{
+  "antes": {
+    "version": "0.20.51",
+    "handlingSha256": "a0155eb17bfd0929df1f830e642da1eb6dce92b664a7660340a08fcbbf26cef8",
+    "hz": 60,
+    "minSpeedMps": 0.70679,
+    "skinAndNails": 4310,
+    "distalSkin": 1038,
+    "moving": {
+      "frames": 746,
+      "near": 722,
+      "tips": 3730,
+      "minMm": 1.34918,
+      "maxMm": 9.60469,
+      "maxAnchorMm": 0.00007,
+      "byDigitMm": {
+        "index": [
+          3.11981,
+          8.48445
+        ],
+        "middle": [
+          3.20107,
+          9.60469
+        ],
+        "ring": [
+          3.18247,
+          8.47709
+        ],
+        "little": [
+          7.0489,
+          7.14932
+        ],
+        "thumb": [
+          1.34918,
+          3.79
+        ]
+      },
+      "inside": 358,
+      "tipsInside": 0,
+      "minSkinMm": -0.18101
+    },
+    "returning": {
+      "frames": 162,
+      "near": 48,
+      "tips": 810,
+      "minMm": -28.86752,
+      "maxMm": 81.86465,
+      "maxAnchorMm": 203.29454,
+      "byDigitMm": {
+        "index": [
+          -28.86752,
+          24.97814
+        ],
+        "middle": [
+          -22.27595,
+          40.38381
+        ],
+        "ring": [
+          -19.65145,
+          59.7206
+        ],
+        "little": [
+          -13.6132,
+          81.86465
+        ],
+        "thumb": [
+          1.34925,
+          80.77086
+        ]
+      },
+      "inside": 94,
+      "tipsInside": 104,
+      "minSkinMm": -28.86755
+    },
+    "outgoing": {
+      "frames": 164,
+      "near": 48,
+      "tips": 820,
+      "minMm": -28.86752,
+      "maxMm": 86.8906,
+      "maxAnchorMm": 205.61622,
+      "byDigitMm": {
+        "index": [
+          -28.86752,
+          31.19947
+        ],
+        "middle": [
+          -22.27595,
+          40.38381
+        ],
+        "ring": [
+          -19.65145,
+          59.7206
+        ],
+        "little": [
+          -13.6132,
+          81.86465
+        ],
+        "thumb": [
+          1.34925,
+          86.8906
+        ]
+      },
+      "inside": 94,
+      "tipsInside": 104,
+      "minSkinMm": -28.86755
+    },
+    "reloads": [
+      {
+        "id": "smg",
+        "crouch": 0,
+        "full": {
+          "frames": 104,
+          "inside": 27,
+          "tipsInside": 0,
+          "minMm": -24.04773,
+          "tick": 14
+        },
+        "moving": {
+          "frames": 54,
+          "near": 52,
+          "tips": 270,
+          "minMm": 1.34918,
+          "maxMm": 7.41638,
+          "maxAnchorMm": 0.00007
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 1,
+        "full": {
+          "frames": 104,
+          "inside": 27,
+          "tipsInside": 0,
+          "minMm": -24.04782,
+          "tick": 14
+        },
+        "moving": {
+          "frames": 54,
+          "near": 52,
+          "tips": 270,
+          "minMm": 1.34924,
+          "maxMm": 7.41632,
+          "maxAnchorMm": 0.00007
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 0,
+        "full": {
+          "frames": 116,
+          "inside": 31,
+          "tipsInside": 0,
+          "minMm": -24.18186,
+          "tick": 17
+        },
+        "moving": {
+          "frames": 61,
+          "near": 59,
+          "tips": 305,
+          "minMm": 1.34923,
+          "maxMm": 8.90348,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 1,
+        "full": {
+          "frames": 116,
+          "inside": 31,
+          "tipsInside": 0,
+          "minMm": -24.18184,
+          "tick": 17
+        },
+        "moving": {
+          "frames": 61,
+          "near": 59,
+          "tips": 305,
+          "minMm": 1.34922,
+          "maxMm": 8.90328,
+          "maxAnchorMm": 0.00007
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 0,
+        "full": {
+          "frames": 152,
+          "inside": 42,
+          "tipsInside": 0,
+          "minMm": -24.44348,
+          "tick": 138
+        },
+        "moving": {
+          "frames": 79,
+          "near": 77,
+          "tips": 395,
+          "minMm": 1.34925,
+          "maxMm": 8.066,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 1,
+        "full": {
+          "frames": 152,
+          "inside": 42,
+          "tipsInside": 0,
+          "minMm": -24.44351,
+          "tick": 138
+        },
+        "moving": {
+          "frames": 79,
+          "near": 77,
+          "tips": 395,
+          "minMm": 1.34925,
+          "maxMm": 8.06598,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 0,
+        "full": {
+          "frames": 146,
+          "inside": 123,
+          "tipsInside": 0,
+          "minMm": -20.62139,
+          "tick": 21
+        },
+        "moving": {
+          "frames": 77,
+          "near": 74,
+          "tips": 385,
+          "minMm": 1.34919,
+          "maxMm": 9.60466,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 1,
+        "full": {
+          "frames": 146,
+          "inside": 123,
+          "tipsInside": 0,
+          "minMm": -20.6214,
+          "tick": 21
+        },
+        "moving": {
+          "frames": 77,
+          "near": 74,
+          "tips": 385,
+          "minMm": 1.3492,
+          "maxMm": 9.60469,
+          "maxAnchorMm": 0.00004
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 0,
+        "full": {
+          "frames": 194,
+          "inside": 167,
+          "tipsInside": 0,
+          "minMm": -22.16542,
+          "tick": 175
+        },
+        "moving": {
+          "frames": 102,
+          "near": 99,
+          "tips": 510,
+          "minMm": 1.34921,
+          "maxMm": 9.60452,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 1,
+        "full": {
+          "frames": 194,
+          "inside": 167,
+          "tipsInside": 0,
+          "minMm": -22.16546,
+          "tick": 175
+        },
+        "moving": {
+          "frames": 102,
+          "near": 99,
+          "tips": 510,
+          "minMm": 1.34923,
+          "maxMm": 9.60456,
+          "maxAnchorMm": 0.00004
+        }
+      }
+    ],
+    "switches": [
+      {
+        "id": "smg",
+        "crouch": 0,
+        "to": "rifle",
+        "tick": 54,
+        "phase": 0.52941,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 11,
+          "tipsInside": 4,
+          "minMm": -6.55232,
+          "tick": 6
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 15,
+          "tipsInside": 3,
+          "minMm": -28.99821,
+          "tick": 21
+        },
+        "returning": {
+          "frames": 18,
+          "near": 7,
+          "tips": 90,
+          "minMm": -6.55232,
+          "maxMm": 54.25747,
+          "maxAnchorMm": 103.7976
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 0,
+        "to": "pistol",
+        "tick": 54,
+        "phase": 0.52941,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 28,
+          "inside": 14,
+          "tipsInside": 40,
+          "minMm": -28.86735,
+          "tick": 12
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 21,
+          "tipsInside": 47,
+          "minMm": -15.29905,
+          "tick": 42
+        },
+        "returning": {
+          "frames": 27,
+          "near": 3,
+          "tips": 135,
+          "minMm": -28.86732,
+          "maxMm": 81.86452,
+          "maxAnchorMm": 203.29454
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 1,
+        "to": "rifle",
+        "tick": 54,
+        "phase": 0.52941,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 11,
+          "tipsInside": 4,
+          "minMm": -6.55224,
+          "tick": 6
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 15,
+          "tipsInside": 3,
+          "minMm": -28.99817,
+          "tick": 21
+        },
+        "returning": {
+          "frames": 18,
+          "near": 7,
+          "tips": 90,
+          "minMm": -6.55224,
+          "maxMm": 54.25771,
+          "maxAnchorMm": 103.79765
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 0,
+        "to": "smg",
+        "tick": 60,
+        "phase": 0.52632,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 11,
+          "tipsInside": 4,
+          "minMm": -6.55237,
+          "tick": 6
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 15,
+          "tipsInside": 3,
+          "minMm": -28.99813,
+          "tick": 21
+        },
+        "returning": {
+          "frames": 18,
+          "near": 7,
+          "tips": 90,
+          "minMm": -6.55238,
+          "maxMm": 54.25755,
+          "maxAnchorMm": 103.79761
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 0,
+        "to": "pistol",
+        "tick": 60,
+        "phase": 0.52632,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 28,
+          "inside": 14,
+          "tipsInside": 40,
+          "minMm": -28.86755,
+          "tick": 12
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 21,
+          "tipsInside": 47,
+          "minMm": -15.29896,
+          "tick": 42
+        },
+        "returning": {
+          "frames": 27,
+          "near": 3,
+          "tips": 135,
+          "minMm": -28.86752,
+          "maxMm": 81.86465,
+          "maxAnchorMm": 203.29447
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 1,
+        "to": "smg",
+        "tick": 60,
+        "phase": 0.52632,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 11,
+          "tipsInside": 4,
+          "minMm": -6.55227,
+          "tick": 6
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 15,
+          "tipsInside": 3,
+          "minMm": -28.99812,
+          "tick": 21
+        },
+        "returning": {
+          "frames": 18,
+          "near": 7,
+          "tips": 90,
+          "minMm": -6.55227,
+          "maxMm": 54.25759,
+          "maxAnchorMm": 103.79761
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 0,
+        "to": "rifle",
+        "tick": 79,
+        "phase": 0.52667,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 11,
+          "tipsInside": 4,
+          "minMm": -6.55225,
+          "tick": 6
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 15,
+          "tipsInside": 3,
+          "minMm": -28.99819,
+          "tick": 21
+        },
+        "returning": {
+          "frames": 18,
+          "near": 7,
+          "tips": 90,
+          "minMm": -6.55226,
+          "maxMm": 54.25759,
+          "maxAnchorMm": 103.79761
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 1,
+        "to": "rifle",
+        "tick": 79,
+        "phase": 0.52667,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 11,
+          "tipsInside": 4,
+          "minMm": -6.55224,
+          "tick": 6
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 15,
+          "tipsInside": 3,
+          "minMm": -28.99813,
+          "tick": 21
+        },
+        "returning": {
+          "frames": 18,
+          "near": 7,
+          "tips": 90,
+          "minMm": -6.55225,
+          "maxMm": 54.25746,
+          "maxAnchorMm": 103.79758
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 0,
+        "to": "rifle",
+        "tick": 75,
+        "phase": 0.52083,
+        "jumpMm": 408.17714,
+        "outgoing": {
+          "frames": 0
+        },
+        "incoming": {
+          "frames": 1,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 12.10509,
+          "tick": 0
+        },
+        "returning": {
+          "frames": 0
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 1,
+        "to": "rifle",
+        "tick": 75,
+        "phase": 0.52083,
+        "jumpMm": 540.67259,
+        "outgoing": {
+          "frames": 0
+        },
+        "incoming": {
+          "frames": 1,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 12.09225,
+          "tick": 0
+        },
+        "returning": {
+          "frames": 0
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 0,
+        "to": "rifle",
+        "tick": 100,
+        "phase": 0.52083,
+        "jumpMm": 402.10217,
+        "outgoing": {
+          "frames": 0
+        },
+        "incoming": {
+          "frames": 1,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 12.10838,
+          "tick": 0
+        },
+        "returning": {
+          "frames": 0
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 1,
+        "to": "rifle",
+        "tick": 100,
+        "phase": 0.52083,
+        "jumpMm": 540.96434,
+        "outgoing": {
+          "frames": 0
+        },
+        "incoming": {
+          "frames": 1,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 12.09386,
+          "tick": 0
+        },
+        "returning": {
+          "frames": 0
+        }
+      }
+    ]
+  },
+  "despues": {
+    "version": "0.20.52",
+    "handlingSha256": "9588232644e8c2bfe518eb4c4906d4642cd86a50b1d212705d44e7b22e93713f",
+    "hz": 60,
+    "minSpeedMps": 0.70679,
+    "skinAndNails": 4310,
+    "distalSkin": 1038,
+    "moving": {
+      "frames": 746,
+      "near": 3730,
+      "tips": 3730,
+      "minMm": 0.74402,
+      "maxMm": 0.76838,
+      "maxAnchorMm": 0.00007,
+      "byDigitMm": {
+        "index": [
+          0.76032,
+          0.76077
+        ],
+        "middle": [
+          0.74402,
+          0.74451
+        ],
+        "ring": [
+          0.75392,
+          0.75434
+        ],
+        "little": [
+          0.76791,
+          0.76838
+        ],
+        "thumb": [
+          0.76361,
+          0.76388
+        ]
+      },
+      "inside": 0,
+      "tipsInside": 0,
+      "minSkinMm": 0.62172
+    },
+    "returning": {
+      "frames": 152,
+      "near": 760,
+      "tips": 760,
+      "minMm": 0.74408,
+      "maxMm": 0.76829,
+      "maxAnchorMm": 0.00007,
+      "byDigitMm": {
+        "index": [
+          0.76038,
+          0.76077
+        ],
+        "middle": [
+          0.74408,
+          0.74444
+        ],
+        "ring": [
+          0.75392,
+          0.75434
+        ],
+        "little": [
+          0.76796,
+          0.76829
+        ],
+        "thumb": [
+          0.76363,
+          0.76389
+        ]
+      },
+      "inside": 0,
+      "tipsInside": 0,
+      "minSkinMm": 0.61982
+    },
+    "outgoing": {
+      "frames": 164,
+      "near": 820,
+      "tips": 820,
+      "minMm": 0.74408,
+      "maxMm": 0.76832,
+      "maxAnchorMm": 0.00007,
+      "byDigitMm": {
+        "index": [
+          0.76038,
+          0.76077
+        ],
+        "middle": [
+          0.74408,
+          0.74446
+        ],
+        "ring": [
+          0.75392,
+          0.75434
+        ],
+        "little": [
+          0.76796,
+          0.76832
+        ],
+        "thumb": [
+          0.76363,
+          0.76389
+        ]
+      },
+      "inside": 0,
+      "tipsInside": 0,
+      "minSkinMm": 0.61982
+    },
+    "reloads": [
+      {
+        "id": "smg",
+        "crouch": 0,
+        "full": {
+          "frames": 104,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.62281,
+          "tick": 64
+        },
+        "moving": {
+          "frames": 54,
+          "near": 270,
+          "tips": 270,
+          "minMm": 0.74414,
+          "maxMm": 0.76838,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 1,
+        "full": {
+          "frames": 104,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.64922,
+          "tick": 63
+        },
+        "moving": {
+          "frames": 54,
+          "near": 270,
+          "tips": 270,
+          "minMm": 0.74403,
+          "maxMm": 0.76828,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 0,
+        "full": {
+          "frames": 116,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.62172,
+          "tick": 71
+        },
+        "moving": {
+          "frames": 61,
+          "near": 305,
+          "tips": 305,
+          "minMm": 0.74408,
+          "maxMm": 0.7683,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 1,
+        "full": {
+          "frames": 116,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.64882,
+          "tick": 70
+        },
+        "moving": {
+          "frames": 61,
+          "near": 305,
+          "tips": 305,
+          "minMm": 0.74406,
+          "maxMm": 0.76831,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 0,
+        "full": {
+          "frames": 152,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.65342,
+          "tick": 71
+        },
+        "moving": {
+          "frames": 79,
+          "near": 395,
+          "tips": 395,
+          "minMm": 0.74406,
+          "maxMm": 0.76828,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 1,
+        "full": {
+          "frames": 152,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.63219,
+          "tick": 99
+        },
+        "moving": {
+          "frames": 79,
+          "near": 395,
+          "tips": 395,
+          "minMm": 0.74402,
+          "maxMm": 0.76828,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 0,
+        "full": {
+          "frames": 146,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.64272,
+          "tick": 121
+        },
+        "moving": {
+          "frames": 77,
+          "near": 385,
+          "tips": 385,
+          "minMm": 0.7441,
+          "maxMm": 0.76828,
+          "maxAnchorMm": 0.00007
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 1,
+        "full": {
+          "frames": 146,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.64433,
+          "tick": 121
+        },
+        "moving": {
+          "frames": 77,
+          "near": 385,
+          "tips": 385,
+          "minMm": 0.7441,
+          "maxMm": 0.76831,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 0,
+        "full": {
+          "frames": 194,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.64104,
+          "tick": 161
+        },
+        "moving": {
+          "frames": 102,
+          "near": 510,
+          "tips": 510,
+          "minMm": 0.7441,
+          "maxMm": 0.76827,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 1,
+        "full": {
+          "frames": 194,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.6433,
+          "tick": 161
+        },
+        "moving": {
+          "frames": 102,
+          "near": 510,
+          "tips": 510,
+          "minMm": 0.74407,
+          "maxMm": 0.76832,
+          "maxAnchorMm": 0.00006
+        }
+      }
+    ],
+    "switches": [
+      {
+        "id": "smg",
+        "crouch": 0,
+        "to": "rifle",
+        "tick": 54,
+        "phase": 0.52941,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.62078,
+          "tick": 2
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.63986,
+          "tick": 19
+        },
+        "returning": {
+          "frames": 17,
+          "near": 85,
+          "tips": 85,
+          "minMm": 0.74414,
+          "maxMm": 0.76822,
+          "maxAnchorMm": 0.00005
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 0,
+        "to": "pistol",
+        "tick": 54,
+        "phase": 0.52941,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 28,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.61982,
+          "tick": 3
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.67628,
+          "tick": 54
+        },
+        "returning": {
+          "frames": 25,
+          "near": 125,
+          "tips": 125,
+          "minMm": 0.7441,
+          "maxMm": 0.76827,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 1,
+        "to": "rifle",
+        "tick": 54,
+        "phase": 0.52941,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.65001,
+          "tick": 0
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.64003,
+          "tick": 19
+        },
+        "returning": {
+          "frames": 17,
+          "near": 85,
+          "tips": 85,
+          "minMm": 0.74412,
+          "maxMm": 0.76826,
+          "maxAnchorMm": 0.00005
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 0,
+        "to": "smg",
+        "tick": 60,
+        "phase": 0.52632,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.624,
+          "tick": 0
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.63993,
+          "tick": 19
+        },
+        "returning": {
+          "frames": 17,
+          "near": 85,
+          "tips": 85,
+          "minMm": 0.74409,
+          "maxMm": 0.76822,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 0,
+        "to": "pistol",
+        "tick": 60,
+        "phase": 0.52632,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 28,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.624,
+          "tick": 0
+        },
+        "incoming": {
+          "frames": 27,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.67633,
+          "tick": 54
+        },
+        "returning": {
+          "frames": 25,
+          "near": 125,
+          "tips": 125,
+          "minMm": 0.7441,
+          "maxMm": 0.76829,
+          "maxAnchorMm": 0.00007
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 1,
+        "to": "smg",
+        "tick": 60,
+        "phase": 0.52632,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.64946,
+          "tick": 0
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.6399,
+          "tick": 19
+        },
+        "returning": {
+          "frames": 17,
+          "near": 85,
+          "tips": 85,
+          "minMm": 0.74408,
+          "maxMm": 0.76829,
+          "maxAnchorMm": 0.00005
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 0,
+        "to": "rifle",
+        "tick": 79,
+        "phase": 0.52667,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.63157,
+          "tick": 5
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.63986,
+          "tick": 19
+        },
+        "returning": {
+          "frames": 17,
+          "near": 85,
+          "tips": 85,
+          "minMm": 0.74414,
+          "maxMm": 0.76828,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 1,
+        "to": "rifle",
+        "tick": 79,
+        "phase": 0.52667,
+        "jumpMm": 0,
+        "outgoing": {
+          "frames": 18,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.63869,
+          "tick": 0
+        },
+        "incoming": {
+          "frames": 19,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 0.63988,
+          "tick": 19
+        },
+        "returning": {
+          "frames": 17,
+          "near": 85,
+          "tips": 85,
+          "minMm": 0.74413,
+          "maxMm": 0.76827,
+          "maxAnchorMm": 0.00006
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 0,
+        "to": "rifle",
+        "tick": 75,
+        "phase": 0.52083,
+        "jumpMm": 236.19531,
+        "outgoing": {
+          "frames": 0
+        },
+        "incoming": {
+          "frames": 1,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 12.10509,
+          "tick": 0
+        },
+        "returning": {
+          "frames": 0
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 1,
+        "to": "rifle",
+        "tick": 75,
+        "phase": 0.52083,
+        "jumpMm": 232.11112,
+        "outgoing": {
+          "frames": 0
+        },
+        "incoming": {
+          "frames": 1,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 12.09225,
+          "tick": 0
+        },
+        "returning": {
+          "frames": 0
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 0,
+        "to": "rifle",
+        "tick": 100,
+        "phase": 0.52083,
+        "jumpMm": 230.1032,
+        "outgoing": {
+          "frames": 0
+        },
+        "incoming": {
+          "frames": 1,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 12.10838,
+          "tick": 0
+        },
+        "returning": {
+          "frames": 0
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 1,
+        "to": "rifle",
+        "tick": 100,
+        "phase": 0.52083,
+        "jumpMm": 231.22581,
+        "outgoing": {
+          "frames": 0
+        },
+        "incoming": {
+          "frames": 1,
+          "inside": 0,
+          "tipsInside": 0,
+          "minMm": 12.09386,
+          "tick": 0
+        },
+        "returning": {
+          "frames": 0
+        }
+      }
+    ]
+  }
+}
