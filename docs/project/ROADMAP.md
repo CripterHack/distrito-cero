@@ -4,7 +4,7 @@
 
 Comparar el jugador con el residente del Mercado bajo la misma luz, con una gama de cuerpos, tonos, prendas y peinados. En cada cambio hay que conservar la personalización y comprobar las combinaciones extremas en movimiento. Usar la [serie de manos](../../qa/hands-v02047/README.md) al revisar los agarres, la torsión con prismáticos y la trayectoria del brazo durante el [cambio de arma](../../specs/022-cuello-y-punos/evidence.md). Comprobar además la transición de detalle de los peatones. [DC-005](../../specs/016-coherencia-jugador/README.md) · [Seguimiento](BACKLOG.md).
 
-Tras la [cancelación de la recarga de pistola](../../specs/025-continuidad-equipo/cargador.md), revisar cada dedo al cambiar al apoyo del fusil y el recorrido hacia las familias sin transición. Comprobar la distancia entre ambos ojos y los [oculares de los prismáticos](../../specs/025-continuidad-equipo/prismaticos.md). El [recorrido de guardado](../../specs/004-vertical-slice/continuidad.md) prepara la evaluación de continuidad de la campaña sin adelantar la aceptación de la nueva misión.
+Después del [ajuste de los agarres de pistola y prismáticos](../../specs/026-contacto-manos/evidence.md), suavizar el gesto al soltar el apuntado y mejorar la alineación de los ojos con los oculares. Repetir el control de yemas en las demás familias y comprobar las interrupciones durante la marcha. El [recorrido de guardado](../../specs/004-vertical-slice/continuidad.md) prepara la evaluación de continuidad de la campaña.
 
 ## Estrategia
 

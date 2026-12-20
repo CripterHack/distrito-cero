@@ -39,11 +39,19 @@
   grenade:{family:'throw',primary:{p:[.056,.020,.015],palm:[-1,0,0],fingers:[0,-1,0]}},
   binoculars:{family:'optics'}
  };
- // Anchor each palm on the outer quadrant of its own tube. The fingers
- // roll around this tangent as the instrument moves between chest and eye.
- function opticalGrip(side,angle){
-  const c=Math.cos(.34),s=Math.sin(.34),t=Math.sin(angle);
-  return{p:[side*(.064+.050*c),.050*s,.078],palm:[-side*c,-s,0],
+ // Calibrated on posed skin and nails, in the tube's local frame.
+ // Rows run from .445 to 1.085 rad in .08 rad increments. Columns are
+ // thumb, index, middle, ring, little. Both hands use the same fit.
+ const OPTICAL_CURL=[
+  [.536,.449,.260,.117,.073],[.582,.516,.333,.157,.079],
+  [.625,.570,.406,.205,.093],[.666,.609,.470,.260,.113],
+  [.706,.640,.522,.319,.141],[.750,.662,.564,.378,.180],
+  [.794,.678,.599,.432,.223],[.834,.688,.626,.476,.266],
+  [.863,.694,.647,.513,.307]
+ ];
+ function opticalGrip(side,angle,radius){
+  const c=Math.cos(.39),s=Math.sin(.39),t=Math.sin(angle);
+  return{p:[side*(.064+radius*c),radius*s,0],palm:[-side*c,-s,0],
    fingers:[-side*s*t,c*t,Math.cos(angle)]};
  }
  function freeze(o){Object.values(o).forEach(v=>{if(v&&typeof v==='object'&&!Object.isFrozen(v))freeze(v);});return Object.freeze(o);}
@@ -117,6 +125,9 @@
     if(hi!==null)for(let i=0;i<10;i++){const v=(lo+hi)/2,candidate=fitted.slice();candidate[joint]=v;if(clearance(candidate)>=.0005)lo=v;else hi=v;}
     fitted[joint]=lo;
    }
+   // The conservative envelope touches near the knuckle but leaves the
+   // distal skin clear. Close the middle joint once on this particular prop.
+   if(key==='magazine-pistol-L')fitted[1]+=PISTOL_PAD_CURL[f.name];
    result.fingers[f.name]=fitted;result.scales[f.name]=scale;
   }
   freeze(result);fingerFits.set(key,result);return result;
@@ -138,6 +149,10 @@
   fingers:{index:[.225,.993773,.435519],middle:[.409582,.239548,1.28],ring:[.463377,.28,.856352],little:[.393728,.263935,.454081]},
   thumb:{opposition:[-.335,0,.23],flexion:[0,0,0]}
  });
+ // Radians calibrated against the posed distal skin on the moving magazine.
+ const PISTOL_PAD_CURL=freeze({index:.075,middle:.075,ring:.07,little:.36});
+ // The little finger wraps the seated magazine below the pistol grip.
+ const PISTOL_WRAP=freeze({...SIDEARM_WRAP,fingers:{...SIDEARM_WRAP.fingers,little:[.205,.264,.454]}});
  const thumbReference=g=>({opposition:[0,0,0],flexion:g.fingers.thumb});
  const mixThumb=(a,b,t)=>({opposition:mix(a.opposition,b.opposition,t),flexion:mix(a.flexion,b.flexion,t)});
  function applyThumb(g,p){g.thumbOpposition=p.opposition.slice();g.fingers.thumb=p.flexion.slice();}
@@ -251,7 +266,11 @@
    optic?lerp(.22,.135,aim):sidearm?lerp(.24,.515,aim):melee||thrown?.22:lerp(.145,.235,aim)];
   // Carry in front of the chest. Let the elbows drop before settling at
   // the eyes, following the torso's forward shift in a crouch.
-  if(opticsPose)pos[2]=lerp(.316,.193+.055*(p.crouch||0),raise)+.22*raise*(1-raise);
+  if(opticsPose){
+   // Keep the rims in front of the brow while the torso leans into a crouch.
+   const clearance=.040+.026*(p.crouch||0);
+   pos[2]=lerp(.316,.193+.055*(p.crouch||0),raise)+.22*raise*(1-raise)+clearance*sm(.58,.97,raise);
+  }
   pos[0]+=sway;
   const bob=Math.sin(time*1.47)*.0014+Math.cos(phase*2)*.003*gait-(1-ready)*.06;
   const yaw=(p.yaw||0)+blend('yaw',sway*.3+inertia.yaw);
@@ -368,15 +387,16 @@
   }
   let opticalCurl;
   if(optic){
-   // Counter the pitch without folding the palm back at steep upward views.
-   const rollUp=.445+.42*Math.sin(Math.PI*aim)-pitch+.6*Math.max(0,pitch)**2;
-   contacts.R=opticalGrip(1,rollUp);
-   support=opticalGrip(-1,rollUp);
-   // The two outer fingertips travel across the objective if they curl
-   // like the index. Open the other digits as they turn along the tube.
-   const across=clamp((rollUp-.12)/.34,0,1);
-   opticalCurl={index:lerp(.32,.98,across),middle:lerp(.17,.71,across),
-    ring:lerp(.17,.32,across),little:.23,thumb:lerp(.72,1,across)};
+   // Move back from the objective to the body of the tube. Roll around
+   // it on the way down, lifting the base of the thumb at steep angles.
+   const angle=lerp(.84,.445,sm(.853,1,aim)),rollUp=lerp(angle,1.085,sm(0,.68,-pitch));
+   const radius=.053+.003*sm(.70,1.10,rollUp);
+   contacts.R=opticalGrip(1,rollUp,radius);
+   support=opticalGrip(-1,rollUp,radius);
+   const u=clamp((rollUp-.445)/.08,0,OPTICAL_CURL.length-1);
+   const i=Math.min(Math.floor(u),OPTICAL_CURL.length-2);
+   const [thumb,index,middle,ring,little]=mix(OPTICAL_CURL[i],OPTICAL_CURL[i+1],u-i);
+   opticalCurl={thumb,index,middle,ring,little};
   }
   if(reload&&support){
    const z=spec.reload==='cylinder'?.078:spec.reload==='port'?.22:sidearm?-.018:.12;
@@ -396,6 +416,12 @@
    const surface=partLocal('magazine',handover.magazine.surface),pose=magazineFrame(),reach=contacts.L;
    contacts.L={p:mix(reach.p,surface,hold),...frame(mix(reach.palm,pose.palm,hold),mix(reach.fingers,pose.fingers,hold))};
   }
+  // Once the magazine seats, pass around the dominant fingertips on the
+  // way to the next prop. Clear the thumb before changing the visible prop.
+  if(returning)contacts.L.p[0]-=.015*sm(seatEnd,.49,u)*(1-sm(.64,.90,u));
+  // The incoming long prop has a deep box between the grip and the
+  // fore-end. Take the fingertips around its outside, then ease back in.
+  if(returning&&long)contacts.L.p[0]-=.102*sm(.38,.70,u)*(1-sm(.79,1,u));
   const localHands={},orientations={};
   for(const [k,v]of Object.entries(contacts))if(family!=='none'){const f=frame(v.palm,v.fingers);orientations[k]=f;localHands[k]=sub(v.p,palmOffset(k,f));}
   // Project a rigid mount into both reach spheres. No limb is scaled to reach a prop.
@@ -441,7 +467,9 @@
     // In actor space the downward normal to the shoulder-wrist vector
     // in the sagittal plane stays clear of the IK singularity. Bias out.
     const delta=sub(wrist,shoulders[k]),dy=delta[1],dz=delta[0]*s+delta[2]*c;
-    pole=[(k==='L'?-.52:.52)*Math.hypot(dy,dz),-dz,dy];
+    // Let the elbows open as the grip comes back towards the face.
+    const spread=.63+.80*sm(0,1,aim),down=Math.cos(spread);
+    pole=[(k==='L'?-1:1)*Math.sin(spread)*Math.hypot(dy,dz),-dz*down,dy*down];
    }
    return{...vec(wrist),orientation:frame(direction(o.palm),direction(o.fingers)),pole};
   }
@@ -450,8 +478,7 @@
   const trigger=Number.isFinite(state?.triggerWeight)?clamp(state.triggerWeight,0,1):(!e.reloading&&(e.trigger||e.recoil>.72))?1:0;
   function grip(amount,style){
    const f={};for(const name of['index','middle','ring','little','thumb']){
-    const curl=style==='optics'?opticalCurl[name]:1;
-    const v=clamp(amount*curl*(name==='little'?1.05:name==='ring'?1.025:1),0,.94);
+    const v=style==='optics'?opticalCurl[name]:clamp(amount*(name==='little'?1.05:name==='ring'?1.025:1),0,.94);
     f[name]=name==='thumb'?[v*.86,v*.34,v*.23]:[v*.97,v*1.36,v*.86];
    }
    if(style==='primary')f.index=mix([.10,.12,.08],[.43,.67,.30],trigger);
@@ -465,22 +492,26 @@
    if(fit){Object.assign(grips.R.fingers,fit.fingers);fingerContacts.R={profile:fit.profile,weight:1};}
   }
   if(hands.L){
-   const freeTravel=clamp(sm(.035,.13,t)*(1-sm(.20,.29,t))+sm(.84,.89,t)*(1-sm(.94,1,t)),0,1);
+   // On the pistol, close on the magazine before it starts moving.
+   const approach=sm(.035,.13,t)*(1-(pistol?sm(.18,.27,t):sm(.20,.29,t)));
+   const freeTravel=clamp(approach+sm(.84,.89,t)*(1-sm(.94,1,t)),0,1);
    const holding=lerp(optic?.38:sidearm?.61:heavy?.53:.52,.70,contact);
    grips.L=grip(lerp(holding,.16,freeTravel),reload?'reload':optic?'optics':sidearm?'wrap':'support');
    const base=grip(optic?.38:sidearm?.61:heavy?.53:.52,'support');
    const fore=['smg','rifle','sniper'].includes(w.id)?fitFingers('fore-L','L',SUPPORT,CONTACT_SHAPES.fore,base,['index','middle','ring','little']):null;
    const mag=spec.reload==='magazine'?fitFingers(sidearm?'magazine-pistol-L':'magazine-long-L','L',
     {p:magazineSurface,palm:[1,0,0],fingers:[0,-.10,.994987]},sidearm?CONTACT_SHAPES.pistolMagazine:CONTACT_SHAPES.magazine,grip(.70,'reload'),['index','middle','ring','little']):null;
-   const wrap=sidearm?SIDEARM_WRAP:null;
+   const wrap=w.id==='pistol'?PISTOL_WRAP:sidearm?SIDEARM_WRAP:null;
    if(fore||mag||wrap){
     // The larger fitted arcs need a wider release window at native frame times.
     // Start opening after the piece is seated; close gradually on the foregrip.
-    const digitTravel=clamp(sm(.035,.13,t)*(1-sm(.20,.29,t))+sm(.80,.91,t)*(1-sm(sidearm?.87:.91,1,t)),0,1);
+    const opening=sm(.80,.91,t),digitTravel=clamp(approach+opening*(1-sm(sidearm?.87:.91,1,t)),0,1);
+    // Delay only the left index, which passes over the right middle finger.
+    const indexTravel=pistol?approach+opening*(1-sm(.915,1,t)):digitTravel;
     const loose=grip(.16,'reload');
     for(const name of ['index','middle','ring','little']){
      const carried=wrap?.fingers[name]||fore?.fingers[name]||base.fingers[name],held=mag?.fingers[name]||grip(.70,'reload').fingers[name];
-     grips.L.fingers[name]=mix(mix(carried,held,contact),loose.fingers[name],digitTravel);
+     grips.L.fingers[name]=mix(mix(carried,held,contact),loose.fingers[name],name==='index'?indexTravel:digitTravel);
     }
     const carriedThumb=wrap?wrap.thumb:fore?THUMB_POSES.fore:thumbReference(base);
     const heldThumb=mag?(sidearm?THUMB_POSES.pistolMagazine:THUMB_POSES.magazine):thumbReference(grip(.70,'reload'));

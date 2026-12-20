@@ -1,3 +1,11 @@
+# v0.20.50 · Seguir las manos durante el movimiento
+
+1. Equipa la pistola, dispara y recarga. Observa cómo el meñique izquierdo acompaña la parte baja del cargador. Al volver a sujetar el arma, el índice debe pasar por encima de la otra mano.
+2. Repite la recarga y selecciona el revólver cuando el cargador esté fuera. La mano devuelve la pieza y aparta el pulgar. Prueba también con el fusil y sigue la palma izquierda mientras rodea el cargador del fusil hasta llegar al guardamanos.
+3. Levanta los prismáticos con Nómada y Aurora. Inclina la mirada en cuclillas y suelta el apuntado. Los dedos deben rodear los tubos y dejar libres los objetivos.
+
+[Recarga y retorno](../../qa/reload-v02050/README.md) · [Prismáticos](../../qa/optics-v02050/README.md)
+
 # v0.20.49 · Comprobar los cambios de equipo
 
 1. Con Nómada, dispara una vez y empieza a recargar la pistola. Cuando el cargador esté fuera, elige el fusil. La mano izquierda debe acompañarlo de vuelta antes de buscar el apoyo del fusil. Repite volviendo enseguida a la pistola. Comprueba el contador de munición.
