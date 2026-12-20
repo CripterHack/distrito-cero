@@ -1,3 +1,13 @@
+# v0.20.52 · Seguir el cargador con la mano izquierda
+
+1. Equipa el fusil, dispara y recarga mientras caminas. Observa el arco de la palma al dejar el apoyo delantero y cómo el meñique se cierra alrededor del cargador.
+2. Repite con el subfusil. Selecciona la pistola mientras la pieza está fuera. En el cambio animado, la mano acompaña la pieza antes de dirigirse al nuevo objeto. Repite la selección justo después de encajarla.
+3. Prueba Gauss y EMP de pie y en cuclillas. Observa la separación respecto a la cintura al extraer la pieza. El cambio desde estos equipos sigue siendo inmediato.
+
+La [comparativa de cinco equipos](../../qa/reload-v02052/README.md) permite revisar las yemas desde cerca y seguir el recorrido del fusil paso a paso.
+
+## Registro anterior
+
 # v0.20.51 · Seguir los prismáticos con la mirada
 
 1. Equipa los prismáticos con Nómada. Mira al frente y empieza a caminar. Mantén pulsado el apuntado mientras giras y suéltalo antes de detenerte. Sigue el descenso de las muñecas y los codos.

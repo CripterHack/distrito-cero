@@ -1,3 +1,11 @@
+# v0.20.52 · Recarga de cinco equipos
+
+Se ajustaron las cinco yemas izquierdas y la ruta de la palma durante la recarga. Los cambios con transición del subfusil y los fusiles conservan el apoyo en el cargador hasta que se asienta. Se adelantan Gauss y EMP para dejar libre la cintura en la fase de agarre. [Pruebas y límites](../../specs/028-recarga-cargadores/evidence.md) · [Comparativa en el juego](../../qa/reload-v02052/README.md)
+
+Siguen abiertos [#6](https://github.com/CripterHack/distrito-cero/issues/6) para las transiciones inmediatas de los equipos pesados y los contactos restantes y [#5](https://github.com/CripterHack/distrito-cero/issues/5) para las prendas y la revisión visual del reparto. Comprobar en particular el puño izquierdo de Aurora al sostener la pieza.
+
+## Registro anterior
+
 # v0.20.51 · Manos y mirada con prismáticos
 
 Los dos oculares siguen la cabeza. El giro de las manos al subir y bajar se reparte en un tramo más largo. En [seis recorridos](../../specs/027-movimiento-prismaticos/marcha.md) se mantiene el apoyo de las diez yemas y en [212 poses de ambos perfiles](../../specs/027-movimiento-prismaticos/superficies.md) se conservan las separaciones entre superficies.

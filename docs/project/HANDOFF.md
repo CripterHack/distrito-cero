@@ -1,3 +1,11 @@
+# Continuación · v0.20.52 · Mano izquierda y cargadores
+
+- Revisar el [cruce con el puño izquierdo de Aurora](../../specs/028-recarga-cargadores/superficies.md). Comprobar los 22 casos nuevos de Gauss y EMP de pie. Conservar el apoyo de la palma y la flexión de los cinco dedos. Revisar el meñique al 98 % y el paso 100 del subfusil en cuclillas. Comprobar también la aproximación al cuerpo del equipo y los apoyos de la mano derecha.
+- En las [transiciones en marcha](../../specs/028-recarga-cargadores/marcha.md), empezar por el cambio directo de Gauss o EMP a fusil durante la extracción. Aún carecen de transición visual. Comprobar primero los tiempos, los límites de alcance de los dos brazos y la selección repetida antes de extender el relevo animado.
+- Conservar los controles de [pistola](../../specs/026-contacto-manos/evidence.md) y [prismáticos](../../specs/027-movimiento-prismaticos/evidence.md). Revisar todos los gestos a velocidad real en GPU física con más prendas y cuerpos.
+
+## Registro anterior
+
 # Continuación · v0.20.51 · Prismáticos
 
 - En el [barrido de superficies](../../specs/027-movimiento-prismaticos/superficies.md), empezar por los pasos 75 y 76 de pie a +0,75 rad. Revisar los 139,67° de elevación del brazo y los 45,98 mm de recorrido de la muñeca derecha al soltar. En el extremo opuesto, revisar la flexión del codo. Mantener la separación con las cejas.

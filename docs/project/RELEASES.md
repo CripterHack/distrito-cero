@@ -12,6 +12,10 @@ Al actualizar versión, revisar README, índice de recursos, STATE, guía vigent
 
 Para soporte, solicita la versión y el identificador que muestra Pausa. Recargar conserva datos del mismo origen. Borrar el almacenamiento local no es un procedimiento de actualización. GitHub Pages publica master por configuración existente, no cambiada por este proceso.
 
+## Mano izquierda y cargadores v0.20.52
+
+Las nuevas trayectorias se calculan durante el juego. El HTML autónomo ocupa 13.911.238 bytes. No cambian los recursos de autoría, los esquemas de datos ni las reglas de munición. [Reproducción y resultados](../../specs/028-recarga-cargadores/evidence.md) · [Reversión](../../specs/028-recarga-cargadores/plan.md).
+
 ## Trayectoria de los prismáticos v0.20.51
 
 Se revisan los oculares, el giro de las dos manos y el desplazamiento del codo. Se regenera el [equipo](ASSETS.md) antes de reconstruir el HTML de 13.909.640 bytes. Se conservan los esquemas de datos y las partidas. [Comparación con la versión anterior](../../specs/027-movimiento-prismaticos/evidence.md) · [Plan de reversión](../../specs/027-movimiento-prismaticos/plan.md).

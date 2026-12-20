@@ -1,0 +1,1002 @@
+{
+  "antes": {
+    "version": "0.20.51",
+    "cycles": [
+      {
+        "id": "smg",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 103,
+        "peak": {
+          "turn": {
+            "value": 12.86284,
+            "step": 95,
+            "side": "L"
+          },
+          "palm": {
+            "value": 20.33341,
+            "step": 94,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 19.76976,
+            "step": 94,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 19.14072,
+            "step": 10,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 103,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 103,
+        "peak": {
+          "turn": {
+            "value": 12.86284,
+            "step": 95,
+            "side": "L"
+          },
+          "palm": {
+            "value": 20.3435,
+            "step": 94,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 19.77319,
+            "step": 94,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 22.35385,
+            "step": 9,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 9,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 103,
+        "peak": {
+          "turn": {
+            "value": 12.86284,
+            "step": 95,
+            "side": "L"
+          },
+          "palm": {
+            "value": 20.3435,
+            "step": 94,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 19.77319,
+            "step": 94,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 22.35385,
+            "step": 9,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 9,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 115,
+        "peak": {
+          "turn": {
+            "value": 11.55836,
+            "step": 106,
+            "side": "L"
+          },
+          "palm": {
+            "value": 18.20273,
+            "step": 105,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 17.70347,
+            "step": 105,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 17.15597,
+            "step": 11,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 115,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 115,
+        "peak": {
+          "turn": {
+            "value": 11.55836,
+            "step": 106,
+            "side": "L"
+          },
+          "palm": {
+            "value": 18.21608,
+            "step": 105,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 17.7071,
+            "step": 105,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 20.82125,
+            "step": 10,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 113,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 115,
+        "peak": {
+          "turn": {
+            "value": 11.55836,
+            "step": 106,
+            "side": "L"
+          },
+          "palm": {
+            "value": 18.21608,
+            "step": 105,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 17.7071,
+            "step": 105,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 20.82125,
+            "step": 10,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 113,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 151,
+        "peak": {
+          "turn": {
+            "value": 8.82685,
+            "step": 139,
+            "side": "L"
+          },
+          "palm": {
+            "value": 14.32535,
+            "step": 138,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 13.97311,
+            "step": 137,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 12.88435,
+            "step": 14,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 144,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 151,
+        "peak": {
+          "turn": {
+            "value": 8.82685,
+            "step": 139,
+            "side": "L"
+          },
+          "palm": {
+            "value": 14.3527,
+            "step": 138,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 13.98225,
+            "step": 137,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 15.1538,
+            "step": 13,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 4,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 151,
+        "peak": {
+          "turn": {
+            "value": 8.82685,
+            "step": 139,
+            "side": "L"
+          },
+          "palm": {
+            "value": 14.3527,
+            "step": 138,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 13.98225,
+            "step": 137,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 15.1538,
+            "step": 13,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 4,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 145,
+        "peak": {
+          "turn": {
+            "value": 9.14714,
+            "step": 133,
+            "side": "L"
+          },
+          "palm": {
+            "value": 16.05724,
+            "step": 133,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 16.67646,
+            "step": 133,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 11.21234,
+            "step": 137,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 6e-05,
+            "step": 140,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 145,
+        "peak": {
+          "turn": {
+            "value": 9.14714,
+            "step": 133,
+            "side": "L"
+          },
+          "palm": {
+            "value": 16.05722,
+            "step": 133,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 16.67558,
+            "step": 133,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 9.95321,
+            "step": 135,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 139,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 145,
+        "peak": {
+          "turn": {
+            "value": 9.14714,
+            "step": 133,
+            "side": "L"
+          },
+          "palm": {
+            "value": 16.05722,
+            "step": 133,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 16.67558,
+            "step": 133,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 9.95321,
+            "step": 135,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 139,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 193,
+        "peak": {
+          "turn": {
+            "value": 6.89506,
+            "step": 178,
+            "side": "L"
+          },
+          "palm": {
+            "value": 11.69645,
+            "step": 177,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 12.11737,
+            "step": 177,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 7.88367,
+            "step": 182,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 187,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 193,
+        "peak": {
+          "turn": {
+            "value": 6.89506,
+            "step": 178,
+            "side": "L"
+          },
+          "palm": {
+            "value": 11.69644,
+            "step": 177,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 12.11311,
+            "step": 177,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 7.13105,
+            "step": 179,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 6e-05,
+            "step": 188,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 193,
+        "peak": {
+          "turn": {
+            "value": 6.89506,
+            "step": 178,
+            "side": "L"
+          },
+          "palm": {
+            "value": 11.69644,
+            "step": 177,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 12.11311,
+            "step": 177,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 7.13105,
+            "step": 179,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 6e-05,
+            "step": 188,
+            "side": "L"
+          }
+        }
+      }
+    ]
+  },
+  "despues": {
+    "version": "0.20.52",
+    "cycles": [
+      {
+        "id": "smg",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 103,
+        "peak": {
+          "turn": {
+            "value": 12.86284,
+            "step": 95,
+            "side": "L"
+          },
+          "palm": {
+            "value": 28.0701,
+            "step": 100,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 25.95405,
+            "step": 100,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 32.90989,
+            "step": 100,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 103,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 103,
+        "peak": {
+          "turn": {
+            "value": 12.86284,
+            "step": 95,
+            "side": "L"
+          },
+          "palm": {
+            "value": 28.07952,
+            "step": 100,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 25.97849,
+            "step": 100,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 36.0969,
+            "step": 100,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 7,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "smg",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 103,
+        "peak": {
+          "turn": {
+            "value": 12.86284,
+            "step": 95,
+            "side": "L"
+          },
+          "palm": {
+            "value": 28.07952,
+            "step": 100,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 25.97849,
+            "step": 100,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 36.0969,
+            "step": 100,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 7,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 115,
+        "peak": {
+          "turn": {
+            "value": 11.55836,
+            "step": 106,
+            "side": "L"
+          },
+          "palm": {
+            "value": 25.82188,
+            "step": 111,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 23.54109,
+            "step": 111,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 29.27867,
+            "step": 112,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 115,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 115,
+        "peak": {
+          "turn": {
+            "value": 11.55836,
+            "step": 106,
+            "side": "L"
+          },
+          "palm": {
+            "value": 25.84162,
+            "step": 111,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 23.56809,
+            "step": 111,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 32.76732,
+            "step": 112,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 9,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "rifle",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 115,
+        "peak": {
+          "turn": {
+            "value": 11.55836,
+            "step": 106,
+            "side": "L"
+          },
+          "palm": {
+            "value": 25.84162,
+            "step": 111,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 23.56809,
+            "step": 111,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 32.76732,
+            "step": 112,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 9,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 151,
+        "peak": {
+          "turn": {
+            "value": 8.82685,
+            "step": 139,
+            "side": "L"
+          },
+          "palm": {
+            "value": 19.96596,
+            "step": 146,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 18.31125,
+            "step": 146,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 21.17441,
+            "step": 146,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 2,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 151,
+        "peak": {
+          "turn": {
+            "value": 8.82685,
+            "step": 139,
+            "side": "L"
+          },
+          "palm": {
+            "value": 20.00076,
+            "step": 146,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 18.33254,
+            "step": 146,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 23.72505,
+            "step": 147,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 6,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "sniper",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 151,
+        "peak": {
+          "turn": {
+            "value": 8.82685,
+            "step": 139,
+            "side": "L"
+          },
+          "palm": {
+            "value": 20.00076,
+            "step": 146,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 18.33254,
+            "step": 146,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 23.72505,
+            "step": 147,
+            "side": "L"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 6,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 145,
+        "peak": {
+          "turn": {
+            "value": 9.30458,
+            "step": 133,
+            "side": "L"
+          },
+          "palm": {
+            "value": 20.23538,
+            "step": 14,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 20.78347,
+            "step": 14,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 17.99689,
+            "step": 14,
+            "side": "R"
+          },
+          "gripError": {
+            "value": 7e-05,
+            "step": 143,
+            "side": "L"
+          }
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 145,
+        "peak": {
+          "turn": {
+            "value": 9.30458,
+            "step": 133,
+            "side": "L"
+          },
+          "palm": {
+            "value": 22.7942,
+            "step": 14,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 23.20092,
+            "step": 14,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 21.23564,
+            "step": 13,
+            "side": "R"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 76,
+            "side": "R"
+          }
+        }
+      },
+      {
+        "id": "gauss",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 145,
+        "peak": {
+          "turn": {
+            "value": 9.30458,
+            "step": 133,
+            "side": "L"
+          },
+          "palm": {
+            "value": 22.7942,
+            "step": 14,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 23.20092,
+            "step": 14,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 21.23564,
+            "step": 13,
+            "side": "R"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 76,
+            "side": "R"
+          }
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 0,
+        "pitch": 0,
+        "frames": 193,
+        "peak": {
+          "turn": {
+            "value": 6.98913,
+            "step": 178,
+            "side": "L"
+          },
+          "palm": {
+            "value": 15.24891,
+            "step": 19,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 15.632,
+            "step": 19,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 13.54689,
+            "step": 18,
+            "side": "R"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 123,
+            "side": "R"
+          }
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 1,
+        "pitch": -0.3,
+        "frames": 193,
+        "peak": {
+          "turn": {
+            "value": 6.98913,
+            "step": 178,
+            "side": "L"
+          },
+          "palm": {
+            "value": 17.17673,
+            "step": 19,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 17.45879,
+            "step": 19,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 15.99203,
+            "step": 18,
+            "side": "R"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 109,
+            "side": "R"
+          }
+        }
+      },
+      {
+        "id": "emp",
+        "crouch": 1,
+        "pitch": 0.3,
+        "frames": 193,
+        "peak": {
+          "turn": {
+            "value": 6.98913,
+            "step": 178,
+            "side": "L"
+          },
+          "palm": {
+            "value": 17.17673,
+            "step": 19,
+            "side": "L"
+          },
+          "wrist": {
+            "value": 17.45879,
+            "step": 19,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 15.99203,
+            "step": 18,
+            "side": "R"
+          },
+          "gripError": {
+            "value": 8e-05,
+            "step": 109,
+            "side": "R"
+          }
+        }
+      }
+    ]
+  }
+}
