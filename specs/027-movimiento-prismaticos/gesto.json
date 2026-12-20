@@ -1,0 +1,1544 @@
+{
+  "antes": {
+    "version": "0.20.50",
+    "eyes": {
+      "L": {
+        "pupil": [
+          -0.033622,
+          1.668437,
+          0.10322
+        ],
+        "ocular": [
+          -0.064,
+          0,
+          -0.082
+        ]
+      },
+      "R": {
+        "pupil": [
+          0.033622,
+          1.668437,
+          0.10322
+        ],
+        "ocular": [
+          0.064,
+          0,
+          -0.082
+        ]
+      }
+    },
+    "samples": [
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 104.179117,
+            "depth": -34.489825,
+            "bend": 66.183851
+          },
+          {
+            "miss": 104.922646,
+            "depth": -35.729998,
+            "bend": 66.697375
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 55.506925,
+            "depth": 21.164073,
+            "bend": 72.890779
+          },
+          {
+            "miss": 58.202482,
+            "depth": 19.553824,
+            "bend": 73.372723
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 27.733808,
+            "depth": 40.226397,
+            "bend": 79.11204
+          },
+          {
+            "miss": 33.058476,
+            "depth": 38.545545,
+            "bend": 79.577962
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 61.520281,
+            "depth": 41.319681,
+            "bend": 78.421838
+          },
+          {
+            "miss": 63.37621,
+            "depth": 39.718372,
+            "bend": 78.955093
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 133.067266,
+            "depth": 7.025309,
+            "bend": 75.558834
+          },
+          {
+            "miss": 132.795165,
+            "depth": 5.80576,
+            "bend": 76.107989
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 111.487915,
+            "depth": -36.8528,
+            "bend": 61.078668
+          },
+          {
+            "miss": 112.522349,
+            "depth": -38.233828,
+            "bend": 61.515543
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 60.70744,
+            "depth": 21.358649,
+            "bend": 67.745323
+          },
+          {
+            "miss": 63.713302,
+            "depth": 19.698298,
+            "bend": 68.158529
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 27.637857,
+            "depth": 41.293749,
+            "bend": 73.91445
+          },
+          {
+            "miss": 33.691584,
+            "depth": 39.630082,
+            "bend": 74.316266
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 58.533828,
+            "depth": 42.546334,
+            "bend": 72.934131
+          },
+          {
+            "miss": 60.676353,
+            "depth": 41.027962,
+            "bend": 73.354155
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 105.542509,
+            "depth": 7.598474,
+            "bend": 70.851869
+          },
+          {
+            "miss": 105.833562,
+            "depth": 6.54493,
+            "bend": 71.213395
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 103.567454,
+            "depth": -35.266244,
+            "bend": 64.884756
+          },
+          {
+            "miss": 104.335116,
+            "depth": -36.506416,
+            "bend": 65.366522
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 55.37711,
+            "depth": 20.641228,
+            "bend": 71.419354
+          },
+          {
+            "miss": 58.091236,
+            "depth": 19.030978,
+            "bend": 71.866942
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 27.730515,
+            "depth": 39.989128,
+            "bend": 77.529183
+          },
+          {
+            "miss": 33.061657,
+            "depth": 38.308276,
+            "bend": 77.95804
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 61.53696,
+            "depth": 41.385359,
+            "bend": 76.799064
+          },
+          {
+            "miss": 63.388058,
+            "depth": 39.784051,
+            "bend": 77.280786
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 133.371731,
+            "depth": 7.402504,
+            "bend": 74.348149
+          },
+          {
+            "miss": 133.090789,
+            "depth": 6.182955,
+            "bend": 74.841634
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 109.537207,
+            "depth": -39.775824,
+            "bend": 59.968391
+          },
+          {
+            "miss": 110.632301,
+            "depth": -41.156853,
+            "bend": 60.381432
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 60.222415,
+            "depth": 18.314363,
+            "bend": 66.481522
+          },
+          {
+            "miss": 63.286512,
+            "depth": 16.654012,
+            "bend": 66.867946
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 27.660703,
+            "depth": 38.527366,
+            "bend": 72.556785
+          },
+          {
+            "miss": 33.760882,
+            "depth": 36.863699,
+            "bend": 72.929104
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 57.651509,
+            "depth": 40.272182,
+            "bend": 71.552204
+          },
+          {
+            "miss": 59.857047,
+            "depth": 38.75381,
+            "bend": 71.934723
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 103.735485,
+            "depth": 5.99446,
+            "bend": 69.806034
+          },
+          {
+            "miss": 104.066022,
+            "depth": 4.940916,
+            "bend": 70.13193
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 102.95562,
+            "depth": -36.042549,
+            "bend": 63.59323
+          },
+          {
+            "miss": 103.747701,
+            "depth": -37.282721,
+            "bend": 64.048156
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 55.247075,
+            "depth": 20.118516,
+            "bend": 69.954346
+          },
+          {
+            "miss": 57.979861,
+            "depth": 18.508266,
+            "bend": 70.373012
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 27.727228,
+            "depth": 39.751851,
+            "bend": 75.951211
+          },
+          {
+            "miss": 33.064844,
+            "depth": 38.070999,
+            "bend": 76.348872
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 61.553854,
+            "depth": 41.45101,
+            "bend": 75.133946
+          },
+          {
+            "miss": 63.400115,
+            "depth": 39.849701,
+            "bend": 75.570148
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 133.676576,
+            "depth": 7.779396,
+            "bend": 73.027474
+          },
+          {
+            "miss": 133.386831,
+            "depth": 6.559847,
+            "bend": 73.468057
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 107.588088,
+            "depth": -42.69873,
+            "bend": 58.846881
+          },
+          {
+            "miss": 108.74597,
+            "depth": -44.079759,
+            "bend": 59.239327
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 59.738088,
+            "depth": 15.270077,
+            "bend": 65.202166
+          },
+          {
+            "miss": 62.86123,
+            "depth": 13.609726,
+            "bend": 65.565419
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 27.687513,
+            "depth": 35.760983,
+            "bend": 71.17973
+          },
+          {
+            "miss": 33.833297,
+            "depth": 34.097316,
+            "bend": 71.526466
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 56.772856,
+            "depth": 37.998031,
+            "bend": 70.111438
+          },
+          {
+            "miss": 59.043081,
+            "depth": 36.479659,
+            "bend": 70.459777
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 101.930699,
+            "depth": 4.390457,
+            "bend": 68.658687
+          },
+          {
+            "miss": 102.302091,
+            "depth": 3.336912,
+            "bend": 68.949511
+          }
+        ]
+      }
+    ],
+    "cycles": [
+      {
+        "crouch": 0,
+        "pitch": -0.75,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 4.086673,
+            "tick": 76,
+            "side": "L"
+          },
+          "swing": {
+            "value": 3.823928,
+            "tick": 76,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 39.180459,
+            "tick": 79,
+            "side": "R"
+          },
+          "bend": {
+            "value": 65.18964,
+            "tick": 60,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 4.086673,
+          "swing": 3.823928,
+          "elbow": 28.710199,
+          "bend": 63.88032
+        },
+        "last": {
+          "miss": 105.296264,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 16.2781,
+            "tick": 76,
+            "side": "L"
+          },
+          "swing": {
+            "value": 16.278097,
+            "tick": 76,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 42.346238,
+            "tick": 76,
+            "side": "R"
+          },
+          "bend": {
+            "value": 77.783534,
+            "tick": 59,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 16.2781,
+          "swing": 16.278097,
+          "elbow": 42.346238,
+          "bend": 68.970127
+        },
+        "last": {
+          "miss": 33.059664,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0.75,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 12.593526,
+            "tick": 76,
+            "side": "L"
+          },
+          "swing": {
+            "value": 12.554314,
+            "tick": 76,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 38.299211,
+            "tick": 79,
+            "side": "R"
+          },
+          "bend": {
+            "value": 74.674523,
+            "tick": 60,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 12.593526,
+          "swing": 12.554314,
+          "elbow": 37.712556,
+          "bend": 64.748335
+        },
+        "last": {
+          "miss": 133.803017,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": -0.75,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 4.086673,
+            "tick": 76,
+            "side": "L"
+          },
+          "swing": {
+            "value": 3.823928,
+            "tick": 76,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 44.834926,
+            "tick": 3,
+            "side": "R"
+          },
+          "bend": {
+            "value": 60.869017,
+            "tick": 10,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 4.086673,
+          "swing": 3.823928,
+          "elbow": 25.25498,
+          "bend": 58.705449
+        },
+        "last": {
+          "miss": 113.399844,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 16.2781,
+            "tick": 76,
+            "side": "L"
+          },
+          "swing": {
+            "value": 16.278097,
+            "tick": 76,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 43.102806,
+            "tick": 3,
+            "side": "R"
+          },
+          "bend": {
+            "value": 72.536038,
+            "tick": 54,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 16.2781,
+          "swing": 16.278097,
+          "elbow": 37.631568,
+          "bend": 63.681014
+        },
+        "last": {
+          "miss": 34.270999,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0.75,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 12.593526,
+            "tick": 76,
+            "side": "L"
+          },
+          "swing": {
+            "value": 12.554314,
+            "tick": 76,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 41.241347,
+            "tick": 3,
+            "side": "R"
+          },
+          "bend": {
+            "value": 69.807698,
+            "tick": 54,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 12.593526,
+          "swing": 12.554314,
+          "elbow": 32.138967,
+          "bend": 61.643036
+        },
+        "last": {
+          "miss": 103.109371,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      }
+    ]
+  },
+  "despues": {
+    "version": "0.20.51",
+    "eyes": {
+      "L": {
+        "pupil": [
+          -0.033622,
+          1.668437,
+          0.10322
+        ],
+        "ocular": [
+          -0.03365,
+          0,
+          -0.112
+        ]
+      },
+      "R": {
+        "pupil": [
+          0.033622,
+          1.668437,
+          0.10322
+        ],
+        "ocular": [
+          0.03365,
+          0,
+          -0.112
+        ]
+      }
+    },
+    "samples": [
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 0.581386,
+            "depth": 45.615938,
+            "bend": 74.723967
+          },
+          {
+            "miss": 0.555904,
+            "depth": 44.375766,
+            "bend": 76.994292
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 0.257423,
+            "depth": 35.803929,
+            "bend": 72.931709
+          },
+          {
+            "miss": 0.231009,
+            "depth": 34.193679,
+            "bend": 74.534745
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 0.039062,
+            "depth": 35.841241,
+            "bend": 72.963906
+          },
+          {
+            "miss": 0.043913,
+            "depth": 34.16039,
+            "bend": 74.152312
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 0.245518,
+            "depth": 35.803463,
+            "bend": 68.281331
+          },
+          {
+            "miss": 0.271473,
+            "depth": 34.202154,
+            "bend": 69.183119
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 0,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 0.567655,
+            "depth": 43.615665,
+            "bend": 61.710777
+          },
+          {
+            "miss": 0.591723,
+            "depth": 42.396116,
+            "bend": 62.133863
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 0.493599,
+            "depth": 45.687,
+            "bend": 68.53914
+          },
+          {
+            "miss": 0.467763,
+            "depth": 44.305971,
+            "bend": 70.563741
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 0.149566,
+            "depth": 35.82964,
+            "bend": 67.932302
+          },
+          {
+            "miss": 0.12383,
+            "depth": 34.169289,
+            "bend": 69.476669
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 0.113534,
+            "depth": 35.833308,
+            "bend": 68.758326
+          },
+          {
+            "miss": 0.138921,
+            "depth": 34.169641,
+            "bend": 69.958572
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 0.349733,
+            "depth": 35.762638,
+            "bend": 64.716849
+          },
+          {
+            "miss": 0.37553,
+            "depth": 34.244266,
+            "bend": 65.632225
+          }
+        ]
+      },
+      {
+        "neckLength": -1,
+        "crouch": 1,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 0.645791,
+            "depth": 43.535425,
+            "bend": 60.823115
+          },
+          {
+            "miss": 0.666268,
+            "depth": 42.481881,
+            "bend": 61.432981
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 0.581386,
+            "depth": 45.615938,
+            "bend": 74.11497
+          },
+          {
+            "miss": 0.555904,
+            "depth": 44.375766,
+            "bend": 76.339055
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 0.257423,
+            "depth": 35.803929,
+            "bend": 71.537441
+          },
+          {
+            "miss": 0.231009,
+            "depth": 34.193679,
+            "bend": 73.07155
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 0.039062,
+            "depth": 35.841241,
+            "bend": 71.369808
+          },
+          {
+            "miss": 0.043913,
+            "depth": 34.16039,
+            "bend": 72.503639
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 0.245518,
+            "depth": 35.803463,
+            "bend": 66.453012
+          },
+          {
+            "miss": 0.271473,
+            "depth": 34.202154,
+            "bend": 67.311296
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 0,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 0.567655,
+            "depth": 43.615665,
+            "bend": 59.632391
+          },
+          {
+            "miss": 0.591723,
+            "depth": 42.396116,
+            "bend": 60.020169
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 0.493599,
+            "depth": 45.687,
+            "bend": 67.545622
+          },
+          {
+            "miss": 0.467763,
+            "depth": 44.305971,
+            "bend": 69.546131
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 0.149566,
+            "depth": 35.82964,
+            "bend": 66.3198
+          },
+          {
+            "miss": 0.12383,
+            "depth": 34.169289,
+            "bend": 67.818157
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 0.113534,
+            "depth": 35.833308,
+            "bend": 66.95794
+          },
+          {
+            "miss": 0.138921,
+            "depth": 34.169641,
+            "bend": 68.119052
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 0.349733,
+            "depth": 35.762638,
+            "bend": 62.704658
+          },
+          {
+            "miss": 0.37553,
+            "depth": 34.244266,
+            "bend": 63.588265
+          }
+        ]
+      },
+      {
+        "neckLength": 0,
+        "crouch": 1,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 0.645791,
+            "depth": 43.535425,
+            "bend": 58.722403
+          },
+          {
+            "miss": 0.666268,
+            "depth": 42.481881,
+            "bend": 59.3014
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 0.581386,
+            "depth": 45.615938,
+            "bend": 73.33658
+          },
+          {
+            "miss": 0.555904,
+            "depth": 44.375766,
+            "bend": 75.503612
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 0.257423,
+            "depth": 35.803929,
+            "bend": 70.096101
+          },
+          {
+            "miss": 0.231009,
+            "depth": 34.193679,
+            "bend": 71.563968
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 0.039062,
+            "depth": 35.841241,
+            "bend": 69.776716
+          },
+          {
+            "miss": 0.043913,
+            "depth": 34.16039,
+            "bend": 70.860091
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 0.245518,
+            "depth": 35.803463,
+            "bend": 64.621941
+          },
+          {
+            "miss": 0.271473,
+            "depth": 34.202154,
+            "bend": 65.44004
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 0,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 0.567655,
+            "depth": 43.615665,
+            "bend": 57.537838
+          },
+          {
+            "miss": 0.591723,
+            "depth": 42.396116,
+            "bend": 57.892133
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": -0.75,
+        "eyes": [
+          {
+            "miss": 0.493599,
+            "depth": 45.687,
+            "bend": 66.439032
+          },
+          {
+            "miss": 0.467763,
+            "depth": 44.305971,
+            "bend": 68.40919
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": -0.3,
+        "eyes": [
+          {
+            "miss": 0.149566,
+            "depth": 35.82964,
+            "bend": 64.678228
+          },
+          {
+            "miss": 0.12383,
+            "depth": 34.169289,
+            "bend": 66.132222
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": 0,
+        "eyes": [
+          {
+            "miss": 0.113534,
+            "depth": 35.833308,
+            "bend": 65.161049
+          },
+          {
+            "miss": 0.138921,
+            "depth": 34.169641,
+            "bend": 66.285643
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": 0.3,
+        "eyes": [
+          {
+            "miss": 0.349733,
+            "depth": 35.762638,
+            "bend": 60.688059
+          },
+          {
+            "miss": 0.37553,
+            "depth": 34.244266,
+            "bend": 61.542113
+          }
+        ]
+      },
+      {
+        "neckLength": 1,
+        "crouch": 1,
+        "pitch": 0.75,
+        "eyes": [
+          {
+            "miss": 0.645791,
+            "depth": 43.535425,
+            "bend": 56.603763
+          },
+          {
+            "miss": 0.666268,
+            "depth": 42.481881,
+            "bend": 57.153053
+          }
+        ]
+      }
+    ],
+    "cycles": [
+      {
+        "crouch": 0,
+        "pitch": -0.75,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 4.086468,
+            "tick": 76,
+            "side": "L"
+          },
+          "swing": {
+            "value": 3.823728,
+            "tick": 76,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 34.092429,
+            "tick": 1,
+            "side": "R"
+          },
+          "bend": {
+            "value": 76.276469,
+            "tick": 75,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 4.086468,
+          "swing": 3.823728,
+          "elbow": 14.28405,
+          "bend": 68.930421
+        },
+        "last": {
+          "miss": 0.631349,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 6.134279,
+            "tick": 77,
+            "side": "L"
+          },
+          "swing": {
+            "value": 6.134282,
+            "tick": 77,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 38.049592,
+            "tick": 77,
+            "side": "R"
+          },
+          "bend": {
+            "value": 72.471854,
+            "tick": 75,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 6.031664,
+          "swing": 6.031676,
+          "elbow": 36.432584,
+          "bend": 68.975272
+        },
+        "last": {
+          "miss": 0.127642,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0.75,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 4.089342,
+            "tick": 1,
+            "side": "L"
+          },
+          "swing": {
+            "value": 3.890816,
+            "tick": 1,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 43.716338,
+            "tick": 79,
+            "side": "R"
+          },
+          "bend": {
+            "value": 67.166249,
+            "tick": 13,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 2.735276,
+          "swing": 2.590188,
+          "elbow": 32.512503,
+          "bend": 63.53315
+        },
+        "last": {
+          "miss": 0.737748,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": -0.75,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 4.086468,
+            "tick": 76,
+            "side": "L"
+          },
+          "swing": {
+            "value": 3.823728,
+            "tick": 76,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 40.900345,
+            "tick": 1,
+            "side": "R"
+          },
+          "bend": {
+            "value": 69.490455,
+            "tick": 75,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 4.086468,
+          "swing": 3.823728,
+          "elbow": 9.096045,
+          "bend": 64.100418
+        },
+        "last": {
+          "miss": 0.524096,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 6.134279,
+            "tick": 77,
+            "side": "L"
+          },
+          "swing": {
+            "value": 6.134282,
+            "tick": 77,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 41.765606,
+            "tick": 1,
+            "side": "R"
+          },
+          "bend": {
+            "value": 68.08304,
+            "tick": 75,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 6.031664,
+          "swing": 6.031676,
+          "elbow": 30.679716,
+          "bend": 65.061259
+        },
+        "last": {
+          "miss": 0.234473,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0.75,
+        "rate": 60,
+        "peak": {
+          "turn": {
+            "value": 4.089342,
+            "tick": 1,
+            "side": "L"
+          },
+          "swing": {
+            "value": 3.890816,
+            "tick": 1,
+            "side": "L"
+          },
+          "elbow": {
+            "value": 40.778803,
+            "tick": 1,
+            "side": "R"
+          },
+          "bend": {
+            "value": 65.289686,
+            "tick": 13,
+            "side": "R"
+          }
+        },
+        "first": {
+          "turn": 2.735276,
+          "swing": 2.590188,
+          "elbow": 29.529919,
+          "bend": 62.287541
+        },
+        "last": {
+          "miss": 0.779848,
+          "raised": 0.999447,
+          "lowered": 0.000553
+        }
+      }
+    ]
+  }
+}

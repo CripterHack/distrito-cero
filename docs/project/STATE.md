@@ -1,3 +1,11 @@
+# v0.20.51 · Manos y mirada con prismáticos
+
+Los dos oculares siguen la cabeza. El giro de las manos al subir y bajar se reparte en un tramo más largo. En [seis recorridos](../../specs/027-movimiento-prismaticos/marcha.md) se mantiene el apoyo de las diez yemas y en [212 poses de ambos perfiles](../../specs/027-movimiento-prismaticos/superficies.md) se conservan las separaciones entre superficies.
+
+Quedan por revisar la elevación del brazo al mirar hacia arriba, los cambios entre objetos en movimiento y el contacto en otras familias de equipo ([#6](https://github.com/CripterHack/distrito-cero/issues/6)). El parecido y la naturalidad de todo el reparto siguen pendientes de evaluación visual ([#5](https://github.com/CripterHack/distrito-cero/issues/5)).
+
+## Registro anterior
+
 # v0.20.50 · Manos al manipular el equipo
 
 Los dedos se ajustan al cargador de pistola y a ambos tubos de los prismáticos. Los [controles de malla](../../specs/026-contacto-manos/evidence.md) cubren la retirada de la mano izquierda, los cruces entre manos y la separación de los puños y la cara respecto al instrumento. La personalización y la simulación permanecen intactas.

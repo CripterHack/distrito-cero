@@ -260,16 +260,12 @@
   // the support hand snap upward at high elevation on the way back.
   const lift=pistol?sm(0,.27,t)*(1-sm(.73,1,t)):0;
   const opticsPose=optic&&!forShot;
-  const raise=opticsPose?aim+.52*aim*aim*(1-aim):aim;
   const pos=[optic?0:sidearm?.045:melee||thrown?.22:.12,
-   (p.y||0)+(optic?lerp(1.27,eye-.012,raise):melee||thrown?1.06:lerp(1.285,sidearm?1.505:1.37,aim))-(p.crouch||0)*.22,
+   (p.y||0)+(optic?lerp(1.27,eye-.012,aim):melee||thrown?1.06:lerp(1.285,sidearm?1.505:1.37,aim))-(p.crouch||0)*.22,
    optic?lerp(.22,.135,aim):sidearm?lerp(.24,.515,aim):melee||thrown?.22:lerp(.145,.235,aim)];
-  // Carry in front of the chest. Let the elbows drop before settling at
-  // the eyes, following the torso's forward shift in a crouch.
-  if(opticsPose){
-   // Keep the rims in front of the brow while the torso leans into a crouch.
-   const clearance=.040+.026*(p.crouch||0);
-   pos[2]=lerp(.316,.193+.055*(p.crouch||0),raise)+.22*raise*(1-raise)+clearance*sm(.58,.97,raise);
+  if(opticsPose&&D.SkinRig&&D.NaturalMotion){
+   pos[1]=(p.y||0)+1.27-(p.crouch||0)*.22;
+   pos[2]=.316;
   }
   pos[0]+=sway;
   const bob=Math.sin(time*1.47)*.0014+Math.cos(phase*2)*.003*gait-(1-ready)*.06;
@@ -304,6 +300,22 @@
    const bind=D.SkinRig?.bones[D.SkinRig.ids['upperArm'+k]]?.[2]||[k==='L'?-.2115:.2115,1.435,0];
    const q=posed?D.SkinRig.transform(posed.matrices.subarray(D.SkinRig.ids['upperArm'+k]*16,D.SkinRig.ids['upperArm'+k]*16+16),bind):bind;
    shoulders[k]=[(p.x||0)+q[0]*c+q[2]*s,q[1]+(posed?.rootY??((p.y||0)-(p.crouch||0)*.22)),(p.z||0)-q[0]*s+q[2]*c];
+  }
+  if(opticsPose&&posed){
+   // Reuse the posed head and the midpoint of the fitted pupils. Leave
+   // room for the moving brow and the bridge of the nose at steep angles.
+   const i=D.SkinRig.ids.head*16;
+   const ep=D.SkinRig.transform(posed.matrices.subarray(i,i+16),D.CharacterFit.point([0,1.66845,.10322],neckDrop));
+   const centre=[(p.x||0)+ep[0]*c+ep[2]*s,posed.rootY+ep[1],(p.z||0)-ep[0]*s+ep[2]*c];
+   const relief=.035+.010*sm(.54,.75,-pitch)+.008*sm(.47,.75,pitch);
+   // Readiness already eases in. A second ramp here makes the elbow
+   // catch up abruptly when raising immediately after selection.
+   const travel=lerp(aim,sm(0,1,aim),.25)*ready;
+   const goal=add(centre,direction([0,0,.112+relief]));
+   // Follow a shallow arc in the actor frame. Looking up already
+   // carries the instrument clear of the chest.
+   const arc=travel*(1-travel),forward=.28*(1-sm(0,.5,pitch))*arc;
+   origin=add(mix(origin,goal,travel),[forward*s,.035*arc,forward*c]);
   }
   let sighting=null;
   if(sidearm&&posed){
@@ -389,7 +401,10 @@
   if(optic){
    // Move back from the objective to the body of the tube. Roll around
    // it on the way down, lifting the base of the thumb at steep angles.
-   const angle=lerp(.84,.445,sm(.853,1,aim)),rollUp=lerp(angle,1.085,sm(0,.68,-pitch));
+   // Spread the turn across 42% of the stroke. The cubic starts with
+   // finite slope and reaches the carrying grip with zero angular speed.
+   const turn=clamp((1-aim)/.42,0,1);
+   const angle=lerp(.445,.84,turn+turn*turn*(1-turn)),rollUp=lerp(angle,1.085,sm(0,.68,-pitch));
    const radius=.053+.003*sm(.70,1.10,rollUp);
    contacts.R=opticalGrip(1,rollUp,radius);
    support=opticalGrip(-1,rollUp,radius);
@@ -467,8 +482,8 @@
     // In actor space the downward normal to the shoulder-wrist vector
     // in the sagittal plane stays clear of the IK singularity. Bias out.
     const delta=sub(wrist,shoulders[k]),dy=delta[1],dz=delta[0]*s+delta[2]*c;
-    // Let the elbows open as the grip comes back towards the face.
-    const spread=.63+.80*sm(0,1,aim),down=Math.cos(spread);
+    // Open the elbows before the cups reach the eyes.
+    const spread=1.04+.49*sm(-.17,1,aim),down=Math.cos(spread);
     pole=[(k==='L'?-1:1)*Math.sin(spread)*Math.hypot(dy,dz),-dz*down,dy*down];
    }
    return{...vec(wrist),orientation:frame(direction(o.palm),direction(o.fingers)),pole};

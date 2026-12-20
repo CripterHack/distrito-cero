@@ -1,3 +1,11 @@
+# Continuación · v0.20.51 · Prismáticos
+
+- En el [barrido de superficies](../../specs/027-movimiento-prismaticos/superficies.md), empezar por los pasos 75 y 76 de pie a +0,75 rad. Revisar los 139,67° de elevación del brazo y los 45,98 mm de recorrido de la muñeca derecha al soltar. En el extremo opuesto, revisar la flexión del codo. Mantener la separación con las cejas.
+- Conservar las [diez yemas en movimiento](../../specs/027-movimiento-prismaticos/marcha.md) y la [retirada del pulgar en la recarga](../../specs/026-contacto-manos/cargador.md). Repetir al alternar entre objetos con otros cuerpos y prendas. Ampliar la revisión a los dedos sobre empuñaduras de otras familias.
+- Comparar las [mismas cámaras](../../qa/optics-v02051/README.md) y evaluar el gesto a velocidad real en GPU física con ambos perfiles.
+
+## Registro anterior
+
 # Continuación · v0.20.50 · Manos y brazos
 
 - Al ajustar las [yemas sobre el cargador](../../specs/026-contacto-manos/cargador.md), conservar la salida del pulgar al cambiar al revólver. Repetir además el [control entre manos](../../specs/026-contacto-manos/malla.md) al 97 % y en el paso 35 tras elegir el fusil. Comprobar por separado la caja del arma larga durante los pasos 28 a 54.

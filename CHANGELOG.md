@@ -1,3 +1,10 @@
+# v0.20.51 · Barrio del Mercado · 2026-12-20
+
+- Nómada y Aurora acercan los prismáticos siguiendo la altura y la inclinación de la cabeza. Ambos oculares se alinean con las pupilas y dejan espacio para las cejas.
+- Al levantar y bajar el instrumento, las manos giran de forma gradual y los dedos se mantienen sobre los tubos, también al caminar y girar.
+
+[Comparativa visual](qa/optics-v02051/README.md) · [Pruebas, costes y límites](specs/027-movimiento-prismaticos/evidence.md)
+
 # v0.20.50 · Barrio del Mercado · 2026-12-20
 
 - La mano izquierda cierra los cinco dedos sobre el cargador de la pistola y retira el pulgar al cancelar la recarga. El índice y la palma dejan espacio a la mano derecha al recuperar el apoyo. La izquierda rodea la parte inferior del fusil, subfusil o escopeta al cambiar de arma durante la extracción.

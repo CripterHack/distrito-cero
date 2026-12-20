@@ -1,0 +1,746 @@
+{
+  "antes": {
+    "version": "0.20.50",
+    "handlingSha256": "7cb5c0fc9e15f6e5ded3867ac8f4a58af8584ce1b41c30d4705d7fe9c0f0e2fd",
+    "routes": [
+      {
+        "crouch": 0,
+        "pitch": 0,
+        "neckLength": 0,
+        "path": {
+          "distanceM": 5.274853,
+          "maxSpeed": 3.271183,
+          "finalSpeed": 0.001262,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 99.029311,
+            "depthMm": 21.994523
+          },
+          "R": {
+            "missMm": 95.020396,
+            "depthMm": 20.64058
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 49.990335,
+            "tick": 32,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 72.236596,
+            "tick": 92,
+            "side": "L"
+          },
+          "handStepDeg": {
+            "value": 16.288781,
+            "tick": 106,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 16.288844,
+            "tick": 106,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 0.000151,
+            "tick": 103,
+            "side": "R"
+          },
+          "palmErrorMm": {
+            "value": 0.000118,
+            "tick": 114,
+            "side": "R"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.735745,
+          "tipMaxMm": 0.976213
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": -0.75,
+        "neckLength": 1,
+        "path": {
+          "distanceM": 5.274853,
+          "maxSpeed": 3.271183,
+          "finalSpeed": 0.001262,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 159.173176,
+            "depthMm": -112.55315
+          },
+          "R": {
+            "missMm": 156.186119,
+            "depthMm": -114.125059
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 53.172813,
+            "tick": 32,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 62.419523,
+            "tick": 110,
+            "side": "R"
+          },
+          "handStepDeg": {
+            "value": 3.839382,
+            "tick": 106,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 4.086903,
+            "tick": 106,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 0.00013,
+            "tick": 69,
+            "side": "L"
+          },
+          "palmErrorMm": {
+            "value": 6.6e-05,
+            "tick": 134,
+            "side": "R"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.806142,
+          "tipMaxMm": 0.965868
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0.75,
+        "neckLength": 1,
+        "path": {
+          "distanceM": 5.274853,
+          "maxSpeed": 3.271183,
+          "finalSpeed": 0.001262,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 58.814438,
+            "depthMm": 55.396432
+          },
+          "R": {
+            "missMm": 47.565165,
+            "depthMm": 54.978186
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 49.083257,
+            "tick": 32,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 67.688315,
+            "tick": 92,
+            "side": "L"
+          },
+          "handStepDeg": {
+            "value": 12.557838,
+            "tick": 106,
+            "side": "L"
+          },
+          "handRotationDeg": {
+            "value": 12.594425,
+            "tick": 106,
+            "side": "L"
+          },
+          "segmentErrorMm": {
+            "value": 0.000136,
+            "tick": 118,
+            "side": "L"
+          },
+          "palmErrorMm": {
+            "value": 0.000122,
+            "tick": 90,
+            "side": "L"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.735713,
+          "tipMaxMm": 0.976263
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0,
+        "neckLength": -1,
+        "path": {
+          "distanceM": 2.373684,
+          "maxSpeed": 1.472032,
+          "finalSpeed": 0.000574,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 46.878497,
+            "depthMm": 41.77638
+          },
+          "R": {
+            "missMm": 41.145005,
+            "depthMm": 40.300874
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 44.340438,
+            "tick": 33,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 71.280832,
+            "tick": 96,
+            "side": "R"
+          },
+          "handStepDeg": {
+            "value": 16.287503,
+            "tick": 106,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 16.287507,
+            "tick": 106,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 9.8e-05,
+            "tick": 82,
+            "side": "R"
+          },
+          "palmErrorMm": {
+            "value": 0.000115,
+            "tick": 108,
+            "side": "L"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.735627,
+          "tipMaxMm": 0.976107
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": -0.75,
+        "neckLength": -1,
+        "path": {
+          "distanceM": 2.373684,
+          "maxSpeed": 1.472032,
+          "finalSpeed": 0.000574,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 132.751758,
+            "depthMm": -55.087654
+          },
+          "R": {
+            "missMm": 130.7515,
+            "depthMm": -56.812449
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 46.044102,
+            "tick": 32,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 61.130915,
+            "tick": 40,
+            "side": "R"
+          },
+          "handStepDeg": {
+            "value": 3.827877,
+            "tick": 106,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 4.086764,
+            "tick": 106,
+            "side": "L"
+          },
+          "segmentErrorMm": {
+            "value": 8.9e-05,
+            "tick": 162,
+            "side": "L"
+          },
+          "palmErrorMm": {
+            "value": 8e-05,
+            "tick": 102,
+            "side": "R"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.80613,
+          "tipMaxMm": 0.966044
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0.75,
+        "neckLength": 1,
+        "path": {
+          "distanceM": 2.373684,
+          "maxSpeed": 1.472032,
+          "finalSpeed": 0.000574,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 85.19734,
+            "depthMm": 23.406449
+          },
+          "R": {
+            "missMm": 79.660543,
+            "depthMm": 22.960674
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 44.852141,
+            "tick": 33,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 66.116892,
+            "tick": 96,
+            "side": "R"
+          },
+          "handStepDeg": {
+            "value": 12.561516,
+            "tick": 106,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 12.602595,
+            "tick": 106,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 9.9e-05,
+            "tick": 110,
+            "side": "R"
+          },
+          "palmErrorMm": {
+            "value": 0.000119,
+            "tick": 34,
+            "side": "R"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.735466,
+          "tipMaxMm": 0.976152
+        }
+      }
+    ]
+  },
+  "despues": {
+    "version": "0.20.51",
+    "handlingSha256": "a0155eb17bfd0929df1f830e642da1eb6dce92b664a7660340a08fcbbf26cef8",
+    "routes": [
+      {
+        "crouch": 0,
+        "pitch": 0,
+        "neckLength": 0,
+        "path": {
+          "distanceM": 5.274853,
+          "maxSpeed": 3.271183,
+          "finalSpeed": 0.001262,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 0.482567,
+            "depthMm": 35.810318
+          },
+          "R": {
+            "missMm": 0.330136,
+            "depthMm": 34.456375
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 42.178481,
+            "tick": 14,
+            "side": "L"
+          },
+          "wristBendDeg": {
+            "value": 71.769846,
+            "tick": 91,
+            "side": "R"
+          },
+          "handStepDeg": {
+            "value": 6.144519,
+            "tick": 107,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 6.144708,
+            "tick": 107,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 0.000101,
+            "tick": 81,
+            "side": "R"
+          },
+          "palmErrorMm": {
+            "value": 0.000122,
+            "tick": 109,
+            "side": "R"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.733995,
+          "tipMaxMm": 0.979901
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": -0.75,
+        "neckLength": 1,
+        "path": {
+          "distanceM": 5.274853,
+          "maxSpeed": 3.271183,
+          "finalSpeed": 0.001262,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 0.261112,
+            "depthMm": 45.904295
+          },
+          "R": {
+            "missMm": 0.099766,
+            "depthMm": 44.332387
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 42.178481,
+            "tick": 14,
+            "side": "L"
+          },
+          "wristBendDeg": {
+            "value": 74.071767,
+            "tick": 91,
+            "side": "R"
+          },
+          "handStepDeg": {
+            "value": 3.839181,
+            "tick": 106,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 4.0867,
+            "tick": 106,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 8.3e-05,
+            "tick": 122,
+            "side": "R"
+          },
+          "palmErrorMm": {
+            "value": 8e-05,
+            "tick": 116,
+            "side": "L"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.806093,
+          "tipMaxMm": 0.965773
+        }
+      },
+      {
+        "crouch": 0,
+        "pitch": 0.75,
+        "neckLength": 1,
+        "path": {
+          "distanceM": 5.274853,
+          "maxSpeed": 3.271183,
+          "finalSpeed": 0.001262,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 0.875014,
+            "depthMm": 43.142964
+          },
+          "R": {
+            "missMm": 0.621314,
+            "depthMm": 42.724718
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 42.188099,
+            "tick": 31,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 63.631225,
+            "tick": 108,
+            "side": "L"
+          },
+          "handStepDeg": {
+            "value": 3.921524,
+            "tick": 31,
+            "side": "L"
+          },
+          "handRotationDeg": {
+            "value": 4.091426,
+            "tick": 31,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 0.000142,
+            "tick": 78,
+            "side": "R"
+          },
+          "palmErrorMm": {
+            "value": 0.000121,
+            "tick": 34,
+            "side": "L"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.734167,
+          "tipMaxMm": 0.979567
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0,
+        "neckLength": -1,
+        "path": {
+          "distanceM": 2.373684,
+          "maxSpeed": 1.472032,
+          "finalSpeed": 0.000574,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 0.5604,
+            "depthMm": 35.846189
+          },
+          "R": {
+            "missMm": 0.368133,
+            "depthMm": 34.370682
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 41.634916,
+            "tick": 31,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 69.831639,
+            "tick": 73,
+            "side": "R"
+          },
+          "handStepDeg": {
+            "value": 6.142643,
+            "tick": 107,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 6.14263,
+            "tick": 107,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 8.1e-05,
+            "tick": 81,
+            "side": "R"
+          },
+          "palmErrorMm": {
+            "value": 8.1e-05,
+            "tick": 62,
+            "side": "L"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.733926,
+          "tipMaxMm": 0.979747
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": -0.75,
+        "neckLength": -1,
+        "path": {
+          "distanceM": 2.373684,
+          "maxSpeed": 1.472032,
+          "finalSpeed": 0.000574,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 0.227482,
+            "depthMm": 45.973666
+          },
+          "R": {
+            "missMm": 0.118351,
+            "depthMm": 44.24887
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 40.474013,
+            "tick": 31,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 69.964481,
+            "tick": 78,
+            "side": "R"
+          },
+          "handStepDeg": {
+            "value": 3.827676,
+            "tick": 106,
+            "side": "R"
+          },
+          "handRotationDeg": {
+            "value": 4.086581,
+            "tick": 106,
+            "side": "L"
+          },
+          "segmentErrorMm": {
+            "value": 7.3e-05,
+            "tick": 140,
+            "side": "L"
+          },
+          "palmErrorMm": {
+            "value": 7.7e-05,
+            "tick": 43,
+            "side": "R"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.806165,
+          "tipMaxMm": 0.965965
+        }
+      },
+      {
+        "crouch": 1,
+        "pitch": 0.75,
+        "neckLength": 1,
+        "path": {
+          "distanceM": 2.373684,
+          "maxSpeed": 1.472032,
+          "finalSpeed": 0.000574,
+          "yaw": 1.047198
+        },
+        "raised": {
+          "L": {
+            "missMm": 0.958758,
+            "depthMm": 43.120964
+          },
+          "R": {
+            "missMm": 0.720304,
+            "depthMm": 42.675188
+          }
+        },
+        "maxima": {
+          "elbowStepMm": {
+            "value": 42.378077,
+            "tick": 31,
+            "side": "R"
+          },
+          "wristBendDeg": {
+            "value": 63.815159,
+            "tick": 42,
+            "side": "L"
+          },
+          "handStepDeg": {
+            "value": 3.893973,
+            "tick": 31,
+            "side": "L"
+          },
+          "handRotationDeg": {
+            "value": 4.089403,
+            "tick": 31,
+            "side": "R"
+          },
+          "segmentErrorMm": {
+            "value": 0.000124,
+            "tick": 79,
+            "side": "L"
+          },
+          "palmErrorMm": {
+            "value": 0.00012,
+            "tick": 59,
+            "side": "R"
+          }
+        },
+        "skin": {
+          "hands": 360,
+          "inside": 0,
+          "tips": 1800,
+          "near": 1800,
+          "tipMinMm": 0.73412,
+          "tipMaxMm": 0.979901
+        }
+      }
+    ]
+  }
+}
