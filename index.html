@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091314"><meta name="description" content="Distrito Cero. Una aventura criminal 3D original, sin dependencias externas.">
 <meta name="application-version" content="0.20.54">
-<meta name="build-source" content="ab7133e44c5d6396e9b50c77d4b96d195c5a1df5ec35cd9bda243b7adfae7df6">
+<meta name="build-source" content="914f6272420dd6dff66613c93f3f7ba9d6d1be6738e44d6b0e772188b194f9b2">
 <title>Distrito Cero v0.20.54 · Barrio del Mercado</title>
 <style>:root{color-scheme:dark;--bg:#081011;--ink:#f0f1e8;--muted:#9eaaa6;--accent:#d5ee94;--accent-dark:#182417;--line:#ffffff20;--danger:#fb826d;--panel:#0b1414ed;--font:Arial,Helvetica,sans-serif;--mono:'Courier New',monospace}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink);overscroll-behavior:none}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:hover{filter:brightness(1.12)}[hidden]{display:none!important}#world{display:block;width:100%;height:100%;touch-action:none}#app{position:fixed;inset:0;pointer-events:none}button,select,input,a{pointer-events:auto}.mono{font-family:var(--mono);font-size:10px;letter-spacing:1.7px;text-transform:uppercase}.muted{color:var(--muted)}.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;font-weight:400}.accent{color:var(--accent)}
@@ -156,7 +156,9 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
 .start-buttons{display:flex;gap:10px;max-width:390px}
 #landing .start-buttons button{min-width:0;min-height:52px;padding:13px 20px;font-size:14px;font-weight:bold;letter-spacing:.18px}
 #landing .primary{flex:1;justify-content:space-between;gap:10px}
-#landing .secondary{background:#071010a8}
+#landing .secondary{background:#071010a8;max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#landing .primary svg{flex:none}
+#landing .primary:has(+button:not([hidden])){padding-inline:12px;gap:5px}
 .landing-links{display:grid;grid-template-columns:1.2fr 1fr;max-width:390px;margin-top:18px}
 .landing-links button{font-size:13px;min-height:42px;gap:10px;color:#e7ece8;padding:6px 0;letter-spacing:.18px}
 .landing-links button svg{opacity:.82}
@@ -249,7 +251,7 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
  <div id="touchControls"><div id="joystick" class="joystick" aria-label="Mando de movimiento" role="application"><div class="joystick-knob" id="joystickKnob"></div></div><div class="touch-buttons"><div class="row" id="touchWeaponRow" hidden><button class="touch-btn" id="touchAim" aria-label="Mantener para apuntar u observar">APUNTAR</button><button class="touch-btn primary-touch" id="touchFire" aria-label="Mantener para disparar o cargar Gauss">FUEGO</button></div><div class="row"><button class="touch-btn" id="touchHorn" aria-label="Bocina">BOCINA</button><button class="touch-btn" id="touchCar" aria-label="Entrar o salir del vehículo">SUBIR</button></div><div class="row"><button class="touch-btn" id="touchBrake" aria-label="Freno de mano o correr">CORRER</button><button class="touch-btn primary-touch" id="touchAction" aria-label="Interactuar">ACCIÓN</button></div><div class="row"><button class="touch-btn" id="touchPush" aria-label="Lanzar o empujar">EMPUJAR</button><button class="touch-btn" id="touchJump" aria-label="Saltar">SALTAR</button></div></div></div>
 </section>
 <div id="toast" role="status" aria-live="polite"></div><div id="chapter"><small id="chapterLabel">DISTRITO CERO</small><h2 id="chapterText"></h2></div>
-<section id="pause" class="overlay" hidden aria-label="Menú de pausa"><div class="panel"><div class="panel-head"><div><div class="eyebrow accent">LA CIUDAD PUEDE ESPERAR</div><h2 id="pauseTitle">Pausa</h2></div><button class="close" id="closePause" aria-label="Cerrar pausa">×</button></div><div class="panel-body"><div class="pause-grid"><div class="pause-actions"><button class="primary" id="resume">Volver a la ciudad <span>↗</span></button><button class="secondary" id="saveGame">Guardar progreso</button><button class="secondary" id="pauseSaves">Mis partidas</button><button class="secondary" id="pauseArsenal">Equipamiento · TAB</button><button class="secondary" id="editAppearance">Editar personaje</button><p id="activeSaveStatus" class="identity-note" role="status"></p><button class="secondary" id="openMapPause">Mapa de la ciudad</button><button class="secondary" id="toggleStory">Cambiar a exploración libre</button><button class="secondary" id="mainMenu">Menú principal</button><div class="pause-info" id="pauseStats"></div><p id="releaseInfo" class="note" data-build-version="0.20.54">v0.20.54 · Barrio del Mercado · prototipo<br>Build ab7133e44c5d</p></div><div class="settings"><h3>ATMÓSFERA Y RENDIMIENTO</h3><label class="setting">Luz · noche a día<input id="daylight" type="range" min="0" max="100" value="62" aria-label="Luz solar"></label><label class="setting">Calidad gráfica<select id="quality"><option value="eco">Económica</option><option value="balanced" selected>Equilibrada</option><option value="high">Alta</option></select></label><label class="setting">Volumen<input id="volume" type="range" min="0" max="100" value="50"></label><div class="setting">Sonido<button class="toggle" id="soundToggle">SÍ</button></div><div class="setting">Lluvia y reflejos<button class="toggle" id="rainToggle">SÍ</button></div><div class="setting">Resplandor de luces<button class="toggle" id="bloomToggle">SÍ</button></div><div class="setting">Controles táctiles<button class="toggle" id="touchToggle">AUTO</button></div><div class="setting">Pantalla completa<button class="toggle" id="fullscreen">ABRIR</button></div><p class="note">Si la imagen pierde fluidez, usa calidad económica o desactiva lluvia y reflejos. El mundo y sus reglas no cambian.</p></div></div><div class="controls-grid"><div>Objetos: recoger / lanzar <kbd>E / G</kbd></div><div>Agacharse / esquivar <kbd>X / Q</kbd></div><div>Reparar junto al auto <kbd>MANTENER V · $90</kbd></div><div>Guía de interacciones <kbd>I</kbd></div><div>Moverte / conducir <kbd>W A S D / ↑ ← ↓ →</kbd></div><div>Subir / bajar del coche <kbd>F</kbd></div><div>Interactuar <kbd>E</kbd></div><div>Correr a pie <kbd>SHIFT</kbd></div><div>Freno de mano / saltar <kbd>ESPACIO</kbd></div><div>Mirar alrededor <kbd>ARRASTRAR RATÓN</kbd></div><div>Cambiar cámara / bocina <kbd>C / Q</kbd></div><div>Mapa / foto / radio <kbd>M / P / T</kbd></div><div>Rendirse cerca de una patrulla <kbd>MANTENER R · DETENIDO</kbd></div><div>Selector de equipo <kbd>TAB</kbd></div><div>Disparar / cargar y soltar Gauss <kbd>CLIC IZQ. / J</kbd></div><div>Apuntar y mover vista <kbd>CLIC DER. + ARRASTRAR / Z</kbd></div><div>Recargar <kbd>L</kbd></div><div>Binoculares / zoom / marcar <kbd>B / RUEDA / H</kbd></div><div>Pausar <kbd>ESC</kbd></div><div>Móvil <kbd>JOYSTICK + ARRASTRAR VISTA</kbd></div></div><div class="save-tools"><button id="exportSave">Exportar partida ↗</button><button id="importSave">Importar partida ↗</button><button id="cancelJob">Cancelar encargo activo</button><button id="newGame" class="danger">Reiniciar partida</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><div class="pause-info police-help">POLICÍA · Un roce no detiene el coche. Maniobra en reversa y gira para separarte. La captura solo sube si estás detenido y a la vista. Al perderte, las patrullas buscan tu última posición. Mantén R o el botón de rendición durante 1.8 segundos, detenido cerca de una patrulla, para entregar $150 en lugar de $300. Suelta o muévete para cancelar.</div><div class="pause-info">El autoguardado actualiza únicamente la partida activa. Mis partidas permite nombrar, duplicar y respaldar cada historia. Encargos temporizados y transmisiones en curso no se guardan.</div></div></div></section>
+<section id="pause" class="overlay" hidden aria-label="Menú de pausa"><div class="panel"><div class="panel-head"><div><div class="eyebrow accent">LA CIUDAD PUEDE ESPERAR</div><h2 id="pauseTitle">Pausa</h2></div><button class="close" id="closePause" aria-label="Cerrar pausa">×</button></div><div class="panel-body"><div class="pause-grid"><div class="pause-actions"><button class="primary" id="resume">Volver a la ciudad <span>↗</span></button><button class="secondary" id="saveGame">Guardar progreso</button><button class="secondary" id="pauseSaves">Mis partidas</button><button class="secondary" id="pauseArsenal">Equipamiento · TAB</button><button class="secondary" id="editAppearance">Editar personaje</button><p id="activeSaveStatus" class="identity-note" role="status"></p><button class="secondary" id="openMapPause">Mapa de la ciudad</button><button class="secondary" id="toggleStory">Cambiar a exploración libre</button><button class="secondary" id="mainMenu">Menú principal</button><div class="pause-info" id="pauseStats"></div><p id="releaseInfo" class="note" data-build-version="0.20.54">v0.20.54 · Barrio del Mercado · prototipo<br>Build 914f6272420d</p></div><div class="settings"><h3>ATMÓSFERA Y RENDIMIENTO</h3><label class="setting">Luz · noche a día<input id="daylight" type="range" min="0" max="100" value="62" aria-label="Luz solar"></label><label class="setting">Calidad gráfica<select id="quality"><option value="eco">Económica</option><option value="balanced" selected>Equilibrada</option><option value="high">Alta</option></select></label><label class="setting">Volumen<input id="volume" type="range" min="0" max="100" value="50"></label><div class="setting">Sonido<button class="toggle" id="soundToggle">SÍ</button></div><div class="setting">Lluvia y reflejos<button class="toggle" id="rainToggle">SÍ</button></div><div class="setting">Resplandor de luces<button class="toggle" id="bloomToggle">SÍ</button></div><div class="setting">Controles táctiles<button class="toggle" id="touchToggle">AUTO</button></div><div class="setting">Pantalla completa<button class="toggle" id="fullscreen">ABRIR</button></div><p class="note">Si la imagen pierde fluidez, usa calidad económica o desactiva lluvia y reflejos. El mundo y sus reglas no cambian.</p></div></div><div class="controls-grid"><div>Objetos: recoger / lanzar <kbd>E / G</kbd></div><div>Agacharse / esquivar <kbd>X / Q</kbd></div><div>Reparar junto al auto <kbd>MANTENER V · $90</kbd></div><div>Guía de interacciones <kbd>I</kbd></div><div>Moverte / conducir <kbd>W A S D / ↑ ← ↓ →</kbd></div><div>Subir / bajar del coche <kbd>F</kbd></div><div>Interactuar <kbd>E</kbd></div><div>Correr a pie <kbd>SHIFT</kbd></div><div>Freno de mano / saltar <kbd>ESPACIO</kbd></div><div>Mirar alrededor <kbd>ARRASTRAR RATÓN</kbd></div><div>Cambiar cámara / bocina <kbd>C / Q</kbd></div><div>Mapa / foto / radio <kbd>M / P / T</kbd></div><div>Rendirse cerca de una patrulla <kbd>MANTENER R · DETENIDO</kbd></div><div>Selector de equipo <kbd>TAB</kbd></div><div>Disparar / cargar y soltar Gauss <kbd>CLIC IZQ. / J</kbd></div><div>Apuntar y mover vista <kbd>CLIC DER. + ARRASTRAR / Z</kbd></div><div>Recargar <kbd>L</kbd></div><div>Binoculares / zoom / marcar <kbd>B / RUEDA / H</kbd></div><div>Pausar <kbd>ESC</kbd></div><div>Móvil <kbd>JOYSTICK + ARRASTRAR VISTA</kbd></div></div><div class="save-tools"><button id="exportSave">Exportar partida ↗</button><button id="importSave">Importar partida ↗</button><button id="cancelJob">Cancelar encargo activo</button><button id="newGame" class="danger">Reiniciar partida</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><div class="pause-info police-help">POLICÍA · Un roce no detiene el coche. Maniobra en reversa y gira para separarte. La captura solo sube si estás detenido y a la vista. Al perderte, las patrullas buscan tu última posición. Mantén R o el botón de rendición durante 1.8 segundos, detenido cerca de una patrulla, para entregar $150 en lugar de $300. Suelta o muévete para cancelar.</div><div class="pause-info">El autoguardado actualiza únicamente la partida activa. Mis partidas permite nombrar, duplicar y respaldar cada historia. Encargos temporizados y transmisiones en curso no se guardan.</div></div></div></section>
 <section id="mapOverlay" class="overlay" hidden aria-label="Atlas del mundo">
  <div class="panel" id="mapPanel"><div class="panel-head"><div><div class="eyebrow accent">HORIZONTE · ATLAS PROCEDURAL</div><h2 id="atlasTitle">El mundo continúa.</h2></div><button class="close" id="closeMap" aria-label="Cerrar mapa">×</button></div>
  <div class="map-body"><div class="atlas-toolbar"><div class="atlas-tabs"><button id="localView" aria-pressed="false">Calles</button><button id="regionalView" aria-pressed="true">Regiones</button></div><div class="atlas-zoom"><button id="zoomIn" aria-label="Acercar mapa">+</button><button id="zoomOut" aria-label="Alejar mapa">−</button><button id="centerMap">Centrar</button></div><span id="atlasPosition" class="mono"></span></div>
@@ -376,7 +378,7 @@ var DC = globalThis.DC = globalThis.DC || {};
  ];
 })(DC);
 
-DC.BuildInfo = Object.freeze({"schema":1,"version":"0.20.54","name":"Barrio del Mercado","channel":"prototype","date":"2026-12-20","label":"v0.20.54","product":"Distrito Cero","sourceSha256":"ab7133e44c5d6396e9b50c77d4b96d195c5a1df5ec35cd9bda243b7adfae7df6"});
+DC.BuildInfo = Object.freeze({"schema":1,"version":"0.20.54","name":"Barrio del Mercado","channel":"prototype","date":"2026-12-20","label":"v0.20.54","product":"Distrito Cero","sourceSha256":"914f6272420dd6dff66613c93f3f7ba9d6d1be6738e44d6b0e772188b194f9b2"});
 
 
 'use strict';
@@ -5237,7 +5239,7 @@ DC.HandDetail=Object.freeze({"width":416,"height":400,"sha256":"54db96f6ce4d5d25
   }
   deleteTarget(t){if(!t)return;const g=this.gl;g.deleteFramebuffer(t.fb);g.deleteTexture(t.tex);if(t.db)g.deleteRenderbuffer(t.db);if(t.depthTex)g.deleteTexture(t.depthTex);}
   makeShadow(){const gl=this.gl;this.shadowTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.shadowTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,this.shadowSize,this.shadowSize,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);this.shadowFB=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadowFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.shadowTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('El dispositivo no permite crear sombras WebGL.');}
-  resize(){const gl=this.gl;if(this.disposed||gl.isContextLost())return;let q=this.quality==='eco'?.65:this.quality==='high'?1.2:.88,dpr=Math.min(window.devicePixelRatio||1,1.5),w=Math.max(320,Math.round((this.previewSize?.width||innerWidth)*dpr*q)),h=Math.max(240,Math.round((this.previewSize?.height||innerHeight)*dpr*q));if(this.canvas.width===w&&this.canvas.height===h&&this.scene&&!!this.scene.depthTex===(this.quality!=='eco'))return;this.canvas.width=w;this.canvas.height=h;this.deleteTarget(this.scene);this.deleteTarget(this.reflection);this.scene=this.targetBuffer(w,h,true,this.quality!=='eco');this.reflection=this.targetBuffer(Math.max(256,Math.round(w*.5)),Math.max(180,Math.round(h*.5)));gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
+  resize(){const gl=this.gl;if(this.disposed||gl.isContextLost())return;let q=this.quality==='eco'?.65:this.quality==='high'?1.2:.88,dpr=Math.min(window.devicePixelRatio||1,1.5),w=Math.max(320,Math.round((this.previewSize?.width||innerWidth)*dpr*q)),h=Math.max(240,Math.round((this.previewSize?.height||innerHeight)*dpr*q));if(this.canvas.width===w&&this.canvas.height===h&&this.scene&&!!this.scene.depthTex===(this.quality!=='eco'))return;this.canvas.width=w;this.canvas.height=h;this.lightVP=null;this.deleteTarget(this.scene);this.deleteTarget(this.reflection);this.scene=this.targetBuffer(w,h,true,this.quality!=='eco');this.reflection=this.targetBuffer(Math.max(256,Math.round(w*.5)),Math.max(180,Math.round(h*.5)));gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
   buildCity(){
    const S=this.static,add=(...args)=>this.add(S,...args),r=D.rng(226);const asphalt=[.035,.045,.049],curb=[.29,.31,.30],concrete=[.21,.235,.25];
    add('box',0,-.30,0,872,.5,872,asphalt,2);add('box',0,-1.1,0,2000,.2,2000,[.02,.07,.08],7);
@@ -5575,13 +5577,16 @@ DC.HandDetail=Object.freeze({"width":416,"height":400,"sha256":"54db96f6ce4d5d25
    const ring=d=>points.map(([dx,dy])=>[x+dx,y+dy*side,z-side*(sweep*dx*Math.sign(x)+d)]);
    prism(dst,ring(depth),ring(0));
   }
+  const apertures=[];
   for(const s of [-1,1]){
    // Bridge the front and side panes from VisualGeometry at their seam.
    const A=[s*.818,.986,.931],B=[s*.663,1.505,.387],C=[s*.665,1.505,-.841],rear=[s*.818,.98,-1.387];
    rail(paint,A,B,.058,8);rail(paint,rear,C,.079,8);rail(paint,C,B,.038,8);
+   const sealStart=rubber.length,trimStart=alloy.length;
    rail(rubber,[s*.837,.973,-.415],[s*.676,1.51,-.40],.044);
    rail(rubber,[s*.836,.981,-1.39],[s*.836,.981,.865],.036);
    rail(alloy,[s*.855,1.002,-1.36],[s*.855,1.002,.845],.012);
+   apertures.push({s,sealStart,sealEnd:rubber.length,trimStart,trimEnd:alloy.length});
    rail(rubber,[s*.692,1.49,-.835],[s*.692,1.49,.328],.014);
    // A dark return gives the tire opening depth against the painted fender.
    for(const z of [-1.39,1.36]){
@@ -5625,6 +5630,29 @@ DC.HandDetail=Object.freeze({"width":416,"height":400,"sha256":"54db96f6ce4d5d25
   lamp(alloy,0,.681,-2.204,.404,.109,.017);
   lamp(black,0,1.007,-1.435,.362,.057,.062);
   lamp(stop,0,1.012,-1.445,.324,.022,.016);
+  // Open cars need a clear entrance. Keep the opposite window surround
+  // and rear quarter fixed. Build the moving pieces around the same local
+  // origin as vehicleBodyFrame.door().panel, including the tilted glass.
+  for(const {s,sealStart,sealEnd,trimStart,trimEnd} of apertures){
+   const side=s<0?'Left':'Right',seals=group('SealsOpen'+side),trim=group('TrimOpen'+side);
+   seals.push(...rubber.slice(0,sealStart),...rubber.slice(sealEnd));
+   trim.push(...alloy.slice(0,trimStart),...alloy.slice(trimEnd));
+   rail(seals,[s*.836,.981,-1.39],[s*.836,.981,-.935],.036);
+   rail(trim,[s*.855,1.002,-1.36],[s*.855,1.002,-.935],.012);
+   const skin=group('DoorSkin'+side),frame=group('DoorRail'+side),pane=group('DoorGlass'+side);
+   const profile=[[-.105,-.276],[-.025,-.276],[.012,-.239],[.014,-.15],[.012,.145],
+    [-.014,.173],[-.111,.188],[-.126,.141],[-.12,-.22]];
+   if(s<0)profile.reverse();
+   const section=z=>profile.map(([x,y])=>[s*x,y,z]);
+   prism(skin,section(-.849),section(.849));
+   const back=[-s*.104,.182,-.841],topBack=[-s*.264,.663,-.746];
+   const front=[-s*.104,.182,.835],topFront=[-s*.264,.663,.419];
+   const corners=[back,topBack,topFront,front];
+   for(let j=0;j<4;j++)rail(frame,corners[j],corners[(j+1)%4],j===3?.031:.022);
+   rail(frame,[-s*.104,.182,-.345],[-s*.264,.663,-.33],.033);
+   if(s<0)corners.reverse();
+   tri(pane,corners[0],corners[1],corners[2]);tri(pane,corners[0],corners[2],corners[3]);
+  }
   return out;
  }
  // Wipers sweep in the inclined plane of the actual windshield. Absolute
@@ -5660,6 +5688,7 @@ DC.HandDetail=Object.freeze({"width":416,"height":400,"sha256":"54db96f6ce4d5d25
    const sm=this.createMesh(quad);sm.chunks=[];sm.dynamicBuffer=this.gl.createBuffer();sm.transparent=true;this.meshes.smoke=sm;this.static.smoke=[];this.dynamic.smoke=[];
    for(const [key,data] of Object.entries(sedanSurfaces())){
     const mesh=this.createMesh(data);mesh.chunks=[];mesh.dynamicBuffer=this.gl.createBuffer();
+    if(key.startsWith('sedanDoorGlass'))mesh.transparent=true;
     this.meshes[key]=mesh;this.static[key]=[];this.dynamic[key]=[];
    }
    for(const part of D.VehicleAsset?.parts||[]){const raw=atob(part.data),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const data=new Float32Array(bytes.buffer),key='asset_'+part.name;
@@ -5698,8 +5727,9 @@ DC.HandDetail=Object.freeze({"width":416,"height":400,"sha256":"54db96f6ce4d5d25
    const trim=(key,color,mat,em=0)=>this.add(L,key,...origin,1,1,1,color,mat,
     c.empUntil>this.currentTime?0:em,a,d,impact,pitch,roll);
    const front=damage.front<=.75,rear=damage.rear<=.85;
-   trim('sedanFrame',col,5);trim('sedanSeals',[.018,.022,.026],4);
-   trim('sedanTrim',[.42,.47,.50],3);trim('sedanMask',[.018,.024,.032],3);
+   const aperture=open>.05&&c.doorSide?(c.doorSide<0?'OpenLeft':'OpenRight'):'';
+   trim('sedanFrame',col,5);trim('sedanSeals'+aperture,[.018,.022,.026],4);
+   trim('sedanTrim'+aperture,[.42,.47,.50],3);trim('sedanMask',[.018,.024,.032],3);
    trim('sedanProjector',front?[.73,.87,1]:[.055,.08,.09],3,front?3.8:0);
    trim('sedanRunning',front?[.68,.86,1]:[.07,.08,.08],3,front?2.1:0);
    trim('sedanTail',[.72,.024,.01],3,rear?1.6:0);
@@ -5720,7 +5750,12 @@ DC.HandDetail=Object.freeze({"width":416,"height":400,"sha256":"54db96f6ce4d5d25
     mounted('body',0,0,0,.035,.30,1.7,col,5);
     put('body',side*.946,.34,-.17,.06,.11,2.07,[.024,.034,.038],3);
     this.add(L,'box',...door.handle,.03,.036,.21,[.33,.40,.42],3,0,door.yaw,0,0,pitch,roll);
-    if(opening>.05)mounted(this.meshes.glassPanel?'glassPanel':'body',0,.35,0,.028,.40,1.25,[.055,.13,.16],6);
+    if(opening>.05){
+     const name=side<0?'Left':'Right';
+     mounted('sedanDoorSkin'+name,0,0,0,1,1,1,col,5);
+     mounted('sedanDoorRail'+name,0,0,0,1,1,1,[.018,.022,.026],4);
+     mounted('sedanDoorGlass'+name,0,0,0,1,1,1,[.055,.13,.16],6);
+    }
     // The stem, shell and dark reflective insert rotate with the opening panel.
     mounted('body',side*.026,.203,.652,.082,.135,.098,[.024,.031,.034],3);
     mounted('body',side*.121,.272,.652,.22,.125,.153,col,5);
@@ -8558,7 +8593,7 @@ DC.PlayerOutfitMaps=Object.freeze({"size":1024,"sourceSha256":"d4eb91068346abf04
    return this.slotStore;
   }
   readSave(){try{return this.getStore().active()?.data||null;}catch(e){this.storeError=e.message;return null;}}
-  refreshContinue(){const saved=this.readSave();$('continue').hidden=!saved;$('start').textContent='Crear personaje ↗';if(saved){try{const slot=this.getStore().active();$('continue').textContent='Continuar · '+slot.name;}catch(e){}}}
+  refreshContinue(){const saved=this.readSave();$('continue').hidden=!saved;$('start').firstChild.nodeValue='Crear personaje ';if(saved){try{const slot=this.getStore().active();$('continue').textContent='Continuar · '+slot.name;}catch(e){}}}
   setMode(mode){
    super.setMode(mode);$('identityCreator').hidden=mode!=='creator';$('saveLibrary').hidden=mode!=='saves';
    if(mode==='creator'||mode==='saves'){$('hud').hidden=true;$('tutorial').hidden=true;$('touchControls').hidden=true;}

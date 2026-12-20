@@ -50,7 +50,7 @@
    return this.slotStore;
   }
   readSave(){try{return this.getStore().active()?.data||null;}catch(e){this.storeError=e.message;return null;}}
-  refreshContinue(){const saved=this.readSave();$('continue').hidden=!saved;$('start').textContent='Crear personaje ↗';if(saved){try{const slot=this.getStore().active();$('continue').textContent='Continuar · '+slot.name;}catch(e){}}}
+  refreshContinue(){const saved=this.readSave();$('continue').hidden=!saved;$('start').firstChild.nodeValue='Crear personaje ';if(saved){try{const slot=this.getStore().active();$('continue').textContent='Continuar · '+slot.name;}catch(e){}}}
   setMode(mode){
    super.setMode(mode);$('identityCreator').hidden=mode!=='creator';$('saveLibrary').hidden=mode!=='saves';
    if(mode==='creator'||mode==='saves'){$('hud').hidden=true;$('tutorial').hidden=true;$('touchControls').hidden=true;}

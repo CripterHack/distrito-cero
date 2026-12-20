@@ -142,3 +142,38 @@ test('reverse throttle releases the stop circuit once the player car is backing 
  assert.ok(part(draw({car,actor,input:{throttle:-1,brake:true}}),'sedanStop').em>0);
  assert.ok(part(draw({car:{...car,speed:3},actor,input:{throttle:-1}}),'sedanStop').em>0);
 });
+
+test('opened side clears the aperture and carries its sill, window and upper frame with the handle',()=>{
+ for(const side of [-1,1]){
+  const name=side<0?'Left':'Right';
+  function crosses(parts){
+   return parts.filter(p=>/^sedan(Seals|Trim)/.test(p.key)).some(p=>{
+    const v=r.meshes[p.key].data;
+    for(let i=0;i<v.length;i+=24){
+     const center=k=>(v[i+k]+v[i+k+8]+v[i+k+16])/3;
+     if(center(0)*side>.66&&center(1)>.91&&center(1)<1.4&&Math.abs(center(2))<.8)return true;
+    }
+    return false;
+   });
+  }
+  const car={doorSide:side,boarding:true,suspension:{pitch:-.12,roll:.08},yaw:.76};
+  assert.ok(crosses(draw({car})));
+  for(const doorOpen of [.06,.35,.9,1]){
+   const parts=draw({car:{...car,doorOpen}});
+   assert.equal(crosses(parts),false,'a fixed trim strip still crosses the opening');
+   const panel=parts.filter(p=>p.key==='body'&&p.w===.035&&p.d===1.7)[side<0?0:1];
+   for(const component of ['Skin','Rail','Glass']){
+    const piece=part(parts,'sedanDoor'+component+name);
+    assert.deepEqual(piece.p,panel.p);
+    assert.deepEqual([piece.yaw,piece.pitch,piece.roll],[panel.yaw,panel.pitch,panel.roll]);
+    const stream=r.meshes[piece.key].data;
+    assert.ok(stream.every(Number.isFinite));
+    const y=stream.filter((_,i)=>i%8===1);
+    const min=Math.min(...y),max=Math.max(...y);
+    if(component==='Skin')assert.ok(min<=-.27&&max>=.16);
+    else if(component==='Glass')assert.ok(min<=.20&&max>=.64);
+    else assert.ok(min<.18&&max>=.64);
+   }
+  }
+ }
+});

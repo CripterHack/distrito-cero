@@ -41,13 +41,16 @@
    const ring=d=>points.map(([dx,dy])=>[x+dx,y+dy*side,z-side*(sweep*dx*Math.sign(x)+d)]);
    prism(dst,ring(depth),ring(0));
   }
+  const apertures=[];
   for(const s of [-1,1]){
    // Bridge the front and side panes from VisualGeometry at their seam.
    const A=[s*.818,.986,.931],B=[s*.663,1.505,.387],C=[s*.665,1.505,-.841],rear=[s*.818,.98,-1.387];
    rail(paint,A,B,.058,8);rail(paint,rear,C,.079,8);rail(paint,C,B,.038,8);
+   const sealStart=rubber.length,trimStart=alloy.length;
    rail(rubber,[s*.837,.973,-.415],[s*.676,1.51,-.40],.044);
    rail(rubber,[s*.836,.981,-1.39],[s*.836,.981,.865],.036);
    rail(alloy,[s*.855,1.002,-1.36],[s*.855,1.002,.845],.012);
+   apertures.push({s,sealStart,sealEnd:rubber.length,trimStart,trimEnd:alloy.length});
    rail(rubber,[s*.692,1.49,-.835],[s*.692,1.49,.328],.014);
    // A dark return gives the tire opening depth against the painted fender.
    for(const z of [-1.39,1.36]){
@@ -91,6 +94,29 @@
   lamp(alloy,0,.681,-2.204,.404,.109,.017);
   lamp(black,0,1.007,-1.435,.362,.057,.062);
   lamp(stop,0,1.012,-1.445,.324,.022,.016);
+  // Open cars need a clear entrance. Keep the opposite window surround
+  // and rear quarter fixed. Build the moving pieces around the same local
+  // origin as vehicleBodyFrame.door().panel, including the tilted glass.
+  for(const {s,sealStart,sealEnd,trimStart,trimEnd} of apertures){
+   const side=s<0?'Left':'Right',seals=group('SealsOpen'+side),trim=group('TrimOpen'+side);
+   seals.push(...rubber.slice(0,sealStart),...rubber.slice(sealEnd));
+   trim.push(...alloy.slice(0,trimStart),...alloy.slice(trimEnd));
+   rail(seals,[s*.836,.981,-1.39],[s*.836,.981,-.935],.036);
+   rail(trim,[s*.855,1.002,-1.36],[s*.855,1.002,-.935],.012);
+   const skin=group('DoorSkin'+side),frame=group('DoorRail'+side),pane=group('DoorGlass'+side);
+   const profile=[[-.105,-.276],[-.025,-.276],[.012,-.239],[.014,-.15],[.012,.145],
+    [-.014,.173],[-.111,.188],[-.126,.141],[-.12,-.22]];
+   if(s<0)profile.reverse();
+   const section=z=>profile.map(([x,y])=>[s*x,y,z]);
+   prism(skin,section(-.849),section(.849));
+   const back=[-s*.104,.182,-.841],topBack=[-s*.264,.663,-.746];
+   const front=[-s*.104,.182,.835],topFront=[-s*.264,.663,.419];
+   const corners=[back,topBack,topFront,front];
+   for(let j=0;j<4;j++)rail(frame,corners[j],corners[(j+1)%4],j===3?.031:.022);
+   rail(frame,[-s*.104,.182,-.345],[-s*.264,.663,-.33],.033);
+   if(s<0)corners.reverse();
+   tri(pane,corners[0],corners[1],corners[2]);tri(pane,corners[0],corners[2],corners[3]);
+  }
   return out;
  }
  // Wipers sweep in the inclined plane of the actual windshield. Absolute
@@ -126,6 +152,7 @@
    const sm=this.createMesh(quad);sm.chunks=[];sm.dynamicBuffer=this.gl.createBuffer();sm.transparent=true;this.meshes.smoke=sm;this.static.smoke=[];this.dynamic.smoke=[];
    for(const [key,data] of Object.entries(sedanSurfaces())){
     const mesh=this.createMesh(data);mesh.chunks=[];mesh.dynamicBuffer=this.gl.createBuffer();
+    if(key.startsWith('sedanDoorGlass'))mesh.transparent=true;
     this.meshes[key]=mesh;this.static[key]=[];this.dynamic[key]=[];
    }
    for(const part of D.VehicleAsset?.parts||[]){const raw=atob(part.data),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const data=new Float32Array(bytes.buffer),key='asset_'+part.name;
@@ -164,8 +191,9 @@
    const trim=(key,color,mat,em=0)=>this.add(L,key,...origin,1,1,1,color,mat,
     c.empUntil>this.currentTime?0:em,a,d,impact,pitch,roll);
    const front=damage.front<=.75,rear=damage.rear<=.85;
-   trim('sedanFrame',col,5);trim('sedanSeals',[.018,.022,.026],4);
-   trim('sedanTrim',[.42,.47,.50],3);trim('sedanMask',[.018,.024,.032],3);
+   const aperture=open>.05&&c.doorSide?(c.doorSide<0?'OpenLeft':'OpenRight'):'';
+   trim('sedanFrame',col,5);trim('sedanSeals'+aperture,[.018,.022,.026],4);
+   trim('sedanTrim'+aperture,[.42,.47,.50],3);trim('sedanMask',[.018,.024,.032],3);
    trim('sedanProjector',front?[.73,.87,1]:[.055,.08,.09],3,front?3.8:0);
    trim('sedanRunning',front?[.68,.86,1]:[.07,.08,.08],3,front?2.1:0);
    trim('sedanTail',[.72,.024,.01],3,rear?1.6:0);
@@ -186,7 +214,12 @@
     mounted('body',0,0,0,.035,.30,1.7,col,5);
     put('body',side*.946,.34,-.17,.06,.11,2.07,[.024,.034,.038],3);
     this.add(L,'box',...door.handle,.03,.036,.21,[.33,.40,.42],3,0,door.yaw,0,0,pitch,roll);
-    if(opening>.05)mounted(this.meshes.glassPanel?'glassPanel':'body',0,.35,0,.028,.40,1.25,[.055,.13,.16],6);
+    if(opening>.05){
+     const name=side<0?'Left':'Right';
+     mounted('sedanDoorSkin'+name,0,0,0,1,1,1,col,5);
+     mounted('sedanDoorRail'+name,0,0,0,1,1,1,[.018,.022,.026],4);
+     mounted('sedanDoorGlass'+name,0,0,0,1,1,1,[.055,.13,.16],6);
+    }
     // The stem, shell and dark reflective insert rotate with the opening panel.
     mounted('body',side*.026,.203,.652,.082,.135,.098,[.024,.031,.034],3);
     mounted('body',side*.121,.272,.652,.22,.125,.153,col,5);

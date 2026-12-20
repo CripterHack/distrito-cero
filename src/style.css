@@ -149,7 +149,9 @@ body.arsenal-open #toast,body.arsenal-open #chapter{visibility:hidden}
 .start-buttons{display:flex;gap:10px;max-width:390px}
 #landing .start-buttons button{min-width:0;min-height:52px;padding:13px 20px;font-size:14px;font-weight:bold;letter-spacing:.18px}
 #landing .primary{flex:1;justify-content:space-between;gap:10px}
-#landing .secondary{background:#071010a8}
+#landing .secondary{background:#071010a8;max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#landing .primary svg{flex:none}
+#landing .primary:has(+button:not([hidden])){padding-inline:12px;gap:5px}
 .landing-links{display:grid;grid-template-columns:1.2fr 1fr;max-width:390px;margin-top:18px}
 .landing-links button{font-size:13px;min-height:42px;gap:10px;color:#e7ece8;padding:6px 0;letter-spacing:.18px}
 .landing-links button svg{opacity:.82}
