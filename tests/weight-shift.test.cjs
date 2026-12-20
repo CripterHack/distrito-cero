@@ -131,3 +131,23 @@ test('an unavailable player position leaves the resident in its authored pose',(
  assert.deepEqual(sample(NaN,2),neutral);
  assert.deepEqual(sample(0,20,2),street()(0,20,2));
 });
+
+test('inspection holds the fitted collar in its authored frame through breathing and directed looks',()=>{
+ const tracker=new DC.MotionTracker();
+ for(const time of [.2,1.25,3.46])for(const neckDrop of [-.02,0,.018])for(const lookYaw of [-.62,0,.62]){
+  const actor={moveSpeed:0,walk:0,neckDrop,lookYaw,lookPitch:.14,lookRoll:.03*Math.sign(lookYaw)};
+  const studio=tracker.update('player',actor,time,true);
+  const expected=R.pose({...studio,handTargets:{}},time);
+  const displayed=R.pose(studio,time);
+  for(const key of ['pelvis','chest','clavicleL','clavicleR','neck','head'])
+   assert.deepEqual(bone(displayed,key),bone(expected,key),key+' drifts away from the fitted pose');
+  const street=tracker.update('player',actor,time,false);
+  assert.notDeepEqual(bone(R.pose(street,time),'pelvis'),bone(displayed,'pelvis'));
+ }
+ // Full strides remain available for checking the fit in the creator.
+ for(const actor of [walk,run])for(const phase of [.5,1.5,3.14,5]){
+  const preview=R.pose({...actor,walk:phase,motion:{inPlace:true}},1);
+  const running=R.pose({...actor,walk:phase},1);
+  assert.deepEqual(bone(preview,'pelvis'),bone(running,'pelvis'));
+ }
+});

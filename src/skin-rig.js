@@ -120,7 +120,11 @@
  // Any interaction with its own targets keeps its authored torso and shoulders.
  function balance(n,time,g,phase,seed,accel){
   const angle=phase-Math.PI*(g.duty-.5),support=Math.sin(angle),advance=Math.cos(angle);
-  const crouch=n.crouch||0,travel=g.weight*(1-.32*crouch),rest=(1-g.weight)*(1-.6*crouch);
+  // In-place inspection keeps the fitted shoulders centred at rest. The
+  // ordinary breathing and directed neck motion still run. Blend the arm
+  // offset with stride amplitude to avoid a pop when stopping in the studio.
+  const crouch=n.crouch||0,travel=g.weight*(1-.32*crouch);
+  const rest=n.motion?.inPlace?0:(1-g.weight)*(1-.6*crouch);
   const settle=rest*(.68*Math.sin(time*.63+seed)+.32*Math.sin(time*.41-seed*.7));
   const inhale=rest*Math.sin(time*1.47+seed);
   const transfer=travel*support;
@@ -155,7 +159,7 @@
   p.shoulderYaw*=1.1;p.pelvisRoll=Math.sin((motion.phase??n.walk??0))*g.weight*.027;
   const rot={pelvis:[0,p.pelvisYaw*.5,p.pelvisRoll*.6],spine:[p.spinePitch*.48,p.shoulderYaw*.27,p.spineRoll*.55],chest:[p.spinePitch*.40,p.shoulderYaw*.48,p.spineRoll*.35],neck:[-p.spinePitch*.40+idle*Math.sin(time*.47+seed)*.012,p.headYaw*.25+idle*Math.sin(time*.27+seed)*.025,-p.spineRoll*.36],head:[-p.spinePitch*.35+idle*Math.sin(time*.33+seed)*.008,p.headYaw*.55,-p.spineRoll*.32]};
   const free=!air&&!seated&&!n.accessPhase&&!n.weaponPose&&!n.handTargets&&!n.carry&&!n.reach&&!n.stagger&&!n.dodge;
-  const sway=free?balance(n,time,g,motion.phase??n.walk??0,seed,accel):null;
+  const sway=free&&(!motion.inPlace||g.weight>0)?balance(n,time,g,motion.phase??n.walk??0,seed,accel):null;
   if(sway){
    // Weight crosses the stance foot while shoulders counter the pelvis.
    // Stabilize the head in travel space, leaving explicit look targets alone.
@@ -185,7 +189,7 @@
    if(sway){
     rot['clavicle'+k][1]-=side*.024*sway.inhale;
     rot['clavicle'+k][2]+=side*(.013*sway.inhale+.024*sway.settle*side+.022*sway.bend*side);
-    rot['upperArm'+k][2]+=side*(.042+.007*sway.inhale);
+    rot['upperArm'+k][2]+=side*(.042*(motion.inPlace?g.weight:1)+.007*sway.inhale);
     rot['upperArm'+k][1]=-.09*sway.arm;
     rot['forearm'+k][1]=.075*sway.bend;
     rot['hand'+k][0]+=side*.068*sway.follow;

@@ -60,7 +60,7 @@
   clear(){this.entries.clear();}
   update(id,n,time,inPlace=false){
    time=finite(time);const x=finite(n.x),z=finite(n.z),yaw=finite(n.yaw),old=this.entries.get(id),dt=old?time-old.time:0;
-   if(old&&dt===0&&x===old.x&&z===old.z&&yaw===old.yaw&&n.walk===old.walk&&n.moveSpeed===old.rawSpeed&&!!n.seated===old.seated&&n.accessPhase===old.accessPhase)return{...n,motion:old.motion};
+   if(old&&old.motion.inPlace===inPlace&&dt===0&&x===old.x&&z===old.z&&yaw===old.yaw&&n.walk===old.walk&&n.moveSpeed===old.rawSpeed&&!!n.seated===old.seated&&n.accessPhase===old.accessPhase)return{...n,motion:old.motion};
    const reset=!old||dt<0||dt>.3||Math.hypot(x-old.x,z-old.z)>1.4||Math.abs(D.wrap(yaw-old.yaw))>1.5;
    const measured=D.clamp(finite(n.moveSpeed),0,10),step=reset?0:D.clamp(dt,0,.1),speed=reset?measured:D.damp(old.motion.speed,measured,measured<.1?13:16,step);
    const acceleration=reset?0:D.damp(old.motion.acceleration,D.clamp((speed-old.motion.speed)/Math.max(step,.001),-9,9),7,step);

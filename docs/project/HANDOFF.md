@@ -1,5 +1,6 @@
 # Continuación · v0.20.54 · El Mercado en movimiento
 
+- Conservar el reposo centrado durante la inspección de la ropa y la transferencia de peso en la calle. Al modificar la postura, comprobar la profundidad de la chaqueta y la piel en los [puntos originales del cuello](../../tests/benchmarks/neckline-pixels-v02025.json).
 - Comparar [las escenas del Mercado](../../qa/mercado-v02054/README.md) con una partida en GPU física. Recorrer dos calles, alternar hora y lluvia e inspeccionar el borde de las barandillas y el brillo en suelo mojado al desplazar la cámara. Medir tiempos de fotograma y memoria por calidad. El modo económico conserva profundidad de 24 bits y omite el sombreado de contacto en pantalla.
 - Contrastar la piel del jugador y del residente a la misma escala. Revisar el contorno oscuro en hombros y cuello y la línea del pelo. En el coche, revisar la transparencia de las ventanillas, la junta de la bisagra y los asientos con la puerta abierta.
 - Repetir [el ciclo de carrera](../../specs/030-mercado-audiovisual/movimiento.md) con más combinaciones de talla y ropa. Revisar la salida del asiento y la transición de carrera a equipo pesado. En primeros planos, revisar dedos, mangas y guardamonte según el registro anterior. La prueba de [las piezas nuevas](../../specs/030-mercado-audiovisual/equipo.md) sólo cubre sus propias superficies.

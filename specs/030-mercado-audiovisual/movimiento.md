@@ -55,3 +55,11 @@ node "$dir/movimiento.cjs" > "$destino/articulaciones-54.json"
 blender -b -t 1 --factory-startup --python-exit-code 1 -P "$dir/movimiento-ropa.py" -- "$destino/v53.js" "$destino/ropa-53.json"
 blender -b -t 1 --factory-startup --python-exit-code 1 -P "$dir/movimiento-ropa.py" -- src/skin-rig.js "$destino/ropa-54.json"
 ```
+
+## Estabilidad al inspeccionar el ajuste
+
+En la [primera comparación de cuello del PR](https://github.com/CripterHack/distrito-cero/actions/runs/50678596374) pasaron las comprobaciones generales de geometría. En el examen más fino de la unión entre chaqueta y piel pasaron 144 de 222. Con los pies quietos, el nuevo traslado lateral del peso desplazaba el cuello respecto al encuadre de ajuste. Los puntos de la referencia dejaban de cubrir las mismas superficies.
+
+El creador usa la postura de inspección en el sitio que ya emplea el seguimiento de pies. En reposo mantiene centrado el torso, conserva la respiración y permite los giros voluntarios del cuello. Al empezar a andar, el desplazamiento de los brazos entra con la amplitud de la zancada. La cámara de manos usa la misma postura. El seguimiento distingue ahora los cambios entre estudio y calle aunque el reloj esté detenido.
+
+La [regresión de postura](../../tests/weight-shift.test.cjs) reproduce el desvío y comprueba ambos modos. Como control adicional, se compararon las matrices de los 49 huesos para diez instantes, tres longitudes de cuello, tres direcciones de la mirada y tres variantes. Los 270 reposos del estudio coinciden con v0.20.53 y los 270 de calle conservan la animación de la [revisión previa al ajuste](https://github.com/CripterHack/distrito-cero/commit/8d2a6301f38e7e5937ed0ba5b1a331cd354146f7). Se mantienen los 85 píxeles de referencia y las 222 comprobaciones de cobertura y profundidad.

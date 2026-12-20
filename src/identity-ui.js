@@ -211,7 +211,7 @@
    const neckDrop=D.CharacterFit.drop(c.preview.appearance.neckLength);
    const ty=c.faceFrame?1.66-neckDrop:c.focus==='neck'?1.48-neckDrop*.45:c.focus==='feet'?.28:pose==='crouch'?.71:pose==='seated'?.7:.93;const d=c.distance*(c.focus!=='full'?1:Math.max(1,.92/(r.canvas.width/r.canvas.height)));
    let target=[0,ty,0],rise=c.faceFrame?.065:.18;
-   if(c.focus==='hands'){const q=D.SkinRig.pose(p,c.preview.time),h=D.SkinRig.handPoint(q,p,'R');target=[h.x-.004,h.y-.082,h.z+.004];rise=.038;}
+   if(c.focus==='hands'){const q=D.SkinRig.pose({...p,neckDrop,motion:{inPlace:true}},c.preview.time),h=D.SkinRig.handPoint(q,p,'R');target=[h.x-.004,h.y-.082,h.z+.004];rise=.038;}
    r.camera.eye=[target[0]+Math.sin(c.yaw)*d,target[1]+rise,target[2]+Math.cos(c.yaw)*d];r.camera.target=target;
    try{r.render(c.preview);}catch(e){this.creatorMessage('No se pudo dibujar la vista previa: '+e.message,true);console.error(e);this.cancelCreator();}
    this.scheduleFrame();

@@ -14,7 +14,7 @@ Para soporte, solicita la versión y el identificador que muestra Pausa. Recarga
 
 ## Presentación del Mercado v0.20.54
 
-HTML autónomo de 13.961.139 bytes, 48.236 más que v0.20.53. Se actualizan el sedán cercano y el kit de equipo. La mezcla y los efectos se sintetizan durante la partida. Se mantienen las partidas, la personalización y el esqueleto. [Comparación](../../qa/mercado-v02054/README.md) · [Verificación](../../specs/030-mercado-audiovisual/evidence.md) · [Reversión](../../specs/030-mercado-audiovisual/plan.md).
+HTML autónomo de 13.961.518 bytes, 48.615 más que v0.20.53. Se actualizan el sedán cercano y el kit de equipo. La mezcla y los efectos se sintetizan durante la partida. Se mantienen las partidas, la personalización y el esqueleto. [Comparación](../../qa/mercado-v02054/README.md) · [Verificación](../../specs/030-mercado-audiovisual/evidence.md) · [Reversión](../../specs/030-mercado-audiovisual/plan.md).
 
 ## Índice y pulgar derechos v0.20.53
 
