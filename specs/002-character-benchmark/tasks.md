@@ -20,3 +20,9 @@
 - [ ] Verificar autoría editable, procedencia y validación GLB del recurso que se acepte.
 - [ ] Ejecutar matriz física/rendimiento en un dispositivo identificado.
 - [ ] Cerrar #5 con evidencia de criterios, no por el recuento de tests.
+
+## #5 · Continuidad durante un giro de cámara en el Mercado
+
+- [x] Fijar un [recorrido angular](plan-neck-orbit.md) con el cuerpo en reposo y verificar la proyección, la visibilidad y la cadencia de las sombras.
+- [x] Contrastar el borde y la piel contigua en ambos sentidos con [capturas y mediciones](../../qa/neck-orbit-v02054/README.md).
+- [ ] Separar el movimiento de la cámara del de la postura en una prueba posterior de respiración y transferencia de peso.

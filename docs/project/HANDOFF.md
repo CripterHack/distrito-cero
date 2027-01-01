@@ -7,6 +7,10 @@
 - Comprobar el [mezclador](../../specs/030-mercado-audiovisual/audio.md) con altavoces pequeños y auriculares, también en mono. Priorizar la lectura de la sirena con lluvia y las indicaciones visuales para quien juega sin sonido.
 - Para #7, cronometrar un encargo con conducción, pérdida de persecución, pausa y recuperación de una partida real. La portada y las comparaciones son preparación para esa prueba.
 
+### #5 · Giro de cámara en la calle
+
+El [barrido del cuello urbano](../../qa/neck-orbit-v02054/README.md) cubre una postura fija de Nómada en el Mercado entre el frontal y 35° de ida y vuelta. Las 16 parejas de ida y vuelta coincidieron en imagen y el mayor cambio de contraste medio entre tomas consecutivas fue de 0,215 niveles sobre 255. Mantener el sombreado global, la geometría de la costura y las UV. El siguiente PR independiente puede comprobar el efecto de la respiración y la transferencia de peso con cámara fija. Al cambiar la postura hay que volver a localizar la piel sobre la malla deformada. Siguen pendientes la aceptación artística y las mediciones de renderizado y física en hardware real.
+
 [Alcance y reproducción](../../specs/030-mercado-audiovisual/evidence.md) · [Plan de reversión](../../specs/030-mercado-audiovisual/plan.md)
 
 ## Registro anterior
