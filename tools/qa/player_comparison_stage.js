@@ -76,12 +76,14 @@
   function camera(view, who) {
     const focus = who === 'player' ? p : ped
     const group = who === 'group'
-    const angles = { threeQuarter: 0.61, back: Math.PI, crown: 0.79, whorl: -2.77, sleeve: 1.16, knee: 0.82 }
+    const angles = { neckOblique: 0.61, threeQuarter: 0.61, back: Math.PI, crown: 0.79, whorl: -2.77, sleeve: 1.16, knee: 0.82 }
     const theta = (group ? ped.yaw : focus.yaw) + (angles[view] || 0)
     const street = [3.36, 0.99, 0.16, 0.7]
+    const neck = [0.93, 1.445, 0.025, 0.54]
     const framing = {
       street, back: street,
-      neckline: [0.93, 1.445, 0.025, 0.54],
+      urbanPair: [1.99, 1.346, 0.08, 0.595],
+      neckline: neck, neckOblique: neck,
       clothes: [1.43, 1.1, 0.035, 0.72],
       lapel: [1.18, 1.25, 0.05, 0.65],
       sleeve: [1.05, 1.22 - 0.20 * (focus.crouch || 0), 0.03, 0.63],

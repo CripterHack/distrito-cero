@@ -11,6 +11,12 @@
 - [x] Pruebas de contrato, validación, no mutación y generación de evidencias.
 - [x] Workflow y suite portátil; resultado efectivo en los checks del PR.
 
+## Cuello urbano en el Mercado · #5
+
+- [x] Aislar las ocho caras con [UV degeneradas](plan-urban-neck.md) en los búferes de las prendas y comprobar la restauración exacta.
+- [x] Medir cobertura y comparar el relieve y el sombreado de contacto en dos planos cercanos. Registrar [materiales a igual luz y escala](../../qa/urban-neck-v02054/README.md) con luz de día, rasante y nocturna.
+- [ ] Comprobar la banda al mover la cámara y con otras tallas, conservando las sombras de la calle como referencia.
+
 ## Gates todavía abiertos
 
 - [ ] Revisar y registrar artísticamente el conjunto completo para el hash aceptado.
